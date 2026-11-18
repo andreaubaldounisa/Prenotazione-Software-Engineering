@@ -31,15 +31,23 @@
 
 ### Scopo e obiettivo
 
-L’applicazione ha lo scopo di gestire i docenti, le aule e le relative prenotazioni di un dipartimento universitario, offrendo uno strumento unico e affidabile per l’organizzazione dell’uso degli spazi didattici. Il sistema, dotato di interfaccia grafica (GUI), consente di gestire l’anagrafica delle aule (codice identificativo univoco, nome, edificio, piano e capienza) e dei docenti (e-mail istituzionale univoca, nome e cognome), con funzioni di inserimento, modifica, cancellazione, visualizzazione e ricerca. Consente inoltre di ricercare le aule disponibili in una data e fascia oraria, di inserire prenotazioni singole o ricorrenti con cadenza settimanale, di visualizzare le prenotazioni ordinate per data e ora filtrandole per aula o per docente e di cancellare una singola prenotazione oppure tutte le prenotazioni future di una serie ricorrente. Obiettivo primario del sistema è garantire l’assenza di sovrapposizioni: un’aula non può essere occupata contemporaneamente da più docenti e un docente non può trovarsi contemporaneamente in più aule. L’intero archivio (aule, docenti e prenotazioni) è salvato in modo persistente su file.
+L’applicazione UniSpace ha lo scopo di gestire i docenti, le aule e le relative prenotazioni di un dipartimento universitario, offrendo uno strumento unico e affidabile per l’organizzazione dell’uso degli spazi didattici.
+
+Il sistema, dotato di interfaccia grafica, consente di gestire l’anagrafica delle aule e dei docenti, con funzioni di inserimento, modifica, cancellazione, visualizzazione e ricerca. 
+
+Consente inoltre di ricercare le aule disponibili in una data e fascia oraria, di inserire prenotazioni singole o periodiche, con cadenza settimanale, di visualizzare le prenotazioni ordinate per data e ora filtrandole per aula o per docente e di cancellare una singola prenotazione oppure tutte le prenotazioni future di una serie ricorrente.
+
+Il sistema garantisce l’assenza di sovrapposizioni: un’aula non può essere occupata contemporaneamente da più docenti e un docente non può trovarsi contemporaneamente in più aule. Il sistema garantisce la persistenza dei dati.
 
 ### Criterio di redazione dei requisiti
 
-I requisiti sono stati affinati a partire dallo scenario e dalle risposte dell’intervista. Sono stati separati secondo il criterio di atomicità: ogni requisito di dettaglio descrive una sola funzione, caratteristica o vincolo. Le funzionalità individuali sono specificate con un template di linguaggio naturale strutturato; le altre categorie sono riportate in tabelle compatte. Ogni requisito dispone di identificatore, categoria, priorità e fonte.
+I requisiti sono stati affinati a partire dalla documentazione fornita. Sono stati separati secondo il criterio di atomicità.
+
+Le funzionalità individuali sono specificate con un template di linguaggio naturale strutturato; le altre categorie sono riportate in tabelle compatte. Ogni requisito dispone di identificatore, categoria, priorità e fonte.
 
 | Prefisso | Categoria | Uso nel documento |
 |---|---|---|
-| BF | Business Flow | |
+| BF | Business Flow |Processi completi che portano a un obiettivo dell’utente/azienda. |
 | IF | Individual Functionality | |
 | DF | Dati e formati | |
 | UI | Interfaccia utente | |
@@ -59,7 +67,7 @@ I requisiti sono stati affinati a partire dallo scenario e dalle risposte dell�
 | | |
 | | |
 
-### Ambito incluso
+### Funzionalità previste
 
 - gestione delle aule: inserimento, modifica, cancellazione e visualizzazione della lista;
 - ricerca di un’aula per nome, codice identificativo o capienza minima;
@@ -73,15 +81,6 @@ I requisiti sono stati affinati a partire dallo scenario e dalle risposte dell�
 - salvataggio e caricamento dell’archivio (aule, docenti, prenotazioni) su file;
 - interfaccia grafica (GUI) per l’accesso a tutte le funzionalità.
 
-### Fuori dallo scopo corrente
-
-- autenticazione degli utenti, gestione di account e di ruoli o permessi differenziati;
-- gestione di studenti, corsi di studio, orari didattici e piani di studio;
-- invio di notifiche (e-mail o altro) a docenti o ad altri soggetti;
-- ricorrenze diverse da quella settimanale (ad esempio giornaliere o mensili);
-- gestione di più dipartimenti e accesso concorrente da più postazioni in rete;
-- utilizzo di un database: la persistenza è realizzata esclusivamente su file;
-- scelte implementative specifiche di linguaggio, framework o architettura, non imposte dalla traccia di progetto.
 
 ---
 
@@ -89,7 +88,13 @@ I requisiti sono stati affinati a partire dallo scenario e dalle risposte dell�
 
 [↩ Torna al sommario](#sommario-rapido)
 
-Questa sezione applica la categorizzazione usata durante l’intervista. I Business Flow descrivono i processi; le Individual Functionality sono state scomposte in requisiti atomici e descritte con il template strutturato; dati, interfacce utente e integrazioni sono riportati separatamente per evitare accorpamenti e duplicazioni.
+Questa sezione applica la categorizzazione seguendo la documentazione fornita:
+
+ I Business Flow descrivono i processi aziendali, ovvero le macro-operazioni che uniscono più funzioni elementari per raggiungere un obiettivo finale. 
+ 
+ Le Individual Functionality sono state scomposte in requisiti atomici e descritte con il template strutturato. 
+ 
+ Dati, interfacce utente e integrazioni sono riportati separatamente per evitare accorpamenti e duplicazioni.
 
 ### 2.1 Business Flow (BF)
 
@@ -99,8 +104,6 @@ Questa sezione applica la categorizzazione usata durante l’intervista. I Busin
 | BF-2 | | | | |
 
 ### 2.2 Individual Functionality (IF) — schede strutturate
-
-Le schede seguenti usano un template fisso per rendere ogni requisito chiaro, indipendente, verificabile e tracciabile. Le fonti riportano scenario e/o codice della domanda di intervista da cui il requisito è stato ricavato.
 
 #### IF-1.1 – *(nome del requisito)*
 
