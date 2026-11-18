@@ -109,15 +109,20 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 | Identificatore | Categoria | Priorità | Fonte |
 |---|---|---|---|
-| IF-1.1 | | | |
+| IF-1.1 || | |
 
 | Campo | Descrizione |
 |---|---|
+| **Nome** | |
 | **Descrizione** | |
 | **Input** | |
-| **Elaborazione** | |
 | **Output** | |
-| **Vincoli** | |
+| **Elaborazione** | |
+| **Precondizioni** | |
+| **Postcondizioni** | |
+| **Effetti collaterali** | |
+| **Requisiti/Dati necessari** | |
+| **Casi d'uso correlati** | |
 
 ### 2.3 Requisiti relativi ai dati e ai formati (DF)
 
