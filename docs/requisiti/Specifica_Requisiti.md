@@ -8,9 +8,10 @@
 |---|---|
 | **Data** | 30 novembre 2026 |
 | **Gruppo** | 4 |
-| **Stato** | Specifica consolidata post-intervista |
+| **Stato** | Specifica consolidata dopo la lettura del documento|
 
-*Base documentale: verbale dell’intervista del 25/09/2026; Ingegneria del Software.*
+*Base documentale: documentazione PDF di descrizione del progetto;
+ Ingegneria del Software.*
 
 ---
 
@@ -47,12 +48,12 @@ Le funzionalità individuali sono specificate con un template di linguaggio natu
 
 | Prefisso | Categoria | Uso nel documento |
 |---|---|---|
-| BF | Business Flow |Processi completi che portano a un obiettivo dell’utente/azienda. |
-| IF | Individual Functionality | |
-| DF | Dati e formati | |
-| UI | Interfaccia utente | |
-| IS | Interfacce con altri sistemi | |
-| FC | Requisiti non funzionali e vincoli | |
+| BF | Business Flow |Processi completi che portano a un obiettivo dell’utente/azienda.|
+| IF | Individual Functionality |Singole funzioni o azioni offerte dal sistema.|
+| DF | Dati e formati |Dati acquisiti, memorizzati, elaborati o prodotti.|
+| UI | Interfaccia utente |Dispositivi, usabilità e informazioni mostrate all’utente.|
+| IS | Interfacce con altri sistemi |Integrazioni e scambi con sistemi esistenti/esterni.|
+| FC | Requisiti non funzionali e vincoli |Prestazioni, disponibilità, scadenze, capacità e altri vincoli.|
 
 ### Priorità
 
@@ -90,11 +91,11 @@ Le funzionalità individuali sono specificate con un template di linguaggio natu
 
 Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
- I Business Flow descrivono i processi aziendali, ovvero le macro-operazioni che uniscono più funzioni elementari per raggiungere un obiettivo finale. 
+- I Business Flow descrivono i processi aziendali, ovvero le macro-operazioni che uniscono più funzioni elementari per raggiungere un obiettivo finale. 
  
- Le Individual Functionality sono state scomposte in requisiti atomici e descritte con il template strutturato. 
+- Le Individual Functionality sono state scomposte in requisiti atomici e descritte con il template strutturato. 
  
- Dati, interfacce utente e integrazioni sono riportati separatamente per evitare accorpamenti e duplicazioni.
+- Dati, interfacce utente e integrazioni sono riportati separatamente per evitare accorpamenti e duplicazioni.
 
 ### 2.1 Business Flow (BF)
 
@@ -128,8 +129,11 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 | Codice | Requisito | Categoria | Priorità | Descrizione | Fonte |
 |---|---|---|---|---|---|
-| DF-1 | | | | | |
-| DF-2 | | | | | |
+| DF-1 |Anagrafica Aula |Dati |MUST |Il sistema memorizza per ogni aula: C.I. univo, nome, edificio, piano e capienza (n. posti). |Documentazione PDF |
+| DF-2 |Anagrafica Docente |Dati |MUST |Il sistema memorizza per ogni dcoente: e-mail istituzionale univoca, nome e cognome. | Documentazione PDF|
+| DF-3 |Dati Prenotazione |Dati |MUST |Il sistema deve memorizzare per ogni prenotazione: aula, docente, orario inizio/fine, e se la prenotazione è ricorrente anche una data di terminazione della ricorrenza. |Documentazione PDF
+| DF-4 |Formati Archivio | Formati|MUST |Il sistema deve salvare in modo persistente l'intero archivio(aule,docenti e prenotazioni) su un file locale |Documentazione PDF |
+| DF-5 | | | | | |
 
 ### 2.4 Requisiti dell’interfaccia utente (UI)
 
@@ -174,7 +178,20 @@ I requisiti FC qualificano il funzionamento del sistema o il progetto nel suo co
 
 *(da completare)*
 
-### UC-01 – *(nome del caso d’uso)*
+### UC-01 – *Gestione Aule*
+
+| Campo | Descrizione |
+|---|---|
+| **Attori partecipanti** | Admin |
+| **Precondizioni** |L'applicazione è avviata e il file dell'archivio è funzionante. |
+| **Postcondizioni** |l'aggiunta o la modifica di una o più aule deve essere memorizzare nell'archivio e di conseguenza nel file locale  |
+| **Flusso normale** |1. L'admin accede alla sezione "Gestione Aule".<br>2. Il sistema mostra l'elenco delle aule presenti in archivio.<br>3. L'utente seleziona l'operazione di inserimento di una nuova aula.<br>4. L'utente inserisce codice identificativo, nome, edificio, piano e capienza e conferma.<br>5. Il sistema valida i dati, aggiunge l'aula all'archivio, salva su file e mostra un messaggio di conferma. |
+| **Flussi alternativi** | |
+| **Requisiti correlati** |DF-1 **e altro da aggiungere** |
+
+---
+
+### UC-02 – *(nome del caso d’uso)*
 
 | Campo | Descrizione |
 |---|---|
@@ -184,8 +201,6 @@ I requisiti FC qualificano il funzionamento del sistema o il progetto nel suo co
 | **Flusso normale** | |
 | **Flussi alternativi** | |
 | **Requisiti correlati** | |
-
----
 
 ## 5. Tracciabilità
 
