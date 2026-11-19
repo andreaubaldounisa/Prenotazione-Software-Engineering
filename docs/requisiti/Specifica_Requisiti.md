@@ -156,16 +156,16 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 | Campo | Descrizione |
 |---|---|
-| **Nome**|Modifica stato delle aule inserite nel sistema|
-| **Descrizione** |Il sistema rende disponibili le funzioni di AGGIORNAMENTO, INSERIMENTO e CANCELLAZIONE delle aule|
-| **Input** |Nuovi dati relativi all'inserimento di un'aula/e o alla modifica di aula/e presenti|
-| **Output** |Il sistema restituisce lo stato dell'aula/e aggiornato|
-| **Elaborazione** |Modificare i dati all'interno del sistema|
-| **Precondizioni** |Sistema pienamente funzionante|
-| **Postcondizioni** |Sistema aggionato con le relative modifiche apportate in merito ai dati dell'aula/e modificata|
-| **Effetti collaterali** |Avviso di modifica andata a buon fine|
-| **Requisiti/Dati necessari** |Apporto di modifiche è strettamente riservato a chi gode dell'autorità di Amministratore di Sistema|
-| **Casi d'uso correlati** ||
+| **Nome**|Creazione nuova aula.|
+| **Descrizione** |Il sistema permette la creazione di nuove aule attraverso l'inserimento dei relativi dati.|
+| **Input** |Codice identificativo, nome, edificio, piano e capienza dell'aula.|
+| **Output** |Il sistema restituisce un messaggio di conferma se la creazione dell'aula è avvenuta con successo, altrimenti restituisce un messaggio di errore con relativa specifica del vincolo violato.|
+| **Elaborazione** |Verifica che tutti i campi obbligatori siano valorizzati (DF-8), che il codice identificativo non sia già presente in archivio secondo A-4 (DF-9), che la capienza sia un intero >= 1 (DF-10) e che il piano sia un intero valido (DF-11). Se tutti i controlli hanno esito positivo, aggiunge l'aula all'archivio.|
+| **Precondizioni** |Il sistema è attivo e l'archivio delle aule è caricato in memoria.|
+| **Postcondizioni** |In caso di successo, la nuova aula è presente nell'archivio; in caso di errore, l'archivio resta invariato.|
+| **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (DF-15).|
+| **Requisiti/Dati necessari** |[DF-7, DF-8, DF-9, DF-10, DF-11, DF-15,](#23-requisiti-relativi-ai-dati-e-ai-formati-df)  [A-4.](#assunzioni)|
+| **Casi d'uso correlati** |**da collegare**|
 
 #### IF-1.2 – *Visualizzazione Lista delle Aule*
 
