@@ -142,21 +142,39 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 ### 2.2 Individual Functionality (IF) — schede strutturate
 
-#### 1.1/1.2/1.3 - Funzionalità Aule
-#### 2.1/2.2 - Funzionalità Docenti
-#### 3.1/3.2 - Funzionalità Utenti
+#### 2.2.1 Funzionalità Aule (BF-1)
+##### IF-1.1 – Creazione aula
+##### IF-1.2 – Modifica aula
+##### IF-1.3 – Cancellazione aula
+##### IF-1.4 – Visualizzazione lista aule
+##### IF-1.5 – Ricerca aula
+---
+#### 2.2.2 Funzionalità Docenti (BF-2)
+##### IF-2.1 – Inserimento docente
+##### IF-2.2 – Modifica docente
+##### IF-2.3 – Cancellazione docente
+##### IF-2.4 – Visualizzazione lista docenti
+##### IF-2.5 – Ricerca docente
+---
+#### 2.2.3 Funzionalità Prenotazioni (BF-3, BF-4)
+##### IF-3.1 – Ricerca aule disponibili
+##### IF-3.2 – Inserimento prenotazione singola
+##### IF-3.3 – Inserimento prenotazione ricorrente
+##### IF-4.1 – Visualizzazione prenotazioni
+##### IF-4.2 – Ricerca prenotazioni
+##### IF-4.3 – Cancellazione prenotazione singola
+##### IF-4.4 – Cancellazione prenotazioni ricorrente
 ---
 
-
-#### IF-1.1 – *Gestione modifiche relative alle Aule*
+#### IF-1.1 – *Creazione aula*
 
 | Identificatore | Categoria | Priorità | Fonte |
 |---|---|---|---|
-| IF-1.1 |Individual Functionality (IF) |MUST |Documentazione Fornita
+| IF-1.1 |Individual Functionality (IF) |MUST |Traccia slide 17 e 19
 
 | Campo | Descrizione |
 |---|---|
-| **Nome**|Creazione nuova aula.|
+| **Nome**|Creazione aula.|
 | **Descrizione** |Il sistema permette la creazione di nuove aule attraverso l'inserimento dei relativi dati.|
 | **Input** |Codice identificativo, nome, edificio, piano e capienza dell'aula.|
 | **Output** |Il sistema restituisce un messaggio di conferma se la creazione dell'aula è avvenuta con successo, altrimenti restituisce un messaggio di errore con relativa specifica del vincolo violato.|
@@ -164,122 +182,126 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Precondizioni** |Il sistema è attivo e l'archivio delle aule è caricato in memoria.|
 | **Postcondizioni** |In caso di successo, la nuova aula è presente nell'archivio; in caso di errore, l'archivio resta invariato.|
 | **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (DF-15).|
-| **Requisiti/Dati necessari** |[DF-7, DF-8, DF-9, DF-10, DF-11, DF-15,](#23-requisiti-relativi-ai-dati-e-ai-formati-df)  [A-4.](#assunzioni)|
+| **Requisiti/Dati necessari** |DF-7, DF-8, DF-9, DF-10, DF-11, DF-15, A-4.|
 | **Casi d'uso correlati** |**da collegare**|
 
-#### IF-1.2 – *Visualizzazione Lista delle Aule*
+
+#### IF-1.2 – *Modifica aula*
 
 | Identificatore | Categoria | Priorità | Fonte |
 |---|---|---|---|
-| IF-1.2 |Individual Functionality (IF) |MUST |Documentazione Fornita
+| IF-1.1 |Individual Functionality (IF) |MUST |Traccia slide 17 e 19
 
 | Campo | Descrizione |
 |---|---|
-| **Nome**|Visualizza la lista delle aule prenseti nel sistema|
-| **Descrizione** |Il sistema rende possibile la visualizzazione dei dati relativi a tutte le aule|
-| **Input** |Lista delle aule presenti nel sistema|
-| **Output** |Insieme delle aule prensenti nel sistema|
-| **Elaborazione** |Cercare nel sistema tutte le aule presenti e renderle disponibili alla sola visualizzazione da parte dell'utente|
-| **Precondizioni** |Tutti i dati delle aule perfettamente aggiornati e inseriti nel sistema|
-| **Postcondizioni** |Visualizzazione delle aule all'interno del sistema|
-| **Effetti collaterali** |Nessuno|
-| **Requisiti/Dati necessari** |Account registrato al sistema|
-| **Casi d'uso correlati** ||
+| **Nome**|Modifica aula.|
+| **Descrizione** ||
+| **Input** ||
+| **Output** ||
+| **Elaborazione** ||
+| **Precondizioni** ||
+| **Postcondizioni** ||
+| **Effetti collaterali** ||
+| **Requisiti/Dati necessari** |.|
+| **Casi d'uso correlati** |**da collegare**|
 
-#### IF-1.3 – *Ricerca Aule per Criterio*
+#### IF-1.3 – *Cancellazione aula*
 
 | Identificatore | Categoria | Priorità | Fonte |
 |---|---|---|---|
-| IF-1.3 |Individual Functionality (IF) |MUST |Documentazione Fornita
+| IF-1.1 |Individual Functionality (IF) |MUST |Traccia slide 17 e 19
 
 | Campo | Descrizione |
 |---|---|
-| **Nome**|Funzione di Ricerca delle aule|
-| **Descrizione** |Il sistema rende disponibile una funzione che permette di cercare una o più aule filtrandole per criteri di ricerca, quali: NOME, CODICE e CAPIENZA MASSIMA|
-| **Input** |Termine o criterio di ricerca inserito dall’utente|
-| **Output** |Insieme delle aule corrispondenti alla ricerca|
-| **Elaborazione** |Confrontare il criterio inserito con i dati presenti nel sistema e restituire i risultati pertinenti|
-| **Precondizioni** |Sistema pienamente funzionante|
-| **Postcondizioni** |Sono visualizzati i soli risultati della ricerca|
-| **Effetti collaterali** |Nessuno|
-| **Requisiti/Dati necessari** |Account registrato al sistema|
-| **Casi d'uso correlati** ||
-
-#### IF-2.1 – *Gestione modifiche relative ai Docenti*
+| **Nome**|Cancellazione aula.|
+| **Descrizione** ||
+| **Input** ||
+| **Output** ||
+| **Elaborazione** ||
+| **Precondizioni** ||
+| **Postcondizioni** ||
+| **Effetti collaterali** ||
+| **Requisiti/Dati necessari** |.|
+| **Casi d'uso correlati** |**da collegare**|
+#### IF-1.4 – *Visualizzazione lista aule*
 
 | Identificatore | Categoria | Priorità | Fonte |
 |---|---|---|---|
-| IF-2.1 |Individual Functionality (IF) |MUST |Documentazione Fornita
+| IF-1.1 |Individual Functionality (IF) |MUST |Traccia slide 17 e 19
 
 | Campo | Descrizione |
 |---|---|
-| **Nome**|Modifica i dati dei docenti presenti nel sistema|
-| **Descrizione** |Il sistema rende disponibili le funzioni di AGGIORNAMENTO, INSERIMENTO e CANCELLAZIONE dei docenti|
-| **Input** |Nuovi dati relativi all'inserimento di un docente/i, o modifica relativa ad un docente/i presenti|
-| **Output** |Il sistema restituisce lo stato del docente/i aggiornato|
-| **Elaborazione** |Modificare i dati all'interno del sistema|
-| **Precondizioni** |Sistema pienamente funzionante|
-| **Postcondizioni** |Sistema aggionato con le relative modifiche apportate in merito ai dati del docente/i modificati|
-| **Effetti collaterali** |Avviso di modifica andata a buon fine|
-| **Requisiti/Dati necessari** |Apporto di modifiche è strettamente riservato a chi gode dell'autorità di Amministratore di Sistema|
-| **Casi d'uso correlati** ||
-
-#### IF-2.2 – *Visualizzazione lista Docenti*
+| **Nome**|Visualizzazione lista aule.|
+| **Descrizione** ||
+| **Input** ||
+| **Output** ||
+| **Elaborazione** ||
+| **Precondizioni** ||
+| **Postcondizioni** ||
+| **Effetti collaterali** ||
+| **Requisiti/Dati necessari** |.|
+| **Casi d'uso correlati** |**da collegare**|
+#### IF-1.5 – *Ricerca aula*
 
 | Identificatore | Categoria | Priorità | Fonte |
 |---|---|---|---|
-| IF-2.2 |Individual Functionality (IF) |MUST |Documentazione Fornita
+| IF-1.1 |Individual Functionality (IF) |MUST |Traccia slide 17 e 19
 
 | Campo | Descrizione |
 |---|---|
-| **Nome**|Visualizza la lista dei docenti prenseti nel sistema|
-| **Descrizione** |Il sistema rende possibile la visualizzazione dei dati di tutti i docenti presenti per sistema, ordinando i risultati per nome e cognome|
-| **Input** |Lista dei docenti presenti nel sistema|
-| **Output** |Insieme dei docenti prensenti nel sistema, ordinati per criterio stabilito|
-| **Elaborazione** |Cercare nel sistema tutte i docenti presenti e rende i dati ad essi relativi disponibili alla sola visualizzazione da parte dell'utente|
-| **Precondizioni** |Tutti i dati dei docenti perfettamente aggiornati e inserite-i nel sistema|
-| **Postcondizioni** |Visualizzazione dei docenti all'interno del sistema, in ordine alfabetico dettato da nome e cognome|
-| **Effetti collaterali** |Nessuno|
-| **Requisiti/Dati necessari** |Account registrato al sistema|
-| **Casi d'uso correlati** ||
-
-#### IF-3.1 – *Registrazione Account Utente*
+| **Nome**|Ricerca aula.|
+| **Descrizione** ||
+| **Input** ||
+| **Output** ||
+| **Elaborazione** ||
+| **Precondizioni** ||
+| **Postcondizioni** ||
+| **Effetti collaterali** ||
+| **Requisiti/Dati necessari** ||
+| **Casi d'uso correlati** |**da collegare**|
+---
+#### IF-2.1 – *Gestione modifiche relative alle Aule*
 
 | Identificatore | Categoria | Priorità | Fonte |
 |---|---|---|---|
-| IF-3.1 |Individual Functionality (IF) |MUST |Documentazione Fornita
+| IF-1.1 |Individual Functionality (IF) |MUST |
 
 | Campo | Descrizione |
 |---|---|
-| **Nome**|Registrazione account utente|
-| **Descrizione** |Il sistema permette di creare un account di tipo "Utente", per poter accedere alle funzionalità del sistema|
-| **Input** |Dati da inserire nel profilo: Nome, Cognome e Codice Identificativo|
-| **Output** |Creazione del profilo|
-| **Elaborazione** |Il sistema acquisisce i dati forniti creando il profilo|
-| **Precondizioni** |Il visitatore accede alla funzione di registrazione|
-| **Postcondizioni** |Creazione dell'account|
-| **Effetti collaterali** |Memorizzazione dei dati all'interno del sistema|
-| **Requisiti/Dati necessari** |Nessuno|
-| **Casi d'uso correlati** ||
+| **Nome**|.|
+| **Descrizione** ||
+| **Input** ||
+| **Output** ||
+| **Elaborazione** ||
+| **Precondizioni** ||
+| **Postcondizioni** ||
+| **Effetti collaterali** ||
+| **Requisiti/Dati necessari** |.|
+| **Casi d'uso correlati** |**da collegare**|
 
-#### IF-3.2 – *Ricerca Utente per Criterio*
+
+#### IF-ex – *Gestione modifiche relative alle Aule*
 
 | Identificatore | Categoria | Priorità | Fonte |
 |---|---|---|---|
-| IF-3.2 |Individual Functionality (IF) |MUST |Documentazione Fornita
+| IF-1.1 |Individual Functionality (IF) |MUST |
 
 | Campo | Descrizione |
 |---|---|
-| **Nome**|Funzione di Ricerca degli utenti|
-| **Descrizione** |Il sistema rende disponibile una funzione che permette di cercare uno o più utenti, filtrandoli per: NOME, COGNOME e CODICE IDENTIFICATIVO|
-| **Input** |Termine o criterio di ricerca inserito dall’utente|
-| **Output** |Insieme degli utenti corrispondenti alla ricerca|
-| **Elaborazione** |Confrontare il criterio inserito con i dati presenti nel sistema e restituire i risultati pertinenti|
-| **Precondizioni** |Sistema pienamente funzionante|
-| **Postcondizioni** |Sono visualizzati i soli risultati della ricerca|
-| **Effetti collaterali** |Nessuno|
-| **Requisiti/Dati necessari** |Account registrato al sistema|
-| **Casi d'uso correlati** ||
+| **Nome**|.|
+| **Descrizione** ||
+| **Input** ||
+| **Output** ||
+| **Elaborazione** ||
+| **Precondizioni** ||
+| **Postcondizioni** ||
+| **Effetti collaterali** ||
+| **Requisiti/Dati necessari** |.|
+| **Casi d'uso correlati** |**da collegare**|
+
+
+
+
 
 
 ### 2.3 Requisiti relativi ai dati e ai formati (DF)
