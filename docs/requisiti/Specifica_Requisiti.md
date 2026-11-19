@@ -145,6 +145,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 #### 1.1/1.2/1.3 - Funzionalità Aule
 #### 2.1/2.2 - Funzionalità Docenti
 #### 3.1/3.2 - Funzionalità Utenti
+#### 4.1/4.2/4.3 – Funzionalità Prenotazione
 ---
 
 
@@ -282,6 +283,64 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Casi d'uso correlati** ||
 
 
+#### IF-4.1 – *Inserimento di una prenotazione*
+
+| Identificatore | Categoria | Priorità | Fonte |
+|---|---|---|---|
+| IF-4.1 |Individual Functionality (IF)|MUST|Documentale: P.18|
+
+| Campo | Descrizione |
+|---|---|
+| **Nome** | Inserimento di una prenotazione|
+| **Descrizione** | Il sistema deve permettere all'utente, su richiesta di un docente, la registrazione di una prenotazione per un'aula. La prenotazione può avere valenza singola o periodica; ciò può essere definito tramite apposita checkbox. La periodicità di una prenotazione è da intendersi con periodo settimanale rispetto alla data di inizio attività (es. la data di inizio corrisponde ad un Lunedì, perciò tutti i Lunedì fino alla data di termine (inclusa) sono da considerarsi prenotati)|
+| **Input** | Aula richiesta<br>Docente responsabile della richiesta<br>Tipo di attività da svolgere<br>Denominazione dell'attività<br>Data e ora di inizio e fine occupazione<br>Flag di ricorrenza settimanale<br>Nel caso di attività periodica, sarà necessaria anche la sua data di termine|
+| **Output** | In caso di successo, verrà mostrato all'utente un messaggio di conferma della registrazione; in caso di fallimento verrà mostrato un messaggio che ne indicherà la causa che potrà essere: 1. l'esito negativo dalla validazione prodotta da *IF-4.2*<br> 2. un errore durante il salvataggio dei dati come descritto dalla *DF-16.2*<br> 2.1. in tale circostanza verrà mostrato "Errore di salvataggio: la prenotazione non è stata registrata"|
+| **Elaborazione** | Acquisizione dei dati; applicazione dei controlli di validità come descritto nella *IF-4.2*; registrazione della prenotazione nell'archivio del sistema|
+| **Precondizioni** | Il docente e l'aula devono essere già presenti nell'archivio del sistema; il periodo accademico deve essere stato configurato con *IF-4.3*|
+| **Postcondizioni** | In caso di successo verrà istanziata una nuova prenotazione (singola o periodica) nel sistema; in caso di fallimento, l'archivio rimarrà invariato: nessuna prenotazione verrà dunque registrata|
+| **Effetti collaterali** |Visualizzazione della rappresentazione grafica (*UI-3*) della prenotazione nell'apposita sezione definita dall'interfaccia grafica|
+| **Requisiti/Dati necessari** | DF-16.1, DF-16.2, DF-16.3, IF-4.2, IF-4.3|
+| **Casi d'uso correlati** | **da definire**|
+
+
+#### IF-4.2 – *Validazione dei dati della prenotazione*
+
+| Identificatore | Categoria | Priorità | Fonte |
+|---|---|---|---|
+| IF-4.2 |Individual Functionality (IF)|MUST|Documentale: P.18; Intervista|
+
+| Campo | Descrizione |
+|---|---|
+| **Nome** | Validazione dei dati di una prenotazione|
+| **Descrizione** | Il sistema deve verificare la correttezza formale e sostanziale dei dati inseriti durante la fase di registrazione di una prenotazione.|
+| **Input** | Aula richiesta<br>Docente responsabile della richiesta<br>Tipo di attività da svolgere<br>Denominazione dell'attività<br>Data e ora di inizio e fine occupazione<br>Flag di ricorrenza settimanale<br>Nel caso di attività periodica, sarà necessaria anche la sua data di termine|
+| **Output** |Verrà prodotto, in uscita, l'esito della validazione (successo/fallimento); in caso di fallimento, all'esito, ne verrà allegata la motivazione, una tra: campo non compilato, formato del campo errato, aula già occupata, docente già impegnato in altre attività, data di inizio o di termine al di fuori del calendario accademico, data di inizio attività nel passato, intervallo orario non valido, giorno non valido|
+| **Elaborazione** | a. I campi di input (fuorché *data di termine*) devono essere non nulli; il campo *data di termine* non deve essere nullo nel caso di prenotazione periodica<br>b. Tutti i campi devono essere espressi nel formato corretto, come descritto in *DF-16.5*<br>c. L'aula, nella fascia oraria specificata, deve risultare libera; due intervalli che hanno un estremo in comune non si considerano sovrapposti<br>d. Il docente, nella fascia oraria specificata, non deve avere nessun'altra aula prenotata a suo nome<br>e. La data di inizio occupazione non può essere antecedente a quella di inizio delle attività accademiche, e quella di fine occupazione  non può essere successiva a quella di fine delle attività accademiche<br>f. La data di inizio occupazione non può precedere quella corrente<br>g. La data e l'ora di inizio occupazione devono precedere quelle di fine occupazione<br>h. Il giorno in cui verrà svolta l'attività deve essere compreso tra il Lunedì ed il Venerdì (inclusi)<br>i. Nel caso di prenotazioni periodiche, i punti *c* e *d* devono essere verificati per ogni occorrenza|
+| **Precondizioni** | E'  stata avviata la procedura di registrazione di una prenotazione; è stato configurato il periodo accademico con la *IF-4.3*|
+| **Postcondizioni** | L'archivio non viene modificato. L'esito della validazione è reso disponibile alla *IF-4.1*|
+| **Effetti collaterali** | Nessuno |
+| **Requisiti/Dati necessari** | DF-16.1, DF-16.2, DF-16.4, DF-16.5|
+| **Casi d'uso correlati** | **Da definire**|
+
+#### IF-4.3 – *Configurazione del periodo delle attività accademiche*
+
+| Identificatore | Categoria | Priorità | Fonte |
+|---|---|---|---|
+| IF-4.3 | Individual Functionality (IF) | MUST | Intervista |
+
+| Campo | Descrizione |
+|---|---|
+| **Nome** | Configurazione del periodo delle attività accademiche |
+| **Descrizione** | Il sistema deve permettere all'utente di definire e modificare la data di inizio e la data di fine delle attività accademiche (necessarie ad *IF-4.2* per validare i dati ricevuti in input)|
+| **Input** | Data di inizio delle attività accademiche<br>Data di fine delle attività accademiche |
+| **Output** | In caso di successo, un messaggio di conferma; in caso di fallimento, un messaggio con la causa (formato errato, data di inizio successiva a quella di fine, prenotazioni esistenti fuori dal nuovo periodo, errore di salvataggio) |
+| **Elaborazione** | a. Le due date devono essere presenti e in accordo al formato descritto in *DF-16.5*<br>b. La data di inizio deve precedere (o coincidere con) quella di fine<br>c. Nessuna prenotazione esistente deve cadere fuori dal nuovo periodo<br>d. Salvataggio delle date in modo persistente (come da *DF-16.2*) |
+| **Precondizioni** | Nessuna |
+| **Postcondizioni** | In caso di successo, per le successive validazioni delle date verranno usate quelle aggiornate; in caso di fallimento, il periodo memorizzato rimarrà invariato |
+| **Effetti collaterali** | Nessuno |
+| **Requisiti/Dati necessari** | DF-16.1, DF-16.2, DF-16.4, DF-16.5 |
+| **Casi d'uso correlati** | Nessuno |
+
 ### 2.3 Requisiti relativi ai dati e ai formati (DF)
 
 | Codice | Requisito | Categoria | Priorità | Descrizione | Fonte |
@@ -301,13 +360,19 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | DF-13 | Cancellazione con prenotazioni associate | Dati – Integrità | SHOULD | Il sistema non consente di cancellare un docente o un'aula a cui è associata almeno una prenotazione e segnala all'operatore il motivo del rifiuto. | Analisi (slide 17–18) |
 | DF-14 | Dati della prenotazione | Dati – Prenotazione | MUST | Per ogni prenotazione il sistema memorizza: aula prenotata, docente responsabile, tipo di attività, denominazione attività, data, ora di inizio, ora di fine ed eventuale ricorrenza con relativa data termine. | Traccia, slide 18 |
 | DF-15 | Formato e persistenza dell'archivio | Formati | MUST | Il sistema salva in modo persistente l'intero archivio (aule, docenti e prenotazioni) su file locale. | Traccia, slide 20 |
+| DF-16.1 | Dati di una prenotazione | Data & Format| MUST | Il sistema deve memorizzare, in merito ad una prenotazione: l'aula richiesta, il docente richiedente, il tipo di attività da svolgere, la denominazione dell'attività, la data e l'ora di inizio e fine attività, l'eventuale periodicità settimanale della stessa e, nel caso di prenotazione con ricorrenza settimanale, la data di termine della ricorrenza|Documentale: P.18|
+| DF-16.2| Persistenza dei dati di una prenotazione| Data & Format| MUST| Il sistema deve memorizzare i dati di una prenotazione in un file allocato nella memoria secondaria| Documentale: P.18|
+| DF-16.3| Livello di protezione dei dati della prenotazione| Data & Format| Should| Il sistema dovrebbe salvare i dati di una prenotazione in chiaro, senza applicare ad essi alcuna cifratura| Intervista|
+| DF-16.4| Dati circa le attività accademiche| Data & Format| MUST| Il sistema deve disporre dei dati di inizio e fine attività accademiche, memorizzati in maniera persistente| Intervista|
+|DF-16.5| Formati dei dati della prenotazione | Data & Format| MUST| Aula: in accordo con la **aggiungere riferimento al DF dell'aula (slide 16)**<br> Docente: **aggiungere riferimento al DF del docente(slide 16)**<br> Tipo di attività: *lezione*, *esame*, *seminario*,*altro*<br> Denominazione attività: *testo non vuoto*<br> Data:*gg/mm/aaaa*<br> Ora:*hh:mm (formato a 24 ore)*<br>| Intervista|
 
 ### 2.4 Requisiti dell’interfaccia utente (UI)
 
 | Codice | Requisito | Categoria | Priorità | Descrizione | Fonte |
 |---|---|---|---|---|---|
-| UI-1 | | | | | |
-| UI-2 | | | | | |
+| UI-1 | Modulo di inserimento di una prenotazione| User Interface| MUST | La GUI deve fornire all'utente un modulo per l'inserimento di una prenotazione (*IF-1.1*). Essa deve permettere la scelta del docente, dell'aula e del tipo di attività da un elenco di voci provenienti da quelle precedetemente immessi nel sisteme, dei campi di testo per la specifica del nome dell'attività, delle aree per la selezione della date di inizio e delle ore nelle quali si svolgeranno le attività, ed una checkbox per definire la periodicità della prenotazione. Se la checkbox non è selezionata non deve essere possibile selezionare una data di termine| Documentale: P.18 |
+| UI-2 | Presentazione degli esiti delle operazioni| User Interface| MUST | La GUI deve presentare all'utente attraverso dei Pop-up dei messaggi circa l'esito dell'operazione che è stata completata | Intervista |
+| UI-3| Riepilogo delle prenotazioni | User Interface | MUST | Il sistema deve disporre di una schermata nella quale sono rappresentate tutte le prenotazioni registrate| Intervista |
 
 ### 2.5 Interfacce con altri sistemi (IS)
 
@@ -325,8 +390,7 @@ I requisiti FC qualificano il funzionamento del sistema o il progetto nel suo co
 
 | Codice | Categoria | Priorità | Requisito / vincolo | Fonte | Criterio di verifica |
 |---|---|---|---|---|---|
-| FC-1 | | | | | |
-| FC-2 | | | | | |
+| FC-1 |Interfaccia grafica | MUST | Il sistema deve fornire all'utente un'interfaccia grafica attraverso la quale l'utente possa interagire con le funzionalità IF descritte nell'SRS | Documentale: P.18 | Ogni IF è eseguibili attraverso l'interfaccia utente|
 
 ---
 
