@@ -62,18 +62,18 @@ Le funzionalità individuali sono specificate con un template di linguaggio natu
 
 ### Attori e stakeholder
 
-| Attore / stakeholder | Ruolo |
-|---|---|
-| | |
-| | |
-| | |
+| Attore / stakeholder | Tipo | Ruolo |
+|---|---|---|
+| Operatore di dipartimento | Attore primario | Utente che usa l'interfaccia grafica per gestire aule, docenti e prenotazioni (es. personale della segreteria didattica). |
+| Docente | Stakeholder (non attore) | È registrato nel sistema come responsabile delle prenotazioni, ma non interagisce direttamente con l'applicazione. |
+| Dipartimento universitario | Stakeholder (committente) | Ente per cui il sistema è realizzato; i suoi spazi didattici e i suoi docenti costituiscono l'archivio gestito. |
 
 ### Funzionalità previste
 
 - gestione delle aule: inserimento, modifica, cancellazione e visualizzazione della lista;
 - ricerca di un’aula per nome, codice identificativo o capienza minima;
 - gestione dei docenti: inserimento, modifica, cancellazione e visualizzazione della lista ordinata per cognome e nome;
-- ricerca di un docente per cognome o codice identificativo;
+- ricerca di un docente per cognome o codice identificativo (e-mail istituzionale, cfr. assunzione A-1);
 - ricerca delle aule disponibili in una data e fascia oraria;
 - inserimento di prenotazioni singole o ricorrenti con cadenza settimanale e relativa data di termine;
 - visualizzazione delle prenotazioni ordinate per data e ora, con filtro per aula o per docente;
@@ -81,6 +81,35 @@ Le funzionalità individuali sono specificate con un template di linguaggio natu
 - controllo delle sovrapposizioni tra prenotazioni, sia per l’aula sia per il docente;
 - salvataggio e caricamento dell’archivio (aule, docenti, prenotazioni) su file;
 - interfaccia grafica (GUI) per l’accesso a tutte le funzionalità.
+
+### Ambito, glossario e assunzioni
+
+Il sistema gestisce l'archivio di **un singolo dipartimento universitario**: tutte le aule, i docenti e le prenotazioni registrati appartengono allo stesso dipartimento, pertanto le entità non prevedono un attributo «dipartimento».
+
+Sono **fuori ambito**: la gestione di più dipartimenti, l'autenticazione degli utenti e l'accesso diretto dei docenti all'applicazione.
+
+#### Glossario
+
+| Termine | Definizione |
+|---|---|
+| Docente | Persona del dipartimento indicata come responsabile di una o più prenotazioni. È un'entità gestita dal sistema, non un utente che vi accede. |
+| E-mail istituzionale | Indirizzo di posta elettronica assegnato dall'ateneo al docente; identifica univocamente il docente nel sistema. |
+| Aula | Spazio didattico del dipartimento che può essere prenotato per un'attività. |
+| Codice aula | Codice identificativo univoco dell'aula assegnato dal dipartimento (es. `P3-01`). |
+| Edificio | Denominazione dell'edificio in cui si trova l'aula (es. «Edificio E1»). |
+| Piano | Livello dell'edificio in cui si trova l'aula: 0 indica il piano terra, valori negativi indicano piani interrati. |
+| Capienza | Numero massimo di persone che l'aula può ospitare. |
+| Data e ora | Le date sono espresse nel formato `AAAA-MM-GG`, gli orari nel formato `HH:MM` su 24 ore. |
+
+#### Assunzioni
+
+| ID | Questione | Opzioni valutate | Scelta e motivazione | Impatto |
+|---|---|---|---|---|
+| A-1 | La traccia prevede la ricerca del docente «per codice identificativo», ma tra i dati del docente non figura alcun codice. | (a) Introdurre un campo matricola; (b) interpretare il codice come l'e-mail istituzionale. | (b): la traccia elenca come dati del docente la sola e-mail univoca, nome e cognome; introdurre una matricola significherebbe aggiungere un dato non richiesto dal committente. | DF-1, DF-3 |
+| A-2 | La traccia qualifica l'e-mail come «istituzionale» senza definire il criterio. | (a) Nessun controllo sul dominio; (b) verifica del dominio di ateneo. | (b) con dominio configurabile (es. `unisa.it`): rende verificabile l'aggettivo «istituzionale» senza legare il sistema a un solo ateneo. | DF-5 |
+| A-3 | Trattamento di maiuscole/minuscole e spazi nel confronto degli identificativi. | (a) Confronto esatto; (b) confronto che ignora maiuscole/minuscole e spazi esterni. | (b): evita duplicati apparenti come `Mario.Rossi@unisa.it` e `mario.rossi@unisa.it`, che il committente considererebbe lo stesso docente. | DF-3, DF-9 |
+| A-4 | Univocità del nome dell'aula. | (a) Nome univoco; (b) nome non univoco. | (b): la traccia impone l'unicità al solo codice identificativo; aule di edifici diversi possono legittimamente avere lo stesso nome. | DF-7, DF-9 |
+| A-5 | Modificabilità degli identificativi (e-mail del docente, codice dell'aula). | (a) Identificativi immutabili; (b) modificabili se resta garantita l'unicità. | (b): la traccia richiede la modifica dei dati senza escludere gli identificativi; l'immutabilità sarebbe un vincolo non espresso dal committente. | DF-12 |
 
 
 ---
@@ -129,11 +158,21 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 | Codice | Requisito | Categoria | Priorità | Descrizione | Fonte |
 |---|---|---|---|---|---|
-| DF-1 |Anagrafica Aula |Dati |MUST |Il sistema memorizza per ogni aula: C.I. univo, nome, edificio, piano e capienza (n. posti). |Documentazione PDF |
-| DF-2 |Anagrafica Docente |Dati |MUST |Il sistema memorizza per ogni dcoente: e-mail istituzionale univoca, nome e cognome. | Documentazione PDF|
-| DF-3 |Dati Prenotazione |Dati |MUST |Il sistema deve memorizzare per ogni prenotazione: aula, docente, orario inizio/fine, e se la prenotazione è ricorrente anche una data di terminazione della ricorrenza. |Documentazione PDF
-| DF-4 |Formati Archivio | Formati|MUST |Il sistema deve salvare in modo persistente l'intero archivio(aule,docenti e prenotazioni) su un file locale |Documentazione PDF |
-| DF-5 | | | | | |
+| DF-1 | Dati del docente | Dati – Docente | MUST | Per ogni docente il sistema memorizza: e-mail istituzionale, nome e cognome. | Traccia, slide 17 |
+| DF-2 | Obbligatorietà dei dati del docente | Dati – Docente | MUST | Il sistema non registra un docente se e-mail, nome o cognome sono vuoti o composti solo da spazi. | Traccia, slide 17 |
+| DF-3 | Unicità dell'e-mail del docente | Dati – Docente | MUST | Non possono esistere due docenti con la stessa e-mail istituzionale (confronto secondo A-3). Un inserimento o una modifica che violi il vincolo viene rifiutato e l'archivio resta invariato. | Traccia, slide 17; A-3 |
+| DF-4 | Formato dell'e-mail | Dati – Docente | MUST | L'e-mail ha la forma `parte-locale@dominio`: contiene esattamente un carattere `@`, parte locale e dominio non vuoti, nessuno spazio interno e almeno un punto nel dominio. | Traccia, slide 17 |
+| DF-5 | Dominio istituzionale dell'e-mail | Dati – Docente | SHOULD | Il dominio dell'e-mail coincide con il dominio istituzionale configurato (es. `unisa.it`). | A-2 |
+| DF-6 | Caratteri ammessi in nome e cognome | Dati – Docente | SHOULD | Nome e cognome ammettono lettere accentate, apostrofi, spazi e trattini (es. «D'Amico», «De Luca», «Nicolò»). | Analisi (slide 17) |
+| DF-7 | Dati dell'aula | Dati – Aula | MUST | Per ogni aula il sistema memorizza: codice identificativo, nome, edificio, piano e capienza. | Traccia, slide 17 |
+| DF-8 | Obbligatorietà dei dati dell'aula | Dati – Aula | MUST | Il sistema non registra un'aula se codice, nome o edificio sono vuoti o composti solo da spazi, oppure se piano o capienza non sono valorizzati. | Traccia, slide 17 |
+| DF-9 | Unicità del codice aula | Dati – Aula | MUST | Non possono esistere due aule con lo stesso codice identificativo (confronto secondo A-3). Un inserimento o una modifica che violi il vincolo viene rifiutato e l'archivio resta invariato. | Traccia, slide 17; A-3 |
+| DF-10 | Valori ammessi per la capienza | Dati – Aula | MUST | La capienza è un numero intero maggiore o uguale a 1. | Traccia, slide 17 |
+| DF-11 | Valori ammessi per il piano | Dati – Aula | SHOULD | Il piano è un numero intero; 0 indica il piano terra e i valori negativi i piani interrati. | Analisi (slide 17) |
+| DF-12 | Associazione stabile alle prenotazioni | Dati – Integrità | SHOULD | La modifica dei dati di un docente o di un'aula, inclusi e-mail e codice (A-5), non altera le prenotazioni associate, che restano riferite allo stesso docente o alla stessa aula. | Analisi (slide 17–18); A-5 |
+| DF-13 | Cancellazione con prenotazioni associate | Dati – Integrità | SHOULD | Il sistema non consente di cancellare un docente o un'aula a cui è associata almeno una prenotazione e segnala all'operatore il motivo del rifiuto. | Analisi (slide 17–18) |
+| DF-14 | Dati della prenotazione | Dati – Prenotazione | MUST | Per ogni prenotazione il sistema memorizza: aula prenotata, docente responsabile, tipo di attività, denominazione attività, data, ora di inizio, ora di fine ed eventuale ricorrenza con relativa data termine. | Traccia, slide 18 |
+| DF-15 | Formato e persistenza dell'archivio | Formati | MUST | Il sistema salva in modo persistente l'intero archivio (aule, docenti e prenotazioni) su file locale. | Traccia, slide 20 |
 
 ### 2.4 Requisiti dell’interfaccia utente (UI)
 
@@ -210,8 +249,21 @@ La matrice collega i requisiti ai casi d’uso. Le colonne relative a package/cl
 
 | Requisito | Casi d’uso / ambito | Package / Classi / Metodi | Casi di test | Fonte |
 |---|---|---|---|---|
-| | | | | |
-| | | | | |
+| DF-1 | Inserisci docente, Modifica docente, Visualizza docenti | | | Traccia, slide 17 |
+| DF-2 | Inserisci docente, Modifica docente | | | Traccia, slide 17 |
+| DF-3 | Inserisci docente, Modifica docente | | | Traccia, slide 17; A-3 |
+| DF-4 | Inserisci docente, Modifica docente | | | Traccia, slide 17 |
+| DF-5 | Inserisci docente, Modifica docente | | | A-2 |
+| DF-6 | Inserisci docente, Modifica docente | | | Analisi (slide 17) |
+| DF-7 | Inserisci aula, Modifica aula, Visualizza aule | | | Traccia, slide 17 |
+| DF-8 | Inserisci aula, Modifica aula | | | Traccia, slide 17 |
+| DF-9 | Inserisci aula, Modifica aula | | | Traccia, slide 17; A-3 |
+| DF-10 | Inserisci aula, Modifica aula, Cerca aula | | | Traccia, slide 17 |
+| DF-11 | Inserisci aula, Modifica aula | | | Analisi (slide 17) |
+| DF-12 | Modifica docente, Modifica aula | | | Analisi (slide 17–18); A-5 |
+| DF-13 | Cancella docente, Cancella aula | | | Analisi (slide 17–18) |
+| DF-14 | Inserisci prenotazione, Visualizza prenotazioni | | | Traccia, slide 18 |
+| DF-15 | Salvataggio e caricamento archivio | | | Traccia, slide 20 |
 
 ---
 
