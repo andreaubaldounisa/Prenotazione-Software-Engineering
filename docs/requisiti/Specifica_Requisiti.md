@@ -130,8 +130,15 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 | Codice | Nome | Priorità | Descrizione | Casi d’uso |
 |---|---|---|---|---|
-| BF-1 | | | | |
-| BF-2 | | | | |
+| BF-1 |Gestione anagrafica aule |MUST |L'operatore mantiene aggiornato l'elenco delle aule di dipartimento, attraverso le funzioni di ricerca, modifica,cancellazione e creazione, per renderle disponibili alle prenotazioni  | |
+| BF-2 |Gestione anagrafica docenti |MUST |L'operatore mantiene aggiornato l'elenco dei docenti di dipartimento attraverso, le funzioni di ricerca, modifica,cancellazione e creazione, per poterli associare alle prenotazioni| |
+| BF-3 |Prenotazione di un'aula |MUST |L'operatore di dipartimento verifica le aule disponibili in una data e fascia oraria, inserisce prenotazioni singole o ricorrenti (con controllo delle sovrapposizioni). | |
+| BF-4 |Consultazione e eliminazione di una prenotazione |MUST |L'operatore di dipartimento attraverso l'elenco delle prenotazioni, consulta tutte le prenotazioni attive (ordinate per data e ora e filtrabili per aula o docente), e all'occorrenza cancellare una singola prenotazione o un'intera ricorrenza.  | |
+| BF-5 |Persistenza dell'archivio | MUST | Il sistema salva e carica automaticamente dal file locale l'intero archivio (aule, docenti e prenotazioni) per garantire la continuità dei dati tra una sessione e l'altra.| |
+| BF-6 | | | | |
+| BF-7 | | | | |
+| BF-8 | | | | |
+| BF-9 | | | | |
 
 ### 2.2 Individual Functionality (IF) — schede strutturate
 
@@ -342,12 +349,12 @@ I requisiti FC qualificano il funzionamento del sistema o il progetto nel suo co
 
 | Campo | Descrizione |
 |---|---|
-| **Attori partecipanti** | Admin |
+| **Attori partecipanti** | Operatore di dipartimento |
 | **Precondizioni** |L'applicazione è avviata e il file dell'archivio è funzionante. |
-| **Postcondizioni** |l'aggiunta o la modifica di una o più aule deve essere memorizzare nell'archivio e di conseguenza nel file locale  |
-| **Flusso normale** |1. L'admin accede alla sezione "Gestione Aule".<br>2. Il sistema mostra l'elenco delle aule presenti in archivio.<br>3. L'utente seleziona l'operazione di inserimento di una nuova aula.<br>4. L'utente inserisce codice identificativo, nome, edificio, piano e capienza e conferma.<br>5. Il sistema valida i dati, aggiunge l'aula all'archivio, salva su file e mostra un messaggio di conferma. |
+| **Postcondizioni** |l'aggiunta o la modifica di una o più aule è memorizzata nell'archivio e di conseguenza nel file locale  |
+| **Flusso normale** |1. L'operatore di dipartimento accede alla sezione "Gestione Aule".<br>2. Il sistema mostra l'elenco delle aule presenti in archivio.<br>3. L'operatore di dipartimento seleziona l'operazione di inserimento di una nuova aula.<br>4. L'operatore di dipartimento inserisce codice identificativo, nome, edificio, piano e capienza e conferma.<br>5. Il sistema valida i dati, aggiunge l'aula all'archivio, salva su file e mostra un messaggio di conferma. |
 | **Flussi alternativi** | |
-| **Requisiti correlati** |DF-1 **e altro da aggiungere** |
+| **Requisiti correlati** |DF-7, DF-8, DF-9,DF-10,A-4,A-5 DF-11 **e altro da aggiungere** |
 
 ---
 
