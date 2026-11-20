@@ -165,7 +165,8 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 ##### [IF-4.1](#if-41--visualizzazione-prenotazioni-1) – Visualizzazione prenotazioni
 ##### [IF-4.2](#if-42---ricerca-prenotazioni) – Ricerca prenotazioni
 ##### [IF-4.3](#if-43--cancellazione-prenotazione-singola) - Cancellazione prenotazione singola
-##### [IF-4.4](#if-44--cancellazione-prenotazioni-ricorrente-1) – Cancellazione prenotazioni ricorrente
+##### [IF-4.4](#if-44--cancellazione-prenotazione-ricorrente) – Cancellazione prenotazioni ricorrente
+##### [IF-4.5](#if-45--modifica-prenotazione-1) – Modifica prenotazione
 ---
 
 #### IF-1.1 – *Creazione aula*
@@ -384,13 +385,13 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 | Campo | Descrizione |
 |---|---|
-| **Nome**|Inserimento prenotazione singola|
-| **Descrizione** |Il sistema permette di creare una prenotazione singola di un'aula|
-| **Input** |Dati del docente sovrintendente, dati dell'aula prenotata, data ed ora della prenotazione|
-| **Output** |Il sistema restituisce un messaggio di conferma se la prenotazione dell'aula è avvenuta con successo, altrimenti restituisce un messaggio di errore con relativa specifica del vincolo violato|
-| **Elaborazione** |Il sistema prende in input i dati dati della prenotazione (DF-14), accede all'archivio delle prenotazioni e dei relativi dati (DF-16.1, DF-16.2), dopo aver verificato che: docente ed aula non hanno prentazione nell'orario specificato, procede nella creazione della nuova prenotazione|
-| **Precondizioni** |Il sistema è attivo e l'archivio delle aule, docenti e prenotazioni sono caricati in memoria|
-| **Postcondizioni** |In caso di successo, il la prenotazione viene aggiunta nell'archivio; in caso di errore, l'archivio resta invariato|
+| **Nome**|Inserimento prenotazione singola.|
+| **Descrizione** |Il sistema permette all'operatore di dipartimento di registrare una singola prenotazione per una specifica fascia oraria.|
+| **Input** |Dati aula, dati docente responsabile, tipo di attività, denominazione dell'attività, data di inizio, data di termine della ricorrenza, ora di inizio e ora di fine.|
+| **Output** |Il sistema restituisce un messaggio di conferma se la prenotazione dell'aula è avvenuta con successo, altrimenti restituisce un messaggio di errore con relativa specifica del vincolo violato o dato in conflitto.|
+| **Elaborazione** |Il sistema verifica che tutti i campi obbligatori siano valorizzati e nel formato previsto (DF-14), che l'ora di inizio preceda l'ora di fine, che l'aula risulti libera nella data e fascia oraria indicate e che il docente non abbia altre prenotazioni sovrapposte (due fasce con il solo estremo in comune non si considerano sovrapposte). Se tutti i controlli hanno esito positivo, aggiunge la prenotazione all'archivio.|
+| **Precondizioni** |Il sistema è attivo, l'archivio è caricato in memoria e l'aula e il docente selezionati esistono in archivio.|
+| **Postcondizioni** |In caso di successo, la prenotazione viene aggiunta nell'archivio; in caso di errore, l'archivio resta invariato.|
 | **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (DF-15)|
 | **Requisiti/Dati necessari** |DF-14, DF-16.2, 16.3|
 | **Casi d'uso correlati** |**da collegare**|
@@ -403,14 +404,14 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | Campo | Descrizione |
 |---|---|
 | **Nome**|Inserimento prenotazione ricorrente.|
-| **Descrizione** ||
-| **Input** ||
-| **Output** ||
-| **Elaborazione** ||
-| **Precondizioni** ||
-| **Postcondizioni** ||
-| **Effetti collaterali** ||
-| **Requisiti/Dati necessari** |.|
+| **Descrizione** |Il sistema permette all'operatore di dipartimento di registrare una serie di prenotazioni con cadenza settimanale, a partire da una data di inizio fino a una data di termine inclusa.|
+| **Input** |Dati aula, dati docente responsabile, tipo di attività, denominazione dell'attività, data di inizio, data di termine della ricorrenza, ora di inizio e ora di fine.|
+| **Output** |Il sistema restituisce un messaggio di conferma se la prenotazione dell'aula è avvenuta con successo, altrimenti restituisce un messaggio di errore con relativa specifica del vincolo violato o dato in conflitto.|
+| **Elaborazione** |Verifica la validità di tutti i campi obbligatori (DF-14), che l'ora di inizio preceda l'ora di fine e che la data di termine sia successiva alla data di inizio. Genera tutte le occorrenze settimanali fino alla data di termine inclusa e verifica per ciascuna occorrenza l'assenza di sovrapposizioni sia per l'aula sia per il docente (due fasce con il solo estremo in comune non si considerano sovrapposte). In base ad A-7, registra l'intera serie collegando le occorrenze tra loro solo se tutte le date risultano libere; in presenza anche di un solo conflitto, rifiuta l'intera operazione.|
+| **Precondizioni** |Il sistema è attivo, l'archivio è caricato in memoria e l'aula e il docente selezionati esistono in archivio.|
+| **Postcondizioni** |In caso di successo, la prenotazione viene aggiunta nell'archivio; in caso di errore, l'archivio resta invariato.|
+| **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (DF-15)|
+| **Requisiti/Dati necessari** |DF-1, DF-7, DF-14, DF-15, A-7.|
 | **Casi d'uso correlati** |**da collegare**|
 #### IF-4.1 – *Visualizzazione prenotazioni*
 
@@ -458,14 +459,14 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | Campo | Descrizione |
 |---|---|
 | **Nome**|Cancellazione prenotazione singola.|
-| **Descrizione** ||
-| **Input** ||
-| **Output** ||
-| **Elaborazione** ||
-| **Precondizioni** ||
-| **Postcondizioni** ||
-| **Effetti collaterali** ||
-| **Requisiti/Dati necessari** |.|
+| **Descrizione** |Il sistema permette all'operatore di dipartimento di cancellare dall'archivio una singola prenotazione (oppure una singola occorrenza di una serie ricorrente).|
+| **Input** |Prenotazione selezionata dall'archivio.|
+| **Output** |Il sistema restituisce un messaggio di conferma se la cancellazione è avvenuta con successo; altrimenti restituisce un messaggio di errore specificando la causa (prenotazione non presente o errore di salvataggio).|
+| **Elaborazione** |Verifica che la prenotazione selezionata esista in archivio e la rimuove. Se la prenotazione fa parte di una serie ricorrente, elimina esclusivamente l'occorrenza indicata lasciando invariate tutte le altre.|
+| **Precondizioni** |Il sistema è attivo, l'archivio è caricato in memoria e la prenotazione selezionata è presente in archivio.|
+| **Postcondizioni** |In caso di successo, la prenotazione non è più presente nell'archivio e sia l'aula sia il docente tornano disponibili nella data e fascia oraria liberate; in caso di errore, l'archivio resta invariato.|
+| **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (DF-15).|
+| **Requisiti/Dati necessari** |**da collegare**|
 | **Casi d'uso correlati** |**da collegare**|
 
 #### IF-4.4 – *Cancellazione prenotazione ricorrente*
@@ -477,61 +478,21 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | Campo | Descrizione |
 |---|---|
 | **Nome**|Cancellazione prenotazioni ricorrente.|
-| **Descrizione** ||
-| **Input** ||
-| **Output** ||
-| **Elaborazione** ||
-| **Precondizioni** ||
-| **Postcondizioni** ||
-| **Effetti collaterali** ||
-| **Requisiti/Dati necessari** |.|
+| **Descrizione** |Il sistema permette all'operatore di dipartimento di cancellare tutte le occorrenze future di una serie di prenotazioni ricorrenti a partire dalla data corrente.|
+| **Input** |Serie ricorrente (o una sua occorrenza) selezionata dall'archivio.|
+| **Output** |Il sistema restituisce un messaggio di conferma se la cancellazione è avvenuta con successo; altrimenti restituisce un messaggio di errore specificando la causa (nessuna occorrenza futura presente o errore di salvataggio).|
+| **Elaborazione** |Individua tutte le occorrenze appartenenti alla serie ricorrente con data uguale o successiva alla data corrente e le rimuove dall'archivio, mantenendo invariate eventuali occorrenze passate.|
+| **Precondizioni** | Il sistema è attivo, l'archivio è caricato in memoria e la serie ricorrente selezionata presenta almeno un'occorrenza con data uguale o successiva a quella corrente. |
+| **Postcondizioni** | In caso di successo, tutte le occorrenze future della serie non sono più presenti nell'archivio e sia l'aula sia il docente tornano disponibili nelle relative date e fasce orarie; in caso di errore, l'archivio resta invariato. |
+| **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (DF-15).|
+| **Requisiti/Dati necessari** |**da collegare**|
 | **Casi d'uso correlati** |**da collegare**|
 
 
 ---
 
 
-
-#### IF-4.1 – *Inserimento di una prenotazione*
-
-| Identificatore | Categoria | Priorità | Fonte |
-|---|---|---|---|
-| IF-4.1 |Individual Functionality (IF)|MUST|Documentale: P.18|
-
-| Campo | Descrizione |
-|---|---|
-| **Nome** | Inserimento di una prenotazione|
-| **Descrizione** | Il sistema deve permettere all'utente, su richiesta di un docente, la registrazione di una prenotazione per un'aula. La prenotazione può avere valenza singola o periodica; ciò può essere definito tramite apposita checkbox. La periodicità di una prenotazione è da intendersi con periodo settimanale rispetto alla data di inizio attività (es. la data di inizio corrisponde ad un Lunedì, perciò tutti i Lunedì fino alla data di termine (inclusa) sono da considerarsi prenotati)|
-| **Input** | Aula richiesta<br>Docente responsabile della richiesta<br>Tipo di attività da svolgere<br>Denominazione dell'attività<br>Data di inizio occupazione<br>Fascia oraria per la quale si vuole prenotare l'aula <br>Flag di ricorrenza settimanale<br>Nel caso di attività periodica, sarà necessaria anche la sua data di termine|
-| **Output** | In caso di successo, verrà mostrato all'utente un messaggio di conferma della registrazione; in caso di fallimento verrà mostrato un messaggio che ne indicherà la causa che potrà essere:<br> 1. l'esito negativo della validazione prodotta da *IF-4.2*<br> 2. un errore durante il salvataggio (*DF-16.2*). In tale circostanza verrà mostrato "Errore di salvataggio: la prenotazione non è stata registrata"|
-| **Elaborazione** | Acquisizione dei dati; applicazione dei controlli di validità come descritto nella *IF-4.2*; generazione dell'identificativo per le prenotazioni (per occorrenze multiple, esse avranno tutte lo stesso id); registrazione della prenotazione (col suo id) nell'archivio del sistema|
-| **Precondizioni** | Il docente e l'aula devono essere già presenti nell'archivio del sistema|
-| **Postcondizioni** | In caso di successo verrà istanziata una nuova prenotazione (singola o periodica) nel sistema; in caso di fallimento, l'archivio rimarrà invariato: nessuna prenotazione verrà dunque registrata|
-| **Effetti collaterali** |Visualizzazione della rappresentazione grafica (*UI-3*) della prenotazione nell'apposita sezione definita dall'interfaccia grafica|
-| **Requisiti/Dati necessari** | DF-16.1, DF-16.2, DF-16.3, DF-16.4, DF-16.5, IF-4.2, IF-4.3|
-| **Casi d'uso correlati** | **da definire**|
-
-
-#### IF-4.2 – *Validazione dei dati della prenotazione*
-
-| Identificatore | Categoria | Priorità | Fonte |
-|---|---|---|---|
-| IF-4.2 |Individual Functionality (IF)|MUST|Documentale: P.18; Intervista|
-
-| Campo | Descrizione |
-|---|---|
-| **Nome** | Validazione dei dati di una prenotazione (requisito per usi interni, non accessibile direttamente all'utente)|
-| **Descrizione** | Il sistema deve verificare la correttezza formale e sostanziale dei dati inseriti durante la fase di registrazione o di modifica di una prenotazione.|
-| **Input** | Aula richiesta<br>Docente responsabile della richiesta<br>Tipo di attività da svolgere<br>Denominazione dell'attività<br>Data di inizio occupazione<br>Fascia oraria per la quale si vuole prenotare l'aula<br>Flag di ricorrenza settimanale<br>Nel caso di attività periodica, sarà necessaria anche la sua data di termine|
-| **Output** |Verrà prodotto, in uscita, l'esito della validazione (successo/fallimento); in caso di fallimento, all'esito, ne verrà allegata la motivazione (legata al primo controllo fallito):<br>&bull; Campo non compilato<br>&bull; Formato del campo errato<br>&bull; Aula già occupata<br>&bull; Docente già impegnato in altre attività<br>&bull; Data di inizio o di termine al di fuori del calendario accademico<br>&bull; Data di inizio attività nel passato<br>&bull; Data di inizio successiva alla data di termine (per prenotazioni ricorrenti)<br>&bull; Intervallo orario non valido, se l'ora di fine attività precede quella di inizio attività<br>&bull; Giorno non valido|
-| **Elaborazione** | a. I campi di input (fuorché *data di termine*) devono essere non nulli; il campo *data di termine*  deve essere valorizzato nel caso di prenotazione periodica<br>b. Tutti i campi devono essere espressi nel formato corretto, come descritto in *DF-16.5*<br>c. L'aula, nella fascia oraria specificata, deve risultare libera; due intervalli che hanno un estremo in comune di cui uno indica l'ora di fine attività e l'altro l'ora di inizio attività, non si considerano sovrapposti<br>d. Il docente, nella fascia oraria specificata, non deve avere nessun'altra aula prenotata a suo nome (valgono le stesse considerazioni del punto *c*)<br>e. La data di inizio attività non può essere antecedente a quella di inizio delle attività accademiche, e quella di fine occupazione  non può essere successiva a quella di fine delle attività accademiche<br>f. La data di inizio occupazione non può precedere quella corrente<br>g. La data e l'ora di inizio occupazione devono precedere quelle di fine occupazione<br>h. Il giorno in cui verrà svolta l'attività deve essere compreso tra il Lunedì ed il Venerdì (inclusi)<br>i. Nel caso di prenotazioni periodiche, i punti *c* e *d* devono essere verificati per ogni occorrenza|
-| **Precondizioni** | E'  stata avviata la procedura di registrazione di una prenotazione (*IF-4.1*) o di modifica di una prenotazione(*IF-4.4*); è stato configurato il periodo accademico con la *IF-4.3*|
-| **Postcondizioni** | L'archivio non viene modificato. L'esito della validazione è reso disponibile alle altre funzionalità|
-| **Effetti collaterali** | Nessuno |
-| **Requisiti/Dati necessari** | DF-16.1, DF-16.2, DF-16.4, DF-16.5|
-| **Casi d'uso correlati** | **Da definire**|
-
-#### IF-4.3 – *Configurazione del periodo delle attività accademiche*
+#### IF-4.x – *Configurazione del periodo delle attività accademiche*
 
 | Identificatore | Categoria | Priorità | Fonte |
 |---|---|---|---|
@@ -550,7 +511,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** | DF-16.1, DF-16.2, DF-16.4, DF-16.5, DF-16.6, DF-16.7, UI-6|
 | **Casi d'uso correlati** | Nessuno |
 
-#### IF-4.4 – *Modifica di una prenotazione*
+#### IF-4.5 – *Modifica prenotazione*
 
 | Identificatore | Categoria | Priorità | Fonte |
 |---|---|---|---|
@@ -558,36 +519,17 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 | Campo | Descrizione |
 |---|---|
-| **Nome** | Modifica di una prenotazione|
-| **Descrizione** | Il sistema deve permettere all'utente la modifica di una prenotazione. Nello specifico, data una prenotazione già registrata nel sistema sarà possibile modificarne: il tipo di attività da svolgere e la sua denominazione, la data di occupazione e la fascia oraria nella quale si svolgeranno le attività; per una prenotazione ricorrente, sarà possibile modificarne anche la data di termine. La modifica di una prenotazione ricorrente si applica solo alle occorrenze con data non precedente quella corrente. Resteranno invece invariati: l'aula selezionata, il docente responsabile della prenotazione e la ricorrenza della prenotazione (singola / ricorrente)|
-| **Input** | Prenotazione da modificare<br> Nuovo tipo attività<br> Nuova denominazione attività<br> Nuova data di inizio attività (solo per le prenotazioni singole e per quelle ricorrenti per le quali la prima occorrenza non è precedente la data corrente)<br> Nuova fascia oraria<br> Nuova data di termine (solo se la prenotazione è ricorrente) |
-| **Output** | In caso di successo, verrà mostrato all'utente un messaggio di conferma della modifica richiesta; in caso di fallimento verrà mostrato un messaggio che ne indicherà la causa che potrà essere:<br> 1. l'esito negativo della validazione prodotta da *IF-4.2*<br> 2. un errore durante il salvataggio dei dati (*DF-16.2*). In tale circostanza verrà mostrato "Errore di salvataggio: la prenotazione non è stata modificata"|
-| **Elaborazione** | Acquisizione dei dati;  applicazione dei controlli di validità sui dati aggiornati come descritto nella *IF-4.2*, escludendo la prenotazione originale (e, per una prenotazione ricorrente, tutte le sue occorrenze) dal confronto dei punti *c* e *d* <!-- Se non escludessimo la prenotazione originale potrebbero verificarsi delle collisioni con quella aggiornata -->; modifica della prenotazione nell'archivio del sistema|
-| **Precondizioni** | La prenotazione da modificare deve essere stata precedentemente registrata nel sistema; la prenotazione non deve avere data precedente quella corrente. Per le prenotazioni ricorrenti deve esserci almeno un'occorrenza con data non precedente a quella corrente|
-| **Postcondizioni** | In caso di successo verrà modificata la prenotazione selezionata, in caso di prenotazioni con ricorrenza verranno modificate solo le occorrenze future rispetto la data attuale; in caso di fallimento, l'archivio rimarrà invariato: nessuna modifica verrà dunque apportata alla prenotazione in input|
-| **Effetti collaterali** |Aggiornamento dei campi della rappresentazione grafica (*UI-3*) della prenotazione nell'apposita sezione definita dall'interfaccia grafica|
-| **Requisiti/Dati necessari** | DF-16.1, DF-16.2, DF-16.3, DF-16.4, DF-16.5, IF-4.2, IF-4.3, UI-3, UI-4|
-| **Casi d'uso correlati** | **da definire**|
+| **Nome** | Modifica prenotazione. |
+| **Descrizione** | Il sistema permette all'operatore di dipartimento di modificare i dati di una prenotazione già registrata (tipo di attività, denominazione, data, fascia oraria e, se ricorrente, data di termine), mantenendo invariati aula, docente responsabile e natura della prenotazione (singola o ricorrente). Per le prenotazioni ricorrenti la modifica si applica esclusivamente alle occorrenze con data uguale o successiva a quella corrente. |
+| **Input** | Prenotazione selezionata dall'archivio e nuovi valori per tipo di attività, denominazione, data (o data di inizio per serie ricorrenti non ancora iniziate), ora di inizio, ora di fine ed eventuale data di termine. |
+| **Output** | Il sistema restituisce un messaggio di conferma se la modifica è avvenuta con successo; altrimenti restituisce un messaggio di errore specificando il vincolo violato (campo mancante o formato errato, intervallo orario non valido, sovrapposizione con altre prenotazioni o errore di salvataggio). |
+| **Elaborazione** | Verifica la validità dei nuovi dati (DF-14), che l'ora di inizio preceda quella di fine e l'assenza di sovrapposizioni per aula e docente escludendo dal controllo la prenotazione originale (e, se ricorrente, le sue occorrenze future oggetto di modifica). In caso di serie ricorrente applica il criterio atomico (A-7). Se tutti i controlli hanno esito positivo, aggiorna la prenotazione in archivio. |
+| **Precondizioni** | Il sistema è attivo, l'archivio è caricato in memoria e la prenotazione selezionata esiste in archivio con data uguale o successiva a quella corrente (o, se ricorrente, ha almeno un'occorrenza futura). |
+| **Postcondizioni** | In caso di successo, la prenotazione (o le sue occorrenze future) è aggiornata nell'archivio; in caso di errore, l'archivio resta invariato. |
+| **Effetti collaterali** | Aggiornamento persistente del file locale di archivio (DF-15). |
+| **Requisiti/Dati necessari** | DF-14, DF-15, A-7. |
+| **Casi d'uso correlati** | **da collegare** |
 
-
-#### IF-4.5 – *Cancellazione di una prenotazione*
-
-| Identificatore | Categoria | Priorità | Fonte |
-|---|---|---|---|
-| IF-4.5 |Individual Functionality (IF)| MUST| Documentale: P.20 |
-
-| Campo | Descrizione |
-|---|---|
-| **Nome** | Cancellazione di una prenotazione|
-| **Descrizione** |Il sistema deve offrire all'utente la possibilità di cancellare una prenotazione dall'archivio. Nel caso di prenotazioni ricorrenti sarà possibile specificare la cancellazione di una sola o di tutte le sue occorrenze future a partire dalla data corrente.|
-| **Input** | Prenotazione da cancellare<br> Per una prenotazione ricorrente: ambito della cancellazione (occorrenza selezionata o tutte le occorrenze future partendo dalla data corrente)|
-| **Output** | In caso di successo, verrà mostrato un messaggio di conferma dell'operazione; in caso di fallimento (*DF-16.2*) verrà mostrato il messaggio: "Errore di salvataggio: la prenotazione non è stata cancellata"|
-| **Elaborazione** | Acquisizione dei dati in input, accesso all'archivio delle prenotazioni, cancellazione della prenotazione indicata; nel caso di prenotazione ricorrente, verrà rimossa una sola occorrenza o tutte le sue occorrenze future secondo quanto riportato in input. Salvataggio delle modifiche secondo quanto specificato dalla *DF-16.2*|
-| **Precondizioni** |La prenotazione da cancellare deve essere stata precedentemente registrata nel sistema<br> L'elemento da cancellare, se singolo, deve avere una data non precedente a quella corrente; se associato alla rimozione di tutte le occorrenze future di una prenotazione, deve avere almeno una occorrenza che non preceda la data corrente |
-| **Postcondizioni** | In caso di successo, l'archivio verrà alterato in maniera tale da non contenere più la prenotazione (o le occorrenze) di cui è stata richiesta la cancellazione; in caso di fallimento, l'archivio rimarrà inalterato|
-| **Effetti collaterali** | La schermata di riepilogo delle prenotazioni (*UI-3*) non mostrerà più le occorrenze cancellate. Le aule influenzate dalla cancellazione verranno riconsiderate *libere* (sarà dunque possibile prenotarle senza che i controlli di sovrapposizione falliscano); lo stesso vale per i docenti che potranno, dunque, richiedere altre prenotazioni per le fasce orarie prima occupate. |
-| **Requisiti/Dati necessari** | DF-16.1, DF-16.2, DF-16.3, UI-5|
-| **Casi d'uso correlati** | **Da definire** |
 
 
 ### 2.3 Requisiti relativi ai dati e ai formati (DF)
