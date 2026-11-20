@@ -173,19 +173,19 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 | Identificatore |  Priorità | Fonte |
 |---|---|---|
-| IF-1.1 |MUST |Traccia slide 17 e 19
+| IF-1.1 |MUST |Traccia, slide 17 e 19
 
 | Campo | Descrizione |
 |---|---|
-| **Nome**|Creazione aula|
-| **Descrizione** |Il sistema permette la creazione di nuove aule attraverso l'inserimento dei relativi dati|
-| **Input** |Codice identificativo, nome, edificio, piano e capienza dell'aula|
-| **Output** |Il sistema restituisce un messaggio di conferma se la creazione dell'aula è avvenuta con successo, altrimenti restituisce un messaggio di errore con relativa specifica del vincolo violato|
-| **Elaborazione** |Verifica che tutti i campi obbligatori siano valorizzati (DF-8), che il codice identificativo non sia già presente in archivio secondo A-3 (DF-9), che la capienza sia un intero >= 1 (DF-10) e che il piano sia un intero valido (DF-11). Se tutti i controlli hanno esito positivo, aggiunge l'aula all'archivio|
-| **Precondizioni** |Il sistema è attivo e l'archivio delle aule è caricato in memoria|
-| **Postcondizioni** |In caso di successo, la nuova aula è presente nell'archivio; in caso di errore, l'archivio resta invariato|
-| **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (DF-15)|
-| **Requisiti/Dati necessari** |DF-7, DF-8, DF-9, DF-10, DF-11, DF-15, A-4|
+| **Nome**|Creazione aula.|
+| **Descrizione** |Il sistema permette all'operatore di dipartimento la creazione di nuove aule attraverso l'inserimento dei relativi dati.|
+| **Input** |Codice identificativo, nome, edificio, piano e capienza dell'aula.|
+| **Output** |Il sistema restituisce un messaggio di conferma se la creazione dell'aula è avvenuta con successo, altrimenti restituisce un messaggio di errore con relativa specifica del vincolo violato.|
+| **Elaborazione** |Verifica che tutti i campi obbligatori siano valorizzati (DF-8), che il codice identificativo non sia già presente in archivio secondo A-3 (DF-9), che la capienza sia un intero >= 1 (DF-10) e che il piano sia un intero valido (DF-11). Se tutti i controlli hanno esito positivo, aggiunge l'aula all'archivio.|
+| **Precondizioni** |Il sistema è attivo e l'archivio delle aule è caricato in memoria.|
+| **Postcondizioni** |In caso di successo, la nuova aula è presente nell'archivio; in caso di errore, l'archivio resta invariato.|
+| **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (DF-15).|
+| **Requisiti/Dati necessari** |DF-7, DF-8, DF-9, DF-10, DF-11, DF-15, A-4.|
 | **Casi d'uso correlati** |**da collegare**|
 
 
@@ -193,38 +193,38 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 | Identificatore |  Priorità | Fonte |
 |---|---|---
-| IF-1.2 |MUST |Traccia slide 17 e 19
+| IF-1.2 |MUST |Traccia, slide 19
 
 | Campo | Descrizione |
 |---|---|
-| **Nome**|Modifica aula|
-| **Descrizione** |Il sistema permette la modifica delle aule attraverso l'inserimento di dati aggiornati|
-| **Input** |Dato/i da aggiornare|
+| **Nome**|Modifica aula.|
+| **Descrizione** |Il sistema permette all'operatore di dipartimento la modifica delle aule attraverso l'inserimento di dati aggiornati.|
+| **Input** |Aula selezionata dall'archivio e nuovi valori per uno o più dei seguenti campi: codice identificativo, nome, edificio, piano e capienza.|
 | **Output** |Il sistema restituisce un messaggio di conferma se la modifica dell'aula è avvenuta con successo, altrimenti restituisce un messaggio di errore con relativa specifica del vincolo violato|
-| **Elaborazione** |Verifica che tutti i campi obbligatori siano valorizzati (DF-8), che il codice identificativo non sia già presente in archivio secondo A-3 (DF-9), che la capienza sia un intero >= 1 (DF-10) e che il piano sia un intero valido (DF-11). Se tutti i controlli hanno esito positivo, modifica l'aula nell'archivio|
-| **Precondizioni** |Il sistema è attivo e l'archivio delle aule è caricato in memoria|
-| **Postcondizioni** |In caso di successo, l'aula viene aggiornata nell'archivio; in caso di errore, l'archivio resta invariato|
-| **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (DF-15)|
-| **Requisiti/Dati necessari** |DF-7, DF-8, DF-9, DF-10, DF-11, DF-13, DF-15, A-4|
+| **Elaborazione** |Verifica che tutti i campi obbligatori siano valorizzati (DF-8), che il codice identificativo non sia già presente in archivio secondo A-3 (DF-9), che la capienza sia un intero >= 1 (DF-10) e che il piano sia un intero valido (DF-11). Se tutti i controlli hanno esito positivo, modifica l'aula nell'archivio.|
+| **Precondizioni** |Il sistema è attivo e l'archivio delle aule è caricato in memoria.|
+| **Postcondizioni** |In caso di successo, l'aula viene aggiornata nell'archivio; in caso di errore, l'archivio resta invariato.|
+| **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (DF-15).|
+| **Requisiti/Dati necessari** |DF-7, DF-8, DF-9, DF-10, DF-11, DF-12, DF-15, A-3, A-4, A-5.|
 | **Casi d'uso correlati** |**da collegare**|
 
 #### IF-1.3 – *Cancellazione aula*
 
 | Identificatore | Categoria | Fonte |
 |---|---|---|
-| IF-1.3 | MUST |Traccia slide 17 e 19
+| IF-1.3 | MUST |Traccia, slide 19
 
 | Campo | Descrizione |
 |---|---|
-| **Nome**|Cancellazione aula|
-| **Descrizione** |Il sistema permette la cancellazione delle aule|
-| **Input** |Codice aula da cancellare|
-| **Output** |Il sistema restituisce un messaggio di conferma se la cancellazione dell'aula è avvenuta con successo, altrimenti restituisce un messaggio di errore con relativa specifica del vincolo violato|
-| **Elaborazione** |Verifica che nell'aula specificata non ci siano prenotazioni relative (DF-13), nel caso in cui questa verifica ha esito positivo il sistema procede con la cancellazione dei dati all'interno dell'archivio|
-| **Precondizioni** |Il sistema è attivo e l'archivio delle aule è caricato in memoria|
-| **Postcondizioni** |In caso di successo, l'aula viene cancellata dall'archivio; in caso di errore, l'archivio resta invariato|
-| **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (DF-15)|
-| **Requisiti/Dati necessari** |DF-7, DF-8, DF-9, DF-10, DF-11, DF-15, A-6|
+| **Nome**|Cancellazione aula.|
+| **Descrizione** |Il sistema permette all'operatore di dipartimento attraverso la cancellazione di un'aula dall'archivio, identificata dal relativo codice identificativo, a condizione che non vi siano prenotazioni associate.|
+| **Input** |Aula selezionata dall'archivio (identificata dal relativo codice identificativo).|
+| **Output** |Il sistema restituisce un messaggio di conferma se la cancellazione dell'aula è avvenuta con successo, altrimenti restituisce un messaggio di errore con relativa specifica del vincolo violato.|
+| **Elaborazione** |Il sistema verifica che l'aula selezionato esista in archivio e che non ci sia nessuna prenotazione associata all'aula (DF-13, A-6); se il controllo restituisce un esito positivo il sistema procede con la cancellazione dell'aula dall'archivio.|
+| **Precondizioni** |Il sistema è attivo e l'archivio delle aule è caricato in memoria.|
+| **Postcondizioni** |In caso di successo, l'aula viene cancellata dall'archivio; in caso di errore, l'archivio resta invariato.|
+| **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (DF-15).|
+| **Requisiti/Dati necessari** |DF-7, DF-13, DF-15, A-6.|
 | **Casi d'uso correlati** |**da collegare**|
 #### IF-1.4 – *Visualizzazione lista aule*
 
@@ -494,9 +494,9 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 #### IF-4.x – *Configurazione del periodo delle attività accademiche*
 
-| Identificatore | Categoria | Priorità | Fonte |
-|---|---|---|---|
-| IF-4.3 | Individual Functionality (IF) | MUST | Intervista |
+| Identificatore | Priorità | Fonte |
+|---|---|---|
+| IF-4.3 | MUST | Intervista |
 
 | Campo | Descrizione |
 |---|---|
@@ -513,9 +513,9 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 #### IF-4.5 – *Modifica prenotazione*
 
-| Identificatore | Categoria | Priorità | Fonte |
-|---|---|---|---|
-| IF-4.4 |Individual Functionality (IF)| SHOULD| Intervista |
+| Identificatore | Priorità | Fonte |
+|---|---|---|
+| IF-4.4 | SHOULD| Intervista |
 
 | Campo | Descrizione |
 |---|---|
