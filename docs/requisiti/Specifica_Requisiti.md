@@ -110,6 +110,8 @@ Sono **fuori ambito**: la gestione di più dipartimenti, l'autenticazione degli 
 | A-3 | Trattamento di maiuscole/minuscole e spazi nel confronto degli identificativi. | (a) Confronto esatto; (b) confronto che ignora maiuscole/minuscole e spazi esterni. | (b): evita duplicati apparenti come `Mario.Rossi@unisa.it` e `mario.rossi@unisa.it`, che il committente considererebbe lo stesso docente. | DF-3, DF-9 |
 | A-4 | Univocità del nome dell'aula. | (a) Nome univoco; (b) nome non univoco. | (b): la traccia impone l'unicità al solo codice identificativo; aule di edifici diversi possono legittimamente avere lo stesso nome. | DF-7, DF-9 |
 | A-5 | Modificabilità degli identificativi (e-mail del docente, codice dell'aula). | (a) Identificativi immutabili; (b) modificabili se resta garantita l'unicità. | (b): la traccia richiede la modifica dei dati senza escludere gli identificativi; l'immutabilità sarebbe un vincolo non espresso dal committente. | DF-12 |
+| A-6 | Cancellazione di un'aula o di un docente con prenotazioni associate. | (a) Cancellazione a cascata delle prenotazioni associate; (b) blocco della cancellazione finché esistono prenotazioni associate. | (b): preserva l'integrità dell'archivio ed evita eliminazioni accidentali di attività già pianificate, segnalando all'operatore il motivo del rifiuto. | DF-13, IF-1.3, IF-2.3 |
+| A-7 | Gestione dei conflitti durante l'inserimento di una prenotazione ricorrente. | (a) Inserimento atomico (rifiuto dell'intera serie se almeno una data è in conflitto); (b) inserimento parziale delle sole date libere. | (a): garantisce la coerenza della pianificazione settimanale ed evita la creazione involontaria di serie incomplete. | IF-3.3 |
 
 
 ---
@@ -130,157 +132,360 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 | Codice | Nome | Priorità | Descrizione | Casi d’uso |
 |---|---|---|---|---|
-| BF-1 |Gestione anagrafica aule |MUST |L'operatore mantiene aggiornato l'elenco delle aule di dipartimento, attraverso le funzioni di ricerca, modifica,cancellazione e creazione, per renderle disponibili alle prenotazioni  | |
-| BF-2 |Gestione anagrafica docenti |MUST |L'operatore mantiene aggiornato l'elenco dei docenti di dipartimento attraverso, le funzioni di ricerca, modifica,cancellazione e creazione, per poterli associare alle prenotazioni| |
+| BF-1 |Gestione anagrafica aule |MUST |L'operatore mantiene aggiornato l'elenco delle aule di dipartimento, attraverso le funzioni di ricerca, modifica,visualizzazione, cancellazione e creazione, per renderle disponibili alle prenotazioni.  | |
+| BF-2 |Gestione anagrafica docenti |MUST |L'operatore mantiene aggiornato l'elenco dei docenti di dipartimento attraverso, le funzioni di ricerca, modifica, visualizzazione, cancellazione e creazione, per poterli associare alle prenotazioni.| |
 | BF-3 |Prenotazione di un'aula |MUST |L'operatore di dipartimento verifica le aule disponibili in una data e fascia oraria, inserisce prenotazioni singole o ricorrenti (con controllo delle sovrapposizioni). | |
-| BF-4 |Consultazione e eliminazione di una prenotazione |MUST |L'operatore di dipartimento attraverso l'elenco delle prenotazioni, consulta tutte le prenotazioni attive (ordinate per data e ora e filtrabili per aula o docente), e all'occorrenza cancellare una singola prenotazione o un'intera ricorrenza.  | |
-| BF-5 |Persistenza dell'archivio | MUST | Il sistema salva e carica automaticamente dal file locale l'intero archivio (aule, docenti e prenotazioni) per garantire la continuità dei dati tra una sessione e l'altra.| |
-| BF-6 | | | | |
-| BF-7 | | | | |
-| BF-8 | | | | |
-| BF-9 | | | | |
+| BF-4 |Consultazione e eliminazione di una prenotazione |MUST |L'operatore di dipartimento attraverso l'elenco delle prenotazioni, consulta tutte le prenotazioni attive (ordinate per data e ora e filtrabili per aula o docente), e all'occorrenza cancella una singola prenotazione o tutte le prenotazioni future di un'intera ricorrenza.  | |
+
 
 ### 2.2 Individual Functionality (IF) — schede strutturate
 
-#### 1.1/1.2/1.3 - Funzionalità Aule
-#### 2.1/2.2 - Funzionalità Docenti
-#### 3.1/3.2 - Funzionalità Utenti
-#### 4.1/4.2/4.3 – Funzionalità Prenotazione
+#### 2.2.1 Funzionalità Aule (BF-1)
+##### [IF-1.1](#if-11--creazione-aula-1) – Creazione aula
+##### [IF-1.2](#if-12--modifica-aula-1) – Modifica aula
+##### [IF-1.3](#if-13--cancellazione-aula-1) – Cancellazione aula
+##### [IF-1.4](#if-14--visualizzazione-lista-aule-1) – Visualizzazione lista aule
+##### [IF-1.5](#if-15--ricerca-aula) – Ricerca aula
+---
+#### 2.2.2 Funzionalità Docenti (BF-2)
+##### [IF-2.1](#if-21--creazione-docente-1) – Creazione docente
+##### [IF-2.2](#if-22--modifica-docente-1) – Modifica docente
+##### [IF-2.3](#if-23--cancellazione-docente-1) – Cancellazione docente
+##### [IF-2.4](#if-24--visualizzazione-lista-docenti-1) – Visualizzazione lista docenti
+##### [IF-2.5](#if-25--ricerca-docente-1) – Ricerca docente
+---
+#### 2.2.3 Funzionalità Prenotazioni (BF-3, BF-4)
+##### [IF-3.1](#if-31--ricerca-aule-disponibili-1) – Ricerca aule disponibili
+##### [IF-3.2](#if-32--inserimento-prenotazione-singola-1) – Inserimento prenotazione singola
+##### [IF-3.3](#if-33--inserimento-prenotazione-ricorrente-1) – Inserimento prenotazione ricorrente
+##### [IF-4.1](#if-41--visualizzazione-prenotazioni-1) – Visualizzazione prenotazioni
+##### [IF-4.2](#if-42---ricerca-prenotazioni) – Ricerca prenotazioni
+##### [IF-4.3](#if-43--cancellazione-prenotazione-singola) - Cancellazione prenotazione singola
+##### [IF-4.4](#if-44--cancellazione-prenotazioni-ricorrente-1) – Cancellazione prenotazioni ricorrente
 ---
 
+#### IF-1.1 – *Creazione aula*
 
-#### IF-1.1 – *Gestione modifiche relative alle Aule*
-
-| Identificatore | Categoria | Priorità | Fonte |
-|---|---|---|---|
-| IF-1.1 |Individual Functionality (IF) |MUST |Documentazione Fornita
-
-| Campo | Descrizione |
-|---|---|
-| **Nome**|Modifica stato delle aule inserite nel sistema|
-| **Descrizione** |Il sistema rende disponibili le funzioni di AGGIORNAMENTO, INSERIMENTO e CANCELLAZIONE delle aule|
-| **Input** |Nuovi dati relativi all'inserimento di un'aula/e o alla modifica di aula/e presenti|
-| **Output** |Il sistema restituisce lo stato dell'aula/e aggiornato|
-| **Elaborazione** |Modificare i dati all'interno del sistema|
-| **Precondizioni** |Sistema pienamente funzionante|
-| **Postcondizioni** |Sistema aggionato con le relative modifiche apportate in merito ai dati dell'aula/e modificata|
-| **Effetti collaterali** |Avviso di modifica andata a buon fine|
-| **Requisiti/Dati necessari** |Apporto di modifiche è strettamente riservato a chi gode dell'autorità di Amministratore di Sistema|
-| **Casi d'uso correlati** ||
-
-#### IF-1.2 – *Visualizzazione Lista delle Aule*
-
-| Identificatore | Categoria | Priorità | Fonte |
-|---|---|---|---|
-| IF-1.2 |Individual Functionality (IF) |MUST |Documentazione Fornita
+| Identificatore |  Priorità | Fonte |
+|---|---|---|
+| IF-1.1 |MUST |Traccia slide 17 e 19
 
 | Campo | Descrizione |
 |---|---|
-| **Nome**|Visualizza la lista delle aule prenseti nel sistema|
-| **Descrizione** |Il sistema rende possibile la visualizzazione dei dati relativi a tutte le aule|
-| **Input** |Lista delle aule presenti nel sistema|
-| **Output** |Insieme delle aule prensenti nel sistema|
-| **Elaborazione** |Cercare nel sistema tutte le aule presenti e renderle disponibili alla sola visualizzazione da parte dell'utente|
-| **Precondizioni** |Tutti i dati delle aule perfettamente aggiornati e inseriti nel sistema|
-| **Postcondizioni** |Visualizzazione delle aule all'interno del sistema|
-| **Effetti collaterali** |Nessuno|
-| **Requisiti/Dati necessari** |Account registrato al sistema|
-| **Casi d'uso correlati** ||
+| **Nome**|Creazione aula.|
+| **Descrizione** |Il sistema permette la creazione di nuove aule attraverso l'inserimento dei relativi dati.|
+| **Input** |Codice identificativo, nome, edificio, piano e capienza dell'aula.|
+| **Output** |Il sistema restituisce un messaggio di conferma se la creazione dell'aula è avvenuta con successo, altrimenti restituisce un messaggio di errore con relativa specifica del vincolo violato.|
+| **Elaborazione** |Verifica che tutti i campi obbligatori siano valorizzati (DF-8), che il codice identificativo non sia già presente in archivio secondo A-3 (DF-9), che la capienza sia un intero >= 1 (DF-10) e che il piano sia un intero valido (DF-11). Se tutti i controlli hanno esito positivo, aggiunge l'aula all'archivio.|
+| **Precondizioni** |Il sistema è attivo e l'archivio delle aule è caricato in memoria.|
+| **Postcondizioni** |In caso di successo, la nuova aula è presente nell'archivio; in caso di errore, l'archivio resta invariato.|
+| **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (DF-15).|
+| **Requisiti/Dati necessari** |DF-7, DF-8, DF-9, DF-10, DF-11, DF-15, A-4.|
+| **Casi d'uso correlati** |**da collegare**|
 
-#### IF-1.3 – *Ricerca Aule per Criterio*
 
-| Identificatore | Categoria | Priorità | Fonte |
-|---|---|---|---|
-| IF-1.3 |Individual Functionality (IF) |MUST |Documentazione Fornita
+#### IF-1.2 – *Modifica aula*
 
-| Campo | Descrizione |
-|---|---|
-| **Nome**|Funzione di Ricerca delle aule|
-| **Descrizione** |Il sistema rende disponibile una funzione che permette di cercare una o più aule filtrandole per criteri di ricerca, quali: NOME, CODICE e CAPIENZA MASSIMA|
-| **Input** |Termine o criterio di ricerca inserito dall’utente|
-| **Output** |Insieme delle aule corrispondenti alla ricerca|
-| **Elaborazione** |Confrontare il criterio inserito con i dati presenti nel sistema e restituire i risultati pertinenti|
-| **Precondizioni** |Sistema pienamente funzionante|
-| **Postcondizioni** |Sono visualizzati i soli risultati della ricerca|
-| **Effetti collaterali** |Nessuno|
-| **Requisiti/Dati necessari** |Account registrato al sistema|
-| **Casi d'uso correlati** ||
-
-#### IF-2.1 – *Gestione modifiche relative ai Docenti*
-
-| Identificatore | Categoria | Priorità | Fonte |
-|---|---|---|---|
-| IF-2.1 |Individual Functionality (IF) |MUST |Documentazione Fornita
+| Identificatore |  Priorità | Fonte |
+|---|---|---
+| IF-1.2 |MUST |Traccia slide 17 e 19
 
 | Campo | Descrizione |
 |---|---|
-| **Nome**|Modifica i dati dei docenti presenti nel sistema|
-| **Descrizione** |Il sistema rende disponibili le funzioni di AGGIORNAMENTO, INSERIMENTO e CANCELLAZIONE dei docenti|
-| **Input** |Nuovi dati relativi all'inserimento di un docente/i, o modifica relativa ad un docente/i presenti|
-| **Output** |Il sistema restituisce lo stato del docente/i aggiornato|
-| **Elaborazione** |Modificare i dati all'interno del sistema|
-| **Precondizioni** |Sistema pienamente funzionante|
-| **Postcondizioni** |Sistema aggionato con le relative modifiche apportate in merito ai dati del docente/i modificati|
-| **Effetti collaterali** |Avviso di modifica andata a buon fine|
-| **Requisiti/Dati necessari** |Apporto di modifiche è strettamente riservato a chi gode dell'autorità di Amministratore di Sistema|
-| **Casi d'uso correlati** ||
+| **Nome**|Modifica aula.|
+| **Descrizione** ||
+| **Input** ||
+| **Output** ||
+| **Elaborazione** ||
+| **Precondizioni** ||
+| **Postcondizioni** ||
+| **Effetti collaterali** ||
+| **Requisiti/Dati necessari** |.|
+| **Casi d'uso correlati** |**da collegare**|
 
-#### IF-2.2 – *Visualizzazione lista Docenti*
+#### IF-1.3 – *Cancellazione aula*
 
-| Identificatore | Categoria | Priorità | Fonte |
-|---|---|---|---|
-| IF-2.2 |Individual Functionality (IF) |MUST |Documentazione Fornita
-
-| Campo | Descrizione |
-|---|---|
-| **Nome**|Visualizza la lista dei docenti prenseti nel sistema|
-| **Descrizione** |Il sistema rende possibile la visualizzazione dei dati di tutti i docenti presenti per sistema, ordinando i risultati per nome e cognome|
-| **Input** |Lista dei docenti presenti nel sistema|
-| **Output** |Insieme dei docenti prensenti nel sistema, ordinati per criterio stabilito|
-| **Elaborazione** |Cercare nel sistema tutte i docenti presenti e rende i dati ad essi relativi disponibili alla sola visualizzazione da parte dell'utente|
-| **Precondizioni** |Tutti i dati dei docenti perfettamente aggiornati e inserite-i nel sistema|
-| **Postcondizioni** |Visualizzazione dei docenti all'interno del sistema, in ordine alfabetico dettato da nome e cognome|
-| **Effetti collaterali** |Nessuno|
-| **Requisiti/Dati necessari** |Account registrato al sistema|
-| **Casi d'uso correlati** ||
-
-#### IF-3.1 – *Registrazione Account Utente*
-
-| Identificatore | Categoria | Priorità | Fonte |
-|---|---|---|---|
-| IF-3.1 |Individual Functionality (IF) |MUST |Documentazione Fornita
+| Identificatore | Categoria | Fonte |
+|---|---|---|
+| IF-1.3 | MUST |Traccia slide 17 e 19
 
 | Campo | Descrizione |
 |---|---|
-| **Nome**|Registrazione account utente|
-| **Descrizione** |Il sistema permette di creare un account di tipo "Utente", per poter accedere alle funzionalità del sistema|
-| **Input** |Dati da inserire nel profilo: Nome, Cognome e Codice Identificativo|
-| **Output** |Creazione del profilo|
-| **Elaborazione** |Il sistema acquisisce i dati forniti creando il profilo|
-| **Precondizioni** |Il visitatore accede alla funzione di registrazione|
-| **Postcondizioni** |Creazione dell'account|
-| **Effetti collaterali** |Memorizzazione dei dati all'interno del sistema|
-| **Requisiti/Dati necessari** |Nessuno|
-| **Casi d'uso correlati** ||
+| **Nome**|Cancellazione aula.|
+| **Descrizione** ||
+| **Input** ||
+| **Output** ||
+| **Elaborazione** ||
+| **Precondizioni** ||
+| **Postcondizioni** ||
+| **Effetti collaterali** ||
+| **Requisiti/Dati necessari** |.|
+| **Casi d'uso correlati** |**da collegare**|
+#### IF-1.4 – *Visualizzazione lista aule*
 
-#### IF-3.2 – *Ricerca Utente per Criterio*
-
-| Identificatore | Categoria | Priorità | Fonte |
-|---|---|---|---|
-| IF-3.2 |Individual Functionality (IF) |MUST |Documentazione Fornita
+| Identificatore |  Priorità | Fonte |
+|---|---|---|
+| IF-1.4 |MUST |Traccia slide 17 e 19
 
 | Campo | Descrizione |
 |---|---|
-| **Nome**|Funzione di Ricerca degli utenti|
-| **Descrizione** |Il sistema rende disponibile una funzione che permette di cercare uno o più utenti, filtrandoli per: NOME, COGNOME e CODICE IDENTIFICATIVO|
-| **Input** |Termine o criterio di ricerca inserito dall’utente|
-| **Output** |Insieme degli utenti corrispondenti alla ricerca|
-| **Elaborazione** |Confrontare il criterio inserito con i dati presenti nel sistema e restituire i risultati pertinenti|
-| **Precondizioni** |Sistema pienamente funzionante|
-| **Postcondizioni** |Sono visualizzati i soli risultati della ricerca|
-| **Effetti collaterali** |Nessuno|
-| **Requisiti/Dati necessari** |Account registrato al sistema|
-| **Casi d'uso correlati** ||
+| **Nome**|Visualizzazione lista aule.|
+| **Descrizione** ||
+| **Input** ||
+| **Output** ||
+| **Elaborazione** ||
+| **Precondizioni** ||
+| **Postcondizioni** ||
+| **Effetti collaterali** ||
+| **Requisiti/Dati necessari** |.|
+| **Casi d'uso correlati** |**da collegare**|
+#### IF-1.5 – *Ricerca aula*
+
+| Identificatore | Priorità | Fonte |
+|---|---|---|
+| IF-1.5 |MUST |Traccia slide 17 e 19
+
+| Campo | Descrizione |
+|---|---|
+| **Nome**|Ricerca aula.|
+| **Descrizione** ||
+| **Input** ||
+| **Output** ||
+| **Elaborazione** ||
+| **Precondizioni** ||
+| **Postcondizioni** ||
+| **Effetti collaterali** ||
+| **Requisiti/Dati necessari** ||
+| **Casi d'uso correlati** |**da collegare**|
+---
+#### IF-2.1 – *Creazione docente*
+
+| Identificatore |  Priorità | Fonte |
+|---|---|---|
+| IF-2.1 |MUST |
+
+| Campo | Descrizione |
+|---|---|
+| **Nome**|Creazione docente.|
+| **Descrizione** ||
+| **Input** ||
+| **Output** ||
+| **Elaborazione** ||
+| **Precondizioni** ||
+| **Postcondizioni** ||
+| **Effetti collaterali** ||
+| **Requisiti/Dati necessari** |.|
+| **Casi d'uso correlati** |**da collegare**|
+
+#### IF-2.2 – *Modifica docente*
+
+| Identificatore | Priorità | Fonte |
+|---|---|---
+| IF-2.2 |MUST |
+
+| Campo | Descrizione |
+|---|---|
+| **Nome**|Modifica docente.|
+| **Descrizione** ||
+| **Input** ||
+| **Output** ||
+| **Elaborazione** ||
+| **Precondizioni** ||
+| **Postcondizioni** ||
+| **Effetti collaterali** ||
+| **Requisiti/Dati necessari** |.|
+| **Casi d'uso correlati** |**da collegare**|
+
+#### IF-2.3 – *Cancellazione docente*
+
+| Identificatore |  Priorità | Fonte |
+|---|---|---|
+| IF-2.3 |MUST |
+
+| Campo | Descrizione |
+|---|---|
+| **Nome**|Cancellazione docente.|
+| **Descrizione** ||
+| **Input** ||
+| **Output** ||
+| **Elaborazione** ||
+| **Precondizioni** ||
+| **Postcondizioni** ||
+| **Effetti collaterali** ||
+| **Requisiti/Dati necessari** |.|
+| **Casi d'uso correlati** |**da collegare**|
+
+#### IF-2.4 – *Visualizzazione lista docenti*
+
+| Identificatore  | Priorità | Fonte |
+|---|---|---|
+| IF-2.4  |MUST |
+
+| Campo | Descrizione |
+|---|---|
+| **Nome**|Visualizzazione lista docenti.|
+| **Descrizione** ||
+| **Input** ||
+| **Output** ||
+| **Elaborazione** ||
+| **Precondizioni** ||
+| **Postcondizioni** ||
+| **Effetti collaterali** ||
+| **Requisiti/Dati necessari** |.|
+| **Casi d'uso correlati** |**da collegare**|
+
+#### IF-2.5 – *Ricerca docente*
+
+| Identificatore | Priorità | Fonte |
+|---|---|---|
+| IF-2.5  |MUST |
+
+| Campo | Descrizione |
+|---|---|
+| **Nome**|Ricerca docente.|
+| **Descrizione** ||
+| **Input** ||
+| **Output** ||
+| **Elaborazione** ||
+| **Precondizioni** ||
+| **Postcondizioni** ||
+| **Effetti collaterali** ||
+| **Requisiti/Dati necessari** |.|
+| **Casi d'uso correlati** |**da collegare**|
+---
+#### IF-3.1 – *Ricerca aule disponibili*
+
+| Identificatore  | Priorità | Fonte |
+|---|---|---|
+| IF-3.1 |MUST |
+
+| Campo | Descrizione |
+|---|---|
+| **Nome**|Ricerca aule disponibili.|
+| **Descrizione** ||
+| **Input** ||
+| **Output** ||
+| **Elaborazione** ||
+| **Precondizioni** ||
+| **Postcondizioni** ||
+| **Effetti collaterali** ||
+| **Requisiti/Dati necessari** |.|
+| **Casi d'uso correlati** |**da collegare**|
+
+#### IF-3.2 – *Inserimento prenotazione singola*
+
+| Identificatore |  Priorità | Fonte |
+|---|---|---|
+| IF-3.2 |MUST |
+
+| Campo | Descrizione |
+|---|---|
+| **Nome**|Inserimento prenotazione singola.|
+| **Descrizione** ||
+| **Input** ||
+| **Output** ||
+| **Elaborazione** ||
+| **Precondizioni** ||
+| **Postcondizioni** ||
+| **Effetti collaterali** ||
+| **Requisiti/Dati necessari** |.|
+| **Casi d'uso correlati** |**da collegare**|
+#### IF-3.3 – *Inserimento prenotazione ricorrente*
+
+| Identificatore |  Priorità | Fonte |
+|---|---|---|
+| IF-3.3 |MUST |
+
+| Campo | Descrizione |
+|---|---|
+| **Nome**|Inserimento prenotazione ricorrente.|
+| **Descrizione** ||
+| **Input** ||
+| **Output** ||
+| **Elaborazione** ||
+| **Precondizioni** ||
+| **Postcondizioni** ||
+| **Effetti collaterali** ||
+| **Requisiti/Dati necessari** |.|
+| **Casi d'uso correlati** |**da collegare**|
+#### IF-4.1 – *Visualizzazione prenotazioni*
+
+| Identificatore |  Priorità | Fonte |
+|---|---|---|
+| IF-4.1 |MUST |
+
+| Campo | Descrizione |
+|---|---|
+| **Nome**|Visualizzazione prenotazioni.|
+| **Descrizione** ||
+| **Input** ||
+| **Output** ||
+| **Elaborazione** ||
+| **Precondizioni** ||
+| **Postcondizioni** ||
+| **Effetti collaterali** ||
+| **Requisiti/Dati necessari** |.|
+| **Casi d'uso correlati** |**da collegare**|
+#### IF-4.2 – *Ricerca prenotazioni*
+
+| Identificatore |  Priorità | Fonte |
+|---|---|---|
+| IF-4.2  |MUST |
+
+| Campo | Descrizione |
+|---|---|
+| **Nome**|Ricerca prenotazioni.|
+| **Descrizione** ||
+| **Input** ||
+| **Output** ||
+| **Elaborazione** ||
+| **Precondizioni** ||
+| **Postcondizioni** ||
+| **Effetti collaterali** ||
+| **Requisiti/Dati necessari** |.|
+| **Casi d'uso correlati** |**da collegare**|
+
+#### IF-4.3 – *Cancellazione prenotazione singola*
+
+| Identificatore |  Priorità | Fonte |
+|---|---|---|
+| IF-4.3 |MUST |
+
+| Campo | Descrizione |
+|---|---|
+| **Nome**|Cancellazione prenotazione singola.|
+| **Descrizione** ||
+| **Input** ||
+| **Output** ||
+| **Elaborazione** ||
+| **Precondizioni** ||
+| **Postcondizioni** ||
+| **Effetti collaterali** ||
+| **Requisiti/Dati necessari** |.|
+| **Casi d'uso correlati** |**da collegare**|
+
+#### IF-4.4 – *Cancellazione prenotazione ricorrente*
+
+| Identificatore |  Priorità | Fonte |
+|---|---|---|
+| IF-4.4 |MUST |
+
+| Campo | Descrizione |
+|---|---|
+| **Nome**|Cancellazione prenotazioni ricorrente.|
+| **Descrizione** ||
+| **Input** ||
+| **Output** ||
+| **Elaborazione** ||
+| **Precondizioni** ||
+| **Postcondizioni** ||
+| **Effetti collaterali** ||
+| **Requisiti/Dati necessari** |.|
+| **Casi d'uso correlati** |**da collegare**|
+
+
+---
+
 
 
 #### IF-4.1 – *Inserimento di una prenotazione*
