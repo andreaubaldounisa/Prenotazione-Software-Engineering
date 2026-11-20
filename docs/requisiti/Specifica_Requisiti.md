@@ -165,7 +165,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 ##### [IF-4.1](#if-41--visualizzazione-prenotazioni-1) – Visualizzazione prenotazioni
 ##### [IF-4.2](#if-42---ricerca-prenotazioni) – Ricerca prenotazioni
 ##### [IF-4.3](#if-43--cancellazione-prenotazione-singola) - Cancellazione prenotazione singola
-##### [IF-4.4](#if-44--cancellazione-prenotazioni-ricorrente-1) – Cancellazione prenotazioni ricorrente
+##### [IF-4.4](#if-44--cancellazione-prenotazione-ricorrente) – Cancellazione prenotazioni ricorrente
 ---
 
 #### IF-1.1 – *Creazione aula*
@@ -384,13 +384,13 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 | Campo | Descrizione |
 |---|---|
-| **Nome**|Inserimento prenotazione singola|
-| **Descrizione** |Il sistema permette di creare una prenotazione singola di un'aula|
-| **Input** |Dati del docente sovrintendente, dati dell'aula prenotata, data ed ora della prenotazione|
-| **Output** |Il sistema restituisce un messaggio di conferma se la prenotazione dell'aula è avvenuta con successo, altrimenti restituisce un messaggio di errore con relativa specifica del vincolo violato|
-| **Elaborazione** |Il sistema prende in input i dati dati della prenotazione (DF-14), accede all'archivio delle prenotazioni e dei relativi dati (DF-16.1, DF-16.2), dopo aver verificato che: docente ed aula non hanno prentazione nell'orario specificato, procede nella creazione della nuova prenotazione|
-| **Precondizioni** |Il sistema è attivo e l'archivio delle aule, docenti e prenotazioni sono caricati in memoria|
-| **Postcondizioni** |In caso di successo, il la prenotazione viene aggiunta nell'archivio; in caso di errore, l'archivio resta invariato|
+| **Nome**|Inserimento prenotazione singola.|
+| **Descrizione** |Il sistema permette all'operatore di dipartimento di registrare una singola prenotazione per una specifica fascia oraria.|
+| **Input** |Dati aula, dati docente responsabile, tipo di attività, denominazione dell'attività, data di inizio, data di termine della ricorrenza, ora di inizio e ora di fine.|
+| **Output** |Il sistema restituisce un messaggio di conferma se la prenotazione dell'aula è avvenuta con successo, altrimenti restituisce un messaggio di errore con relativa specifica del vincolo violato o dato in conflitto.|
+| **Elaborazione** |Il sistema verifica che tutti i campi obbligatori siano valorizzati e nel formato previsto (DF-14), che l'ora di inizio preceda l'ora di fine, che l'aula risulti libera nella data e fascia oraria indicate e che il docente non abbia altre prenotazioni sovrapposte (due fasce con il solo estremo in comune non si considerano sovrapposte). Se tutti i controlli hanno esito positivo, aggiunge la prenotazione all'archivio.|
+| **Precondizioni** |Il sistema è attivo, l'archivio è caricato in memoria e l'aula e il docente selezionati esistono in archivio.|
+| **Postcondizioni** |In caso di successo, la prenotazione viene aggiunta nell'archivio; in caso di errore, l'archivio resta invariato.|
 | **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (DF-15)|
 | **Requisiti/Dati necessari** |DF-14, DF-16.2, 16.3|
 | **Casi d'uso correlati** |**da collegare**|
@@ -403,14 +403,14 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | Campo | Descrizione |
 |---|---|
 | **Nome**|Inserimento prenotazione ricorrente.|
-| **Descrizione** ||
-| **Input** ||
-| **Output** ||
-| **Elaborazione** ||
-| **Precondizioni** ||
-| **Postcondizioni** ||
-| **Effetti collaterali** ||
-| **Requisiti/Dati necessari** |.|
+| **Descrizione** |Il sistema permette all'operatore di dipartimento di registrare una serie di prenotazioni con cadenza settimanale, a partire da una data di inizio fino a una data di termine inclusa.|
+| **Input** |Dati aula, dati docente responsabile, tipo di attività, denominazione dell'attività, data di inizio, data di termine della ricorrenza, ora di inizio e ora di fine.|
+| **Output** |Il sistema restituisce un messaggio di conferma se la prenotazione dell'aula è avvenuta con successo, altrimenti restituisce un messaggio di errore con relativa specifica del vincolo violato o dato in conflitto.|
+| **Elaborazione** |Verifica la validità di tutti i campi obbligatori (DF-14), che l'ora di inizio preceda l'ora di fine e che la data di termine sia successiva alla data di inizio. Genera tutte le occorrenze settimanali fino alla data di termine inclusa e verifica per ciascuna occorrenza l'assenza di sovrapposizioni sia per l'aula sia per il docente (due fasce con il solo estremo in comune non si considerano sovrapposte). In base ad A-7, registra l'intera serie collegando le occorrenze tra loro solo se tutte le date risultano libere; in presenza anche di un solo conflitto, rifiuta l'intera operazione.|
+| **Precondizioni** |Il sistema è attivo, l'archivio è caricato in memoria e l'aula e il docente selezionati esistono in archivio.|
+| **Postcondizioni** |In caso di successo, la prenotazione viene aggiunta nell'archivio; in caso di errore, l'archivio resta invariato.|
+| **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (DF-15)|
+| **Requisiti/Dati necessari** |DF-1, DF-7, DF-14, DF-15, A-7.|
 | **Casi d'uso correlati** |**da collegare**|
 #### IF-4.1 – *Visualizzazione prenotazioni*
 
@@ -492,24 +492,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 
 
-#### IF-4.1 – *Inserimento di una prenotazione*
 
-| Identificatore | Categoria | Priorità | Fonte |
-|---|---|---|---|
-| IF-4.1 |Individual Functionality (IF)|MUST|Documentale: P.18|
-
-| Campo | Descrizione |
-|---|---|
-| **Nome** | Inserimento di una prenotazione|
-| **Descrizione** | Il sistema deve permettere all'utente, su richiesta di un docente, la registrazione di una prenotazione per un'aula. La prenotazione può avere valenza singola o periodica; ciò può essere definito tramite apposita checkbox. La periodicità di una prenotazione è da intendersi con periodo settimanale rispetto alla data di inizio attività (es. la data di inizio corrisponde ad un Lunedì, perciò tutti i Lunedì fino alla data di termine (inclusa) sono da considerarsi prenotati)|
-| **Input** | Aula richiesta<br>Docente responsabile della richiesta<br>Tipo di attività da svolgere<br>Denominazione dell'attività<br>Data di inizio occupazione<br>Fascia oraria per la quale si vuole prenotare l'aula <br>Flag di ricorrenza settimanale<br>Nel caso di attività periodica, sarà necessaria anche la sua data di termine|
-| **Output** | In caso di successo, verrà mostrato all'utente un messaggio di conferma della registrazione; in caso di fallimento verrà mostrato un messaggio che ne indicherà la causa che potrà essere:<br> 1. l'esito negativo della validazione prodotta da *IF-4.2*<br> 2. un errore durante il salvataggio (*DF-16.2*). In tale circostanza verrà mostrato "Errore di salvataggio: la prenotazione non è stata registrata"|
-| **Elaborazione** | Acquisizione dei dati; applicazione dei controlli di validità come descritto nella *IF-4.2*; generazione dell'identificativo per le prenotazioni (per occorrenze multiple, esse avranno tutte lo stesso id); registrazione della prenotazione (col suo id) nell'archivio del sistema|
-| **Precondizioni** | Il docente e l'aula devono essere già presenti nell'archivio del sistema|
-| **Postcondizioni** | In caso di successo verrà istanziata una nuova prenotazione (singola o periodica) nel sistema; in caso di fallimento, l'archivio rimarrà invariato: nessuna prenotazione verrà dunque registrata|
-| **Effetti collaterali** |Visualizzazione della rappresentazione grafica (*UI-3*) della prenotazione nell'apposita sezione definita dall'interfaccia grafica|
-| **Requisiti/Dati necessari** | DF-16.1, DF-16.2, DF-16.3, DF-16.4, DF-16.5, IF-4.2, IF-4.3|
-| **Casi d'uso correlati** | **da definire**|
 
 
 #### IF-4.2 – *Validazione dei dati della prenotazione*
