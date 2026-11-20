@@ -144,7 +144,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 #### 1.1/1.2/1.3 - Funzionalità Aule
 #### 2.1/2.2 - Funzionalità Docenti
-#### 3.1/3.2 - Funzionalità Utenti
+#### 3.1/3.2 - Funzionalità di Registrazioni degli account
 ---
 
 
@@ -159,7 +159,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Nome**|Modifica stato delle aule inserite nel sistema|
 | **Descrizione** |Il sistema rende disponibili le funzioni di AGGIORNAMENTO, INSERIMENTO e CANCELLAZIONE delle aule|
 | **Input** |Nuovi dati relativi all'inserimento di un'aula/e o alla modifica di aula/e presenti|
-| **Output** |Il sistema restituisce lo stato dell'aula/e aggiornato|
+| **Output** |Il sistema restituisce lo stato dei dati dell'aula/e aggiornati|
 | **Elaborazione** |Modificare i dati all'interno del sistema|
 | **Precondizioni** |Sistema pienamente funzionante|
 | **Postcondizioni** |Sistema aggionato con le relative modifiche apportate in merito ai dati dell'aula/e modificata|
@@ -179,11 +179,11 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Descrizione** |Il sistema rende possibile la visualizzazione dei dati relativi a tutte le aule|
 | **Input** |Lista delle aule presenti nel sistema|
 | **Output** |Insieme delle aule prensenti nel sistema|
-| **Elaborazione** |Cercare nel sistema tutte le aule presenti e renderle disponibili alla sola visualizzazione da parte dell'utente|
+| **Elaborazione** |Cercare nel sistema tutte le aule presenti e renderle disponibili alla sola visualizzazione|
 | **Precondizioni** |Tutti i dati delle aule perfettamente aggiornati e inseriti nel sistema|
 | **Postcondizioni** |Visualizzazione delle aule all'interno del sistema|
 | **Effetti collaterali** |Nessuno|
-| **Requisiti/Dati necessari** |Account registrato al sistema|
+| **Requisiti/Dati necessari** |Nessuno|
 | **Casi d'uso correlati** ||
 
 #### IF-1.3 – *Ricerca Aule per Criterio*
@@ -202,7 +202,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Precondizioni** |Sistema pienamente funzionante|
 | **Postcondizioni** |Sono visualizzati i soli risultati della ricerca|
 | **Effetti collaterali** |Nessuno|
-| **Requisiti/Dati necessari** |Account registrato al sistema|
+| **Requisiti/Dati necessari** |Nessuno|
 | **Casi d'uso correlati** ||
 
 #### IF-2.1 – *Gestione modifiche relative ai Docenti*
@@ -214,9 +214,9 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | Campo | Descrizione |
 |---|---|
 | **Nome**|Modifica i dati dei docenti presenti nel sistema|
-| **Descrizione** |Il sistema rende disponibili le funzioni di AGGIORNAMENTO, INSERIMENTO e CANCELLAZIONE dei docenti|
+| **Descrizione** |Il sistema rende disponibili le funzioni di AGGIORNAMENTO, INSERIMENTO e CANCELLAZIONE dei dati relativi ai docenti|
 | **Input** |Nuovi dati relativi all'inserimento di un docente/i, o modifica relativa ad un docente/i presenti|
-| **Output** |Il sistema restituisce lo stato del docente/i aggiornato|
+| **Output** |Il sistema restituisce lo stato dei dati del docente/i aggiornati|
 | **Elaborazione** |Modificare i dati all'interno del sistema|
 | **Precondizioni** |Sistema pienamente funzionante|
 | **Postcondizioni** |Sistema aggionato con le relative modifiche apportate in merito ai dati del docente/i modificati|
@@ -236,14 +236,14 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Descrizione** |Il sistema rende possibile la visualizzazione dei dati di tutti i docenti presenti per sistema, ordinando i risultati per nome e cognome|
 | **Input** |Lista dei docenti presenti nel sistema|
 | **Output** |Insieme dei docenti prensenti nel sistema, ordinati per criterio stabilito|
-| **Elaborazione** |Cercare nel sistema tutte i docenti presenti e rende i dati ad essi relativi disponibili alla sola visualizzazione da parte dell'utente|
-| **Precondizioni** |Tutti i dati dei docenti perfettamente aggiornati e inserite-i nel sistema|
+| **Elaborazione** |Cercare nel sistema tutte i docenti presenti e rende i dati ad essi relativi disponibili alla sola visualizzazione|
+| **Precondizioni** |Tutti i dati dei docenti perfettamente aggiornati e inseriti nel sistema|
 | **Postcondizioni** |Visualizzazione dei docenti all'interno del sistema, in ordine alfabetico dettato da nome e cognome|
 | **Effetti collaterali** |Nessuno|
-| **Requisiti/Dati necessari** |Account registrato al sistema|
+| **Requisiti/Dati necessari** |Nessuno|
 | **Casi d'uso correlati** ||
 
-#### IF-3.1 – *Registrazione Account Utente*
+#### IF-3.1 – *Registrazione account Amministratore di Sistema*
 
 | Identificatore | Categoria | Priorità | Fonte |
 |---|---|---|---|
@@ -251,18 +251,18 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 | Campo | Descrizione |
 |---|---|
-| **Nome**|Registrazione account utente|
-| **Descrizione** |Il sistema permette di creare un account di tipo "Utente", per poter accedere alle funzionalità del sistema|
-| **Input** |Dati da inserire nel profilo: Nome, Cognome e Codice Identificativo|
+| **Nome**|Registrazione account Amministratore di Sistema|
+| **Descrizione** |Il sistema permette di creare un account di tipo "Amministratore", al fine di dichiarare un gestore del sistema totale|
+| **Input** |Dati da inserire nel profilo: nome, cognome e codice Identificativo|
 | **Output** |Creazione del profilo|
 | **Elaborazione** |Il sistema acquisisce i dati forniti creando il profilo|
-| **Precondizioni** |Il visitatore accede alla funzione di registrazione|
-| **Postcondizioni** |Creazione dell'account|
+| **Precondizioni** |L'amministratore designato accede alla funzione di registrazione|
+| **Postcondizioni** |Creazione dell'account "Amministratore di sistema"|
 | **Effetti collaterali** |Memorizzazione dei dati all'interno del sistema|
 | **Requisiti/Dati necessari** |Nessuno|
 | **Casi d'uso correlati** ||
 
-#### IF-3.2 – *Ricerca Utente per Criterio*
+#### IF-3.2 – *Registrazione account Docente*
 
 | Identificatore | Categoria | Priorità | Fonte |
 |---|---|---|---|
@@ -270,15 +270,15 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 | Campo | Descrizione |
 |---|---|
-| **Nome**|Funzione di Ricerca degli utenti|
-| **Descrizione** |Il sistema rende disponibile una funzione che permette di cercare uno o più utenti, filtrandoli per: NOME, COGNOME e CODICE IDENTIFICATIVO|
-| **Input** |Termine o criterio di ricerca inserito dall’utente|
-| **Output** |Insieme degli utenti corrispondenti alla ricerca|
-| **Elaborazione** |Confrontare il criterio inserito con i dati presenti nel sistema e restituire i risultati pertinenti|
-| **Precondizioni** |Sistema pienamente funzionante|
-| **Postcondizioni** |Sono visualizzati i soli risultati della ricerca|
-| **Effetti collaterali** |Nessuno|
-| **Requisiti/Dati necessari** |Account registrato al sistema|
+| **Nome**|Registrazione account Docente|
+| **Descrizione** |Il sistema permette da parte dell'Amministratore del sistema, di creare un account di tipo "Docente"|
+| **Input** |Dati da inserire nel profilo: nome, cognome ed e-mail istituzionale|
+| **Output** |Creazione del profilo|
+| **Elaborazione** |Il sistema acquisisce i dati forniti creando il profilo|
+| **Precondizioni** |L'utente Amministratore di Sistema, accede alla funzione di registrazione|
+| **Postcondizioni** |Creazione dell'account "Docente"|
+| **Effetti collaterali** |Memorizzazione dei dati all'interno del sistema|
+| **Requisiti/Dati necessari** |Nessuno|
 | **Casi d'uso correlati** ||
 
 
