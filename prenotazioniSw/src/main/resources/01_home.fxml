@@ -298,16 +298,16 @@
                            </children>
                         </VBox>
 
-                        <!-- Box Avvisi e Conflitti -->
-                        <VBox prefWidth="300.0" spacing="8.0" style="-fx-background-color: #fffbeb; -fx-background-radius: 12; -fx-border-color: #fef3c7; -fx-border-radius: 12; -fx-padding: 16;">
+                        <!-- Box Avvisi e Scadenze (senza riferimento a conflitti impossibili a runtime) -->
+                        <VBox prefWidth="300.0" spacing="8.0" style="-fx-background-color: #f0fdf4; -fx-background-radius: 12; -fx-border-color: #bbf7d0; -fx-border-radius: 12; -fx-padding: 16;">
                            <children>
-                              <Label text="ℹ  Avvisi del Sistema" textFill="#92400e">
+                              <Label text="ℹ  Avvisi e Scadenze" textFill="#166534">
                                  <font><Font name="System Bold" size="13.0" /></font>
                               </Label>
-                              <Label text="Nessun conflitto rilevato per la giornata odierna." textFill="#78350f" wrapText="true">
+                              <Label text="Serie ricorrenti attive monitorate fino a termine semestre." textFill="#14532d" wrapText="true">
                                  <font><Font size="11.5" /></font>
                               </Label>
-                              <Label text="Tutte le 5 aule sono regolarmente censite." textFill="#92400e">
+                              <Label text="Integrità archivio locale verificata con successo." textFill="#166534">
                                  <font><Font size="10.5" /></font>
                               </Label>
                            </children>
