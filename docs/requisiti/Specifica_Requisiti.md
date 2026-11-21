@@ -1,17 +1,36 @@
 # Documento di Specifica dei Requisiti
 
-## Prenotazione aule
+<p align="center">
+  <img src="img/logo.jpg" alt="UniSpace Logo" width="190" style="border-radius: 24px;" />
+</p>
+<h1 align="center">UniSpace</h1>
+<h3 align="center">Sistema di Gestione e Prenotazione Aule Universitarie</h3>
+<p align="center">
+  <b>Documento di Specifica dei Requisiti Software (SRS)</b><br>
+  <i>Corso di Ingegneria del Software — A.A. 2026/2027</i><br>
+  Università degli Studi di Salerno — Dipartimento di Ingegneria dell'Informazione ed Elettrica e Matematica Applicata (DIEM)
+</p>
 
-**Progetto di gruppo — Ingegneria del Software**
+<br>
+<p align="center">
+  <img src="https://img.shields.io/badge/Stato-Bozza_in_lavorazione-yellow" />
+  <img src="https://img.shields.io/badge/Gruppo-04-green" />
+  <img src="https://img.shields.io/badge/Target-Java_8_/_JavaFX-orange" />
+</p>
+<br>
 
-| | |
-|---|---|
-| **Data** | 30 novembre 2026 |
-| **Gruppo** | 4 |
-| **Stato** | Specifica consolidata dopo la lettura del documento|
 
-*Base documentale: documentazione PDF di descrizione del progetto;
- Ingegneria del Software.*
+### Informazioni sul documento
+
+| Proprietà | Dettaglio |
+|:---|:---|
+| **Titolo Progetto** | UniSpace — Sistema Prenotazione Aule |
+| **Committente** | Dipartimento Universitario (DIEM) |
+| **Gruppo di Lavoro** | Gruppo 4 |
+| **Data di Riferimento** | 30 Novembre 2026 |
+| **Stato Specifica** | Bozza in corso di redazione *(documento non definitivo)* |
+| **Base Documentale** | Documentazione PDF di descrizione del progetto |
+
 
 ---
 
@@ -64,8 +83,10 @@ Le funzionalità individuali sono specificate con un template di linguaggio natu
 
 | Attore / stakeholder | Tipo | Ruolo |
 |---|---|---|
-| Operatore di dipartimento | Attore primario | Utente che usa l'interfaccia grafica per gestire aule, docenti e prenotazioni (es. personale della segreteria didattica). |
-| Docente | Stakeholder (non attore) | È registrato nel sistema come responsabile delle prenotazioni, ma non interagisce direttamente con l'applicazione. |
+| Segretario | Attore primario | Utente della segreteria didattica che, dopo l'autenticazione, consulta aule e docenti e gestisce le prenotazioni. |
+| Segretario Amministratore | Attore primario (specializzazione del Segretario) | Segretario con privilegi aggiuntivi: oltre alle funzioni del Segretario, gestisce le anagrafiche di aule e docenti (inserimento, modifica, cancellazione), il periodo delle attività accademiche e gli account dei segretari. |
+| Mail Server | Attore secondario («sistema») | Sistema di posta elettronica esterno che recapita al docente la ricevuta di inserimento, modifica o cancellazione di una prenotazione. |
+| Docente | Stakeholder (non attore) | Responsabile delle prenotazioni; non accede all'applicazione, ma riceve le ricevute via e-mail. |
 | Dipartimento universitario | Stakeholder (committente) | Ente per cui il sistema è realizzato; i suoi spazi didattici e i suoi docenti costituiscono l'archivio gestito. |
 
 ### Funzionalità previste
@@ -86,7 +107,11 @@ Le funzionalità individuali sono specificate con un template di linguaggio natu
 
 Il sistema gestisce l'archivio di **un singolo dipartimento universitario**: tutte le aule, i docenti e le prenotazioni registrati appartengono allo stesso dipartimento, pertanto le entità non prevedono un attributo «dipartimento».
 
-Sono **fuori ambito**: la gestione di più dipartimenti, l'autenticazione degli utenti e l'accesso diretto dei docenti all'applicazione.
+L'applicazione è **standalone**: è installata su un'unica postazione condivisa tra più segretari. Per questo il sistema include l'**autenticazione locale degli utenti**, che distingue il Segretario dal Segretario Amministratore e abilita le funzioni consentite a ciascun ruolo (A-8).
+
+Sono **fuori ambito**:
+- la gestione di più dipartimenti;
+- l'accesso diretto dei docenti all'applicazione: i docenti ricevono soltanto le ricevute via e-mail (A-9).
 
 #### Glossario
 
@@ -100,6 +125,10 @@ Sono **fuori ambito**: la gestione di più dipartimenti, l'autenticazione degli 
 | Piano | Livello dell'edificio in cui si trova l'aula: 0 indica il piano terra, valori negativi indicano piani interrati. |
 | Capienza | Numero massimo di persone che l'aula può ospitare. |
 | Data e ora | Le date sono espresse nel formato `AAAA-MM-GG`, gli orari nel formato `HH:MM` su 24 ore. |
+| Segretario | Utente autenticato che consulta le anagrafiche e gestisce le prenotazioni. |
+| Segretario Amministratore | Segretario con privilegi aggiuntivi su anagrafiche, periodo accademico e account. |
+| Account | Credenziali (username e password) e ruolo associati a un segretario. |
+| Ricevuta | Messaggio e-mail inviato al docente con il riepilogo della prenotazione inserita, modificata o cancellata. |
 |Prenotazione (prenotazione singola)| Prenotazione con una sola occorrenza (valida una tantum)|
 |Prenotazione ricorrente (serie)| Prenotazione contenente delle occorrenze settimanali, dalla data di inizio alla data di termine (inclusa), nello stesso giorno della settimana, con stessa fascia oraria, aula, docente, tipo e denominazione dell'attività|
 |Occorrenza| Data di svolgimento di una prenotazione|
@@ -594,40 +623,95 @@ I requisiti FC qualificano il funzionamento del sistema o il progetto nel suo co
 
 [↩ Torna al sommario](#sommario-rapido)
 
-<!-- Inserire il diagramma: salvare l'immagine in docs/requisiti/img/ e togliere il commento alla riga seguente -->
-<!-- ![Diagramma dei casi d’uso](img/diagramma-casi-uso.png) -->
+### 4.1 Diagramma dei casi d'uso
 
-*Figura 4.1 – Diagramma dei casi d’uso*
+![Diagramma dei casi d'uso](img/casi_uso_prenotazione_aule.svg)
+
+*Figura 4.1 – Diagramma dei casi d'uso complessivo (UniSpace)*
+
+<details>
+<summary><b>▶ Clicca qui per visualizzare / nascondere il codice sorgente PlantUML (.puml)</b></summary>
+
+```plantuml
+@startuml casi_uso_prenotazione_aule
+' Incolla qui il tuo codice PlantUML
+title Diagramma dei casi d'uso - UniSpace (Gruppo 4)
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam actorStyle awesome
+
+actor "Segretario" as SEG
+actor "Segretario\nAmministratore" as ADM
+actor "Mail Server" as MAIL <<sistema>>
+
+SEG <|-- ADM
+...
+@enduml
+```
+
+📁 **File sorgente:** [casi_uso_prenotazione_aule.puml](casi_uso_prenotazione_aule.puml)
+</details>
 
 *(Il codice relativo si trova nella cartella condivisa)*
 
 ### Descrizione del diagramma dei casi d’uso
 
-*(da completare)*
+Il diagramma (Figura 4.1) rappresenta le funzionalità che UniSpace offre ai suoi attori. I casi d'uso sono raggruppati in tre aree: *Gestione Prenotazioni*, *Consultazione Anagrafiche* e *Amministrazione*. Il caso d'uso `UC-01 Accedi al sistema` è separato dalle tre aree, perché l'autenticazione è una precondizione di tutti gli altri casi d'uso.
 
-### UC-01 – *Gestione Aule*
+1. **Attori primari.**
+   - Il **Segretario** si autentica (`UC-01`), consulta le anagrafiche di aule e docenti (`UC-06`, `UC-07`, `UC-11`, `UC-12`) e gestisce le prenotazioni: ricerca delle aule disponibili (`UC-14`), inserimento (`UC-15`), modifica (`UC-20`), visualizzazione (`UC-18`), ricerca (`UC-19`) e cancellazione (`UC-21`).
+   - Il **Segretario Amministratore** è una specializzazione del Segretario. La relazione di specializzazione è rappresentata dalla freccia con punta a triangolo rivolta verso il Segretario, cioè verso l'attore più generale. L'Amministratore eredita quindi tutti i casi d'uso del Segretario senza che sia necessario ricollegarli. In più, ha accesso esclusivo a: gestione degli account dei segretari (`UC-02`), inserimento, modifica e cancellazione delle aule (`UC-03`, `UC-04`, `UC-05`) e dei docenti (`UC-08`, `UC-09`, `UC-10`), configurazione del periodo delle attività accademiche (`UC-24`).
+
+2. **Attore secondario.** Il **Mail Server** («sistema») partecipa soltanto a `UC-23 Notifica docente via e-mail`, attraverso il quale il sistema invia al docente la ricevuta dell'operazione eseguita. Se l'invio fallisce, l'operazione sulla prenotazione resta valida e il segretario viene avvisato (IS-1).
+
+3. **Relazioni «include».** Si usano quando il caso d'uso incluso viene eseguito *sempre* come passo del caso d'uso che lo include; la freccia è rivolta verso il caso d'uso incluso.
+   - `UC-15 Inserisci prenotazione` e `UC-20 Modifica prenotazione` includono `UC-17 Verifica sovrapposizioni`, che controlla che né l'aula né il docente siano già impegnati nella stessa fascia oraria. Per una prenotazione ricorrente il controllo riguarda ogni occorrenza della serie (A-7). Nella modifica, la prenotazione originale è esclusa dal controllo.
+   - `UC-15`, `UC-20` e `UC-21 Cancella prenotazione` includono `UC-23 Notifica docente via e-mail`, così la ricevuta del docente resta sempre coerente con l'archivio.
+   - `UC-05 Cancella aula` e `UC-10 Cancella docente` includono `UC-13 Verifica prenotazioni collegate`: la cancellazione viene rifiutata se all'aula o al docente è associata almeno una prenotazione (A-6, DF-13).
+
+4. **Relazioni «extend».** Si usano quando il caso d'uso che estende viene eseguito *solo al verificarsi di una condizione*; la freccia è rivolta verso il caso d'uso esteso.
+   - `UC-16 Definisci ricorrenza settimanale` estende `UC-15 Inserisci prenotazione` quando il segretario sceglie di ripetere l'attività ogni settimana fino a una data di termine.
+   - `UC-22 Cancella prenotazioni future della serie` estende `UC-21 Cancella prenotazione` quando la prenotazione selezionata fa parte di una serie ricorrente e il segretario sceglie di eliminare tutte le occorrenze dalla data corrente in poi. Le occorrenze passate restano invariate. Poiché `UC-22` estende `UC-21`, anche in questo caso il docente riceve la notifica tramite `UC-23`.
+
+
+
+### UC-01 – Accedi al sistema
 
 | Campo | Descrizione |
 |---|---|
-| **Attori partecipanti** | Operatore di dipartimento |
-| **Precondizioni** |L'applicazione è avviata e il file dell'archivio è funzionante. |
-| **Postcondizioni** |l'aggiunta o la modifica di una o più aule è memorizzata nell'archivio e di conseguenza nel file locale  |
-| **Flusso normale** |1. L'operatore di dipartimento accede alla sezione "Gestione Aule".<br>2. Il sistema mostra l'elenco delle aule presenti in archivio.<br>3. L'operatore di dipartimento seleziona l'operazione di inserimento di una nuova aula.<br>4. L'operatore di dipartimento inserisce codice identificativo, nome, edificio, piano e capienza e conferma.<br>5. Il sistema valida i dati, aggiunge l'aula all'archivio, salva su file e mostra un messaggio di conferma. |
-| **Flussi alternativi** | |
-| **Requisiti correlati** |DF-7, DF-8, DF-9,DF-10,A-4,A-5 DF-11 **e altro da aggiungere** |
+| **Attori partecipanti** | Segretario, Segretario Amministratore |
+| **Precondizioni** | L'applicazione è avviata ed è visibile la finestra di accesso. |
+| **Postcondizioni** | L'utente è autenticato con il profilo e i privilegi operativi associati al proprio ruolo. |
+| **Flusso normale** | 1. L'utente inserisce il proprio username e la password.<br>2. L'utente seleziona il pulsante di conferma accesso.<br>3. Il sistema verifica la correttezza delle credenziali.<br>4. Il sistema apre la schermata principale dell'applicazione abilitando le voci di menu appropriate per il ruolo. |
+| **Flussi alternativi** | **3a. Credenziali errate o account disattivato:**<br>1. Il sistema segnala l'errore con un messaggio a video.<br>2. L'utente può reinserire i dati corretti o annullare l'operazione. |
+| **Requisiti correlati** | IF-0.1, A-6 |
 
 ---
 
-### UC-02 – *(nome del caso d’uso)*
+### UC-03 – Inserisci aula
 
 | Campo | Descrizione |
 |---|---|
-| **Attori partecipanti** | |
-| **Precondizioni** | |
-| **Postcondizioni** | |
-| **Flusso normale** | |
-| **Flussi alternativi** | |
-| **Requisiti correlati** | |
+| **Attori partecipanti** | Segretario Amministratore |
+| **Precondizioni** | L'utente è autenticato come Amministratore e si trova nella sezione "Gestione Aule". |
+| **Postcondizioni** | La nuova aula è registrata nell'archivio e salvata in modo persistente su file locale. |
+| **Flusso normale** | 1. L'amministratore seleziona il comando "+ Nuova Aula".<br>2. L'utente compila i campi: codice identificativo, nome, edificio, piano e capienza.<br>3. L'utente conferma il salvataggio.<br>4. Il sistema valida i dati (formati, campi obbligatori e unicità del codice identificativo).<br>5. Il sistema aggiunge l'aula all'archivio, aggiorna il file su disco e mostra un messaggio di conferma. |
+| **Flussi alternativi** | **4a. Codice identificativo aula già esistente:**<br>1. Il sistema rifiuta l'inserimento segnalando la violazione dell'unicità.<br>2. L'archivio resta invariato e l'utente può correggere il codice.<br>**4b. Dati incompleti o non validi (capienza < 1, campi vuoti):**<br>1. Il sistema evidenzia i campi non conformi e non procede con il salvataggio. |
+| **Requisiti correlati** | DF-1, DF-4 |
+
+---
+
+### UC-15 – Inserisci prenotazione
+
+| Campo | Descrizione |
+|---|---|
+| **Attori partecipanti** | Segretario (o Segretario Amministratore), Mail Server («sistema») |
+| **Precondizioni** | L'utente è autenticato. L'aula e il docente selezionati sono registrati in archivio. |
+| **Postcondizioni** | La prenotazione è salvata in archivio e su file. Viene inviata la ricevuta al Mail Server. |
+| **Flusso normale** | 1. Il segretario seleziona "+ Nuova Prenotazione".<br>2. L'utente sceglie l'aula, il docente, la tipologia di attività, la data e la fascia oraria (ora inizio e ora fine).<br>3. L'utente conferma l'inserimento.<br>4. Il sistema esegue `UC-17 Verifica sovrapposizioni` verificando che né l'aula né il docente siano già impegnati nella fascia oraria.<br>5. Il sistema memorizza la prenotazione nell'archivio e salva su file locale.<br>6. Il sistema include `UC-23 Notifica docente via e-mail` inoltrando la ricevuta al Mail Server.<br>7. Il sistema notifica l'avvenuto inserimento all'operatore con un messaggio a video. |
+| **Flussi alternativi** | **4a. Sovrapposizione rilevata (aula occupata o docente impegnato):**<br>1. Il sistema segnala il conflitto indicando la prenotazione già esistente.<br>2. L'inserimento viene bloccato e l'archivio rimane invariato.<br>**5a. Estensione ricorrenza settimanale:**<br>1. Si attiva `UC-16 Definisci ricorrenza settimanale` e il controllo di sovrapposizione viene applicato a tutte le date della serie fino alla data di termine. |
+| **Requisiti correlati** | DF-3, DF-4, UC-16, UC-17, UC-23, IS-1 |
 
 ## 5. Tracciabilità
 
@@ -637,21 +721,8 @@ La matrice collega i requisiti ai casi d’uso. Le colonne relative a package/cl
 
 | Requisito | Casi d’uso / ambito | Package / Classi / Metodi | Casi di test | Fonte |
 |---|---|---|---|---|
-| DF-1 | Inserisci docente, Modifica docente, Visualizza docenti | | | Traccia, slide 17 |
-| DF-2 | Inserisci docente, Modifica docente | | | Traccia, slide 17 |
-| DF-3 | Inserisci docente, Modifica docente | | | Traccia, slide 17; A-3 |
-| DF-4 | Inserisci docente, Modifica docente | | | Traccia, slide 17 |
-| DF-5 | Inserisci docente, Modifica docente | | | A-2 |
-| DF-6 | Inserisci docente, Modifica docente | | | Analisi (slide 17) |
-| DF-7 | Inserisci aula, Modifica aula, Visualizza aule | | | Traccia, slide 17 |
-| DF-8 | Inserisci aula, Modifica aula | | | Traccia, slide 17 |
-| DF-9 | Inserisci aula, Modifica aula | | | Traccia, slide 17; A-3 |
-| DF-10 | Inserisci aula, Modifica aula, Cerca aula | | | Traccia, slide 17 |
-| DF-11 | Inserisci aula, Modifica aula | | | Analisi (slide 17) |
-| DF-12 | Modifica docente, Modifica aula | | | Analisi (slide 17–18); A-5 |
-| DF-13 | Cancella docente, Cancella aula | | | Analisi (slide 17–18) |
-| DF-14 | Inserisci prenotazione, Visualizza prenotazioni | | | Traccia, slide 18 |
-| DF-15 | Salvataggio e caricamento archivio | | | Traccia, slide 20 |
+| | | | | |
+| | | | | |
 
 ---
 
@@ -659,7 +730,14 @@ La matrice collega i requisiti ai casi d’uso. Le colonne relative a package/cl
 
 [↩ Torna al sommario](#sommario-rapido)
 
-La seguente schermata costituisce una rappresentazione illustrativa e non vincolante dell’interfaccia. Il mock-up è stato realizzato a supporto della comprensione dei requisiti di interfaccia e non introduce requisiti ulteriori rispetto a quelli specificati nel presente documento.
+La seguente tabella elenca le schermate previste per l'interfaccia grafica dell'applicazione UniSpace. I mock-up sono realizzati con **JavaFX Scene Builder** garantendo la compatibilità con il target Java 8.
+| Schermata | Descrizione | File FXML (Scene Builder) |
+|---|---|---|
+| **01 – Dashboard Home** | Panoramica del sistema, contatori di riepilogo delle attività odierne, orario giornaliero e barra di monitoraggio utilizzo aule. | [`01_home.fxml`](../../prenotazioniSw/src/main/resources/01_home.fxml) |
+| **02 – Prenotazioni e Disponibilità** | Visualizzazione dell'elenco prenotazioni ordinate per data e ora, filtri di ricerca disponibilità aule e categorizzazione colorata delle attività. | *In definizione* |
+| **03 – Nuova Prenotazione** | Modulo per l'inserimento di prenotazioni singole o ricorrenti settimanali, con selezione di aula e docente e controllo sovrapposizioni. | *In definizione* |
+| **04 – Gestione Aule** | Anagrafica e consultazione delle aule del dipartimento, con filtri per codice o capienza minima e pannello di modifica. | *In definizione* |
+| **05 – Gestione Docenti** | Elenco docenti ordinato per cognome e nome, ricerca per e-mail istituzionale e pannello di inserimento/modifica anagrafica. | *In definizione* |
 
 <!-- ![Mock-up della pagina principale](img/mockup.png) -->
 
