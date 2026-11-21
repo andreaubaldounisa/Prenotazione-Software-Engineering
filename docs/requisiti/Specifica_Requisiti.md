@@ -422,7 +422,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | Campo | Descrizione |
 |---|---|
 | **Nome**|Visualizzazione prenotazioni.|
-| **Descrizione** ||
+| **Descrizione** |Il sistema mette a disposizione la lista dove è possibile visualizzare le prenotazioni singole o ricorrenti.|
 | **Input** ||
 | **Output** ||
 | **Elaborazione** ||
