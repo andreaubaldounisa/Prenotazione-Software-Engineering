@@ -129,18 +129,24 @@ Sono **fuori ambito**:
 | Segretario Amministratore | Segretario con privilegi aggiuntivi su anagrafiche, periodo accademico e account. |
 | Account | Credenziali (username e password) e ruolo associati a un segretario. |
 | Ricevuta | Messaggio e-mail inviato al docente con il riepilogo della prenotazione inserita, modificata o cancellata. |
+|Prenotazione (prenotazione singola)| Prenotazione con una sola occorrenza (valida una tantum)|
+|Prenotazione ricorrente (serie)| Prenotazione contenente delle occorrenze settimanali, dalla data di inizio alla data di termine (inclusa), nello stesso giorno della settimana, con stessa fascia oraria, aula, docente, tipo e denominazione dell'attività|
+|Occorrenza| Data di svolgimento di una prenotazione|
+|Id (Identificatore)| Codice assegnato ad un'entità dello spazio dello soluzione |
 
 #### Assunzioni
 
 | ID | Questione | Opzioni valutate | Scelta e motivazione | Impatto |
 |---|---|---|---|---|
-| A-1 | La traccia prevede la ricerca del docente «per codice identificativo», ma tra i dati del docente non figura alcun codice. | (a) Introdurre un campo matricola; (b) interpretare il codice come l'e-mail istituzionale. | (b): la traccia elenca come dati del docente la sola e-mail univoca, nome e cognome; introdurre una matricola significherebbe aggiungere un dato non richiesto dal committente. | DF-2, DF-10 |
-| A-2 | La traccia qualifica l'e-mail come «istituzionale» senza definire il criterio. | (a) Nessun controllo sul dominio; (b) verifica del dominio di ateneo. | (b) con dominio configurabile (es. `unisa.it`): rende verificabile l'aggettivo «istituzionale» senza legare il sistema a un solo ateneo. | DF-12 |
-| A-3 | Trattamento di maiuscole/minuscole e spazi nel confronto degli identificativi. | (a) Confronto esatto; (b) confronto che ignora maiuscole/minuscole e spazi esterni. | (b): evita duplicati apparenti come `Mario.Rossi@unisa.it` e `mario.rossi@unisa.it`, che il committente considererebbe lo stesso docente. | DF-6, DF-10 |
-| A-4 | Univocità del nome dell'aula. | (a) Nome univoco; (b) nome non univoco. | (b): la traccia impone l'unicità al solo codice identificativo; aule di edifici diversi possono legittimamente avere lo stesso nome. | DF-1, DF-6 |
-| A-5 | Modificabilità degli identificativi (e-mail del docente, codice dell'aula). | (a) Identificativi immutabili; (b) modificabili se resta garantita l'unicità. | (b): la traccia richiede la modifica dei dati senza escludere gli identificativi; l'immutabilità sarebbe un vincolo non espresso dal committente. | DF-6, DF-10, DF-14 |
-| A-6 | Postazione condivisa e differenziazione dei ruoli. | (a) Nessuna autenticazione, tutti gli utenti con gli stessi permessi; (b) autenticazione locale con due ruoli: Segretario e Segretario Amministratore. | (b): il committente ha indicato un PC condiviso tra segretari con funzioni diverse; le credenziali garantiscono che solo l'amministratore modifichi anagrafiche, periodo accademico e account. | IF-0.1, IF-0.2, UC-01, UC-02 |
-| A-7 | Accesso dei docenti alle prenotazioni effettuate. | (a) Accesso diretto dei docenti all'applicazione; (b) invio automatico di una ricevuta tramite Mail Server. | (b): soluzione indicata dal committente; mantiene l'applicazione standalone e dà al docente una prova di quanto richiesto. | IS-1, UC-23 |
+| A-1 | La traccia prevede la ricerca del docente «per codice identificativo», ma tra i dati del docente non figura alcun codice. | (a) Introdurre un campo matricola; (b) interpretare il codice come l'e-mail istituzionale. | (b): la traccia elenca come dati del docente la sola e-mail univoca, nome e cognome; introdurre una matricola significherebbe aggiungere un dato non richiesto dal committente. | DF-1, DF-3 |
+| A-2 | La traccia qualifica l'e-mail come «istituzionale» senza definire il criterio. | (a) Nessun controllo sul dominio; (b) verifica del dominio di ateneo. | (b) con dominio configurabile (es. `unisa.it`): rende verificabile l'aggettivo «istituzionale» senza legare il sistema a un solo ateneo. | DF-5 |
+| A-3 | Trattamento di maiuscole/minuscole e spazi nel confronto degli identificativi. | (a) Confronto esatto; (b) confronto che ignora maiuscole/minuscole e spazi esterni. | (b): evita duplicati apparenti come `Mario.Rossi@unisa.it` e `mario.rossi@unisa.it`, che il committente considererebbe lo stesso docente. | DF-3, DF-9 |
+| A-4 | Univocità del nome dell'aula. | (a) Nome univoco; (b) nome non univoco. | (b): la traccia impone l'unicità al solo codice identificativo; aule di edifici diversi possono legittimamente avere lo stesso nome. | DF-7, DF-9 |
+| A-5 | Modificabilità degli identificativi (e-mail del docente, codice dell'aula). | (a) Identificativi immutabili; (b) modificabili se resta garantita l'unicità. | (b): la traccia richiede la modifica dei dati senza escludere gli identificativi; l'immutabilità sarebbe un vincolo non espresso dal committente. | DF-12 |
+| A-6 | Cancellazione di un'aula o di un docente con prenotazioni associate. | (a) Cancellazione a cascata delle prenotazioni associate; (b) blocco della cancellazione finché esistono prenotazioni associate. | (b): preserva l'integrità dell'archivio ed evita eliminazioni accidentali di attività già pianificate, segnalando all'operatore il motivo del rifiuto. | DF-13, IF-1.3, IF-2.3 |
+| A-7 | Gestione dei conflitti durante l'inserimento di una prenotazione ricorrente. | (a) Inserimento atomico (rifiuto dell'intera serie se almeno una data è in conflitto); (b) inserimento parziale delle sole date libere. | (a): garantisce la coerenza della pianificazione settimanale ed evita la creazione involontaria di serie incomplete. | IF-3.3 |
+
+
 ---
 
 ## 2. Requisiti funzionali
@@ -159,46 +165,439 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 | Codice | Nome | Priorità | Descrizione | Casi d’uso |
 |---|---|---|---|---|
-| BF-1 | | | | |
-| BF-2 | | | | |
+| BF-1 |Gestione anagrafica aule |MUST |L'operatore mantiene aggiornato l'elenco delle aule di dipartimento, attraverso le funzioni di ricerca, modifica,visualizzazione, cancellazione e creazione, per renderle disponibili alle prenotazioni.  | |
+| BF-2 |Gestione anagrafica docenti |MUST |L'operatore mantiene aggiornato l'elenco dei docenti di dipartimento attraverso, le funzioni di ricerca, modifica, visualizzazione, cancellazione e creazione, per poterli associare alle prenotazioni.| |
+| BF-3 |Prenotazione di un'aula |MUST |L'operatore di dipartimento verifica le aule disponibili in una data e fascia oraria, inserisce prenotazioni singole o ricorrenti (con controllo delle sovrapposizioni). | |
+| BF-4 |Consultazione e eliminazione di una prenotazione |MUST |L'operatore di dipartimento attraverso l'elenco delle prenotazioni, consulta tutte le prenotazioni attive (ordinate per data e ora e filtrabili per aula o docente), e all'occorrenza cancella una singola prenotazione o tutte le prenotazioni future di un'intera ricorrenza.  | |
+
 
 ### 2.2 Individual Functionality (IF) — schede strutturate
 
-#### IF-1.1 – *(nome del requisito)*
+#### 2.2.1 Funzionalità Aule (BF-1)
+##### [IF-1.1](#if-11--creazione-aula-1) – Creazione aula
+##### [IF-1.2](#if-12--modifica-aula-1) – Modifica aula
+##### [IF-1.3](#if-13--cancellazione-aula-1) – Cancellazione aula
+##### [IF-1.4](#if-14--visualizzazione-lista-aule-1) – Visualizzazione lista aule
+##### [IF-1.5](#if-15--ricerca-aula) – Ricerca aula
+---
+#### 2.2.2 Funzionalità Docenti (BF-2)
+##### [IF-2.1](#if-21--creazione-docente-1) – Creazione docente
+##### [IF-2.2](#if-22--modifica-docente-1) – Modifica docente
+##### [IF-2.3](#if-23--cancellazione-docente-1) – Cancellazione docente
+##### [IF-2.4](#if-24--visualizzazione-lista-docenti-1) – Visualizzazione lista docenti
+##### [IF-2.5](#if-25--ricerca-docente-1) – Ricerca docente
+---
+#### 2.2.3 Funzionalità Prenotazioni (BF-3, BF-4)
+##### [IF-3.1](#if-31--ricerca-aule-disponibili-1) – Ricerca aule disponibili
+##### [IF-3.2](#if-32--inserimento-prenotazione-singola-1) – Inserimento prenotazione singola
+##### [IF-3.3](#if-33--inserimento-prenotazione-ricorrente-1) – Inserimento prenotazione ricorrente
+##### [IF-4.1](#if-41--visualizzazione-prenotazioni-1) – Visualizzazione prenotazioni
+##### [IF-4.2](#if-42---ricerca-prenotazioni) – Ricerca prenotazioni
+##### [IF-4.3](#if-43--cancellazione-prenotazione-singola) - Cancellazione prenotazione singola
+##### [IF-4.4](#if-44--cancellazione-prenotazione-ricorrente) – Cancellazione prenotazioni ricorrente
+##### [IF-4.5](#if-45--modifica-prenotazione-1) – Modifica prenotazione
+---
 
-| Identificatore | Categoria | Priorità | Fonte |
-|---|---|---|---|
-| IF-1.1 || | |
+#### IF-1.1 – *Creazione aula*
+
+| Identificatore |  Priorità | Fonte |
+|---|---|---|
+| IF-1.1 |MUST |Traccia, slide 17 e 19
 
 | Campo | Descrizione |
 |---|---|
-| **Nome** | |
-| **Descrizione** | |
-| **Input** | |
-| **Output** | |
-| **Elaborazione** | |
-| **Precondizioni** | |
-| **Postcondizioni** | |
-| **Effetti collaterali** | |
-| **Requisiti/Dati necessari** | |
-| **Casi d'uso correlati** | |
+| **Nome**|Creazione aula.|
+| **Descrizione** |Il sistema permette all'operatore di dipartimento la creazione di nuove aule attraverso l'inserimento dei relativi dati.|
+| **Input** |Codice identificativo, nome, edificio, piano e capienza dell'aula.|
+| **Output** |Il sistema restituisce un messaggio di conferma se la creazione dell'aula è avvenuta con successo, altrimenti restituisce un messaggio di errore con relativa specifica del vincolo violato.|
+| **Elaborazione** |Verifica che tutti i campi obbligatori siano valorizzati (DF-8), che il codice identificativo non sia già presente in archivio secondo A-3 (DF-9), che la capienza sia un intero >= 1 (DF-10) e che il piano sia un intero valido (DF-11). Se tutti i controlli hanno esito positivo, aggiunge l'aula all'archivio.|
+| **Precondizioni** |Il sistema è attivo e l'archivio delle aule è caricato in memoria.|
+| **Postcondizioni** |In caso di successo, la nuova aula è presente nell'archivio; in caso di errore, l'archivio resta invariato.|
+| **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (DF-15).|
+| **Requisiti/Dati necessari** |DF-7, DF-8, DF-9, DF-10, DF-11, DF-15, A-4.|
+| **Casi d'uso correlati** |**da collegare**|
+
+
+#### IF-1.2 – *Modifica aula*
+
+| Identificatore |  Priorità | Fonte |
+|---|---|---
+| IF-1.2 |MUST |Traccia, slide 19
+
+| Campo | Descrizione |
+|---|---|
+| **Nome**|Modifica aula.|
+| **Descrizione** |Il sistema permette all'operatore di dipartimento la modifica delle aule attraverso l'inserimento di dati aggiornati.|
+| **Input** |Aula selezionata dall'archivio e nuovi valori per uno o più dei seguenti campi: codice identificativo, nome, edificio, piano e capienza.|
+| **Output** |Il sistema restituisce un messaggio di conferma se la modifica dell'aula è avvenuta con successo, altrimenti restituisce un messaggio di errore con relativa specifica del vincolo violato|
+| **Elaborazione** |Verifica che tutti i campi obbligatori siano valorizzati (DF-8), che il codice identificativo non sia già presente in archivio secondo A-3 (DF-9), che la capienza sia un intero >= 1 (DF-10) e che il piano sia un intero valido (DF-11). Se tutti i controlli hanno esito positivo, modifica l'aula nell'archivio.|
+| **Precondizioni** |Il sistema è attivo e l'archivio delle aule è caricato in memoria.|
+| **Postcondizioni** |In caso di successo, l'aula viene aggiornata nell'archivio; in caso di errore, l'archivio resta invariato.|
+| **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (DF-15).|
+| **Requisiti/Dati necessari** |DF-7, DF-8, DF-9, DF-10, DF-11, DF-12, DF-15, A-3, A-4, A-5.|
+| **Casi d'uso correlati** |**da collegare**|
+
+#### IF-1.3 – *Cancellazione aula*
+
+| Identificatore | Categoria | Fonte |
+|---|---|---|
+| IF-1.3 | MUST |Traccia, slide 19
+
+| Campo | Descrizione |
+|---|---|
+| **Nome**|Cancellazione aula.|
+| **Descrizione** |Il sistema permette all'operatore di dipartimento attraverso la cancellazione di un'aula dall'archivio, identificata dal relativo codice identificativo, a condizione che non vi siano prenotazioni associate.|
+| **Input** |Aula selezionata dall'archivio (identificata dal relativo codice identificativo).|
+| **Output** |Il sistema restituisce un messaggio di conferma se la cancellazione dell'aula è avvenuta con successo, altrimenti restituisce un messaggio di errore con relativa specifica del vincolo violato.|
+| **Elaborazione** |Il sistema verifica che l'aula selezionato esista in archivio e che non ci sia nessuna prenotazione associata all'aula (DF-13, A-6); se il controllo restituisce un esito positivo il sistema procede con la cancellazione dell'aula dall'archivio.|
+| **Precondizioni** |Il sistema è attivo e l'archivio delle aule è caricato in memoria.|
+| **Postcondizioni** |In caso di successo, l'aula viene cancellata dall'archivio; in caso di errore, l'archivio resta invariato.|
+| **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (DF-15).|
+| **Requisiti/Dati necessari** |DF-7, DF-13, DF-15, A-6.|
+| **Casi d'uso correlati** |**da collegare**|
+#### IF-1.4 – *Visualizzazione lista aule*
+
+| Identificatore |  Priorità | Fonte |
+|---|---|---|
+| IF-1.4 |MUST |Traccia slide 17 e 19
+
+| Campo | Descrizione |
+|---|---|
+| **Nome**|Visualizzazione lista aule|
+| **Descrizione** |Il sistema permette la visualizzazione della lista delle aule all'interno dell'archivio|
+| **Input** |Specificare nel sistema la volontà di visualizzare la lista delle aule|
+| **Output** |Lista delle aule aggiornate contenute nell'archivio|
+| **Elaborazione** |Il sistema accede all'archiviio e mostra la lista delle aule con relativi dati (DF-7)|
+| **Precondizioni** |Il sistema è attivo e l'archivio delle aule è caricato in memoria|
+| **Postcondizioni** |La lista delle aule, visibile a schermo per la sola visualizzazione|
+| **Effetti collaterali** |Nessuno|
+| **Requisiti/Dati necessari** |DF-7, DF-15|
+| **Casi d'uso correlati** |**da collegare**|
+#### IF-1.5 – *Ricerca aula*
+
+| Identificatore | Priorità | Fonte |
+|---|---|---|
+| IF-1.5 |MUST |Traccia slide 17 e 19
+
+| Campo | Descrizione |
+|---|---|
+| **Nome**|Ricerca aula|
+| **Descrizione** |Il sistema permette di cercare una o più aule specificando un criterio a scelta|
+| **Input** |Inserimento nel sistema il criterio selezionato per filtrare la lista delle aule|
+| **Output** |Lista delle aule filtrate per il criterio specificato, mostrata a video|
+| **Elaborazione** |Il sistema prendendo in input il criterio specificato, analizza nell'archivio tutte le aule corrispondenti a tale criterio|
+| **Precondizioni** |Il sistema è attivo e l'archivio delle aule è caricato in memoria|
+| **Postcondizioni** |La lista delle aule filtrata, visibile a schermo per la sola visualizzazione|
+| **Effetti collaterali** |Nessuno|
+| **Requisiti/Dati necessari** |DF-7, DF-15|
+| **Casi d'uso correlati** |**da collegare**|
+---
+#### IF-2.1 – *Creazione docente*
+
+| Identificatore |  Priorità | Fonte |
+|---|---|---|
+| IF-2.1 |MUST |
+
+| Campo | Descrizione |
+|---|---|
+| **Nome**|Creazione docente|
+| **Descrizione** |Il sistema permette l'aggiunta di nuovi docenti attraverso l'inserimento dei relativi dati|
+| **Input** |E-mail istituzionale, nome e cognome del docente|
+| **Output** |Il sistema restituisce un messaggio di conferma se la aggiunta del docente è avvenuta con successo, altrimenti restituisce un messaggio di errore con relativa specifica del vincolo violato|
+| **Elaborazione** |Verifica che tutti i campi obbligatori siano valorizzati (DF-2), che il codice identificativo non sia già presente in archivio secondo A-3 (DF-3), che il formato della e-mail sia corretto (DF-4), rispettando i caratteri ammessi (DF-6) e che il dominio istituzionale sia rispettato (DF-5). Se tutti i controlli hanno esito positivo, aggiunge il docente all'archivio|
+| **Precondizioni** |Il sistema è attivo e l'archivio dei docenti è caricato in memoria|
+| **Postcondizioni** |In caso di successo, il nuovo docente è presente nell'archivio; in caso di errore, l'archivio resta invariato|
+| **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (DF-15)|
+| **Requisiti/Dati necessari** |DF-1, DF-2, DF-3, DF-4, DF-5, DF-6, DF-15, A-1, A-2, A-3|
+| **Casi d'uso correlati** |**da collegare**|
+
+#### IF-2.2 – *Modifica docente*
+
+| Identificatore | Priorità | Fonte |
+|---|---|---
+| IF-2.2 |MUST |
+
+| Campo | Descrizione |
+|---|---|
+| **Nome**|Modifica docente|
+| **Descrizione** |Il sistema permette la modifica dei docenti attraverso l'inserimento di dati aggiornati|
+| **Input** |Dato/i da aggiornare|
+| **Output** |Il sistema restituisce un messaggio di conferma se la modifica del docente è avvenuta con successo, altrimenti restituisce un messaggio di errore con relativa specifica del vincolo violato|
+| **Elaborazione** |Verifica che tutti i campi obbligatori siano valorizzati (DF-2), che il codice identificativo non sia già presente in archivio secondo A-3 (DF-3), che il formato della e-mail sia corretto (DF-4), rispettando i caratteri ammessi (DF-6) e che il dominio istituzionale sia rispettato (DF-5). Se tutti i controlli hanno esito positivo, aggiunge il docente all'archivio|
+| **Precondizioni** |Il sistema è attivo e l'archivio dei docenti è caricato in memoria|
+| **Postcondizioni** |In caso di successo, il docente viene aggiornato nell'archivio; in caso di errore, l'archivio resta invariato|
+| **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (DF-15)|
+| **Requisiti/Dati necessari** |DF-1, DF-2, DF-3, DF-4, DF-5, DF-6, DF-13, DF-15, A-1, A-2, A-3|
+| **Casi d'uso correlati** |**da collegare**|
+
+#### IF-2.3 – *Cancellazione docente*
+
+| Identificatore |  Priorità | Fonte |
+|---|---|---|
+| IF-2.3 |MUST |
+
+| Campo | Descrizione |
+|---|---|
+| **Nome**|Cancellazione docente|
+| **Descrizione** |Il sistema permette la cancellazione dei docenti|
+| **Input** |Codice docente (e-mail istituzionale) da cancellare|
+| **Output** |Il sistema restituisce un messaggio di conferma se la cancellazione del docente è avvenuta con successo, altrimenti restituisce un messaggio di errore con relativa specifica del vincolo violato|
+| **Elaborazione** |Verifica che nel docente specificato non ci siano prenotazioni relative (DF-13), nel caso in cui questa verifica ha esito positivo il sistema procede con la cancellazione dei dati all'interno dell'archivio|
+| **Precondizioni** |Il sistema è attivo e l'archivio dei docenti è caricato in memoria|
+| **Postcondizioni** |In caso di successo, il docente viene cancellato dall'archivio; in caso di errore, l'archivio resta invariato|
+| **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (DF-15)|
+| **Requisiti/Dati necessari** |DF-1, DF-2, DF-3, DF-5, DF-15, A-6|
+| **Casi d'uso correlati** |**da collegare**|
+
+#### IF-2.4 – *Visualizzazione lista docenti*
+
+| Identificatore  | Priorità | Fonte |
+|---|---|---|
+| IF-2.4  |MUST |
+
+| Campo | Descrizione |
+|---|---|
+| **Nome**|Visualizzazione lista docenti|
+| **Descrizione** |Il sistema permette la visualizzazione della lista dei docenti all'interno dell'archivio|
+| **Input** |Specificare nel sistema la volontà di visualizzare la lista dei docenti|
+| **Output** |Lista dei docenti aggiornate contenute nell'archivio|
+| **Elaborazione** |Il sistema accede all'archiviio e mostra la lista dei docenti con relativi dati (DF-1)|
+| **Precondizioni** |Il sistema è attivo e l'archivio dei docenti è caricato in memoria|
+| **Postcondizioni** |La lista dei docenti, visibile a schermo per la sola visualizzazione|
+| **Effetti collaterali** |Nessuno|
+| **Requisiti/Dati necessari** |DF-1, DF-15|
+| **Casi d'uso correlati** |**da collegare**|
+
+#### IF-2.5 – *Ricerca docente*
+
+| Identificatore | Priorità | Fonte |
+|---|---|---|
+| IF-2.5  |MUST |
+
+| Campo | Descrizione |
+|---|---|
+| **Nome**|Ricerca docente|
+| **Descrizione** |Il sistema permette di cercare uno o più docenti specificando un criterio a scelta|
+| **Input** |Inserimento nel sistema il criterio selezionato per filtrare la lista dei docenti|
+| **Output** |Lista dei docenti filtrata per il criterio specificato, mostrata a video|
+| **Elaborazione** |Il sistema prendendo in input il criterio specificato, analizza nell'archivio tutti i docenti corrispondenti a tale criterio|
+| **Precondizioni** |Il sistema è attivo e l'archivio dei docenti è caricato in memoria|
+| **Postcondizioni** |La lista dei docenti filtrata, visibile a schermo per la sola visualizzazione|
+| **Effetti collaterali** |Nessuno|
+| **Requisiti/Dati necessari** |DF-1, DF-15|
+| **Casi d'uso correlati** |**da collegare**|
+---
+#### IF-3.1 – *Ricerca aule disponibili*
+
+| Identificatore  | Priorità | Fonte |
+|---|---|---|
+| IF-3.1 |MUST |
+
+| Campo | Descrizione |
+|---|---|
+| **Nome**|Ricerca aule disponibili|
+| **Descrizione** |Il sistema permette la ricerca delle aule diponibili, ovvero senza prenotazione in una specifica data e/o ora|
+| **Input** |Data e/o ora in cui si vuole verificare la disponibilità dell'aula|
+| **Output** |Lista delle aule diponibili in quella data e/o ora|
+| **Elaborazione** |Il sistema prendendo in input la data e/o l'ora specificata (DF-16.1, DF-16.2), procede nel filtrare le aule contenute nell'archivio in chiaro (DF-16.3), mostrando a schermo le aule disponibili|
+| **Precondizioni** |Il sistema è attivo e l'archivio delle aule è caricato in memoria|
+| **Postcondizioni** |La lista delle aule filtrata, visibile a schermo per la sola visualizzazione|
+| **Effetti collaterali** |Nessuno|
+| **Requisiti/Dati necessari** |DF-7, DF-16.1, DF-16.2, DF-16.3|
+| **Casi d'uso correlati** |**da collegare**|
+
+#### IF-3.2 – *Inserimento prenotazione singola*
+
+| Identificatore |  Priorità | Fonte |
+|---|---|---|
+| IF-3.2 |MUST |
+
+| Campo | Descrizione |
+|---|---|
+| **Nome**|Inserimento prenotazione singola.|
+| **Descrizione** |Il sistema permette all'operatore di dipartimento di registrare una singola prenotazione per una specifica fascia oraria.|
+| **Input** |Dati aula, dati docente responsabile, tipo di attività, denominazione dell'attività, data di inizio, data di termine della ricorrenza, ora di inizio e ora di fine.|
+| **Output** |Il sistema restituisce un messaggio di conferma se la prenotazione dell'aula è avvenuta con successo, altrimenti restituisce un messaggio di errore con relativa specifica del vincolo violato o dato in conflitto.|
+| **Elaborazione** |Il sistema verifica che tutti i campi obbligatori siano valorizzati e nel formato previsto (DF-14), che l'ora di inizio preceda l'ora di fine, che l'aula risulti libera nella data e fascia oraria indicate e che il docente non abbia altre prenotazioni sovrapposte (due fasce con il solo estremo in comune non si considerano sovrapposte). Se tutti i controlli hanno esito positivo, aggiunge la prenotazione all'archivio.|
+| **Precondizioni** |Il sistema è attivo, l'archivio è caricato in memoria e l'aula e il docente selezionati esistono in archivio.|
+| **Postcondizioni** |In caso di successo, la prenotazione viene aggiunta nell'archivio; in caso di errore, l'archivio resta invariato.|
+| **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (DF-15)|
+| **Requisiti/Dati necessari** |DF-14, DF-16.2, 16.3|
+| **Casi d'uso correlati** |**da collegare**|
+#### IF-3.3 – *Inserimento prenotazione ricorrente*
+
+| Identificatore |  Priorità | Fonte |
+|---|---|---|
+| IF-3.3 |MUST |
+
+| Campo | Descrizione |
+|---|---|
+| **Nome**|Inserimento prenotazione ricorrente.|
+| **Descrizione** |Il sistema permette all'operatore di dipartimento di registrare una serie di prenotazioni con cadenza settimanale, a partire da una data di inizio fino a una data di termine inclusa.|
+| **Input** |Dati aula, dati docente responsabile, tipo di attività, denominazione dell'attività, data di inizio, data di termine della ricorrenza, ora di inizio e ora di fine.|
+| **Output** |Il sistema restituisce un messaggio di conferma se la prenotazione dell'aula è avvenuta con successo, altrimenti restituisce un messaggio di errore con relativa specifica del vincolo violato o dato in conflitto.|
+| **Elaborazione** |Verifica la validità di tutti i campi obbligatori (DF-14), che l'ora di inizio preceda l'ora di fine e che la data di termine sia successiva alla data di inizio. Genera tutte le occorrenze settimanali fino alla data di termine inclusa e verifica per ciascuna occorrenza l'assenza di sovrapposizioni sia per l'aula sia per il docente (due fasce con il solo estremo in comune non si considerano sovrapposte). In base ad A-7, registra l'intera serie collegando le occorrenze tra loro solo se tutte le date risultano libere; in presenza anche di un solo conflitto, rifiuta l'intera operazione.|
+| **Precondizioni** |Il sistema è attivo, l'archivio è caricato in memoria e l'aula e il docente selezionati esistono in archivio.|
+| **Postcondizioni** |In caso di successo, la prenotazione viene aggiunta nell'archivio; in caso di errore, l'archivio resta invariato.|
+| **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (DF-15)|
+| **Requisiti/Dati necessari** |DF-1, DF-7, DF-14, DF-15, A-7.|
+| **Casi d'uso correlati** |**da collegare**|
+#### IF-4.1 – *Visualizzazione prenotazioni*
+
+| Identificatore |  Priorità | Fonte |
+|---|---|---|
+| IF-4.1 |MUST |
+
+| Campo | Descrizione |
+|---|---|
+| **Nome**|Visualizzazione prenotazioni.|
+| **Descrizione** ||
+| **Input** ||
+| **Output** ||
+| **Elaborazione** ||
+| **Precondizioni** ||
+| **Postcondizioni** ||
+| **Effetti collaterali** ||
+| **Requisiti/Dati necessari** |.|
+| **Casi d'uso correlati** |**da collegare**|
+#### IF-4.2 – *Ricerca prenotazioni*
+
+| Identificatore |  Priorità | Fonte |
+|---|---|---|
+| IF-4.2  |MUST |
+
+| Campo | Descrizione |
+|---|---|
+| **Nome**|Ricerca prenotazioni.|
+| **Descrizione** ||
+| **Input** ||
+| **Output** ||
+| **Elaborazione** ||
+| **Precondizioni** ||
+| **Postcondizioni** ||
+| **Effetti collaterali** ||
+| **Requisiti/Dati necessari** |.|
+| **Casi d'uso correlati** |**da collegare**|
+
+#### IF-4.3 – *Cancellazione prenotazione singola*
+
+| Identificatore |  Priorità | Fonte |
+|---|---|---|
+| IF-4.3 |MUST |
+
+| Campo | Descrizione |
+|---|---|
+| **Nome**|Cancellazione prenotazione singola.|
+| **Descrizione** |Il sistema permette all'operatore di dipartimento di cancellare dall'archivio una singola prenotazione (oppure una singola occorrenza di una serie ricorrente).|
+| **Input** |Prenotazione selezionata dall'archivio.|
+| **Output** |Il sistema restituisce un messaggio di conferma se la cancellazione è avvenuta con successo; altrimenti restituisce un messaggio di errore specificando la causa (prenotazione non presente o errore di salvataggio).|
+| **Elaborazione** |Verifica che la prenotazione selezionata esista in archivio e la rimuove. Se la prenotazione fa parte di una serie ricorrente, elimina esclusivamente l'occorrenza indicata lasciando invariate tutte le altre.|
+| **Precondizioni** |Il sistema è attivo, l'archivio è caricato in memoria e la prenotazione selezionata è presente in archivio.|
+| **Postcondizioni** |In caso di successo, la prenotazione non è più presente nell'archivio e sia l'aula sia il docente tornano disponibili nella data e fascia oraria liberate; in caso di errore, l'archivio resta invariato.|
+| **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (DF-15).|
+| **Requisiti/Dati necessari** |**da collegare**|
+| **Casi d'uso correlati** |**da collegare**|
+
+#### IF-4.4 – *Cancellazione prenotazione ricorrente*
+
+| Identificatore |  Priorità | Fonte |
+|---|---|---|
+| IF-4.4 |MUST |
+
+| Campo | Descrizione |
+|---|---|
+| **Nome**|Cancellazione prenotazioni ricorrente.|
+| **Descrizione** |Il sistema permette all'operatore di dipartimento di cancellare tutte le occorrenze future di una serie di prenotazioni ricorrenti a partire dalla data corrente.|
+| **Input** |Serie ricorrente (o una sua occorrenza) selezionata dall'archivio.|
+| **Output** |Il sistema restituisce un messaggio di conferma se la cancellazione è avvenuta con successo; altrimenti restituisce un messaggio di errore specificando la causa (nessuna occorrenza futura presente o errore di salvataggio).|
+| **Elaborazione** |Individua tutte le occorrenze appartenenti alla serie ricorrente con data uguale o successiva alla data corrente e le rimuove dall'archivio, mantenendo invariate eventuali occorrenze passate.|
+| **Precondizioni** | Il sistema è attivo, l'archivio è caricato in memoria e la serie ricorrente selezionata presenta almeno un'occorrenza con data uguale o successiva a quella corrente. |
+| **Postcondizioni** | In caso di successo, tutte le occorrenze future della serie non sono più presenti nell'archivio e sia l'aula sia il docente tornano disponibili nelle relative date e fasce orarie; in caso di errore, l'archivio resta invariato. |
+| **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (DF-15).|
+| **Requisiti/Dati necessari** |**da collegare**|
+| **Casi d'uso correlati** |**da collegare**|
+
+
+---
+
+
+#### IF-4.x – *Configurazione del periodo delle attività accademiche*
+
+| Identificatore | Priorità | Fonte |
+|---|---|---|
+| IF-4.3 | MUST | Intervista |
+
+| Campo | Descrizione |
+|---|---|
+| **Nome** | Configurazione del periodo delle attività accademiche |
+| **Descrizione** | Il sistema deve permettere all'utente di definire e modificare la data di inizio e la data di fine delle attività accademiche (necessarie ad *IF-4.2* per validare i dati ricevuti in input)|
+| **Input** | Data di inizio delle attività accademiche<br>Data di fine delle attività accademiche |
+| **Output** | In caso di successo, un messaggio di conferma; in caso di fallimento, un messaggio con la causa: <br>&bull; Formato errato<br>&bull; Data di inizio successiva a quella di fine<br>&bull; Prenotazioni esistenti fuori dal nuovo periodo<br>&bull; Errore di salvataggio |
+| **Elaborazione** | a. Le due date devono essere in accordo al formato descritto in *DF-16.6*<br>b. La data di inizio deve precedere (o coincidere con) quella di fine<br>c. Nessuna prenotazione esistente (almeno che non sia già passata) deve cadere fuori dal nuovo periodo<br>d. Salvataggio delle date in modo persistente (come da *DF-16.7*) |
+| **Precondizioni** | Nessuna |
+| **Postcondizioni** | In caso di successo, per le successive validazioni delle date verranno usate quelle aggiornate; in caso di fallimento, il periodo memorizzato rimarrà invariato |
+| **Effetti collaterali** | Nessuno |
+| **Requisiti/Dati necessari** | DF-16.1, DF-16.2, DF-16.4, DF-16.5, DF-16.6, DF-16.7, UI-6|
+| **Casi d'uso correlati** | Nessuno |
+
+#### IF-4.5 – *Modifica prenotazione*
+
+| Identificatore | Priorità | Fonte |
+|---|---|---|
+| IF-4.4 | SHOULD| Intervista |
+
+| Campo | Descrizione |
+|---|---|
+| **Nome** | Modifica prenotazione. |
+| **Descrizione** | Il sistema permette all'operatore di dipartimento di modificare i dati di una prenotazione già registrata (tipo di attività, denominazione, data, fascia oraria e, se ricorrente, data di termine), mantenendo invariati aula, docente responsabile e natura della prenotazione (singola o ricorrente). Per le prenotazioni ricorrenti la modifica si applica esclusivamente alle occorrenze con data uguale o successiva a quella corrente. |
+| **Input** | Prenotazione selezionata dall'archivio e nuovi valori per tipo di attività, denominazione, data (o data di inizio per serie ricorrenti non ancora iniziate), ora di inizio, ora di fine ed eventuale data di termine. |
+| **Output** | Il sistema restituisce un messaggio di conferma se la modifica è avvenuta con successo; altrimenti restituisce un messaggio di errore specificando il vincolo violato (campo mancante o formato errato, intervallo orario non valido, sovrapposizione con altre prenotazioni o errore di salvataggio). |
+| **Elaborazione** | Verifica la validità dei nuovi dati (DF-14), che l'ora di inizio preceda quella di fine e l'assenza di sovrapposizioni per aula e docente escludendo dal controllo la prenotazione originale (e, se ricorrente, le sue occorrenze future oggetto di modifica). In caso di serie ricorrente applica il criterio atomico (A-7). Se tutti i controlli hanno esito positivo, aggiorna la prenotazione in archivio. |
+| **Precondizioni** | Il sistema è attivo, l'archivio è caricato in memoria e la prenotazione selezionata esiste in archivio con data uguale o successiva a quella corrente (o, se ricorrente, ha almeno un'occorrenza futura). |
+| **Postcondizioni** | In caso di successo, la prenotazione (o le sue occorrenze future) è aggiornata nell'archivio; in caso di errore, l'archivio resta invariato. |
+| **Effetti collaterali** | Aggiornamento persistente del file locale di archivio (DF-15). |
+| **Requisiti/Dati necessari** | DF-14, DF-15, A-7. |
+| **Casi d'uso correlati** | **da collegare** |
+
+
 
 ### 2.3 Requisiti relativi ai dati e ai formati (DF)
 
 | Codice | Requisito | Categoria | Priorità | Descrizione | Fonte |
 |---|---|---|---|---|---|
-| DF-1 |Anagrafica Aula |Dati |MUST |Il sistema memorizza per ogni aula: C.I. univo, nome, edificio, piano e capienza (n. posti). |Documentazione PDF |
-| DF-2 |Anagrafica Docente |Dati |MUST |Il sistema memorizza per ogni dcoente: e-mail istituzionale univoca, nome e cognome. | Documentazione PDF|
-| DF-3 |Dati Prenotazione |Dati |MUST |Il sistema deve memorizzare per ogni prenotazione: aula, docente, orario inizio/fine, e se la prenotazione è ricorrente anche una data di terminazione della ricorrenza. |Documentazione PDF
-| DF-4 |Formati Archivio | Formati|MUST |Il sistema deve salvare in modo persistente l'intero archivio(aule,docenti e prenotazioni) su un file locale |Documentazione PDF |
-| DF-5 | | | | | |
+| DF-1 | Dati del docente | Dati – Docente | MUST | Per ogni docente il sistema memorizza: e-mail istituzionale, nome e cognome. | Traccia, slide 17 |
+| DF-2 | Obbligatorietà dei dati del docente | Dati – Docente | MUST | Il sistema non registra un docente se e-mail, nome o cognome sono vuoti o composti solo da spazi. | Traccia, slide 17 |
+| DF-3 | Unicità dell'e-mail del docente | Dati – Docente | MUST | Non possono esistere due docenti con la stessa e-mail istituzionale (confronto secondo A-3). Un inserimento o una modifica che violi il vincolo viene rifiutato e l'archivio resta invariato. | Traccia, slide 17; A-3 |
+| DF-4 | Formato dell'e-mail | Dati – Docente | MUST | L'e-mail ha la forma `parte-locale@dominio`: contiene esattamente un carattere `@`, parte locale e dominio non vuoti, nessuno spazio interno e almeno un punto nel dominio. | Traccia, slide 17 |
+| DF-5 | Dominio istituzionale dell'e-mail | Dati – Docente | SHOULD | Il dominio dell'e-mail coincide con il dominio istituzionale configurato (es. `unisa.it`). | A-2 |
+| DF-6 | Caratteri ammessi in nome e cognome | Dati – Docente | SHOULD | Nome e cognome ammettono lettere accentate, apostrofi, spazi e trattini (es. «D'Amico», «De Luca», «Nicolò»). | Analisi (slide 17) |
+| DF-7 | Dati dell'aula | Dati – Aula | MUST | Per ogni aula il sistema memorizza: codice identificativo, nome, edificio, piano e capienza. | Traccia, slide 17 |
+| DF-8 | Obbligatorietà dei dati dell'aula | Dati – Aula | MUST | Il sistema non registra un'aula se codice, nome o edificio sono vuoti o composti solo da spazi, oppure se piano o capienza non sono valorizzati. | Traccia, slide 17 |
+| DF-9 | Unicità del codice aula | Dati – Aula | MUST | Non possono esistere due aule con lo stesso codice identificativo (confronto secondo A-3). Un inserimento o una modifica che violi il vincolo viene rifiutato e l'archivio resta invariato. | Traccia, slide 17; A-3 |
+| DF-10 | Valori ammessi per la capienza | Dati – Aula | MUST | La capienza è un numero intero maggiore o uguale a 1. | Traccia, slide 17 |
+| DF-11 | Valori ammessi per il piano | Dati – Aula | SHOULD | Il piano è un numero intero; 0 indica il piano terra e i valori negativi i piani interrati. | Analisi (slide 17) |
+| DF-12 | Associazione stabile alle prenotazioni | Dati – Integrità | SHOULD | La modifica dei dati di un docente o di un'aula, inclusi e-mail e codice (A-5), non altera le prenotazioni associate, che restano riferite allo stesso docente o alla stessa aula. | Analisi (slide 17–18); A-5 |
+| DF-13 | Cancellazione con prenotazioni associate | Dati – Integrità | SHOULD | Il sistema non consente di cancellare un docente o un'aula a cui è associata almeno una prenotazione e segnala all'operatore il motivo del rifiuto. | Analisi (slide 17–18) |
+| DF-14 | Dati della prenotazione | Dati – Prenotazione | MUST | Per ogni prenotazione il sistema memorizza: aula prenotata, docente responsabile, tipo di attività, denominazione attività, data, ora di inizio, ora di fine ed eventuale ricorrenza con relativa data termine. | Traccia, slide 18 |
+| DF-15 | Formato e persistenza dell'archivio | Formati | MUST | Il sistema salva in modo persistente l'intero archivio (aule, docenti e prenotazioni) su file locale. | Traccia, slide 20 |
+| DF-16.1 | Dati di una prenotazione | Data & Format| MUST | Il sistema deve memorizzare, in merito ad una prenotazione: l'aula richiesta, il docente richiedente, il tipo di attività da svolgere, la denominazione dell'attività, la data e l'ora di inizio e fine attività, l'eventuale periodicità settimanale della stessa e, nel caso di prenotazione con ricorrenza settimanale, la data di termine della ricorrenza. Ogni prenotazione ha un'identificativo automaticamente assegnato dal sistema e non modificabile dall'utente|Documentale: P.18|
+| DF-16.2| Persistenza dei dati di una prenotazione| Data & Format| MUST| Il sistema deve memorizzare i dati di una prenotazione in un file allocato nella memoria secondaria| Documentale: P.18|
+| DF-16.3| Livello di protezione dei dati della prenotazione| Data & Format| SHOULD| Il sistema dovrebbe salvare i dati di una prenotazione in chiaro, senza applicare ad essi alcuna cifratura| Intervista|
+| DF-16.4| Dati circa le norme generali dell'accademia| Data & Format| MUST| Il sistema deve disporre dei dati di inizio e fine attività accademiche| Intervista|
+|DF-16.5| Formati dei dati della prenotazione | Data & Format| MUST| Aula: in accordo con la *DF-7*, *DF-8*, *DF-9*, *DF-10*, *DF-11*<br> Docente: in accordo con *DF-1*, *DF-4* e *DF-6*<br> Tipo di attività: *lezione*, *esame*, *seminario*,*altro*<br> Denominazione attività: *testo non vuoto*<br> Data: *gg/mm/aaaa*<br> Ora: *hh:mm (formato a 24 ore)*<br>| Intervista|
+|DF-16.6| Formato delle norme generali dell'accademia | Data & Format| MUST| Le date delle attività accademiche devono essere espresse nel seguente formato: Data: *gg/mm/aaaa*| Intervista|
+|DF-16.7| Persistenza dei dati circa le norme generali dell'accademia| Data & Format| MUST| Il sistema deve memorizzare i dati circa le norme generali dell'accademia (vedesi *DF-16.4*) in un file allocato nella memoria secondaria|Intervista|
 
 ### 2.4 Requisiti dell’interfaccia utente (UI)
 
 | Codice | Requisito | Categoria | Priorità | Descrizione | Fonte |
 |---|---|---|---|---|---|
-| UI-1 | | | | | |
-| UI-2 | | | | | |
+| UI-1 | Modulo di inserimento di una prenotazione| User Interface| MUST | La GUI deve fornire all'utente un modulo per l'inserimento di una prenotazione (*IF-4.1*). Essa deve permettere:<br>&bull; La scelta del docente, dell'aula e del tipo di attività da un elenco di voci provenienti da quelle precedentemente immesse nel sistema<br>&bull; Dei campi di testo per la specifica del nome dell'attività <br>&bull; Delle aree per la selezione della data di inizio occupazione e della fascia oraria interessata<br>&bull; Una checkbox per definire la periodicità della prenotazione. Se la checkbox è selezionata è possibile indicare la data di termine per le attività; altrimenti il campo non è modificabile| Documentale: P.18 |
+| UI-2 | Presentazione degli esiti delle operazioni| User Interface| MUST | La GUI deve presentare all'utente dei messaggi circa l'esito dell'operazione che è stata completata | Intervista |
+| UI-3| Riepilogo delle prenotazioni | User Interface | MUST | Il sistema deve disporre di una schermata nella quale sono rappresentate tutte le prenotazioni registrate| Intervista |
+| UI-4| Modifica delle prenotazioni | User Interface | SHOULD | Il sistema deve disporre di una schermata nella quale sia possibile modificare i campi di una prenotazione in accordo con *IF-4.4*| Intervista |
+| UI-5| Cancellazione delle prenotazioni | User Interface | MUST | Il sistema deve disporre di una schermata nella quale sia possibile cancellare una prenotazione singola o, per una ricorrente, una sua occorrenza o tutte quelle future a partire dalla data corrente in accordo con *IF-4.5*| Documentale: P.20 |
+| UI-6 | Modulo di inserimento dei dati circa le norme generali dell'accademia| User Interface| MUST | La GUI deve fornire all'utente un modulo per inserire nel sistema le informazioni circa le norme generali dell'accademia. In particolar modo, deve fornire un'area per la selezione delle date di inizio e fine attività accademiche.| Intervista |
 
 ### 2.5 Interfacce con altri sistemi (IS)
 
@@ -216,8 +615,7 @@ I requisiti FC qualificano il funzionamento del sistema o il progetto nel suo co
 
 | Codice | Categoria | Priorità | Requisito / vincolo | Fonte | Criterio di verifica |
 |---|---|---|---|---|---|
-| FC-1 | | | | | |
-| FC-2 | | | | | |
+| FC-1 |Interfaccia grafica | MUST | Il sistema deve fornire all'utente un'interfaccia grafica attraverso la quale eseguire tutte le funzionalità IF che richiedono la sua interazione | Documentale: P.18 | Ogni IF è eseguibile attraverso l'interfaccia grafica|
 
 ---
 
