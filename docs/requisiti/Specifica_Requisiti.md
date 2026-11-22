@@ -148,7 +148,7 @@ Sono **fuori ambito**:
 | A-3 | Univocità del nome dell'aula. | (a) Nome univoco; (b) nome non univoco. | (b): la traccia impone l'unicità al solo codice identificativo; aule di edifici diversi possono avere lo stesso nome. | DF-7, DF-9 |
 | A-4 | Modificabilità degli identificativi (e-mail del docente, codice dell'aula). | (a) Identificativi immutabili; (b) modificabili se resta garantita l'unicità. | (b): la traccia richiede la modifica dei dati senza escludere gli identificativi; l'immutabilità sarebbe un vincolo non espresso dal committente. | DF-12 |
 | A-5 | Cancellazione di un'aula o di un docente con prenotazioni associate. | (a) Cancellazione a cascata delle prenotazioni associate; (b) blocco della cancellazione finché esistono prenotazioni future (o in corso). | (b): preserva l'integrità dell'archivio ed evita eliminazioni accidentali di attività già pianificate, segnalando all'operatore il motivo del rifiuto. | DF-13, IF-1.3, IF-2.3 |
-| A-5 | Gestione dei conflitti durante l'inserimento di una prenotazione ricorrente. | (a) Inserimento atomico (rifiuto dell'intera serie se almeno una data è in conflitto); (b) inserimento parziale delle sole date libere. | (a): garantisce la coerenza della pianificazione settimanale ed evita la creazione involontaria di serie incomplete. | IF-3.3 |
+| A-6 | Gestione dei conflitti durante l'inserimento di una prenotazione ricorrente. | (a) Inserimento atomico (rifiuto dell'intera serie se almeno una data è in conflitto); (b) inserimento parziale delle sole date libere. | (a): garantisce la coerenza della pianificazione settimanale ed evita la creazione involontaria di serie incomplete. | IF-3.3 |
 
 
 ---
@@ -206,7 +206,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 | Identificatore |  Priorità | Fonte |
 |---|---|---|
-| IF-1.1 |MUST |Traccia, slide 17 e 19
+| IF-1.1 |MUST |Traccia, slide 17 e 19|
 
 | Campo | Descrizione |
 |---|---|
@@ -226,7 +226,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 | Identificatore |  Priorità | Fonte |
 |---|---|---
-| IF-1.2 |MUST |Traccia, slide 19
+| IF-1.2 |MUST |Traccia, slide 19|
 
 | Campo | Descrizione |
 |---|---|
@@ -245,7 +245,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 | Identificatore | Priorità | Fonte |
 |---|---|---|
-| IF-1.3 | MUST |Traccia, slide 19
+| IF-1.3 | MUST |Traccia, slide 19|
 
 | Campo | Descrizione |
 |---|---|
@@ -253,10 +253,10 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Descrizione** |Il sistema permette all'utente la cancellazione di un'aula dall'archivio, identificata dal relativo codice identificativo, a condizione che non vi siano prenotazioni future (o in corso) associate (A-5).|
 | **Input** |Aula selezionata dall'archivio (identificata dal relativo codice identificativo).|
 | **Output** |Il sistema restituisce un messaggio di conferma se la cancellazione dell'aula è avvenuta con successo, altrimenti restituisce un messaggio di errore con relativa specifica del vincolo violato.|
-| **Elaborazione** |Il sistema verifica che l'aula selezionata esista in archivio e che non ci siano prenotazioni future (o in corso) associate all'aula (DF-13, A-5) e procede con la cancellazione dell'aula dall'archivio.|
+| **Elaborazione** |Il sistema verifica che non ci siano prenotazioni future (o in corso) associate all'aula (DF-13, A-5) e procede con la cancellazione dell'aula dall'archivio.|
 | **Precondizioni** |Il sistema è attivo, l'archivio delle aule è caricato in memoria e l'aula da cancellare è stata precedentemente registrata nel sistema.|
 | **Postcondizioni** |In caso di successo, l'aula viene cancellata dall'archivio e vengono rimosse anche le prenotazioni (che per la A-5 devono essere già tutte passate) ad essa associate **Da aggiungere riferimento**; in caso di errore, l'archivio resta invariato.|
-| **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (DF-15).|
+| **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (DF-15) e cancellazione delle prenotazioni associate all'aula.|
 | **Requisiti/Dati necessari** |DF-7, DF-13, DF-15, A-5.|
 | **Casi d'uso correlati** |**da collegare**|
 
@@ -264,18 +264,18 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 | Identificatore |  Priorità | Fonte |
 |---|---|---|
-| IF-1.4 |MUST |Traccia slide 17 e 19
+| IF-1.4 |MUST |Traccia slide 17 e 19|
 
 | Campo | Descrizione |
 |---|---|
 | **Nome**|Visualizzazione lista aule.|
 | **Descrizione** |Il sistema permette all'utente la visualizzazione dell'elenco completo delle aule presenti in archivio.|
 | **Input** |Richiesta di visualizzazione dell'elenco delle aule.|
-| **Output** |Lista delle aule presenti in archivio. Se non ce ne sono, il sistema mostra un messaggio che indica l'assenza di aule registrate.|
+| **Output** |Viene mostrato in sola lettura l'elenco delle aule presenti in archivio. Se non ce ne sono, il sistema mostra un messaggio che indica l'assenza di aule registrate.|
 | **Elaborazione** |Il sistema accede all'archivio, legge le aule ivi memorizzate (DF-7) e le presenta all'utente|
 | **Precondizioni** |Il sistema è attivo e l'archivio delle aule è caricato in memoria|
 | **Postcondizioni** |L'archivio resta invariato.|
-| **Effetti collaterali** |La lista delle aule è visibile a schermo in sola lettura|
+| **Effetti collaterali** |Nessuno.|
 | **Requisiti/Dati necessari** |DF-7, DF-15|
 | **Casi d'uso correlati** |**da collegare**|
 
@@ -283,95 +283,96 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 | Identificatore | Priorità | Fonte |
 |---|---|---|
-| IF-1.5 |MUST |Traccia slide 17 e 19
+| IF-1.5 |MUST |Traccia slide 17 e 19|
 
 | Campo | Descrizione |
 |---|---|
 | **Nome**|Ricerca aula.|
-| **Descrizione** |Il sistema permette di cercare una o più aule in base a un parametro scelto tra:<br>&bull; Nome<br>&bull; Codice identificativo<br>&bull; Capienza minima|
+| **Descrizione** |Il sistema permette all'utente di cercare una o più aule in base a un parametro scelto tra:<br>&bull; Nome<br>&bull; Codice identificativo<br>&bull; Capienza minima|
 | **Input** |Criterio di ricerca e relativo valore per il quale cercare delle corrispondenze.|
 | **Output** |Elenco delle aule che verificano la corrispondenza secondo il criterio specificato. Se l'elenco è vuoto viene mostrato un messaggio che attesti l'esito nullo della ricerca.|
 | **Elaborazione** |Il sistema confronta il valore inserito con le aule presenti in archivio (DF-7) e seleziona quelle per cui:<br>&bull; Il nome corrisponde al valore inserito;<br>&bull; Il codice identificativo corrisponde al valore inserito;<br>&bull; La capienza è maggiore o uguale al valore inserito.|
 | **Precondizioni** |Il sistema è attivo e l'archivio delle aule è caricato in memoria.|
 | **Postcondizioni** |L'archivio resta invariato.|
-| **Effetti collaterali** |L'elenco delle aule filtrate dal criterio di ricerca è visibile a schermo in sola lettura.|
+| **Effetti collaterali** |L'elenco delle aule filtrate dal criterio di ricerca e dal valore da cercare è visibile a schermo in sola lettura.|
 | **Requisiti/Dati necessari** |DF-7, DF-15|
 | **Casi d'uso correlati** |**da collegare**|
 
 ---
+
 #### IF-2.1 – *Creazione docente*
 
 | Identificatore |  Priorità | Fonte |
 |---|---|---|
-| IF-2.1 |MUST |
+| IF-2.1 |MUST | Documentale: P.19|
 
 | Campo | Descrizione |
 |---|---|
-| **Nome**|Creazione docente|
-| **Descrizione** |Il sistema permette l'aggiunta di nuovi docenti attraverso l'inserimento dei relativi dati|
-| **Input** |E-mail istituzionale, nome e cognome del docente|
-| **Output** |Il sistema restituisce un messaggio di conferma se la aggiunta del docente è avvenuta con successo, altrimenti restituisce un messaggio di errore con relativa specifica del vincolo violato|
-| **Elaborazione** |Verifica che tutti i campi obbligatori siano valorizzati (DF-2), che il codice identificativo non sia già presente in archivio secondo A-3 (DF-3), che il formato della e-mail sia corretto (DF-4), rispettando i caratteri ammessi (DF-6) e che il dominio istituzionale sia rispettato (DF-5). Se tutti i controlli hanno esito positivo, aggiunge il docente all'archivio|
-| **Precondizioni** |Il sistema è attivo e l'archivio dei docenti è caricato in memoria|
-| **Postcondizioni** |In caso di successo, il nuovo docente è presente nell'archivio; in caso di errore, l'archivio resta invariato|
-| **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (DF-15)|
-| **Requisiti/Dati necessari** |DF-1, DF-2, DF-3, DF-4, DF-5, DF-6, DF-15, A-1, A-2, A-3|
+| **Nome**|Creazione docente.|
+| **Descrizione** |Il sistema permette all'utente l'aggiunta di nuovi docenti attraverso l'inserimento dei relativi dati.|
+| **Input** |E-mail istituzionale, nome e cognome del docente.|
+| **Output** |Il sistema restituisce un messaggio di conferma se l'aggiunta del docente è avvenuta con successo, altrimenti restituisce un messaggio di errore con relativa specifica del vincolo violato.|
+| **Elaborazione** |Verifica che tutti i campi obbligatori siano valorizzati (DF-2), che l'e-mail non sia già presente in archivio secondo DF-3 (cfr. A-3), che il formato della e-mail sia corretto (DF-4), che i caratteri usati per il nome ed il cognome rientrino tra quelli ammessi (DF-6) e che il dominio istituzionale coincida con quello configurato (DF-5). Se tutti i controlli hanno esito positivo, aggiunge il docente all'archivio.|
+| **Precondizioni** |Il sistema è attivo e l'archivio dei docenti è caricato in memoria.|
+| **Postcondizioni** |In caso di successo, il nuovo docente è presente nell'archivio; in caso di errore, l'archivio resta invariato.|
+| **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (DF-15).|
+| **Requisiti/Dati necessari** |DF-1, DF-2, DF-3, DF-4, DF-5, DF-6, DF-15, A-1, A-2 e A-3.|
 | **Casi d'uso correlati** |**da collegare**|
 
 #### IF-2.2 – *Modifica docente*
 
 | Identificatore | Priorità | Fonte |
-|---|---|---
-| IF-2.2 |MUST |
+|---|---|---|
+| IF-2.2 |MUST | Documentale: P.19|
 
 | Campo | Descrizione |
 |---|---|
-| **Nome**|Modifica docente|
-| **Descrizione** |Il sistema permette la modifica dei docenti attraverso l'inserimento di dati aggiornati|
-| **Input** |Dato/i da aggiornare|
-| **Output** |Il sistema restituisce un messaggio di conferma se la modifica del docente è avvenuta con successo, altrimenti restituisce un messaggio di errore con relativa specifica del vincolo violato|
-| **Elaborazione** |Verifica che tutti i campi obbligatori siano valorizzati (DF-2), che il codice identificativo non sia già presente in archivio secondo A-3 (DF-3), che il formato della e-mail sia corretto (DF-4), rispettando i caratteri ammessi (DF-6) e che il dominio istituzionale sia rispettato (DF-5). Se tutti i controlli hanno esito positivo, aggiunge il docente all'archivio|
-| **Precondizioni** |Il sistema è attivo e l'archivio dei docenti è caricato in memoria|
-| **Postcondizioni** |In caso di successo, il docente viene aggiornato nell'archivio; in caso di errore, l'archivio resta invariato|
-| **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (DF-15)|
-| **Requisiti/Dati necessari** |DF-1, DF-2, DF-3, DF-4, DF-5, DF-6, DF-13, DF-15, A-1, A-2, A-3|
+| **Nome**|Modifica docente.|
+| **Descrizione** |Il sistema permette all'utente la modifica dei docenti specificandone i dati aggiornati.|
+| **Input** |Docente selezionato dall'archivio e nuovi valori per uno o più dei seguenti campi: e-mail istituzionale, nome e cognome.|
+| **Output** |Il sistema restituisce un messaggio di conferma se la modifica del docente è avvenuta con successo, altrimenti restituisce un messaggio di errore con relativa specifica del vincolo violato.|
+| **Elaborazione** |Verifica che tutti i campi obbligatori siano valorizzati (DF-2), che l'e-mail istituzionale non sia già presente in archivio (se non per il docente selezionato) in accordo con DF-3 (A-3), che il formato della e-mail sia corretto (DF-4), che i caratteri usati per nome e cognome rientrino tra quelli ammessi (DF-6) e che il dominio istituzionale coincida con quello configurato (DF-5). Se tutti i controlli hanno esito positivo, modifica il docente registrato nell'archivio.|
+| **Precondizioni** |Il sistema è attivo, l'archivio dei docenti è caricato in memoria e il docente da modificare è stato precedentemente registrato nel sistema.|
+| **Postcondizioni** |In caso di successo, il docente e le prenotazioni a lui associate vengono aggiornate nell'archivio; in caso di errore, l'archivio resta invariato.|
+| **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (DF-15) e modifica delle prenotazioni associate al docente.|
+| **Requisiti/Dati necessari** |DF-1, DF-2, DF-3, DF-4, DF-5, DF-6, DF-15, A-1, A-2 e A-3.|
 | **Casi d'uso correlati** |**da collegare**|
 
 #### IF-2.3 – *Cancellazione docente*
 
 | Identificatore |  Priorità | Fonte |
 |---|---|---|
-| IF-2.3 |MUST |
+| IF-2.3 |MUST | Documentale: P.19|
 
 | Campo | Descrizione |
 |---|---|
-| **Nome**|Cancellazione docente|
-| **Descrizione** |Il sistema permette la cancellazione dei docenti|
-| **Input** |Codice docente (e-mail istituzionale) da cancellare|
-| **Output** |Il sistema restituisce un messaggio di conferma se la cancellazione del docente è avvenuta con successo, altrimenti restituisce un messaggio di errore con relativa specifica del vincolo violato|
-| **Elaborazione** |Verifica che nel docente specificato non ci siano prenotazioni relative (DF-13), nel caso in cui questa verifica ha esito positivo il sistema procede con la cancellazione dei dati all'interno dell'archivio|
-| **Precondizioni** |Il sistema è attivo e l'archivio dei docenti è caricato in memoria|
-| **Postcondizioni** |In caso di successo, il docente viene cancellato dall'archivio; in caso di errore, l'archivio resta invariato|
-| **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (DF-15)|
-| **Requisiti/Dati necessari** |DF-1, DF-2, DF-3, DF-5, DF-15, A-5|
+| **Nome**|Cancellazione docente.|
+| **Descrizione** |Il sistema permette all'utente la cancellazione di un docente dall'archivio, a condizione che non vi siano prenotazioni future (o in corso) associate.|
+| **Input** | Docente da cancellare (identificato univocamente dalla sua e-mail).|
+| **Output** |Il sistema restituisce un messaggio di conferma se la cancellazione del docente è avvenuta con successo, altrimenti restituisce un messaggio di errore con relativa specifica del vincolo violato.|
+| **Elaborazione** |Verifica che il docente non sia associato a prenotazioni future o in corso (DF-13) e, nel caso favorevole, procede con la cancellazione dei dati all'interno dell'archivio.|
+| **Precondizioni** |Il sistema è attivo, l'archivio dei docenti è caricato in memoria e il docente da cancellare è stato precedentemente registrato nell'archivio.|
+| **Postcondizioni** |In caso di successo, il docente viene cancellato dall'archivio e vengono rimosse anche le prenotazioni (che per la A-5 devono essere già tutte passate) associate **Da aggiungere riferimento**; in caso di errore, l'archivio resta invariato|
+| **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (DF-15) e rimozione delle prenotazioni associate al docente.|
+| **Requisiti/Dati necessari** |DF-1, DF-3, DF-5, DF-13, DF-15, e A-5.|
 | **Casi d'uso correlati** |**da collegare**|
 
 #### IF-2.4 – *Visualizzazione lista docenti*
 
 | Identificatore  | Priorità | Fonte |
 |---|---|---|
-| IF-2.4  |MUST |
+| IF-2.4  |MUST | Documentale: P.19|
 
 | Campo | Descrizione |
 |---|---|
-| **Nome**|Visualizzazione lista docenti|
-| **Descrizione** |Il sistema permette la visualizzazione della lista dei docenti all'interno dell'archivio|
-| **Input** |Specificare nel sistema la volontà di visualizzare la lista dei docenti|
-| **Output** |Lista dei docenti aggiornate contenute nell'archivio|
-| **Elaborazione** |Il sistema accede all'archiviio e mostra la lista dei docenti con relativi dati (DF-1)|
-| **Precondizioni** |Il sistema è attivo e l'archivio dei docenti è caricato in memoria|
-| **Postcondizioni** |La lista dei docenti, visibile a schermo per la sola visualizzazione|
-| **Effetti collaterali** |Nessuno|
+| **Nome**|Visualizzazione lista docenti.|
+| **Descrizione** |Il sistema permette all'utente la visualizzazione ordinata per cognome o per nome dell'elenco completo dei docenti  registrati in archivio.|
+| **Input** |Richiesta di visualizzazione dell'elenco dei docenti e criterio di ordinamento.|
+| **Output** |Viene mostrata in sola lettura la lista dei docenti presenti in archivio. Se non ce ne sono, il sistema mostra un messaggio che indica l'assenza di docenti registrati.|
+| **Elaborazione** |Il sistema accede all'archivio, legge i docenti ivi memorizzati (DF-1) e li presenta all'utente secondo l'ordinamento stabilito in input.|
+| **Precondizioni** |Il sistema è attivo e l'archivio dei docenti (DF-15) è caricato in memoria.|
+| **Postcondizioni** |L'archivio resta invariato.|
+| **Effetti collaterali** |Nessuno.|
 | **Requisiti/Dati necessari** |DF-1, DF-15|
 | **Casi d'uso correlati** |**da collegare**|
 
@@ -379,21 +380,22 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 | Identificatore | Priorità | Fonte |
 |---|---|---|
-| IF-2.5  |MUST |
+| IF-2.5  |MUST | Documentale: P.19
 
 | Campo | Descrizione |
 |---|---|
-| **Nome**|Ricerca docente|
-| **Descrizione** |Il sistema permette di cercare uno o più docenti specificando un criterio a scelta|
-| **Input** |Inserimento nel sistema il criterio selezionato per filtrare la lista dei docenti|
-| **Output** |Lista dei docenti filtrata per il criterio specificato, mostrata a video|
-| **Elaborazione** |Il sistema prendendo in input il criterio specificato, analizza nell'archivio tutti i docenti corrispondenti a tale criterio|
-| **Precondizioni** |Il sistema è attivo e l'archivio dei docenti è caricato in memoria|
-| **Postcondizioni** |La lista dei docenti filtrata, visibile a schermo per la sola visualizzazione|
-| **Effetti collaterali** |Nessuno|
+| **Nome**|Ricerca docente.|
+| **Descrizione** |Il sistema permette all'utente di cercare uno o più docenti in base a un parametro scelto tra:<br>&bull; Cognome<br>&bull; Codice identificativo (e-mail istituzionale)|
+| **Input** |Criterio di ricerca e valore per il quale cercare delle corrispondenze nell'archivio dei docenti.|
+| **Output** |Elenco dei docenti che verificano la corrispondenza secondo il criterio specificato. Se l'elenco è vuoto viene mostrato un messaggio che attesti l'esito nullo della ricerca.|
+| **Elaborazione** |Il sistema confronta il valore inserito con i docenti presenti in archivio (DF-1) e seleziona quelli per cui:<br>&bull; Il cognome coincide col valore inserito (in accordo con A-2);<br>&bull; Il codice identificativo (e-mail) corrisponde al valore inserito (in accordo con A-2).|
+| **Precondizioni** |Il sistema è attivo e l'archivio dei docenti è caricato in memoria.|
+| **Postcondizioni** |L'archivio resta invariato.|
+| **Effetti collaterali** |L'elenco dei docenti filtrato dal criterio di ricerca e dal valore da cercare è visibile a schermo in sola lettura.|
 | **Requisiti/Dati necessari** |DF-1, DF-15|
 | **Casi d'uso correlati** |**da collegare**|
 ---
+
 #### IF-3.1 – *Ricerca aule disponibili*
 
 | Identificatore  | Priorità | Fonte |
