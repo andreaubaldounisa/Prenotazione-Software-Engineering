@@ -1,0 +1,112 @@
+@startuml casi_uso_prenotazione_aule
+' Diagramma dei casi d'uso - UniSpace, Sistema di Prenotazione Aule (versione definitiva)
+' Allineato al Documento di Specifica dei Requisiti (Gruppo 4).
+' Applicazione standalone su PC condiviso; unici attori umani: i segretari.
+' Scelte del gruppo: ruolo Amministratore (con login) e notifica e-mail (IS-1).
+
+title Diagramma dei casi d'uso - UniSpace (Gruppo 4)
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #3B5998
+  ArrowColor #333333
+}
+skinparam rectangle {
+  BorderColor #555555
+}
+skinparam ArrowFontSize 11
+
+actor "Segretario" as SEG
+actor "Segretario\nAmministratore" as ADM
+actor "Mail Server" as MAIL <<sistema>>
+
+' Specializzazione: freccia verso l'elemento piu' generale
+SEG <|-- ADM
+
+rectangle "UniSpace - Sistema Prenotazione Aule" {
+
+  usecase "UC-01 Accedi al sistema" as UC01
+
+  package "Amministrazione (solo Segretario Amministratore)" {
+    package "Anagrafica aule" {
+      usecase "UC-03 Inserisci aula" as UC03
+      usecase "UC-04 Modifica aula" as UC04
+      usecase "UC-05 Cancella aula" as UC05
+    }
+    usecase "UC-13 Verifica prenotazioni\ncollegate" as UC13
+    package "Anagrafica docenti" {
+      usecase "UC-10 Cancella docente" as UC10
+      usecase "UC-09 Modifica docente" as UC09
+      usecase "UC-08 Inserisci docente" as UC08
+    }
+    package "Configurazione" {
+      usecase "UC-02 Gestisci account\nsegretari" as UC02
+      usecase "UC-24 Configura periodo\nattivita' accademiche" as UC24
+    }
+  }
+
+  package "Gestione Prenotazioni" {
+    usecase "UC-14 Cerca aule disponibili\n(data e fascia oraria)" as UC14
+    usecase "UC-15 Inserisci prenotazione" as UC15
+    usecase "UC-16 Definisci ricorrenza\nsettimanale" as UC16
+    usecase "UC-20 Modifica prenotazione" as UC20
+    usecase "UC-17 Verifica sovrapposizioni\n(aula e docente)" as UC17
+    usecase "UC-18 Visualizza prenotazioni\n(ordinate per data e ora)" as UC18
+    usecase "UC-19 Cerca prenotazioni\n(per aula o docente)" as UC19
+    usecase "UC-21 Cancella prenotazione" as UC21
+    usecase "UC-22 Cancella prenotazioni\nfuture della serie" as UC22
+    usecase "UC-23 Notifica docente\nvia e-mail" as UC23
+  }
+
+  package "Consultazione Anagrafiche" {
+    usecase "UC-06 Visualizza lista aule" as UC06
+    usecase "UC-07 Cerca aula\n(nome, codice, capienza min.)" as UC07
+    usecase "UC-11 Visualizza lista docenti\n(ordinata per cognome e nome)" as UC11
+    usecase "UC-12 Cerca docente\n(cognome o e-mail)" as UC12
+  }
+}
+
+' --- Segretario (ereditato anche dall'Amministratore) ---
+SEG -- UC01
+SEG -- UC14
+SEG -- UC15
+SEG -- UC20
+SEG -- UC18
+SEG -- UC19
+SEG -- UC21
+SEG -- UC06
+SEG -- UC07
+SEG -- UC11
+SEG -- UC12
+
+' --- Solo Segretario Amministratore ---
+ADM -- UC02
+ADM -- UC03
+ADM -- UC04
+ADM -- UC05
+ADM -- UC08
+ADM -- UC09
+ADM -- UC10
+ADM -- UC24
+
+' --- include: sempre eseguito (freccia verso il caso incluso) ---
+UC15 ..> UC17 : <<include>>
+UC20 ..> UC17 : <<include>>
+UC15 ..> UC23 : <<include>>
+UC20 ..> UC23 : <<include>>
+UC21 ..> UC23 : <<include>>
+UC05 ..> UC13 : <<include>>
+UC10 ..> UC13 : <<include>>
+
+' --- extend: solo sotto condizione (freccia verso il caso esteso) ---
+UC15 <.. UC16 : <<extend>>
+UC21 <.. UC22 : <<extend>>
+
+' --- Attore secondario ---
+UC23 -- MAIL
+
+@enduml
