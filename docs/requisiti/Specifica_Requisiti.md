@@ -126,7 +126,7 @@ Sono **fuori ambito**:
 | Edificio | Denominazione dell'edificio in cui si trova l'aula (es. «Edificio E1»). |
 | Piano | Livello dell'edificio in cui si trova l'aula: 0 indica il piano terra, valori negativi indicano piani interrati. |
 | Capienza | Numero massimo di persone che l'aula può ospitare. |
-| Data e ora | Le date sono espresse nel formato `AAAA-MM-GG`, gli orari nel formato `HH:MM` su 24 ore. |
+| Data e ora | Le date sono espresse nel formato `GG-MM-AAAA`, gli orari nel formato `HH:MM` su 24 ore. |
 | Segretario | Utente autenticato che consulta le anagrafiche e gestisce le prenotazioni. |
 | Segretario Amministratore | Segretario con privilegi aggiuntivi su anagrafiche, periodo accademico e account. |
 | Account | Credenziali (username e password) e ruolo associati a un segretario. |
