@@ -722,8 +722,21 @@ La matrice collega i requisiti ai casi d’uso. Le colonne relative a package/cl
 
 | Requisito | Casi d’uso / ambito | Package / Classi / Metodi | Casi di test | Fonte |
 |---|---|---|---|---|
-| | | | | |
-| | | | | |
+| DF-1 | Inserisci docente, Modifica docente, Visualizza docenti | | | Traccia, slide 17 |
+| DF-2 | Inserisci docente, Modifica docente | | | Traccia, slide 17 |
+| DF-3 | Inserisci docente, Modifica docente | | | Traccia, slide 17; A-3 |
+| DF-4 | Inserisci docente, Modifica docente | | | Traccia, slide 17 |
+| DF-5 | Inserisci docente, Modifica docente | | | A-2 |
+| DF-6 | Inserisci docente, Modifica docente | | | Analisi (slide 17) |
+| DF-7 | Inserisci aula, Modifica aula, Visualizza aule | | | Traccia, slide 17 |
+| DF-8 | Inserisci aula, Modifica aula | | | Traccia, slide 17 |
+| DF-9 | Inserisci aula, Modifica aula | | | Traccia, slide 17; A-3 |
+| DF-10 | Inserisci aula, Modifica aula, Cerca aula | | | Traccia, slide 17 |
+| DF-11 | Inserisci aula, Modifica aula | | | Analisi (slide 17) |
+| DF-12 | Modifica docente, Modifica aula | | | Analisi (slide 17–18); A-5 |
+| DF-13 | Cancella docente, Cancella aula | | | Analisi (slide 17–18) |
+| DF-14 | Inserisci prenotazione, Visualizza prenotazioni | | | Traccia, slide 18 |
+| DF-15 | Salvataggio e caricamento archivio | | | Traccia, slide 20 |
 
 ---
 
