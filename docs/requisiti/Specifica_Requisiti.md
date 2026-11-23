@@ -80,14 +80,14 @@ I requisiti sono stati affinati a partire dalla documentazione fornita. Sono sta
 
 Le funzionalità individuali sono specificate con un template di linguaggio naturale strutturato; le altre categorie sono riportate in tabelle compatte. Ogni requisito dispone di identificatore, categoria, priorità (intesa come business value) e fonte.
 
-| Prefisso | Categoria | Uso nel documento |
-|---|---|---|
-| BF | Business Flow (scenario) |Processi (composti da una sequenza di attività) che portano a un obiettivo dell’utente/azienda.|
-| IF | Functional Requirements (requisiti funzionali) |Singole funzioni o azioni offerte dal sistema.|
-| DF | Data & Format (dati e formati) |Dati acquisiti, memorizzati, elaborati o prodotti.|
-| UI | User interface (interfaccia utente) |Dispositivi, usabilità e informazioni mostrate all’utente.|
-| IS | Systems interfaces (interfacce con altri sistemi) |Integrazioni e scambi con sistemi esistenti/esterni.|
-| FC | Non Functional Requirements (requisiti non funzionali)|Vincoli sui servizi offerti dal sistema: prestazioni, disponibilità, scadenze, capacità, etc.|
+| Prefisso | Categoria | Natura | Uso nel documento |
+|---|---|---|---|
+| BF | Business Flow (scenari) | Funzionale | Processi (composti da una sequenza di attività) che portano a un obiettivo dell’utente/azienda; aggregano più funzionalità individuali. |
+| IF | Individual Functionality (funzionalità individuali) | Funzionale | Singoli servizi (funzioni o azioni) che il sistema deve offrire. |
+| DF | Data & Format (dati e formato dei dati) | Funzionale | Dati acquisiti, memorizzati, elaborati o prodotti dal sistema e relativi formati. |
+| UI | User Interface (interfaccia utente) | Funzionale | Dispositivi, usabilità e informazioni mostrate all’utente. |
+| IS | System Interfaces (interfacce con altri sistemi) | Funzionale | Integrazioni e scambi con sistemi esistenti/esterni. |
+| FC | Further Constraints (ulteriori vincoli) | Non funzionale | Vincoli che qualificano i requisiti funzionali o il progetto nel suo complesso: prestazioni, affidabilità, disponibilità, capacità, sicurezza, piattaforma e tecnologie, scadenze, ecc. |
 
 ### Priorità
 
