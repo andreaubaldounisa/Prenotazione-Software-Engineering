@@ -99,8 +99,8 @@ Le funzionalità individuali sono specificate con un template di linguaggio natu
 
 | Attore / stakeholder | Tipo | Ruolo |
 |---|---|---|
-| Segretario | Attore primario | Utente della segreteria didattica che, dopo l'autenticazione, consulta aule e docenti e gestisce le prenotazioni. |
-| Segretario Amministratore | Attore primario (specializzazione del Segretario) | Segretario con privilegi aggiuntivi: oltre alle funzioni del Segretario, gestisce le anagrafiche di aule e docenti (inserimento, modifica, cancellazione), il periodo delle attività accademiche e gli account dei segretari. |
+| Segretario | Attore primario | Utente della segreteria didattica che, dopo l'autenticazione, gestisce le anagrafiche di aule, docenti e prenotazioni (inserimento, modifica, cancellazione, visualizzazione e ricerca) e il periodo delle attività accademiche.|
+| Segretario Amministratore | Attore primario (specializzazione del Segretario) | Segretario con privilegi aggiuntivi: è responsabile della gestione (inserimento, rimozione, visualizzazione) degli account dei segretari. |
 | Mail Server | Attore secondario («sistema») | Sistema di posta elettronica esterno che recapita al docente la ricevuta di inserimento, modifica o cancellazione di una prenotazione. |
 | Docente | Stakeholder (non attore) | Responsabile delle prenotazioni; non accede all'applicazione, ma riceve le ricevute via e-mail. |
 | Dipartimento universitario | Stakeholder (committente) | Ente per cui il sistema è realizzato; i suoi spazi didattici, i suoi docenti e le sua aule costituiscono l'archivio gestito. |
