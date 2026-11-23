@@ -761,6 +761,29 @@ La seguente tabella elenca le schermate previste per l'interfaccia grafica dell'
 | **04 – Gestione Aule** | Anagrafica e consultazione delle aule del dipartimento, con filtri per codice o capienza minima e pannello di modifica. | *In definizione* |
 | **05 – Gestione Docenti** | Elenco docenti ordinato per cognome e nome, ricerca per e-mail istituzionale e pannello di inserimento/modifica anagrafica. | *In definizione* |
 
-<!-- ![Mock-up della pagina principale](img/mockup.png) -->
+### Figura A.1
+![Demo della Dashboard Home](img/01_home.gif)
 
-*Figura A.1 – Mock-up esemplificativo della pagina principale*
+*Figura A.1 – Dashboard Home: contatori di riepilogo, aggiornamento dell'orario giornaliero, azioni rapide e navigazione.*
+
+### Figura A.2
+![Demo di Prenotazioni e Disponibilità]()
+
+*Figura A.2 – Prenotazioni e Disponibilità: filtro per data, fascia oraria e tipologia, eliminazione con conferma e reset dei filtri.*
+
+### Figura A.3
+![Demo di Nuova Prenotazione]()
+
+*Figura A.3 – Nuova Prenotazione: inserimento di una ricorrenza settimanale, rilevamento di un conflitto sull'aula e salvataggio dopo la correzione.*
+
+### Figura A.4
+![Demo di Gestione Aule]()
+
+*Figura A.4 – Gestione Aule: filtro per capienza minima, modifica di un'aula e inserimento di una nuova aula con codice univoco.*
+
+### Figura A.5
+![Demo di Gestione Docenti]()
+
+*Figura A.5 – Gestione Docenti: ricerca, controllo di univocità dell'e-mail istituzionale, inserimento ed eliminazione di un docente.*
+
+
