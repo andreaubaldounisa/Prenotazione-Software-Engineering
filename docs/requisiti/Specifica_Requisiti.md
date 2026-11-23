@@ -421,15 +421,15 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 | Campo | Descrizione |
 |---|---|
-| **Nome**|Visualizzazione prenotazioni.|
-| **Descrizione** |Il sistema mette a disposizione la lista dove è possibile visualizzare le prenotazioni singole o ricorrenti.|
-| **Input** ||
-| **Output** ||
-| **Elaborazione** ||
-| **Precondizioni** ||
-| **Postcondizioni** ||
-| **Effetti collaterali** ||
-| **Requisiti/Dati necessari** |.|
+| **Nome**|Visualizzazione prenotazioni|
+| **Descrizione** |Il sistema mette a disposizione al segretario supremo (operatore di dipartimenti DIO ONNIPOTENTE DEL SISTEMA) la lista dove è possibile visualizzare le prenotazioni singole o ricorrenti|
+| **Input** |Specificare nel sistema la volontà di visualizzare la lista dei docenti|
+| **Output** |La lista delle prenotazioni aggiornata|
+| **Elaborazione** |Il sistema accede all'archivio con relativi dati (DF-16.1)|
+| **Precondizioni** |Il sistema è attivo, l'archivio è caricato in memoria e le prenotazioni esistono in archivio|
+| **Postcondizioni** |La lista delle prenotazioni viene mostrata a schermo per la sola visualizzazione|
+| **Effetti collaterali** |Nessuno|
+| **Requisiti/Dati necessari** |DF-15, DF-16.1, DF-16.2|
 | **Casi d'uso correlati** |**da collegare**|
 #### IF-4.2 – *Ricerca prenotazioni*
 
@@ -440,7 +440,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | Campo | Descrizione |
 |---|---|
 | **Nome**|Ricerca prenotazioni.|
-| **Descrizione** ||
+| **Descrizione** |Il sistema permette all'operatore supremo DIO ONNIPOTENTE DEL SISTEMA di ricercare specof|
 | **Input** ||
 | **Output** ||
 | **Elaborazione** ||
