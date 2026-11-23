@@ -148,7 +148,7 @@ Sono **fuori ambito**:
 | A-3 | Univocità del nome dell'aula. | (a) Nome univoco; (b) nome non univoco. | (b): la traccia impone l'unicità al solo codice identificativo; aule di edifici diversi possono avere lo stesso nome. | DF-7, DF-9 |
 | A-4 | Modificabilità degli identificativi (e-mail del docente, codice dell'aula). | (a) Identificativi immutabili; (b) modificabili se resta garantita l'unicità. | (b): la traccia richiede la modifica dei dati senza escludere gli identificativi; l'immutabilità sarebbe un vincolo non espresso dal committente. | DF-12 |
 | A-5 | Cancellazione di un'aula o di un docente con prenotazioni associate. | (a) Cancellazione a cascata delle prenotazioni associate; (b) blocco della cancellazione finché esistono prenotazioni future (o in corso). | (b): preserva l'integrità dell'archivio ed evita eliminazioni accidentali di attività già pianificate, segnalando all'operatore il motivo del rifiuto. | DF-13, IF-1.3, IF-2.3 |
-| A-6 | Gestione dei conflitti durante l'inserimento di una prenotazione ricorrente. | (a) Inserimento atomico (rifiuto dell'intera serie se almeno una data è in conflitto); (b) inserimento parziale delle sole date libere. | (a): garantisce la coerenza della pianificazione settimanale ed evita la creazione involontaria di serie incomplete. | IF-3.2 |
+| A-6 | Gestione dei conflitti durante l'inserimento di una prenotazione ricorrente. | (a) Inserimento atomico (rifiuto dell'intera serie se almeno una data è in conflitto); (b) inserimento parziale delle sole date libere. | (a): garantisce la coerenza della pianificazione settimanale ed evita la creazione involontaria di serie incomplete. | IF-3.3 |
 
 
 ---
@@ -183,7 +183,6 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 ##### [IF-1.3](#if-13--cancellazione-aula-1) – Cancellazione aula
 ##### [IF-1.4](#if-14--visualizzazione-lista-aule-1) – Visualizzazione lista aule
 ##### [IF-1.5](#if-15--ricerca-aula) – Ricerca aula
-##### [IF-1.6](#if-16--ricerca-aule-disponibili-1) – Ricerca aule disponibili
 ---
 #### 2.2.2 Funzionalità Docenti (BF-2)
 ##### [IF-2.1](#if-21--creazione-docente-1) – Creazione docente
@@ -193,15 +192,15 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 ##### [IF-2.5](#if-25--ricerca-docente-1) – Ricerca docente
 ---
 #### 2.2.3 Funzionalità Prenotazioni (BF-3, BF-4)
-##### [IF-3.1](#if-31--inserimento-prenotazione-singola-1) – Inserimento prenotazione singola
-##### [IF-3.2](#if-32--inserimento-prenotazione-ricorrente-1) – Inserimento prenotazione ricorrente
-##### [IF-3.3](#if-33--modifica-prenotazione-1) – Modifica prenotazione
-##### [IF-3.4](#if-34--cancellazione-prenotazione-singola) - Cancellazione prenotazione singola
-##### [IF-3.5](#if-35--cancellazione-prenotazione-ricorrente) – Cancellazione prenotazioni ricorrente
-##### [IF-3.6](#if-36--visualizzazione-prenotazioni-1) – Visualizzazione prenotazioni
-##### [IF-3.7](#if-35---ricerca-prenotazioni) – Ricerca prenotazioni
+##### [IF-3.1](#if-31--ricerca-aule-disponibili-1) – Ricerca aule disponibili
+##### [IF-3.2](#if-32--inserimento-prenotazione-singola-1) – Inserimento prenotazione singola
+##### [IF-3.3](#if-33--inserimento-prenotazione-ricorrente-1) – Inserimento prenotazione ricorrente
+##### [IF-4.1](#if-41--visualizzazione-prenotazioni-1) – Visualizzazione prenotazioni
+##### [IF-4.2](#if-42---ricerca-prenotazioni) – Ricerca prenotazioni
+##### [IF-4.3](#if-43--cancellazione-prenotazione-singola) - Cancellazione prenotazione singola
+##### [IF-4.4](#if-44--cancellazione-prenotazione-ricorrente) – Cancellazione prenotazioni ricorrente
+##### [IF-4.5](#if-45--modifica-prenotazione-1) – Modifica prenotazione
 ---
-##### [IF-4.1](#if-41--configurazione-del-periodo-delle-attività-accademiche-1) – Configurazione del periodo delle attività accademiche
 
 #### IF-1.1 – *Creazione aula*
 
@@ -299,26 +298,6 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-7, DF-15|
 | **Casi d'uso correlati** |**da collegare**|
 
-
-#### IF-1.6 – *Ricerca aule disponibili*
-
-| Identificatore  | Priorità | Fonte |
-|---|---|---|
-| IF-1.6 |MUST | Documentale: P.20|
-
-| Campo | Descrizione |
-|---|---|
-| **Nome**|Ricerca aule disponibili.|
-| **Descrizione** |Il sistema, fornita una data ed una sua fascia oraria, permette all'utente la ricerca delle aule che per quell'intervallo temporale risultano disponibili (ovvero senza prenotazioni che si sovrappongono alla suddetta fascia oraria nel giorno specificato).|
-| **Input** |Data e fascia oraria per le quali si vogliono ricercare le aule disponibili.|
-| **Output** |Viene mostrata, in sola lettura, la lista delle aule (DF-7) disponibili nella data e nella fascia oraria specificate. Se nessuna aula è disponibile viene mostrato un messaggio esplicativo della situazione.|
-| **Elaborazione** |Il sistema prendendo in input la data e la fascia oraria specificata (DF-16.1), procede nel filtrare le aule contenute nell'archivio in (DF-15), mostrando a schermo le aule disponibili per il suddetto intervallo temporale.|
-| **Precondizioni** |Il sistema è attivo, l'archivio delle aule e delle prenotazioni è caricato in memoria (DF-16.5) e la data e l'ora verificano i requisiti di validità (DF-16.8).|
-| **Postcondizioni** |L'archivio resta inalterato.|
-| **Effetti collaterali** |Nessuno|
-| **Requisiti/Dati necessari** |DF-7, DF-15, DF-16.1, DF-16.5, DF-16.8|
-| **Casi d'uso correlati** |**da collegare**|
-
 ---
 
 #### IF-2.1 – *Creazione docente*
@@ -401,7 +380,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 | Identificatore | Priorità | Fonte |
 |---|---|---|
-| IF-2.5  |MUST | Documentale: P.19|
+| IF-2.5  |MUST | Documentale: P.19
 
 | Campo | Descrizione |
 |---|---|
@@ -417,11 +396,30 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Casi d'uso correlati** |**da collegare**|
 ---
 
-#### IF-3.1 – *Inserimento prenotazione singola*
+#### IF-3.1 – *Ricerca aule disponibili*
+
+| Identificatore  | Priorità | Fonte |
+|---|---|---|
+| IF-3.1 |MUST |
+
+| Campo | Descrizione |
+|---|---|
+| **Nome**|Ricerca aule disponibili|
+| **Descrizione** |Il sistema permette la ricerca delle aule diponibili, ovvero senza prenotazione in una specifica data e/o ora|
+| **Input** |Data e/o ora in cui si vuole verificare la disponibilità dell'aula|
+| **Output** |Lista delle aule diponibili in quella data e/o ora|
+| **Elaborazione** |Il sistema prendendo in input la data e/o l'ora specificata (DF-16.1, DF-16.2), procede nel filtrare le aule contenute nell'archivio in chiaro (DF-16.3), mostrando a schermo le aule disponibili|
+| **Precondizioni** |Il sistema è attivo e l'archivio delle aule è caricato in memoria|
+| **Postcondizioni** |La lista delle aule filtrata, visibile a schermo per la sola visualizzazione|
+| **Effetti collaterali** |Nessuno|
+| **Requisiti/Dati necessari** |DF-7, DF-16.1, DF-16.2, DF-16.3|
+| **Casi d'uso correlati** |**da collegare**|
+
+#### IF-3.2 – *Inserimento prenotazione singola*
 
 | Identificatore |  Priorità | Fonte |
 |---|---|---|
-| IF-3.1 |MUST |
+| IF-3.2 |MUST |
 
 | Campo | Descrizione |
 |---|---|
@@ -435,12 +433,11 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (DF-15)|
 | **Requisiti/Dati necessari** |DF-14, DF-16.2, 16.3|
 | **Casi d'uso correlati** |**da collegare**|
-
-#### IF-3.2 – *Inserimento prenotazione ricorrente*
+#### IF-3.3 – *Inserimento prenotazione ricorrente*
 
 | Identificatore |  Priorità | Fonte |
 |---|---|---|
-| IF-3.2 |MUST |
+| IF-3.3 |MUST |
 
 | Campo | Descrizione |
 |---|---|
@@ -454,12 +451,11 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (DF-15)|
 | **Requisiti/Dati necessari** |DF-1, DF-7, DF-14, DF-15, A-6.|
 | **Casi d'uso correlati** |**da collegare**|
-
-#### IF-3.6 – *Visualizzazione prenotazioni*
+#### IF-4.1 – *Visualizzazione prenotazioni*
 
 | Identificatore |  Priorità | Fonte |
 |---|---|---|
-| IF-3.6|MUST |
+| IF-4.1 |MUST |
 
 | Campo | Descrizione |
 |---|---|
@@ -473,12 +469,11 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Effetti collaterali** ||
 | **Requisiti/Dati necessari** |.|
 | **Casi d'uso correlati** |**da collegare**|
-
-#### IF-3.7 – *Ricerca prenotazioni*
+#### IF-4.2 – *Ricerca prenotazioni*
 
 | Identificatore |  Priorità | Fonte |
 |---|---|---|
-| IF-3.7 |MUST |
+| IF-4.2  |MUST |
 
 | Campo | Descrizione |
 |---|---|
@@ -493,11 +488,11 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |.|
 | **Casi d'uso correlati** |**da collegare**|
 
-#### IF-3.4 – *Cancellazione prenotazione singola*
+#### IF-4.3 – *Cancellazione prenotazione singola*
 
 | Identificatore |  Priorità | Fonte |
 |---|---|---|
-| IF-3.4 |MUST |
+| IF-4.3 |MUST |
 
 | Campo | Descrizione |
 |---|---|
@@ -512,11 +507,11 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |**da collegare**|
 | **Casi d'uso correlati** |**da collegare**|
 
-#### IF-3.5 – *Cancellazione prenotazione ricorrente*
+#### IF-4.4 – *Cancellazione prenotazione ricorrente*
 
 | Identificatore |  Priorità | Fonte |
 |---|---|---|
-| IF-3.5 |MUST |
+| IF-4.4 |MUST |
 
 | Campo | Descrizione |
 |---|---|
@@ -532,11 +527,33 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Casi d'uso correlati** |**da collegare**|
 
 
-#### IF-3.3 – *Modifica prenotazione*
+---
+
+
+#### IF-4.x – *Configurazione del periodo delle attività accademiche*
 
 | Identificatore | Priorità | Fonte |
 |---|---|---|
-| IF-3.3 | SHOULD| Intervista |
+| IF-4.3 | MUST | Intervista |
+
+| Campo | Descrizione |
+|---|---|
+| **Nome** | Configurazione del periodo delle attività accademiche |
+| **Descrizione** | Il sistema deve permettere all'utente di definire e modificare la data di inizio e la data di fine delle attività accademiche (necessarie ad *IF-4.2* per validare i dati ricevuti in input)|
+| **Input** | Data di inizio delle attività accademiche<br>Data di fine delle attività accademiche |
+| **Output** | In caso di successo, un messaggio di conferma; in caso di fallimento, un messaggio con la causa: <br>&bull; Formato errato<br>&bull; Data di inizio successiva a quella di fine<br>&bull; Prenotazioni esistenti fuori dal nuovo periodo<br>&bull; Errore di salvataggio |
+| **Elaborazione** | a. Le due date devono essere in accordo al formato descritto in *DF-16.6*<br>b. La data di inizio deve precedere (o coincidere con) quella di fine<br>c. Nessuna prenotazione esistente (almeno che non sia già passata) deve cadere fuori dal nuovo periodo<br>d. Salvataggio delle date in modo persistente (come da *DF-16.7*) |
+| **Precondizioni** | Nessuna |
+| **Postcondizioni** | In caso di successo, per le successive validazioni delle date verranno usate quelle aggiornate; in caso di fallimento, il periodo memorizzato rimarrà invariato |
+| **Effetti collaterali** | Nessuno |
+| **Requisiti/Dati necessari** | DF-16.1, DF-16.2, DF-16.4, DF-16.5, DF-16.6, DF-16.7, UI-6|
+| **Casi d'uso correlati** | Nessuno |
+
+#### IF-4.5 – *Modifica prenotazione*
+
+| Identificatore | Priorità | Fonte |
+|---|---|---|
+| IF-4.4 | SHOULD| Intervista |
 
 | Campo | Descrizione |
 |---|---|
@@ -552,27 +569,6 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Casi d'uso correlati** | **da collegare** |
 
 
----
-
-
-#### IF-4.1 – *Configurazione del periodo delle attività accademiche*
-
-| Identificatore | Priorità | Fonte |
-|---|---|---|
-| IF-4.1 | MUST | Intervista |
-
-| Campo | Descrizione |
-|---|---|
-| **Nome** | Configurazione del periodo delle attività accademiche |
-| **Descrizione** | Il sistema deve permettere all'utente di definire e modificare la data di inizio e la data di fine delle attività accademiche (necessarie ad *IF-3.7* per validare i dati ricevuti in input)|
-| **Input** | Data di inizio delle attività accademiche<br>Data di fine delle attività accademiche |
-| **Output** | In caso di successo, un messaggio di conferma; in caso di fallimento, un messaggio con la causa: <br>&bull; Formato errato<br>&bull; Data di inizio successiva a quella di fine<br>&bull; Prenotazioni esistenti fuori dal nuovo periodo<br>&bull; Errore di salvataggio |
-| **Elaborazione** | a. Le due date devono essere in accordo al formato descritto in *DF-16.6*<br>b. La data di inizio deve precedere (o coincidere con) quella di fine<br>c. Nessuna prenotazione esistente (almeno che non sia già passata) deve cadere fuori dal nuovo periodo<br>d. Salvataggio delle date in modo persistente (come da *DF-16.7*) |
-| **Precondizioni** | Nessuna |
-| **Postcondizioni** | In caso di successo, per le successive validazioni delle date verranno usate quelle aggiornate; in caso di fallimento, il periodo memorizzato rimarrà invariato |
-| **Effetti collaterali** | Nessuno |
-| **Requisiti/Dati necessari** | DF-16.1, DF-16.2, DF-16.4, DF-16.5, DF-16.6, DF-16.7, UI-6|
-| **Casi d'uso correlati** | Nessuno |
 
 ### 2.3 Requisiti relativi ai dati e ai formati (DF)
 
@@ -596,21 +592,20 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | DF-16.1 | Dati di una prenotazione | Data & Format| MUST | Il sistema deve memorizzare, in merito ad una prenotazione: l'aula richiesta, il docente richiedente, il tipo di attività da svolgere, la denominazione dell'attività, la data e l'ora di inizio e fine attività, l'eventuale periodicità settimanale della stessa e, nel caso di prenotazione con ricorrenza settimanale, la data di termine della ricorrenza. Ogni prenotazione ha un'identificativo automaticamente assegnato dal sistema e non modificabile dall'utente|Documentale: P.18|
 | DF-16.2| Persistenza dei dati di una prenotazione| Data & Format| MUST| Il sistema deve memorizzare i dati di una prenotazione in un file allocato nella memoria secondaria| Documentale: P.18|
 | DF-16.3| Livello di protezione dei dati della prenotazione| Data & Format| SHOULD| Il sistema dovrebbe salvare i dati di una prenotazione in chiaro, senza applicare ad essi alcuna cifratura| Intervista|
-| DF-16.4| Dati circa le norme generali dell'accademia| Data & Format| MUST| Il sistema deve disporre dei dati di inizio e fine attività accademiche e di un elenco di date festive (per le quali, dunque, non è possibile effettuare alcuna prenotazione)| Intervista|
+| DF-16.4| Dati circa le norme generali dell'accademia| Data & Format| MUST| Il sistema deve disporre dei dati di inizio e fine attività accademiche| Intervista|
 |DF-16.5| Formati dei dati della prenotazione | Data & Format| MUST| Aula: in accordo con la *DF-7*, *DF-8*, *DF-9*, *DF-10*, *DF-11*<br> Docente: in accordo con *DF-1*, *DF-4* e *DF-6*<br> Tipo di attività: *lezione*, *esame*, *seminario*,*altro*<br> Denominazione attività: *testo non vuoto*<br> Data: *gg/mm/aaaa*<br> Ora: *hh:mm (formato a 24 ore)*<br>| Intervista|
 |DF-16.6| Formato delle norme generali dell'accademia | Data & Format| MUST| Le date delle attività accademiche devono essere espresse nel seguente formato: Data: *gg/mm/aaaa*| Intervista|
 |DF-16.7| Persistenza dei dati circa le norme generali dell'accademia| Data & Format| MUST| Il sistema deve memorizzare i dati circa le norme generali dell'accademia (vedesi *DF-16.4*) in un file allocato nella memoria secondaria|Intervista|
-|DF-16.8 | Valori ammessi per le date e per le ore | Dati - Prenotazioni | MUST | La data è un'informazione che non può precedere il 1-1-2000 (data simbolica), deve essere lavorativa, ovvero compresa tra il `Lunedi` ed il `Sabato` (inclusi), e deve rientrare nell'intervallo valido delle attività accademiche (16.4); l'orario deve essere compreso tra le 00:00 e le 23:59. | Intervista |
 
 ### 2.4 Requisiti dell’interfaccia utente (UI)
 
 | Codice | Requisito | Categoria | Priorità | Descrizione | Fonte |
 |---|---|---|---|---|---|
-| UI-1 | Modulo di inserimento di una prenotazione| User Interface| MUST | La GUI deve fornire all'utente un modulo per l'inserimento di una prenotazione (*IF-3.6*). Essa deve permettere:<br>&bull; La scelta del docente, dell'aula e del tipo di attività da un elenco di voci provenienti da quelle precedentemente immesse nel sistema<br>&bull; Dei campi di testo per la specifica del nome dell'attività <br>&bull; Delle aree per la selezione della data di inizio occupazione e della fascia oraria interessata<br>&bull; Una checkbox per definire la periodicità della prenotazione. Se la checkbox è selezionata è possibile indicare la data di termine per le attività; altrimenti il campo non è modificabile| Documentale: P.18 |
+| UI-1 | Modulo di inserimento di una prenotazione| User Interface| MUST | La GUI deve fornire all'utente un modulo per l'inserimento di una prenotazione (*IF-4.1*). Essa deve permettere:<br>&bull; La scelta del docente, dell'aula e del tipo di attività da un elenco di voci provenienti da quelle precedentemente immesse nel sistema<br>&bull; Dei campi di testo per la specifica del nome dell'attività <br>&bull; Delle aree per la selezione della data di inizio occupazione e della fascia oraria interessata<br>&bull; Una checkbox per definire la periodicità della prenotazione. Se la checkbox è selezionata è possibile indicare la data di termine per le attività; altrimenti il campo non è modificabile| Documentale: P.18 |
 | UI-2 | Presentazione degli esiti delle operazioni| User Interface| MUST | La GUI deve presentare all'utente dei messaggi circa l'esito dell'operazione che è stata completata | Intervista |
 | UI-3| Riepilogo delle prenotazioni | User Interface | MUST | Il sistema deve disporre di una schermata nella quale sono rappresentate tutte le prenotazioni registrate| Intervista |
-| UI-4| Modifica delle prenotazioni | User Interface | SHOULD | Il sistema deve disporre di una schermata nella quale sia possibile modificare i campi di una prenotazione in accordo con *IF-3.3*| Intervista |
-| UI-5| Cancellazione delle prenotazioni | User Interface | MUST | Il sistema deve disporre di una schermata nella quale sia possibile cancellare una prenotazione singola o, per una ricorrente, una sua occorrenza o tutte quelle future a partire dalla data corrente in accordo con *IF-3.5*| Documentale: P.20 |
+| UI-4| Modifica delle prenotazioni | User Interface | SHOULD | Il sistema deve disporre di una schermata nella quale sia possibile modificare i campi di una prenotazione in accordo con *IF-4.4*| Intervista |
+| UI-5| Cancellazione delle prenotazioni | User Interface | MUST | Il sistema deve disporre di una schermata nella quale sia possibile cancellare una prenotazione singola o, per una ricorrente, una sua occorrenza o tutte quelle future a partire dalla data corrente in accordo con *IF-4.5*| Documentale: P.20 |
 | UI-6 | Modulo di inserimento dei dati circa le norme generali dell'accademia| User Interface| MUST | La GUI deve fornire all'utente un modulo per inserire nel sistema le informazioni circa le norme generali dell'accademia. In particolar modo, deve fornire un'area per la selezione delle date di inizio e fine attività accademiche.| Intervista |
 
 ### 2.5 Interfacce con altri sistemi (IS)
