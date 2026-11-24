@@ -717,6 +717,8 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | UI-4| Modifica delle prenotazioni | User Interface | SHOULD | Il sistema deve disporre di una schermata nella quale sia possibile modificare i campi di una prenotazione in accordo con *IF-3.3*| Intervista |
 | UI-5| Cancellazione delle prenotazioni | User Interface | MUST | Il sistema deve disporre di una schermata nella quale sia possibile cancellare una prenotazione singola o, per una ricorrente, una sua occorrenza o tutte quelle future a partire dalla data corrente in accordo con *IF-3.4* e *IF-3.5*| Documentale: P.20 |
 | UI-6 | Modulo di inserimento dei dati circa le norme generali dell'accademia| User Interface| MUST | La GUI deve fornire all'utente un modulo per inserire nel sistema le informazioni circa le norme generali dell'accademia (*IF-4.1* e *IF-4.2*). In particolar modo, deve fornire un'area per la selezione delle date di inizio e fine attività accademiche e delle giornate festive.| Intervista |
+| UI-7 | Schermata di accesso | UI - Account| MUST | Un utente si autentica nel sistema mediante la schermata di accesso (*A-8*). Essa è composta da campi di testo per l'inserimento di *nome utente* e *password* e di un pulsante per **recuparare la password**| Intervista |
+| UI-8 | Schermata di registrazione | UI - Account| MUST | Un utente si può registrare nel sistema mediante la schermata di registrazione. Essa è composta da campi di testo per l'inserimento di *nome utente* e *password* (da scrivere 2 volte per conferma). Tale schermata è visibile solo ai Segretari amministratori o a tutti per la prima configurazione del sistema (quando non esiste ancora alcun Segretario amministratore) (*A-7*)| Intervista |
 
 ### 2.5 Interfacce con altri sistemi (IS)
 
