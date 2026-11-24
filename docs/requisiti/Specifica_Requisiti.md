@@ -100,7 +100,7 @@ Le funzionalità individuali sono specificate con un template di linguaggio natu
 | Attore / stakeholder | Tipo | Ruolo |
 |---|---|---|
 | Segretario | Attore primario | Utente della segreteria didattica che, dopo l'autenticazione, gestisce le anagrafiche di aule, docenti e prenotazioni (inserimento, modifica, cancellazione, visualizzazione e ricerca) e il periodo delle attività accademiche.|
-| Segretario Amministratore | Attore primario (specializzazione del Segretario) | Segretario con privilegi aggiuntivi: è responsabile della gestione (inserimento, rimozione, visualizzazione) degli account dei segretari. |
+| Segretario Amministratore | Attore primario (specializzazione del Segretario) | Segretario con privilegi aggiuntivi: è responsabile della gestione (inserimento, rimozione, visualizzazione e ripristino della password) degli account dei segretari. |
 | Mail Server | Attore secondario («sistema») | Sistema di posta elettronica esterno che recapita al docente la ricevuta di inserimento, modifica o cancellazione di una prenotazione. |
 | Docente | Stakeholder (non attore) | Responsabile delle prenotazioni; non accede all'applicazione, ma riceve le ricevute via e-mail. |
 | Dipartimento universitario | Stakeholder (committente) | Ente per cui il sistema è realizzato; i suoi spazi didattici, i suoi docenti e le sua aule costituiscono l'archivio gestito. |
@@ -181,6 +181,10 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 #### 2.2.0 Funzionalità Autenticazione e Account (BF-5 e BF-6)
 ##### [IF-0.1](#if-01--accesso-al-sistema) – Accesso al sistema
 ##### [IF-0.2](#if-02--creazione-account) – Creazione account
+##### [IF-0.3](#if-03--visualizzazione-degli-account) – Visualizzazione degli account
+##### [IF-0.4](#if-04--rimozione-account) – Rimozione account
+##### [IF-0.5](#if-05--ripristino-password-account) – Ripristino password account
+
 ---
 #### 2.2.1 Funzionalità Aule (BF-1)
 ##### [IF-1.1](#if-11--creazione-aula-1) – Creazione aula
@@ -219,14 +223,14 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | Campo | Descrizione |
 |---|---|
 | **Nome**|Accesso al sistema.|
-| **Descrizione** |Il sistema permette all'utente di autenticarsi tramite nome utente e password, abilitando così le funzioni consentite dal ruolo associato all'account (*A-8*).|
+| **Descrizione** |Il sistema permette all'utente di autenticarsi (*UI-7*) tramite nome utente e password, abilitando così le funzioni consentite dal ruolo associato all'account (*A-8*).|
 | **Input** |*Nome utente*<br> *Password*|
 | **Output** |In caso di successo, il sistema apre la schermata principale dell'applicazione; altrimenti restituisce un messaggio di errore generico (es. <<*Nome utente o Password errati*>>) (*UI-2*).|
 | **Elaborazione** |Cerca l'account con il nome utente indicato (*A-2*), calcola l'hash della password inserita e lo confronta con quello memorizzato (*DF-18*). Se i due valori coincidono, autentica l'utente con il ruolo dell'account ad esso associato.|
 | **Precondizioni** |L'archivio degli account (*DF-17*) è caricato in memoria ed esiste almeno un account (*IF-0.2*).|
 | **Postcondizioni** |In caso di successo, l'utente è autenticato ed ha accesso alle funzionalità indicate dal ruolo dell'account; in caso di errore, l'utente non viene autenticato e l'archivio resta invariato.|
 | **Effetti collaterali** |Nessuno.|
-| **Requisiti/Dati necessari** |DF-17, DF-18, A-2, A-8, IF-0.2 e UI-2.|
+| **Requisiti/Dati necessari** |DF-17, DF-18, A-2, A-8, IF-0.2, UI-2 e UI-7.|
 | **Casi d'uso correlati** |UC-01|
 
 #### IF-0.2 – *Creazione account*
@@ -238,15 +242,73 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | Campo | Descrizione |
 |---|---|
 | **Nome**|Creazione account.|
-| **Descrizione** |Il sistema permette all'utente la creazione di un nuovo account (*A-8*). Se l'archivio non contiene alcun account, il primo account creato assume il ruolo di *segretario amministratore* (*A-7, DF-18.2*). Successivamente, solo il Segretario amministratore potrà creare nuovi account che avranno come ruolo quello di *Segretario*.|
+| **Descrizione** |Il sistema permette all'utente la creazione di un nuovo account (*A-8* e *UI-8*). Se l'archivio non contiene alcun account, il primo account creato assume il ruolo di *segretario amministratore* (*A-7, DF-18.2*). Successivamente, solo il Segretario amministratore potrà creare nuovi account che avranno come ruolo quello di *Segretario*.|
 | **Input** |*Nome utente*<br> *Password*|
 | **Output** |In caso di successo, il sistema restituisce un messaggio di conferma (*UI-2*); altrimenti restituisce un messaggio di errore con relativa specifica del vincolo violato.|
 | **Elaborazione** |Verifica che nome utente e password rispettino i valori ammessi (*DF-18.1,  DF-18.3 e A-2*). Se l'archivio (*DF-17*) non contiene altri account, allora all'account che si sta creando viene assegnato il ruolo di *Segretario amministratore*, altrimenti di *Segretario*. Calcola l'hash della password e memorizza in archivio nome utente, hash della password e ruolo (*DF-18*).|
 | **Precondizioni** |L'archivio degli account (*DF-17*) è caricato in memoria e o l'archivio è vuoto o l'utente che sta compiendo l'operazione è registrato come *Segretario amministratore*.|
 | **Postcondizioni** |In caso di successo, il nuovo account è presente nell'archivio (*DF-17*); in caso di errore, l'utente non viene autenticato e l'archivio resta invariato.|
 | **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (*DF-17*).|
-| **Requisiti/Dati necessari** |DF-17, DF-18, DF-18.1, DF-18.2, A-2, A-7, A-8 e UI-2|
+| **Requisiti/Dati necessari** |DF-17, DF-18, DF-18.1, DF-18.2, A-2, A-7, A-8, UI-2 e UI-8|
 | **Casi d'uso correlati** |UC-02|
+
+
+#### IF-0.3 – *Visualizzazione degli account*
+
+| Identificatore |  Priorità | Fonte |
+|---|---|---|
+| IF-0.3 | MUST | Intervista|
+
+| Campo | Descrizione |
+|---|---|
+| **Nome**|Visualizzazione degli account.|
+| **Descrizione** |Il sistema permette al *Segretario amministratore* la visualizzazione dell'elenco completo degli account presenti in archivio (*DF-17* e *UI-9*).|
+| **Input** |*Richiesta* di *visualizzazione* dell'elenco degli *account*|
+| **Output** |Viene mostrato a schermo l'elenco degli account registrati nel sistema. Se non ce ne sono, il sistema mostra un messaggio che ne indica l'assenza dall'archivio (*UI-2*).|
+| **Elaborazione** |Il sistema accede all'archivio, legge gli account ivi memorizzati (DF-18) e presenta i loro *nomi utente* all'utente|
+| **Precondizioni** |L'archivio degli account (*DF-17*) è caricato in memoria.|
+| **Postcondizioni** |L'archivio resta invariato.|
+| **Effetti collaterali** |Nessuno.|
+| **Requisiti/Dati necessari** |DF-17, DF-18, A-8, UI-2 e UI-9|
+| **Casi d'uso correlati** |**da collegare**|
+
+#### IF-0.4 – *Rimozione account*
+
+| Identificatore |  Priorità | Fonte |
+|---|---|---|
+| IF-0.4 | MUST | Intervista|
+
+| Campo | Descrizione |
+|---|---|
+| **Nome**|Rimozione account.|
+| **Descrizione** |Il sistema permette al *Segretario amministratore* la rimozione di un account dall'archivio (*DF-17* e *UI-9*), identificato dal proprio *nome utente* (*DF-18.3*).|
+| **Input** |*Utente* da rimuovere dall'archivio.|
+| **Output** |In caso di successo, il sistema restituisce un messaggio di conferma (*UI-2*); altrimenti restituisce un messaggio di errore con relativa specifica del vincolo violato.|
+| **Elaborazione** |Il sistema accede all'archivio e rimuove l'account selezionato.|
+| **Precondizioni** |L'archivio degli account (*DF-17*) è caricato in memoria, l'account da rimuovere è stato precedentemente registrato nel sistema e non è un *Segretario amministratore*.|
+| **Postcondizioni** |In caso di successo, l'account selezionato è stato rimosso dall'archivio (*DF-17*); in caso di errore, l'archivio resta invariato.|
+| **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (*DF-17*).|
+| **Requisiti/Dati necessari** |DF-17, DF-18, DF-18.2, A-2, UI-2 e UI-9|
+| **Casi d'uso correlati** |**Da collegare**|
+
+#### IF-0.5 – *Ripristino password account*
+
+| Identificatore |  Priorità | Fonte |
+|---|---|---|
+| IF-0.5 | MUST | Intervista|
+
+| Campo | Descrizione |
+|---|---|
+| **Nome**|Ripristino password account.|
+| **Descrizione** |Il sistema permette al *Segretario amministratore* il ripristino della password di un account *Segretario* che ha fatto richiesta di ripristino(*A-8* e *UI-9*).|
+| **Input** |*Nome utente* dell'account del quale ripristina la password <br> *Richiesta* di ripristino|
+| **Output** |In caso di successo, il sistema restituisce un messaggio di conferma (*UI-2*); altrimenti restituisce un messaggio di errore con relativa specifica del vincolo violato.|
+| **Elaborazione** |Se è stata fatta richiesta di ripristino password, il sistema accede all' archivio (*DF-17*), cerca l'account del quale ripristinare la password (*DF-18* e *DF-18.3*) ed imposta una nuova password **deve essere temporanea per obbligare l'account a cambiarla senza che l'amministratore possa vederla?**.|
+| **Precondizioni** |L'archivio degli account (*DF-17*) è caricato in memoria e l'account del quale fare il ripristino della password è stato precedentemente registrato nel sistema.|
+| **Postcondizioni** |In caso di successo, l'account è presente nell'archivio con una nuova password (*DF-17*); in caso di errore, l'archivio resta invariato.|
+| **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (*DF-17*).|
+| **Requisiti/Dati necessari** |DF-17, DF-18, DF-18.1, DF-18.3, A-2, A-8,UI-2 e UI-9|
+| **Casi d'uso correlati** |**Da collegare**|
 
 #### IF-1.1 – *Creazione aula*
 
@@ -703,7 +765,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | DF-17 | Persistenza dell'archivio | Dati - Persistenza | MUST | Il sistema salva in modo persistente i dati da esso trattati (aule, docenti, prenotazioni, informazioni di configurazione, account degli utenti) su file locale. | Documentale: P. 20 |
 | DF-18 | Dati dell'account| Dati - Account | MUST | Per ogni account il sistema memorizza: nome utente, hash della password e ruolo| Intervista|
 | DF-18.1 | Valori ammessi per i dei dati dell'account| Dati - Account| MUST | Il nome dell'account non è né vuoto né composto da soli spazi. La password scelta ha almeno 7 caratteri, di cui almeno 2 cifre ed 1 speciale (!,",^,?,/,&,$,%,£,\,(,),[,],{,}). Il ruolo è uno tra *Segretario* e *Segretario Amministratore*| Intervista|
-| DF-18.2 | Nomina del segretario amministratore | Dati - Account| MUST | Il *segretario amministratore*  **è il primo account registrato nel sistema ed Và in un requisito, non qui** è unico.| Intervista|
+| DF-18.2 | Nomina del segretario amministratore | Dati - Account| MUST | Il *segretario amministratore* è unico.| Intervista|
 | DF-18.3 | Unicità del nome utente | Dati - Account| MUST | Non possono esistere due account con lo stesso nome utente (cf. *A-2*). Un inserimento che violi il vincolo viene rifiutato e l'archivio resta invariato.| Intervista|
 | DF-19 | Formato della data e dell'ora | Dati - Formato | MUST | Tutte le date e le ore gestite dall'applicazione sono espresse nei seguenti formati:<br>&bull; Data: `gg-mm-aaaa`, corrispondente ad una data esistente del calendario <br>&bull; Ora: `hh:mm` (in formato 24h), con *hh* compreso tra 00 e 23 e *mm* compreso tra 00 e 59. | Intervista|
 
@@ -719,6 +781,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | UI-6 | Modulo di inserimento dei dati circa le norme generali dell'accademia| User Interface| MUST | La GUI deve fornire all'utente un modulo per inserire nel sistema le informazioni circa le norme generali dell'accademia (*IF-4.1* e *IF-4.2*). In particolar modo, deve fornire un'area per la selezione delle date di inizio e fine attività accademiche e delle giornate festive.| Intervista |
 | UI-7 | Schermata di accesso | UI - Account| MUST | Un utente si autentica nel sistema mediante la schermata di accesso (*A-8*). Essa è composta da campi di testo per l'inserimento di *nome utente* e *password* e di un pulsante per **recuparare la password**| Intervista |
 | UI-8 | Schermata di registrazione | UI - Account| MUST | Un utente si può registrare nel sistema mediante la schermata di registrazione. Essa è composta da campi di testo per l'inserimento di *nome utente* e *password* (da scrivere 2 volte per conferma). Tale schermata è visibile solo ai Segretari amministratori o a tutti per la prima configurazione del sistema (quando non esiste ancora alcun Segretario amministratore) (*A-7*)| Intervista |
+| UI-9 | Schermata di gestione degli account | UI - Account| MUST |Il sistema deve disporre di una schermata nella quale è mostrato a video l'elenco degli account *Segretari* registrati. La schermata permette, mediante pulsanti e caselle di testo, la rimozione di un account e la modifica della sua password.| Intervista |
 
 ### 2.5 Interfacce con altri sistemi (IS)
 
@@ -901,11 +964,23 @@ Il diagramma (Figura 4.1) rappresenta le funzionalità che UniSpace offre ai suo
 | Campo | Descrizione |
 |---|---|
 | **Attori partecipanti** | Segretario, Segretario Amministratore |
-| **Precondizioni** | L'applicazione è avviata ed è visibile la finestra di accesso. |
-| **Postcondizioni** | L'utente è autenticato con il profilo e i privilegi operativi associati al proprio ruolo. |
-| **Flusso normale** | 1. L'utente inserisce il proprio username e la password.<br>2. L'utente seleziona il pulsante di conferma accesso.<br>3. Il sistema verifica la correttezza delle credenziali.<br>4. Il sistema apre la schermata principale dell'applicazione abilitando le voci di menu appropriate per il ruolo. |
+| **Precondizioni** | L'applicazione è avviata ed è visibile la finestra di accesso (*UI-7*). |
+| **Postcondizioni** | L'utente è autenticato con il profilo e i privilegi operativi associati al proprio ruolo (*IF-0.1*). |
+| **Flusso normale** | 1. L'utente inserisce il proprio username e la password.<br>2. L'utente seleziona il pulsante di *conferma accesso*.<br>3. Il sistema verifica la correttezza delle credenziali.<br>4. Il sistema apre la schermata principale dell'applicazione abilitando le voci di menu appropriate per il ruolo. |
 | **Flussi alternativi** | **3a. Credenziali errate o account disattivato:**<br>1. Il sistema segnala l'errore con un messaggio a video.<br>2. L'utente può reinserire i dati corretti o annullare l'operazione. |
-| **Requisiti correlati** | IF-0.1, DF-18 e A-8.|
+| **Requisiti correlati** | IF-0.1, DF-18, A-8 e UI-7.|
+
+
+### UC-0x – Registrazione
+
+| Campo | Descrizione |
+|---|---|
+| **Attori partecipanti** | Segretario Amministratore |
+| **Precondizioni** | L'applicazione è avviata ed è visibile la finestra di registrazione (*UI-8*). |
+| **Postcondizioni** | E' stato creato un nuovo utente di tipo *Segretario* con le credenziali indicate nel modulo di registrazione (*IF-0.2*). |
+| **Flusso normale** | 1. L'attore inserisce l'username e la password del nuovo account (*DF-18*).<br>2. L'attore seleziona il pulsante di *conferma registrazione*.<br>3. Il sistema verifica la validità dei dati inseriti (*DF-18.1* e *DF-18.3*).<br>4. L'archivio viene persistentemente aggiornato con l'aggiunta del nuovo utente (*DF-17*). |
+| **Flussi alternativi** | **3a. Dati di input errati:**<br>1. Il sistema segnala l'errore con un messaggio a video.<br>2. L'utente può reinserire i dati corretti o annullare l'operazione. |
+| **Requisiti correlati** | IF-0.2, DF-17, DF-18, DF-18.1, DF-18.3, A-7 e UI-8.|
 
 ---
 
