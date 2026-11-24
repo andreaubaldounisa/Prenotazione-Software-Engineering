@@ -206,7 +206,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 ##### [IF-3.7](#if-37---visualizzazione-prenotazioni-filtrate) – Visualizzazione prenotazioni filtrate
 ##### [IF-3.8](#if-38---ricerca-prenotazioni) – Ricerca prenotazioni
 ---
-##### 2.2.4 Funzionalità di Configurazione (**business flow?**)
+##### 2.2.4 Funzionalità di Configurazione (**BF-5 e BF-6**)
 ##### [IF-4.1](#if-41--configurazione-del-periodo-delle-attività-accademiche-1) – Configurazione del periodo delle attività accademiche
 
 
