@@ -1124,11 +1124,18 @@ La matrice collega i requisiti ai casi d’uso. Le colonne relative a package/cl
 La seguente tabella elenca le schermate previste per l'interfaccia grafica dell'applicazione UniSpace. I mock-up sono realizzati con **JavaFX Scene Builder** garantendo la compatibilità con il target Java 8.
 | Schermata | Descrizione | File FXML (Scene Builder) |
 |---|---|---|
+| **00 – Accedi al sistema** | Modulo di autenticazione locale con credenziali (username e password), memorizzazione sessione e link di assistenza. | [`00_login.fxml`]
 | **01 – Dashboard Home** | Panoramica del sistema, contatori di riepilogo delle attività odierne, orario giornaliero e barra di monitoraggio utilizzo aule. | [`01_home.fxml`](../../prenotazioniSw/src/main/resources/01_home.fxml) |
 | **02 – Prenotazioni e Disponibilità** | Visualizzazione dell'elenco prenotazioni ordinate per data e ora, filtri di ricerca disponibilità aule e categorizzazione colorata delle attività. | [`02_prenotazioni.fxml`](../../prenotazioniSw/src/main/resources/02_prenotazioni.fxml)|
 | **03 – Nuova Prenotazione** | Modulo per l'inserimento di prenotazioni singole o ricorrenti settimanali, con selezione di aula e docente e controllo sovrapposizioni. | [`03_nuova_prenotazione.fxml`](../../prenotazioniSw/src/main/resources/03_nuova_prenotazione.fxml) |
 | **04 – Gestione Aule** | Anagrafica e consultazione delle aule del dipartimento, con filtri per codice o capienza minima e pannello di modifica. | *In definizione* |
 | **05 – Gestione Docenti** | Elenco docenti ordinato per cognome e nome, ricerca per e-mail istituzionale e pannello di inserimento/modifica anagrafica. | *In definizione* |
+| **06 – Il mio account** | Scheda profilo dell'utente autenticato: modifica dati personali, cambio password con regole di sicurezza e timeout sessione. | [`06_account.fxml`](../../prenotazioniSw/src/main/resources/06_account.fxml) |
+| **07 – Configurazione di Sistema** | Pannello per amministratori per l'impostazione del nome dipartimento, anno accademico e date di inizio/fine semestre. | [`07_configurazione.fxml`](../../prenotazioniSw/src/main/resources/07_configurazione.fxml) |
+
+### Figura A.0
+![Schermata di Accesso](img/00_login.gif)
+*Figura A.0 – Schermata di Accesso: pannello di autenticazione con credenziali di segreteria e opzione di memorizzazione sessione.*
 
 ### Figura A.1
 ![Demo della Dashboard Home](img/01_home.gif)
@@ -1155,4 +1162,10 @@ La seguente tabella elenca le schermate previste per l'interfaccia grafica dell'
 
 *Figura A.5 – Gestione Docenti: ricerca, controllo di univocità dell'e-mail istituzionale, inserimento ed eliminazione di un docente.*
 
+### Figura A.6
+![Schermata Il mio account](img/06_account.gif)
+*Figura A.6 – Il mio account: visualizzazione ruolo, aggiornamento dati di contatto e procedura per il cambio password.*
+### Figura A.7
+![Schermata Configurazione](img/07_configurazione.gif)
+*Figura A.7 – Configurazione di Sistema: definizione del periodo accademico (date semestre) e parametri generali.*
 
