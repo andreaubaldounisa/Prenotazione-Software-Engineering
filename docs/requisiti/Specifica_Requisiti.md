@@ -80,14 +80,14 @@ I requisiti sono stati affinati a partire dalla documentazione fornita. Sono sta
 
 Le funzionalità individuali sono specificate con un template di linguaggio naturale strutturato; le altre categorie sono riportate in tabelle compatte. Ogni requisito dispone di identificatore, categoria, priorità (intesa come business value) e fonte.
 
-| Prefisso | Categoria | Uso nel documento |
-|---|---|---|
-| BF | Business Flow (scenario) |Processi (composti da una sequenza di attività) che portano a un obiettivo dell’utente/azienda.|
-| IF | Functional Requirements (requisiti funzionali) |Singole funzioni o azioni offerte dal sistema.|
-| DF | Data & Format (dati e formati) |Dati acquisiti, memorizzati, elaborati o prodotti.|
-| UI | User interface (interfaccia utente) |Dispositivi, usabilità e informazioni mostrate all’utente.|
-| IS | Systems interfaces (interfacce con altri sistemi) |Integrazioni e scambi con sistemi esistenti/esterni.|
-| FC | Non Functional Requirements (requisiti non funzionali)|Vincoli sui servizi offerti dal sistema: prestazioni, disponibilità, scadenze, capacità, etc.|
+| Prefisso | Categoria | Natura | Uso nel documento |
+|---|---|---|---|
+| BF | Business Flow (scenari) | Funzionale | Processi (composti da una sequenza di attività) che portano a un obiettivo dell’utente/azienda; aggregano più funzionalità individuali. |
+| IF | Individual Functionality (funzionalità individuali) | Funzionale | Singoli servizi (funzioni o azioni) che il sistema deve offrire. |
+| DF | Data & Format (dati e formato dei dati) | Funzionale | Dati acquisiti, memorizzati, elaborati o prodotti dal sistema e relativi formati. |
+| UI | User Interface (interfaccia utente) | Funzionale | Dispositivi, usabilità e informazioni mostrate all’utente. |
+| IS | System Interfaces (interfacce con altri sistemi) | Funzionale | Integrazioni e scambi con sistemi esistenti/esterni. |
+| FC | Further Constraints (ulteriori vincoli) | Non funzionale | Vincoli che qualificano i requisiti funzionali o il progetto nel suo complesso: prestazioni, affidabilità, disponibilità, capacità, sicurezza, piattaforma e tecnologie, scadenze, ecc. |
 
 ### Priorità
 
@@ -99,8 +99,8 @@ Le funzionalità individuali sono specificate con un template di linguaggio natu
 
 | Attore / stakeholder | Tipo | Ruolo |
 |---|---|---|
-| Segretario | Attore primario | Utente della segreteria didattica che, dopo l'autenticazione, consulta aule e docenti e gestisce le prenotazioni. |
-| Segretario Amministratore | Attore primario (specializzazione del Segretario) | Segretario con privilegi aggiuntivi: oltre alle funzioni del Segretario, gestisce le anagrafiche di aule e docenti (inserimento, modifica, cancellazione), il periodo delle attività accademiche e gli account dei segretari. |
+| Segretario | Attore primario | Utente della segreteria didattica che, dopo l'autenticazione, gestisce le anagrafiche di aule, docenti e prenotazioni (inserimento, modifica, cancellazione, visualizzazione e ricerca) e il periodo delle attività accademiche.|
+| Segretario Amministratore | Attore primario (specializzazione del Segretario) | Segretario con privilegi aggiuntivi: è responsabile della gestione (inserimento, rimozione, visualizzazione) degli account dei segretari. |
 | Mail Server | Attore secondario («sistema») | Sistema di posta elettronica esterno che recapita al docente la ricevuta di inserimento, modifica o cancellazione di una prenotazione. |
 | Docente | Stakeholder (non attore) | Responsabile delle prenotazioni; non accede all'applicazione, ma riceve le ricevute via e-mail. |
 | Dipartimento universitario | Stakeholder (committente) | Ente per cui il sistema è realizzato; i suoi spazi didattici, i suoi docenti e le sua aule costituiscono l'archivio gestito. |
@@ -188,7 +188,6 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 ##### [IF-1.3](#if-13--cancellazione-aula-1) – Cancellazione aula
 ##### [IF-1.4](#if-14--visualizzazione-lista-aule-1) – Visualizzazione lista aule
 ##### [IF-1.5](#if-15--ricerca-aula) – Ricerca aula
-##### [IF-1.6](#if-16--ricerca-aule-disponibili-1) – Ricerca aule disponibili
 ---
 #### 2.2.2 Funzionalità Docenti (BF-2)
 ##### [IF-2.1](#if-21--creazione-docente-1) – Creazione docente
@@ -447,7 +446,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 | Identificatore | Priorità | Fonte |
 |---|---|---|
-| IF-2.5  |MUST | Documentale: P.19|
+| IF-2.5  |MUST | Documentale: P.19
 
 | Campo | Descrizione |
 |---|---|
@@ -463,11 +462,30 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Casi d'uso correlati** |**da collegare**|
 ---
 
-#### IF-3.1 – *Inserimento prenotazione singola*
+#### IF-3.1 – *Ricerca aule disponibili*
+
+| Identificatore  | Priorità | Fonte |
+|---|---|---|
+| IF-3.1 |MUST | Documentale: P.20|
+
+| Campo | Descrizione |
+|---|---|
+| **Nome**|Ricerca aule disponibili|
+| **Descrizione** |Il sistema permette la ricerca delle aule diponibili, ovvero senza prenotazione in una specifica data e/o ora|
+| **Input** |Data e/o ora in cui si vuole verificare la disponibilità dell'aula|
+| **Output** |Lista delle aule diponibili in quella data e/o ora|
+| **Elaborazione** |Il sistema prendendo in input la data e/o l'ora specificata (DF-16.1, DF-16.2), procede nel filtrare le aule contenute nell'archivio in chiaro (DF-16.3), mostrando a schermo le aule disponibili|
+| **Precondizioni** |Il sistema è attivo e l'archivio delle aule è caricato in memoria|
+| **Postcondizioni** |La lista delle aule filtrata, visibile a schermo per la sola visualizzazione|
+| **Effetti collaterali** |Nessuno|
+| **Requisiti/Dati necessari** |DF-7, DF-16.1, DF-16.2, DF-16.3|
+| **Casi d'uso correlati** |**da collegare**|
+
+#### IF-3.2 – *Inserimento prenotazione singola*
 
 | Identificatore |  Priorità | Fonte |
 |---|---|---|
-| IF-3.1 |MUST | Documentale: P.20|
+| IF-3.2 |MUST |
 
 | Campo | Descrizione |
 |---|---|
@@ -481,8 +499,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (*DF-17*)|
 | **Requisiti/Dati necessari** |DF-13, DF-14, DF-15, DF-17, DF-19 e UI-2.|
 | **Casi d'uso correlati** |**da collegare**|
-
-#### IF-3.2 – *Inserimento prenotazione ricorrente*
+#### IF-3.3 – *Inserimento prenotazione ricorrente*
 
 | Identificatore |  Priorità | Fonte |
 |---|---|---|
@@ -619,11 +636,11 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 ---
 
 
-#### IF-4.1 – *Configurazione del periodo delle attività accademiche*
+#### IF-4.x – *Configurazione del periodo delle attività accademiche*
 
 | Identificatore | Priorità | Fonte |
 |---|---|---|
-| IF-4.1 | MUST | Intervista |
+| IF-4.3 | MUST | Intervista |
 
 | Campo | Descrizione |
 |---|---|
@@ -637,6 +654,27 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Effetti collaterali** | Nessuno |
 | **Requisiti/Dati necessari** | DF-16, DF-16.1, DF-17, DF-19, UI-2 e UI-6|
 | **Casi d'uso correlati** | Nessuno |
+
+#### IF-4.5 – *Modifica prenotazione*
+
+| Identificatore | Priorità | Fonte |
+|---|---|---|
+| IF-4.4 | SHOULD| Intervista |
+
+| Campo | Descrizione |
+|---|---|
+| **Nome** | Modifica prenotazione. |
+| **Descrizione** | Il sistema permette all'operatore di dipartimento di modificare i dati di una prenotazione già registrata (tipo di attività, denominazione, data, fascia oraria e, se ricorrente, data di termine), mantenendo invariati aula, docente responsabile e natura della prenotazione (singola o ricorrente). Per le prenotazioni ricorrenti la modifica si applica esclusivamente alle occorrenze con data uguale o successiva a quella corrente. |
+| **Input** | Prenotazione selezionata dall'archivio e nuovi valori per tipo di attività, denominazione, data (o data di inizio per serie ricorrenti non ancora iniziate), ora di inizio, ora di fine ed eventuale data di termine. |
+| **Output** | Il sistema restituisce un messaggio di conferma se la modifica è avvenuta con successo; altrimenti restituisce un messaggio di errore specificando il vincolo violato (campo mancante o formato errato, intervallo orario non valido, sovrapposizione con altre prenotazioni o errore di salvataggio). |
+| **Elaborazione** | Verifica la validità dei nuovi dati (DF-14), che l'ora di inizio preceda quella di fine e l'assenza di sovrapposizioni per aula e docente escludendo dal controllo la prenotazione originale (e, se ricorrente, le sue occorrenze future oggetto di modifica). In caso di serie ricorrente applica il criterio atomico (A-6). Se tutti i controlli hanno esito positivo, aggiorna la prenotazione in archivio. |
+| **Precondizioni** | Il sistema è attivo, l'archivio è caricato in memoria e la prenotazione selezionata esiste in archivio con data uguale o successiva a quella corrente (o, se ricorrente, ha almeno un'occorrenza futura). |
+| **Postcondizioni** | In caso di successo, la prenotazione (o le sue occorrenze future) è aggiornata nell'archivio; in caso di errore, l'archivio resta invariato. |
+| **Effetti collaterali** | Aggiornamento persistente del file locale di archivio (DF-15). |
+| **Requisiti/Dati necessari** | DF-14, DF-15, A-6. |
+| **Casi d'uso correlati** | **da collegare** |
+
+
 
 ### 2.3 Requisiti relativi ai dati e ai formati (DF)
 
@@ -697,7 +735,8 @@ I requisiti FC qualificano il funzionamento del sistema o il progetto nel suo co
 | Codice | Categoria | Priorità | Requisito / vincolo | Fonte | Criterio di verifica |
 |---|---|---|---|---|---|
 | FC-1 |Interfaccia grafica | MUST | Il sistema deve fornire all'utente un'interfaccia grafica attraverso la quale eseguire tutte le funzionalità IF che richiedono la sua interazione | Documentale: P.18 | Ogni IF è eseguibile attraverso l'interfaccia grafica|
-
+| FC-2 | Non sovrapposizione aula | MUST | Un'aula non può essere occupata contemporaneamente da più prenotazioni: per la stessa aula e la stessa data, le fasce orarie di due prenotazioni (o occorrenze di una serie) non possono intersecarsi; due fasce con il solo estremo in comune, di cui un estremo è di termine e l'altro di inizio, non sono sovrapposte. Un inserimento o una modifica che violerebbe il vincolo viene rifiutato per intero e l'archivio resta invariato. | Traccia, slide 20 | Test automatici (JUnit) con esito atteso:<br>&bull; stessa aula, stessa data, fascia sovrapposta (anche con docente diverso) → rifiutata;<br>&bull; stessa aula, fasce adiacenti (10:00–12:00 e 12:00–14:00) → accettata;<br>&bull; serie ricorrente con una sola occorrenza in conflitto sull'aula → rifiutata per intero, archivio invariato;<br>&bull; modifica di una prenotazione che mantiene la propria fascia → accettata. |
+| FC-3 | Non sovrapposizione docenti | MUST | Un docente non può essere responsabile contemporaneamente di più prenotazioni: per lo stesso docente e la stessa data, le fasce orarie di due prenotazioni (o occorrenze di una serie) non possono intersecarsi, anche se in aule diverse; due fasce con il solo estremo in comune , di cui un estremo è di termine e l'altro di inizio, non sono sovrapposte. Un inserimento o una modifica che violerebbe il vincolo viene rifiutato per intero e l'archivio resta invariato. | Traccia, slide 20 | Test automatici (JUnit) con esito atteso:<br>&bull; stesso docente, stessa data, aula diversa, fascia sovrapposta → rifiutata;<br>&bull; stesso docente, fasce adiacenti in aule diverse → accettata;<br>&bull; serie ricorrente con una sola occorrenza in conflitto sul docente → rifiutata per intero, archivio invariato;<br>&bull; modifica di una prenotazione che mantiene la propria fascia → accettata. |
 ---
 
 ## 4. Casi d’uso — descrizione testuale
@@ -715,20 +754,118 @@ I requisiti FC qualificano il funzionamento del sistema o il progetto nel suo co
 
 ```plantuml
 @startuml casi_uso_prenotazione_aule
-' Incolla qui il tuo codice PlantUML
+' Diagramma dei casi d'uso - UniSpace, Sistema di Prenotazione Aule (versione definitiva)
+' Allineato al Documento di Specifica dei Requisiti (Gruppo 4).
+' Applicazione standalone su PC condiviso; unici attori umani: i segretari.
+' Scelte del gruppo: ruolo Amministratore (con login) e notifica e-mail (IS-1).
+
 title Diagramma dei casi d'uso - UniSpace (Gruppo 4)
 left to right direction
 skinparam shadowing false
 skinparam defaultFontName Arial
 skinparam actorStyle awesome
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #3B5998
+  ArrowColor #333333
+}
+skinparam rectangle {
+  BorderColor #555555
+}
+skinparam ArrowFontSize 11
 
 actor "Segretario" as SEG
 actor "Segretario\nAmministratore" as ADM
 actor "Mail Server" as MAIL <<sistema>>
 
+' Specializzazione: freccia verso l'elemento piu' generale
 SEG <|-- ADM
-...
+
+rectangle "UniSpace - Sistema Prenotazione Aule" {
+
+  usecase "UC-01 Accedi al sistema" as UC01
+
+  package "Amministrazione (solo Segretario Amministratore)" {
+    package "Anagrafica aule" {
+      usecase "UC-03 Inserisci aula" as UC03
+      usecase "UC-04 Modifica aula" as UC04
+      usecase "UC-05 Cancella aula" as UC05
+    }
+    usecase "UC-13 Verifica prenotazioni\ncollegate" as UC13
+    package "Anagrafica docenti" {
+      usecase "UC-10 Cancella docente" as UC10
+      usecase "UC-09 Modifica docente" as UC09
+      usecase "UC-08 Inserisci docente" as UC08
+    }
+    package "Configurazione" {
+      usecase "UC-02 Gestisci account\nsegretari" as UC02
+      usecase "UC-24 Configura periodo\nattivita' accademiche" as UC24
+    }
+  }
+
+  package "Gestione Prenotazioni" {
+    usecase "UC-14 Cerca aule disponibili\n(data e fascia oraria)" as UC14
+    usecase "UC-15 Inserisci prenotazione" as UC15
+    usecase "UC-16 Definisci ricorrenza\nsettimanale" as UC16
+    usecase "UC-20 Modifica prenotazione" as UC20
+    usecase "UC-17 Verifica sovrapposizioni\n(aula e docente)" as UC17
+    usecase "UC-18 Visualizza prenotazioni\n(ordinate per data e ora)" as UC18
+    usecase "UC-19 Cerca prenotazioni\n(per aula o docente)" as UC19
+    usecase "UC-21 Cancella prenotazione" as UC21
+    usecase "UC-22 Cancella prenotazioni\nfuture della serie" as UC22
+    usecase "UC-23 Notifica docente\nvia e-mail" as UC23
+  }
+
+  package "Consultazione Anagrafiche" {
+    usecase "UC-06 Visualizza lista aule" as UC06
+    usecase "UC-07 Cerca aula\n(nome, codice, capienza min.)" as UC07
+    usecase "UC-11 Visualizza lista docenti\n(ordinata per cognome e nome)" as UC11
+    usecase "UC-12 Cerca docente\n(cognome o e-mail)" as UC12
+  }
+}
+
+' --- Segretario (ereditato anche dall'Amministratore) ---
+SEG -- UC01
+SEG -- UC14
+SEG -- UC15
+SEG -- UC20
+SEG -- UC18
+SEG -- UC19
+SEG -- UC21
+SEG -- UC06
+SEG -- UC07
+SEG -- UC11
+SEG -- UC12
+
+' --- Solo Segretario Amministratore ---
+ADM -- UC02
+ADM -- UC03
+ADM -- UC04
+ADM -- UC05
+ADM -- UC08
+ADM -- UC09
+ADM -- UC10
+ADM -- UC24
+
+' --- include: sempre eseguito (freccia verso il caso incluso) ---
+UC15 ..> UC17 : <<include>>
+UC20 ..> UC17 : <<include>>
+UC15 ..> UC23 : <<include>>
+UC20 ..> UC23 : <<include>>
+UC21 ..> UC23 : <<include>>
+UC05 ..> UC13 : <<include>>
+UC10 ..> UC13 : <<include>>
+
+' --- extend: solo sotto condizione (freccia verso il caso esteso) ---
+UC15 <.. UC16 : <<extend>>
+UC21 <.. UC22 : <<extend>>
+
+' --- Attore secondario ---
+UC23 -- MAIL
+
 @enduml
+
 ```
 
 📁 **File sorgente:** [casi_uso_prenotazione_aule.puml](casi_uso_prenotazione_aule.puml)
@@ -802,8 +939,21 @@ La matrice collega i requisiti ai casi d’uso. Le colonne relative a package/cl
 
 | Requisito | Casi d’uso / ambito | Package / Classi / Metodi | Casi di test | Fonte |
 |---|---|---|---|---|
-| | | | | |
-| | | | | |
+| DF-1 | Inserisci docente, Modifica docente, Visualizza docenti | | | Traccia, slide 17 |
+| DF-2 | Inserisci docente, Modifica docente | | | Traccia, slide 17 |
+| DF-3 | Inserisci docente, Modifica docente | | | Traccia, slide 17; A-3 |
+| DF-4 | Inserisci docente, Modifica docente | | | Traccia, slide 17 |
+| DF-5 | Inserisci docente, Modifica docente | | | A-2 |
+| DF-6 | Inserisci docente, Modifica docente | | | Analisi (slide 17) |
+| DF-7 | Inserisci aula, Modifica aula, Visualizza aule | | | Traccia, slide 17 |
+| DF-8 | Inserisci aula, Modifica aula | | | Traccia, slide 17 |
+| DF-9 | Inserisci aula, Modifica aula | | | Traccia, slide 17; A-3 |
+| DF-10 | Inserisci aula, Modifica aula, Cerca aula | | | Traccia, slide 17 |
+| DF-11 | Inserisci aula, Modifica aula | | | Analisi (slide 17) |
+| DF-12 | Modifica docente, Modifica aula | | | Analisi (slide 17–18); A-5 |
+| DF-13 | Cancella docente, Cancella aula | | | Analisi (slide 17–18) |
+| DF-14 | Inserisci prenotazione, Visualizza prenotazioni | | | Traccia, slide 18 |
+| DF-15 | Salvataggio e caricamento archivio | | | Traccia, slide 20 |
 
 ---
 
@@ -815,11 +965,34 @@ La seguente tabella elenca le schermate previste per l'interfaccia grafica dell'
 | Schermata | Descrizione | File FXML (Scene Builder) |
 |---|---|---|
 | **01 – Dashboard Home** | Panoramica del sistema, contatori di riepilogo delle attività odierne, orario giornaliero e barra di monitoraggio utilizzo aule. | [`01_home.fxml`](../../prenotazioniSw/src/main/resources/01_home.fxml) |
-| **02 – Prenotazioni e Disponibilità** | Visualizzazione dell'elenco prenotazioni ordinate per data e ora, filtri di ricerca disponibilità aule e categorizzazione colorata delle attività. | *In definizione* |
-| **03 – Nuova Prenotazione** | Modulo per l'inserimento di prenotazioni singole o ricorrenti settimanali, con selezione di aula e docente e controllo sovrapposizioni. | *In definizione* |
+| **02 – Prenotazioni e Disponibilità** | Visualizzazione dell'elenco prenotazioni ordinate per data e ora, filtri di ricerca disponibilità aule e categorizzazione colorata delle attività. | [`02_prenotazioni.fxml`](../../prenotazioniSw/src/main/resources/02_prenotazioni.fxml)|
+| **03 – Nuova Prenotazione** | Modulo per l'inserimento di prenotazioni singole o ricorrenti settimanali, con selezione di aula e docente e controllo sovrapposizioni. | [`03_nuova_prenotazione.fxml`](../../prenotazioniSw/src/main/resources/03_nuova_prenotazione.fxml) |
 | **04 – Gestione Aule** | Anagrafica e consultazione delle aule del dipartimento, con filtri per codice o capienza minima e pannello di modifica. | *In definizione* |
 | **05 – Gestione Docenti** | Elenco docenti ordinato per cognome e nome, ricerca per e-mail istituzionale e pannello di inserimento/modifica anagrafica. | *In definizione* |
 
-<!-- ![Mock-up della pagina principale](img/mockup.png) -->
+### Figura A.1
+![Demo della Dashboard Home](img/01_home.gif)
 
-*Figura A.1 – Mock-up esemplificativo della pagina principale*
+*Figura A.1 – Dashboard Home: contatori di riepilogo, aggiornamento dell'orario giornaliero, azioni rapide e navigazione.*
+
+### Figura A.2
+![Demo di Prenotazioni e Disponibilità](img/02_prenotazioni.gif)
+
+*Figura A.2 – Prenotazioni e Disponibilità: filtro per data, fascia oraria e tipologia, eliminazione con conferma e reset dei filtri.*
+
+### Figura A.3
+![Demo di Nuova Prenotazione](img/03_nuova_prenotazione.gif)
+
+*Figura A.3 – Nuova Prenotazione: inserimento di una ricorrenza settimanale, rilevamento di un conflitto sull'aula e salvataggio dopo la correzione.*
+
+### Figura A.4
+![Demo di Gestione Aule]()
+
+*Figura A.4 – Gestione Aule: filtro per capienza minima, modifica di un'aula e inserimento di una nuova aula con codice univoco.*
+
+### Figura A.5
+![Demo di Gestione Docenti]()
+
+*Figura A.5 – Gestione Docenti: ricerca, controllo di univocità dell'e-mail istituzionale, inserimento ed eliminazione di un docente.*
+
+
