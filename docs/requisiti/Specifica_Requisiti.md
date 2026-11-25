@@ -498,8 +498,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Descrizione** |Il sistema permette all'utente la visualizzazione ordinata per cognome o per nome dell'elenco completo dei docenti registrati in archivio.|
 | **Input** |*Richiesta di visualizzazione* dell'elenco dei docenti<br> *Criterio di ordinamento* (se non viene valorizzato, si esegue l'ordinamento per Cognome)|
 | **Output** |Viene mostrata in sola lettura la lista dei docenti presenti in archivio. Se non ce ne sono, il sistema mostra un messaggio che indica l'assenza di docenti registrati (*UI-2*).|
-| **Elaborazione** |Il sistema accede all'archivio, legge i docenti ivi memorizzati (*DF-1*) e li presenta all'utente secondo l'ordinamento stabilito in input.
-Se due docenti sono uguali secondo il criterio di ordinamento selezionato, verranno ordinati secondo il criterio rimanente (es. Il criterio selezionato è il cognome e due docenti hanno lo stesso cognome, quindi verrà mostrato l'ordinamento per nome).|
+| **Elaborazione** |Il sistema accede all'archivio, legge i docenti ivi memorizzati (*DF-1*) e li presenta all'utente secondo l'ordinamento stabilito in input. Se due docenti sono uguali secondo il criterio di ordinamento selezionato, verranno ordinati secondo il criterio rimanente (es. Il criterio selezionato è il cognome e due docenti hanno lo stesso cognome, quindi verrà mostrato l'ordinamento per nome).|
 | **Precondizioni** |L'archivio dei docenti (*DF-17*) è caricato in memoria.|
 | **Postcondizioni** |L'archivio resta invariato.|
 | **Effetti collaterali** |Nessuno.|
@@ -526,30 +525,11 @@ Se due docenti sono uguali secondo il criterio di ordinamento selezionato, verra
 | **Casi d'uso correlati** |**da collegare**|
 ---
 
-#### IF-3.1 – *Ricerca aule disponibili*
-
-| Identificatore  | Priorità | Fonte |
-|---|---|---|
-| IF-3.1 |MUST | Documentale: P.20|
-
-| Campo | Descrizione |
-|---|---|
-| **Nome**|Ricerca aule disponibili|
-| **Descrizione** |Il sistema permette la ricerca delle aule diponibili, ovvero senza prenotazione in una specifica data e/o ora|
-| **Input** |Data e/o ora in cui si vuole verificare la disponibilità dell'aula|
-| **Output** |Lista delle aule diponibili in quella data e/o ora|
-| **Elaborazione** |Il sistema prendendo in input la data e/o l'ora specificata (DF-16.1, DF-16.2), procede nel filtrare le aule contenute nell'archivio in chiaro (DF-16.3), mostrando a schermo le aule disponibili|
-| **Precondizioni** |Il sistema è attivo e l'archivio delle aule è caricato in memoria|
-| **Postcondizioni** |La lista delle aule filtrata, visibile a schermo per la sola visualizzazione|
-| **Effetti collaterali** |Nessuno|
-| **Requisiti/Dati necessari** |DF-7, DF-16.1, DF-16.2, DF-16.3|
-| **Casi d'uso correlati** |**da collegare**|
-
-#### IF-3.2 – *Inserimento prenotazione singola*
+#### IF-3.1 – *Inserimento prenotazione singola*
 
 | Identificatore |  Priorità | Fonte |
 |---|---|---|
-| IF-3.2 |MUST |
+| IF-3.1 |MUST |
 
 | Campo | Descrizione |
 |---|---|
@@ -563,7 +543,8 @@ Se due docenti sono uguali secondo il criterio di ordinamento selezionato, verra
 | **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (*DF-17*)|
 | **Requisiti/Dati necessari** |DF-13, DF-14, DF-15, DF-17, DF-19 e UI-2.|
 | **Casi d'uso correlati** |**da collegare**|
-#### IF-3.3 – *Inserimento prenotazione ricorrente*
+
+#### IF-3.2 – *Inserimento prenotazione ricorrente*
 
 | Identificatore |  Priorità | Fonte |
 |---|---|---|
