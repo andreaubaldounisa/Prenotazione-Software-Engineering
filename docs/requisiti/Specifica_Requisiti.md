@@ -1108,12 +1108,12 @@ La seguente tabella elenca le schermate previste per l'interfaccia grafica dell'
 *Figura A.3 – Nuova Prenotazione: inserimento di una ricorrenza settimanale, rilevamento di un conflitto sull'aula e salvataggio dopo la correzione.*
 
 ### Figura A.4
-![Demo di Gestione Aule]()
+![Demo di Gestione Aule](img/04_gestione_aule.gif)
 
 *Figura A.4 – Gestione Aule: filtro per capienza minima, modifica di un'aula e inserimento di una nuova aula con codice univoco.*
 
 ### Figura A.5
-![Demo di Gestione Docenti]()
+![Demo di Gestione Docenti](img/05_gestione_docenti.gif)
 
 *Figura A.5 – Gestione Docenti: ricerca, controllo di univocità dell'e-mail istituzionale, inserimento ed eliminazione di un docente.*
 
