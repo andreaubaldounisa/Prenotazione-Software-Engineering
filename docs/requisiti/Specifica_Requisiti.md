@@ -172,7 +172,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | BF-1 |Gestione anagrafica aule |MUST |Il segretario mantiene aggiornato l'elenco delle aule di dipartimento, attraverso le funzioni di ricerca, modifica,visualizzazione, cancellazione e creazione, per renderle disponibili alle prenotazioni.  | |
 | BF-2 |Gestione anagrafica docenti |MUST |Il segretario mantiene aggiornato l'elenco dei docenti di dipartimento attraverso, le funzioni di ricerca, modifica, visualizzazione, cancellazione e creazione, per poterli associare alle prenotazioni.| |
 | BF-3 |Prenotazione di un'aula |MUST |Il segretario verifica le aule disponibili in una data e fascia oraria, inserisce prenotazioni singole o ricorrenti (con controllo delle sovrapposizioni). | |
-| BF-4 |Consultazione e eliminazione di una prenotazione |MUST |Il segretario attraverso l'elenco delle prenotazioni, consulta tutte le prenotazioni attive (ordinate per data e ora e filtrabili per aula o docente), e all'occorrenza cancella una singola prenotazione o tutte le prenotazioni future di un'intera ricorrenza.  | |
+| BF-4 |Consultazione e eliminazione di una prenotazione |MUST |Il segretario attraverso l'elenco delle prenotazioni, consulta tutte le prenotazioni (ordinate per data e ora e filtrabili per aula o docente), e all'occorrenza cancella una singola prenotazione o tutte le prenotazioni future di un'intera ricorrenza.  | |
 | BF-5|Autenticazione di un account| MUST|Il segretario per interagire col sistema si autentica con nome utente e password.||
 | BF-6|Registrazione di un account| MUST|Il segretario amministratore può aggiungere degli account per altri segretari. Se non c'è alcun Segretario amministratore, il primo account che verrà creato ricoprirà tale ruolo.||
 
@@ -192,6 +192,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 ##### [IF-1.3](#if-13--cancellazione-aula-1) – Cancellazione aula
 ##### [IF-1.4](#if-14--visualizzazione-lista-aule-1) – Visualizzazione lista aule
 ##### [IF-1.5](#if-15--ricerca-aula) – Ricerca aula
+##### [IF-1.6](#if-16--ricerca-aule-disponibili) - Ricerca aule disponibili
 ---
 #### 2.2.2 Funzionalità Docenti (BF-2)
 ##### [IF-2.1](#if-21--creazione-docente-1) – Creazione docente
@@ -247,10 +248,10 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Output** |In caso di successo, il sistema restituisce un messaggio di conferma (*UI-2*); altrimenti restituisce un messaggio di errore con relativa specifica del vincolo violato.|
 | **Elaborazione** |Verifica che nome utente e password rispettino i valori ammessi (*DF-18.1,  DF-18.3 e A-2*). Se l'archivio (*DF-17*) non contiene altri account, allora all'account che si sta creando viene assegnato il ruolo di *Segretario amministratore*, altrimenti di *Segretario*. Calcola l'hash della password e memorizza in archivio nome utente, hash della password e ruolo (*DF-18*).|
 | **Precondizioni** |L'archivio degli account (*DF-17*) è caricato in memoria e o l'archivio è vuoto o l'utente che sta compiendo l'operazione è registrato come *Segretario amministratore*.|
-| **Postcondizioni** |In caso di successo, il nuovo account è presente nell'archivio (*DF-17*); in caso di errore, l'utente non viene autenticato e l'archivio resta invariato.|
+| **Postcondizioni** |In caso di successo, il nuovo account è presente nell'archivio (*DF-17*); in caso di errore, l'utente non viene registrato e l'archivio resta invariato.|
 | **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (*DF-17*).|
 | **Requisiti/Dati necessari** |DF-17, DF-18, DF-18.1, DF-18.2, A-2, A-7, A-8, UI-2 e UI-8|
-| **Casi d'uso correlati** |UC-02|
+| **Casi d'uso correlati** |**Da collegare**|
 
 
 #### IF-0.3 – *Visualizzazione degli account*
@@ -399,11 +400,11 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Descrizione** |Il sistema permette all'utente di cercare una o più aule in base a un parametro scelto tra:<br>&bull; Nome<br>&bull; Codice identificativo<br>&bull; Capienza minima|
 | **Input** |Criterio di ricerca e relativo valore per il quale cercare delle corrispondenze|
 | **Output** |Elenco delle aule che verificano la corrispondenza secondo il criterio specificato. Se l'elenco è vuoto viene mostrato un messaggio che attesti l'esito nullo della ricerca (*UI-2*).|
-| **Elaborazione** |Il sistema confronta il valore inserito con le aule presenti in archivio (*DF-7*) e seleziona quelle per cui:<br>&bull; Il nome corrisponde al valore inserito;<br>&bull; Il codice identificativo corrisponde al valore inserito;<br>&bull; La capienza è maggiore o uguale al valore inserito.|
+| **Elaborazione** |Il sistema confronta il valore inserito con le aule presenti in archivio (*DF-7*) e seleziona quelle per cui:<br>&bull; Il nome corrisponde (*A-2*) al valore inserito;<br>&bull; Il codice identificativo corrisponde al valore inserito;<br>&bull; La capienza è maggiore o uguale al valore inserito.|
 | **Precondizioni** |L'archivio delle aule è caricato in memoria.|
 | **Postcondizioni** |L'archivio resta invariato.|
 | **Effetti collaterali** |L'elenco delle aule filtrate dal criterio di ricerca e dal valore da cercare è visibile a schermo in sola lettura.|
-| **Requisiti/Dati necessari** |DF-7, DF-17 e UI-2|
+| **Requisiti/Dati necessari** |DF-7, DF-17, A-2 e UI-2|
 | **Casi d'uso correlati** |**da collegare**|
 
 
@@ -699,11 +700,11 @@ Se due docenti sono uguali secondo il criterio di ordinamento selezionato, verra
 ---
 
 
-#### IF-4.x – *Configurazione del periodo delle attività accademiche*
+#### IF-4.1 – *Configurazione del periodo delle attività accademiche*
 
 | Identificatore | Priorità | Fonte |
 |---|---|---|
-| IF-4.3 | MUST | Intervista |
+| IF-4.1 | MUST | Intervista |
 
 | Campo | Descrizione |
 |---|---|
@@ -717,27 +718,6 @@ Se due docenti sono uguali secondo il criterio di ordinamento selezionato, verra
 | **Effetti collaterali** | Nessuno |
 | **Requisiti/Dati necessari** | DF-16, DF-16.1, DF-17, DF-19, UI-2 e UI-6|
 | **Casi d'uso correlati** | Nessuno |
-
-#### IF-4.5 – *Modifica prenotazione*
-
-| Identificatore | Priorità | Fonte |
-|---|---|---|
-| IF-4.4 | SHOULD| Intervista |
-
-| Campo | Descrizione |
-|---|---|
-| **Nome** | Modifica prenotazione. |
-| **Descrizione** | Il sistema permette all'operatore di dipartimento di modificare i dati di una prenotazione già registrata (tipo di attività, denominazione, data, fascia oraria e, se ricorrente, data di termine), mantenendo invariati aula, docente responsabile e natura della prenotazione (singola o ricorrente). Per le prenotazioni ricorrenti la modifica si applica esclusivamente alle occorrenze con data uguale o successiva a quella corrente. |
-| **Input** | Prenotazione selezionata dall'archivio e nuovi valori per tipo di attività, denominazione, data (o data di inizio per serie ricorrenti non ancora iniziate), ora di inizio, ora di fine ed eventuale data di termine. |
-| **Output** | Il sistema restituisce un messaggio di conferma se la modifica è avvenuta con successo; altrimenti restituisce un messaggio di errore specificando il vincolo violato (campo mancante o formato errato, intervallo orario non valido, sovrapposizione con altre prenotazioni o errore di salvataggio). |
-| **Elaborazione** | Verifica la validità dei nuovi dati (DF-14), che l'ora di inizio preceda quella di fine e l'assenza di sovrapposizioni per aula e docente escludendo dal controllo la prenotazione originale (e, se ricorrente, le sue occorrenze future oggetto di modifica). In caso di serie ricorrente applica il criterio atomico (A-6). Se tutti i controlli hanno esito positivo, aggiorna la prenotazione in archivio. |
-| **Precondizioni** | Il sistema è attivo, l'archivio è caricato in memoria e la prenotazione selezionata esiste in archivio con data uguale o successiva a quella corrente (o, se ricorrente, ha almeno un'occorrenza futura). |
-| **Postcondizioni** | In caso di successo, la prenotazione (o le sue occorrenze future) è aggiornata nell'archivio; in caso di errore, l'archivio resta invariato. |
-| **Effetti collaterali** | Aggiornamento persistente del file locale di archivio (DF-15). |
-| **Requisiti/Dati necessari** | DF-14, DF-15, A-6. |
-| **Casi d'uso correlati** | **da collegare** |
-
-
 
 ### 2.3 Requisiti relativi ai dati e ai formati (DF)
 
