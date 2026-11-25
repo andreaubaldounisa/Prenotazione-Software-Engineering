@@ -494,14 +494,15 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | Campo | Descrizione |
 |---|---|
 | **Nome**|Visualizzazione lista docenti.|
-| **Descrizione** |Il sistema permette all'utente la visualizzazione ordinata per cognome o per nome dell'elenco completo dei docenti  registrati in archivio.|
-| **Input** |*Richiesta di visualizzazione* dell'elenco dei docenti<br> *Criterio di ordinamento*|
+| **Descrizione** |Il sistema permette all'utente la visualizzazione ordinata per cognome o per nome dell'elenco completo dei docenti registrati in archivio.|
+| **Input** |*Richiesta di visualizzazione* dell'elenco dei docenti<br> *Criterio di ordinamento* (se non viene valorizzato, si esegue l'ordinamento per Cognome)|
 | **Output** |Viene mostrata in sola lettura la lista dei docenti presenti in archivio. Se non ce ne sono, il sistema mostra un messaggio che indica l'assenza di docenti registrati (*UI-2*).|
-| **Elaborazione** |Il sistema accede all'archivio, legge i docenti ivi memorizzati (*DF-1*) e li presenta all'utente secondo l'ordinamento stabilito in input.|
+| **Elaborazione** |Il sistema accede all'archivio, legge i docenti ivi memorizzati (*DF-1*) e li presenta all'utente secondo l'ordinamento stabilito in input.
+Se due docenti sono uguali secondo il criterio di ordinamento selezionato, verranno ordinati secondo il criterio rimanente (es. Il criterio selezionato è il cognome e due docenti hanno lo stesso cognome, quindi verrà mostrato l'ordinamento per nome).|
 | **Precondizioni** |L'archivio dei docenti (*DF-17*) è caricato in memoria.|
 | **Postcondizioni** |L'archivio resta invariato.|
 | **Effetti collaterali** |Nessuno.|
-| **Requisiti/Dati necessari** |DF-1, DF-17 e UI-2.|
+| **Requisiti/Dati necessari** |DF-1, DF-17, A-2 e UI-2.|
 | **Casi d'uso correlati** |**da collegare**|
 
 #### IF-2.5 – *Ricerca docente*
