@@ -87,7 +87,7 @@ Le funzionalità individuali sono specificate con un template di linguaggio natu
 | DF | Data & Format (dati e formato dei dati) | Funzionale | Dati acquisiti, memorizzati, elaborati o prodotti dal sistema e relativi formati. |
 | UI | User Interface (interfaccia utente) | Funzionale | Dispositivi, usabilità e informazioni mostrate all’utente. |
 | IS | System Interfaces (interfacce con altri sistemi) | Funzionale | Integrazioni e scambi con sistemi esistenti/esterni. |
-| FC | Further Constraints (ulteriori vincoli) | Non funzionale | Vincoli che qualificano i requisiti funzionali o il progetto nel suo complesso: prestazioni, affidabilità, disponibilità, capacità, sicurezza, piattaforma e tecnologie, scadenze, ecc. |
+| NFC | Non-Functional Constraints (vincoli non funzionali) | Non funzionale | Vincoli che qualificano i requisiti funzionali o il progetto nel suo complesso: prestazioni, affidabilità, disponibilità, capacità, sicurezza, piattaforma e tecnologie, scadenze, ecc. |
 
 ### Priorità
 
