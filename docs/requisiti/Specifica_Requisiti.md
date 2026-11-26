@@ -179,40 +179,40 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 ### 2.2 Individual Functionality (IF) — schede strutturate
 
 #### 2.2.0 Funzionalità Autenticazione e Account (BF-5 e BF-6)
-##### [IF-0.1](#if-01--accesso-al-sistema) – Accesso al sistema
-##### [IF-0.2](#if-02--creazione-account) – Creazione account
-##### [IF-0.3](#if-03--visualizzazione-degli-account) – Visualizzazione degli account
-##### [IF-0.4](#if-04--rimozione-account) – Rimozione account
-##### [IF-0.5](#if-05--ripristino-password-account) – Ripristino password account
+##### [IF-0.1](#if-01-accesso-al-sistema) – Accesso al sistema
+##### [IF-0.2](#if-02-creazione-account) – Creazione account
+##### [IF-0.3](#if-03-visualizzazione-degli-account) – Visualizzazione degli account
+##### [IF-0.4](#if-04-rimozione-account) – Rimozione account
+##### [IF-0.5](#if-05-ripristino-password-account) – Ripristino password account
 
 ---
 #### 2.2.1 Funzionalità Aule (BF-1)
-##### [IF-1.1](#if-11--creazione-aula-1) – Creazione aula
-##### [IF-1.2](#if-12--modifica-aula-1) – Modifica aula
-##### [IF-1.3](#if-13--cancellazione-aula-1) – Cancellazione aula
-##### [IF-1.4](#if-14--visualizzazione-lista-aule-1) – Visualizzazione lista aule
-##### [IF-1.5](#if-15--ricerca-aula) – Ricerca aula
-##### [IF-1.6](#if-16--ricerca-aule-disponibili) - Ricerca aule disponibili
+##### [IF-1.1](#if-11-creazione-aula) – Creazione aula
+##### [IF-1.2](#if-12-modifica-aula) – Modifica aula
+##### [IF-1.3](#if-13-cancellazione-aula) – Cancellazione aula
+##### [IF-1.4](#if-14-visualizzazione-lista-aule) – Visualizzazione lista aule
+##### [IF-1.5](#if-15-ricerca-aula) – Ricerca aula
+##### [IF-1.6](#if-16-ricerca-aule-disponibili) - Ricerca aule disponibili
 ---
 #### 2.2.2 Funzionalità Docenti (BF-2)
-##### [IF-2.1](#if-21--creazione-docente-1) – Creazione docente
-##### [IF-2.2](#if-22--modifica-docente-1) – Modifica docente
-##### [IF-2.3](#if-23--cancellazione-docente-1) – Cancellazione docente
-##### [IF-2.4](#if-24--visualizzazione-lista-docenti-1) – Visualizzazione lista docenti
-##### [IF-2.5](#if-25--ricerca-docente-1) – Ricerca docente
+##### [IF-2.1](#if-21-creazione-docente) – Creazione docente
+##### [IF-2.2](#if-22-modifica-docente) – Modifica docente
+##### [IF-2.3](#if-23-cancellazione-docente) – Cancellazione docente
+##### [IF-2.4](#if-24-visualizzazione-lista-docenti) – Visualizzazione lista docenti
+##### [IF-2.5](#if-25-ricerca-docente) – Ricerca docente
 ---
 #### 2.2.3 Funzionalità Prenotazioni (BF-3 e BF-4)
-##### [IF-3.1](#if-31--inserimento-prenotazione-singola-1) – Inserimento prenotazione singola
-##### [IF-3.2](#if-32--inserimento-prenotazione-ricorrente-1) – Inserimento prenotazione ricorrente
-##### [IF-3.3](#if-33--modifica-prenotazione-1) – Modifica prenotazione
-##### [IF-3.4](#if-34--cancellazione-prenotazione-singola) - Cancellazione prenotazione singola
-##### [IF-3.5](#if-35--cancellazione-prenotazione-ricorrente) – Cancellazione prenotazioni ricorrente
-##### [IF-3.6](#if-36--visualizzazione-prenotazioni-1) – Visualizzazione prenotazioni
-##### [IF-3.7](#if-37---visualizzazione-prenotazioni-filtrate) – Visualizzazione prenotazioni filtrate
-##### [IF-3.8](#if-38---ricerca-prenotazioni) – Ricerca prenotazioni
+##### [IF-3.1](#if-31-inserimento-prenotazione-singola) – Inserimento prenotazione singola
+##### [IF-3.2](#if-32-inserimento-prenotazione-ricorrente) – Inserimento prenotazione ricorrente
+##### [IF-3.3](#if-33-modifica-prenotazione) – Modifica prenotazione
+##### [IF-3.4](#if-34-cancellazione-prenotazione-singola) - Cancellazione prenotazione singola
+##### [IF-3.5](#if-35-cancellazione-prenotazione-ricorrente) – Cancellazione prenotazioni ricorrente
+##### [IF-3.6](#if-36-visualizzazione-prenotazioni) – Visualizzazione prenotazioni
+##### [IF-3.7](#if-37-visualizzazione-prenotazioni-filtrate) – Visualizzazione prenotazioni filtrate
+##### [IF-3.8](#if-38-ricerca-prenotazioni) – Ricerca prenotazioni
 ---
 ##### 2.2.4 Funzionalità di Configurazione (**BF-5 e BF-6**)
-##### [IF-4.1](#if-41--configurazione-del-periodo-delle-attività-accademiche-1) – Configurazione del periodo delle attività accademiche
+##### [IF-4.1](#if-41-configurazione-del-periodo-delle-attività-accademiche) – Configurazione del periodo delle attività accademiche
 
 
 #### IF-0.1 – *Accesso al sistema*
