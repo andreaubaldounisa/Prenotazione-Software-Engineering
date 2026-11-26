@@ -736,7 +736,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Postcondizioni** | In caso di successo, le date del periodo accademico salvate in archivio verranno aggiornate; in caso di fallimento, l'archivio rimarrà invariato.|
 | **Effetti collaterali** | Nessuno |
 | **Requisiti/Dati necessari** | DF-16, DF-16.1, DF-17, DF-19, UI-2 e UI-6|
-| **Casi d'uso correlati** | Nessuno |
+| **Casi d'uso correlati** | UC-24 |
 
 ### 2.3 Requisiti relativi ai dati e ai formati (DF)
 
@@ -1091,6 +1091,19 @@ Il diagramma (Figura 4.1) rappresenta le funzionalità che UniSpace offre ai suo
 | **Flusso normale** | 1. Il segretario seleziona "+ Nuova Prenotazione".<br>2. L'utente sceglie l'aula, il docente, la tipologia di attività, la data e la fascia oraria (ora inizio e ora fine).<br>3. L'utente conferma l'inserimento (*UI-10*).<br>4. Il sistema esegue `UC-17 Verifica sovrapposizioni` verificando che né l'aula né il docente siano già impegnati nella fascia oraria.<br>5. Il sistema memorizza la prenotazione nell'archivio e salva su file locale.<br>6. Il sistema include `UC-23 Notifica docente via e-mail` inoltrando la ricevuta al Mail Server.<br>7. Il sistema notifica l'avvenuto inserimento all'operatore con un messaggio a video. |
 | **Flussi alternativi** | **4a. Sovrapposizione rilevata (aula occupata o docente impegnato):**<br>1. Il sistema segnala il conflitto indicando la prenotazione già esistente.<br>2. L'inserimento viene bloccato e l'archivio rimane invariato.<br>**5a. Estensione ricorrenza settimanale:**<br>1. Si attiva `UC-16 Definisci ricorrenza settimanale` e il controllo di sovrapposizione viene applicato a tutte le date della serie fino alla data di termine. |
 | **Requisiti correlati** | DF-13, DF-14, DF-15, DF-19, UC-16, UC-17, UC-23, IS-1 e UI-10. |
+
+---
+### UC-24 – Configura periodo attività accademiche
+
+| Campo | Descrizione |
+|---|---|
+ **Attori partecipanti** | Segretario Amministratore |
+| **Precondizioni** | L'utente è autenticato come Segretario Amministratore, l'archivio delle configurazioni e delle prenotazioni è caricato in memoria ed è visibile la schermata di configurazione del periodo accademico (UI-6). |
+| **Postcondizioni** | Le date di inizio e fine del periodo delle attività accademiche e l'elenco delle giornate festive sono aggiornati in archivio e salvati in modo persistente su file locale (DF-17). |
+| **Flusso normale** | 1. L'amministratore accede alla sezione di configurazione del periodo delle attività accademiche (UI-6).<br>2. L'utente inserisce o modifica la data di inizio, la data di fine delle attività accademiche e le date delle giornate festive.<br>3. L'utente conferma il salvataggio.<br>4. Il sistema valida i dati verificando il formato delle date (*DF-19*), che la data di fine sia successiva a quella di inizio (DF-16.1) e che nessuna prenotazione futura o in corso cada al di fuori del nuovo periodo o in una giornata festiva.<br>5. Il sistema aggiorna le configurazioni in archivio, salva i dati su file locale (DF-17) e mostra un messaggio di conferma (UI-2). |
+| **Flussi alternativi** | **4a. Formato data non valido o data di fine non successiva alla data di inizio:**<br>1. Il sistema rifiuta il salvataggio segnalando l'errore specifico a video (*UI-2*).<br>2. L'archivio resta invariato e l'utente può correggere le date o annullare l'operazione.<br>**4b. Prenotazioni future o in corso incompatibili con il nuovo periodo:**<br>1. Il sistema rileva che almeno una prenotazione non ancora passata ricade fuori dal nuovo intervallo o in una data festiva e blocca il salvataggio segnalando la causa (*UI-2*).<br>2. L'archivio resta invariato. |
+| **Requisiti correlati** | IF-4.1, DF-16, DF-16.1, DF-17, DF-19, UI-2 e UI-6. |
+---
 
 ## 5. Tracciabilità
 
