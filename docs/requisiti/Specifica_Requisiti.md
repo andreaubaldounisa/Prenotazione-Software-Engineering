@@ -736,7 +736,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Postcondizioni** | In caso di successo, le date del periodo accademico salvate in archivio verranno aggiornate; in caso di fallimento, l'archivio rimarrà invariato.|
 | **Effetti collaterali** | Nessuno |
 | **Requisiti/Dati necessari** | DF-16, DF-16.1, DF-17, DF-19, UI-2 e UI-6|
-| **Casi d'uso correlati** | Nessuno |
+| **Casi d'uso correlati** | UC-24 |
 
 ### 2.3 Requisiti relativi ai dati e ai formati (DF)
 
