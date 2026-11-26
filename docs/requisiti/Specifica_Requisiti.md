@@ -744,6 +744,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | UI-7 | Schermata di accesso | UI - Account| MUST | Un utente si autentica nel sistema mediante la schermata di accesso (*A-8*). Essa è composta da campi di testo per l'inserimento di *nome utente* e *password* e di un pulsante per **recuparare la password**| Intervista |
 | UI-8 | Schermata di registrazione | UI - Account| MUST | Un utente si può registrare nel sistema mediante la schermata di registrazione. Essa è composta da campi di testo per l'inserimento di *nome utente* e *password* (da scrivere 2 volte per conferma). Tale schermata è visibile solo ai Segretari amministratori o a tutti per la prima configurazione del sistema (quando non esiste ancora alcun Segretario amministratore) (*A-7*)| Intervista |
 | UI-9 | Schermata di gestione degli account | UI - Account| MUST |Il sistema deve disporre di una schermata nella quale è mostrato a video l'elenco degli account *Segretari* registrati. La schermata permette, mediante pulsanti e caselle di testo, la rimozione di un account e la modifica della sua password.| Intervista |
+|UI-10|Finestra di richiesta conferma operazione| UI-Operazioni| MUST | Il sistema associa alle operazioni di inserimento, modifica e cancellazione dei dati in archivio, una finestra per confermare la volontà di effettuare le modifiche all'archivio. Tale riquadro consta di un riepilogo dell'attività che verrà svolta in caso di conferma e di due pulsanti: uno per continuare ed uno per annullare l'operazione. | Intervista|
 
 ### 2.5 Interfacce con altri sistemi (IS)
 
@@ -780,7 +781,7 @@ I requisiti NFC qualificano il funzionamento del sistema o il progetto nel suo c
 |---|---|---|---|---|---|
 | NFC-5 | Usabilità – Lingua | MUST | Tutti i testi dell'interfaccia grafica, i messaggi all'utente e le ricevute e-mail (IS-1) sono in lingua italiana. | Analisi del gruppo | Ispezione di ogni schermata, di ogni messaggio prodotto dai casi di collaudo e di una ricevuta per ciascun tipo (inserimento, modifica, cancellazione). |
 | NFC-6 | Usabilità – Messaggi senza dettagli tecnici | MUST | Nessun messaggio mostrato all'utente contiene dettagli tecnici (nomi di eccezioni, stack trace, nomi di classi o metodi). In caso di errore imprevisto il sistema mostra un messaggio generico e resta in esecuzione. | Analisi del gruppo (UI-2) | Ispezione dei messaggi mostrati in tutti i casi di collaudo con esito negativo, compreso il fallimento del salvataggio (NFC-17): nessun dettaglio tecnico e applicazione ancora in esecuzione dopo la chiusura del messaggio. |
-| NFC-7 | Usabilità – Conferma delle cancellazioni | MUST | Ogni cancellazione (aula, docente, prenotazione singola, occorrenza di una serie, occorrenze future di una serie) è eseguita solo dopo la conferma esplicita dell'utente in una finestra che riepiloga l'elemento da cancellare. Se l'utente annulla, l'archivio resta invariato. | Analisi del gruppo (A-5) | Per ciascun tipo di cancellazione:<br>&bull; scelta «Annulla» → elemento ancora presente in archivio;<br>&bull; scelta «Conferma» → elemento rimosso. |
+| NFC-7 | Usabilità – Conferma delle cancellazioni | MUST | Ogni cancellazione (aula, docente, prenotazione singola, occorrenza di una serie, occorrenze future di una serie) è eseguita solo dopo la conferma esplicita dell'utente in una finestra che riepiloga l'elemento da cancellare (*UI-10*). Se l'utente annulla, l'archivio resta invariato. | Analisi del gruppo (A-5) | Per ciascun tipo di cancellazione:<br>&bull; scelta «Annulla» → elemento ancora presente in archivio;<br>&bull; scelta «Conferma» → elemento rimosso. |
 | NFC-8 | Usabilità – Risoluzione minima | SHOULD | Tutte le schermate sono utilizzabili, senza elementi tagliati o sovrapposti, con una risoluzione dello schermo di 1920x1080 e 1280x720 pixel. | Analisi del gruppo | Ispezione di ogni schermata a 1920x1080 e 1280x720. |
 | NFC-9 | Usabilità – Facilità di apprendimento | SHOULD | Un utente che non ha mai usato il sistema, senza formazione né manuale, completa l'inserimento di una prenotazione singola entro 3 minuti dalla comparsa della schermata principale. | Analisi del gruppo | Prova con almeno 3 persone esterne al gruppo, con aula e docente già presenti in archivio: il requisito è soddisfatto se tutte completano l'inserimento entro 3 minuti. |
  
@@ -1023,9 +1024,9 @@ Il diagramma (Figura 4.1) rappresenta le funzionalità che UniSpace offre ai suo
 | **Attori partecipanti** | Segretario Amministratore |
 | **Precondizioni** | L'applicazione è avviata ed è visibile la finestra di registrazione (*UI-8*). |
 | **Postcondizioni** | E' stato creato un nuovo utente di tipo *Segretario* con le credenziali indicate nel modulo di registrazione (*IF-0.2*). |
-| **Flusso normale** | 1. L'attore inserisce l'username e la password del nuovo account (*DF-18*).<br>2. L'attore seleziona il pulsante di *conferma registrazione*.<br>3. Il sistema verifica la validità dei dati inseriti (*DF-18.1* e *DF-18.3*).<br>4. L'archivio viene persistentemente aggiornato con l'aggiunta del nuovo utente (*DF-17*). |
+| **Flusso normale** | 1. L'attore inserisce l'username e la password del nuovo account (*DF-18*).<br>2. L'attore seleziona il pulsante di *conferma registrazione* (*UI-10*).<br>3. Il sistema verifica la validità dei dati inseriti (*DF-18.1* e *DF-18.3*).<br>4. L'archivio viene persistentemente aggiornato con l'aggiunta del nuovo utente (*DF-17*). |
 | **Flussi alternativi** | **3a. Dati di input errati:**<br>1. Il sistema segnala l'errore con un messaggio a video.<br>2. L'utente può reinserire i dati corretti o annullare l'operazione. |
-| **Requisiti correlati** | IF-0.2, DF-17, DF-18, DF-18.1, DF-18.3, A-7 e UI-8.|
+| **Requisiti correlati** | IF-0.2, DF-17, DF-18, DF-18.1, DF-18.3, A-7, UI-8 e UI-10.|
 
 ---
 
@@ -1036,9 +1037,9 @@ Il diagramma (Figura 4.1) rappresenta le funzionalità che UniSpace offre ai suo
 | **Attori partecipanti** | Segretario Amministratore |
 | **Precondizioni** | L'utente è autenticato come Amministratore e si trova nella sezione "Gestione Aule". |
 | **Postcondizioni** | La nuova aula è registrata nell'archivio e salvata in modo persistente su file locale. |
-| **Flusso normale** | 1. L'amministratore seleziona il comando "+ Nuova Aula".<br>2. L'utente compila i campi: codice identificativo, nome, edificio, piano e capienza.<br>3. L'utente conferma il salvataggio.<br>4. Il sistema valida i dati (formati, campi obbligatori e unicità del codice identificativo).<br>5. Il sistema aggiunge l'aula all'archivio, aggiorna il file su disco e mostra un messaggio di conferma. |
+| **Flusso normale** | 1. L'amministratore seleziona il comando "+ Nuova Aula".<br>2. L'utente compila i campi: codice identificativo, nome, edificio, piano e capienza.<br>3. L'utente conferma il salvataggio (*UI-10*).<br>4. Il sistema valida i dati (formati, campi obbligatori e unicità del codice identificativo).<br>5. Il sistema aggiunge l'aula all'archivio, aggiorna il file su disco e mostra un messaggio di conferma. |
 | **Flussi alternativi** | **4a. Codice identificativo aula già esistente:**<br>1. Il sistema rifiuta l'inserimento segnalando la violazione dell'unicità.<br>2. L'archivio resta invariato e l'utente può correggere il codice.<br>**4b. Dati incompleti o non validi (capienza < 1, campi vuoti):**<br>1. Il sistema evidenzia i campi non conformi e non procede con il salvataggio. |
-| **Requisiti correlati** | IF-1.1, DF-7, DF-8, DF-9, DF-10, DF-11 e DF-17.|
+| **Requisiti correlati** | IF-1.1, DF-7, DF-8, DF-9, DF-10, DF-11, DF-17 e UI-10.|
 
 ---
 
@@ -1049,9 +1050,9 @@ Il diagramma (Figura 4.1) rappresenta le funzionalità che UniSpace offre ai suo
 | **Attori partecipanti** | Segretario (o Segretario Amministratore), Mail Server («sistema») |
 | **Precondizioni** | L'utente è autenticato. L'aula e il docente selezionati sono registrati in archivio. |
 | **Postcondizioni** | La prenotazione è salvata in archivio e su file. Viene inviata la ricevuta al Mail Server. |
-| **Flusso normale** | 1. Il segretario seleziona "+ Nuova Prenotazione".<br>2. L'utente sceglie l'aula, il docente, la tipologia di attività, la data e la fascia oraria (ora inizio e ora fine).<br>3. L'utente conferma l'inserimento.<br>4. Il sistema esegue `UC-17 Verifica sovrapposizioni` verificando che né l'aula né il docente siano già impegnati nella fascia oraria.<br>5. Il sistema memorizza la prenotazione nell'archivio e salva su file locale.<br>6. Il sistema include `UC-23 Notifica docente via e-mail` inoltrando la ricevuta al Mail Server.<br>7. Il sistema notifica l'avvenuto inserimento all'operatore con un messaggio a video. |
+| **Flusso normale** | 1. Il segretario seleziona "+ Nuova Prenotazione".<br>2. L'utente sceglie l'aula, il docente, la tipologia di attività, la data e la fascia oraria (ora inizio e ora fine).<br>3. L'utente conferma l'inserimento (*UI-10*).<br>4. Il sistema esegue `UC-17 Verifica sovrapposizioni` verificando che né l'aula né il docente siano già impegnati nella fascia oraria.<br>5. Il sistema memorizza la prenotazione nell'archivio e salva su file locale.<br>6. Il sistema include `UC-23 Notifica docente via e-mail` inoltrando la ricevuta al Mail Server.<br>7. Il sistema notifica l'avvenuto inserimento all'operatore con un messaggio a video. |
 | **Flussi alternativi** | **4a. Sovrapposizione rilevata (aula occupata o docente impegnato):**<br>1. Il sistema segnala il conflitto indicando la prenotazione già esistente.<br>2. L'inserimento viene bloccato e l'archivio rimane invariato.<br>**5a. Estensione ricorrenza settimanale:**<br>1. Si attiva `UC-16 Definisci ricorrenza settimanale` e il controllo di sovrapposizione viene applicato a tutte le date della serie fino alla data di termine. |
-| **Requisiti correlati** | DF-13, DF-14, DF-15, DF-19, UC-16, UC-17, UC-23 e IS-1. |
+| **Requisiti correlati** | DF-13, DF-14, DF-15, DF-19, UC-16, UC-17, UC-23, IS-1 e UI-10. |
 
 ## 5. Tracciabilità
 
