@@ -210,6 +210,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 ##### [IF-3.6](#if-36--visualizzazione-prenotazioni-1) – Visualizzazione prenotazioni
 ##### [IF-3.7](#if-37---visualizzazione-prenotazioni-filtrate) – Visualizzazione prenotazioni filtrate
 ##### [IF-3.8](#if-38---ricerca-prenotazioni) – Ricerca prenotazioni
+##### [IF-3.9](#if-39---invio-e-mail-di-conferma-prenotazione) – Invio e-mail di conferma prenotazione
 ---
 ##### 2.2.4 Funzionalità di Configurazione (**BF-5 e BF-6**)
 ##### [IF-4.1](#if-41--configurazione-del-periodo-delle-attività-accademiche-1) – Configurazione del periodo delle attività accademiche
@@ -678,8 +679,26 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-13, DF-17, DF-19 e UI-2.|
 | **Casi d'uso correlati** |**da collegare**|
 
----
+#### IF-3.9 – *Invio e-mail di conferma prenotazione*
 
+| Identificatore | Priorità | Fonte |
+|---|---|---|
+| IF-3.9 | MUST | Intervista |
+
+| Campo | Descrizione |
+|---|---|
+| **Nome** | Invio e-mail di conferma prenotazione.|
+| **Descrizione** | Il sistema, dopo aver inserito, modificato o cancellato una prenotazione (*IF-3.1*, *IF-3.2*, *IF-3.3*, *IF-3.5*, *IF-3.6*), invia all'e-mail del docente richiedente una conferma circa l'esito positivo dell'operazione.|
+| **Input** | Prenotazione della quale inviare la conferma|
+| **Output** | In caso di successo, viene inviata un'e-mail al docente associato alla prenotazione e all'utente viene mostrato un messaggio circa il successo dell'operazione; in caso di fallimento, viene mostato all'utente un avviso circa il mancato recapito della comunicazione (*IS-1* e *NFC-25*).|
+| **Elaborazione** | 1. Il sistema legge i dati della prenotazioni ricevuta in input (*DF-13*) <br>2. Il sistema recupara, dall'archivio (*DF-17*), l'e-mail del docente associato alla prenotazione (*DF-1*) <br>3. Il sistema affida al mail server (*IS-1* e *NFC-28*) la comunicazione da inviare al docente.|
+| **Precondizioni** | L'archivio è caricato in memoria.|
+| **Postcondizioni** | In caso di successo, l'e-mail è stata inviata al docente; in caso di fallimento, l'utente viene notificato del mancato recapito della comunicazione.|
+| **Effetti collaterali** | Nessuno |
+| **Requisiti/Dati necessari** | DF-1, DF-13, DF-17, IF-3.1, IF-3.2, IF-3.3,IF-3.5, IF-3.6, IS-1, NFC-25, NFC-28 e UI-2.|
+| **Casi d'uso correlati** | UC-15, UC-21, UC-23 |
+
+---
 
 #### IF-4.1 – *Configurazione del periodo delle attività accademiche*
 
@@ -693,7 +712,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Descrizione** | Il sistema permette all'utente la definizione e la modifica della data di inizio e della data di fine delle attività accademiche oltre che delle festività.|
 | **Input** | Data di inizio delle attività accademiche<br>Data di fine delle attività accademiche<br>Date delle festività|
 | **Output** | In caso di successo, un messaggio di conferma; in caso di fallimento, un messaggio che ne esplicita la causa (*UI-2*).|
-| **Elaborazione** | <br>a. La data di inizio deve precedere quella di fine<br>b. Nessuna prenotazione esistente (a meno che non sia già passata) deve cadere fuori dal nuovo periodo<br>c. Salvataggio delle date in modo persistente (come da *DF-17*) |
+| **Elaborazione** | a. La data di inizio deve precedere quella di fine<br>b. Nessuna prenotazione esistente (a meno che non sia già passata) deve cadere fuori dal nuovo periodo<br>c. Salvataggio delle date in modo persistente (come da *DF-17*) |
 | **Precondizioni** | L'archivio delle configurazioni è caricato in memoria.|
 | **Postcondizioni** | In caso di successo, le date del periodo accademico salvate in archivio verranno aggiornate; in caso di fallimento, l'archivio rimarrà invariato.|
 | **Effetti collaterali** | Nessuno |
