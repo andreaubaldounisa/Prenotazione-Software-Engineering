@@ -1097,7 +1097,7 @@ Il diagramma (Figura 4.1) rappresenta le funzionalità che UniSpace offre ai suo
 
 | Campo | Descrizione |
 |---|---|
- **Attori partecipanti** | Segretario Amministratore |
+| **Attori partecipanti** | Segretario Amministratore |
 | **Precondizioni** | L'utente è autenticato come Segretario Amministratore, l'archivio delle configurazioni e delle prenotazioni è caricato in memoria ed è visibile la schermata di configurazione del periodo accademico (UI-6). |
 | **Postcondizioni** | Le date di inizio e fine del periodo delle attività accademiche e l'elenco delle giornate festive sono aggiornati in archivio e salvati in modo persistente su file locale (DF-17). |
 | **Flusso normale** | 1. L'amministratore accede alla sezione di configurazione del periodo delle attività accademiche (UI-6).<br>2. L'utente inserisce o modifica la data di inizio, la data di fine delle attività accademiche e le date delle giornate festive.<br>3. L'utente conferma il salvataggio.<br>4. Il sistema valida i dati verificando il formato delle date (*DF-19*), che la data di fine sia successiva a quella di inizio (DF-16.1) e che nessuna prenotazione futura o in corso cada al di fuori del nuovo periodo o in una giornata festiva.<br>5. Il sistema aggiorna le configurazioni in archivio, salva i dati su file locale (DF-17) e mostra un messaggio di conferma (UI-2). |
