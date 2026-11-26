@@ -736,7 +736,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Precondizioni** | L'archivio è caricato in memoria.|
 | **Postcondizioni** | In caso di successo, l'e-mail è stata inviata al docente; in caso di fallimento, l'utente viene notificato del mancato recapito della comunicazione.|
 | **Effetti collaterali** | Nessuno |
-| **Requisiti/Dati necessari** | DF-1, DF-13, DF-17, IF-3.1, IF-3.2, IF-3.3,IF-3.5, IS-1, NFC-25, NFC-28 e UI-2.|
+| **Requisiti/Dati necessari** | DF-1, DF-13, DF-17, IF-3.1, IF-3.2, IF-3.3, IF-3.5, IS-1, NFC-25, NFC-28 e UI-2.|
 | **Casi d'uso correlati** | UC-15, UC-21, UC-23 |
 
 ---
