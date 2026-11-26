@@ -184,7 +184,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 ##### [IF-0.3](#if-03--visualizzazione-degli-account) – Visualizzazione degli account
 ##### [IF-0.4](#if-04--rimozione-account) – Rimozione account
 ##### [IF-0.5](#if-05--ripristino-password-account) – Ripristino password account
-
+##### [IF-0.6](#if-06--disconnessione-account) – Disconnessione account
 ---
 #### 2.2.1 Funzionalità Aule (BF-1)
 ##### [IF-1.1](#if-11--creazione-aula-1) – Creazione aula
@@ -305,11 +305,30 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Descrizione** |Il sistema permette al *Segretario amministratore* il ripristino della password di un account *Segretario* che ha fatto richiesta di ripristino(*A-8* e *UI-9*).|
 | **Input** |*Nome utente* dell'account del quale ripristina la password <br> *Richiesta* di ripristino|
 | **Output** |In caso di successo, il sistema restituisce un messaggio di conferma (*UI-2*); altrimenti restituisce un messaggio di errore con relativa specifica del vincolo violato.|
-| **Elaborazione** |Se è stata fatta richiesta di ripristino password, il sistema accede all' archivio (*DF-17*), cerca l'account del quale ripristinare la password (*DF-18* e *DF-18.3*) ed imposta una nuova password **deve essere temporanea per obbligare l'account a cambiarla senza che l'amministratore possa vederla?**.|
+| **Elaborazione** |Se è stata fatta richiesta di ripristino password, il sistema accede all' archivio (*DF-17*), cerca l'account del quale ripristinare la password (*DF-18* e *DF-18.3*) ed imposta una nuova password.|
 | **Precondizioni** |L'archivio degli account (*DF-17*) è caricato in memoria e l'account del quale fare il ripristino della password è stato precedentemente registrato nel sistema.|
 | **Postcondizioni** |In caso di successo, l'account è presente nell'archivio con una nuova password (*DF-17*); in caso di errore, l'archivio resta invariato.|
 | **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (*DF-17*).|
 | **Requisiti/Dati necessari** |DF-17, DF-18, DF-18.1, DF-18.3, A-2, A-8,UI-2 e UI-9|
+| **Casi d'uso correlati** |**Da collegare**|
+
+#### IF-0.6 – *Disconnessione account*
+
+| Identificatore |  Priorità | Fonte |
+|---|---|---|
+| IF-0.6 | MUST | Intervista|
+
+| Campo | Descrizione |
+|---|---|
+| **Nome**|Disconnessione account.|
+| **Descrizione** |Il sistema permette all'utente autenticato di terminare la propria sessione (log-out). Per usare di nuovo il sistema è necessario effettuare un nuovo accesso (*A-8*).|
+| **Input** |Richiesta di disconnessione|
+| **Output** |Il sistema restituisce un messaggio di avvennuta disconnessione (*UI-2*).|
+| **Elaborazione** |Il sistema termina la sessione corrente e mostra la schermata di log-in(*UI-7*).|
+| **Precondizioni** |Un utente ha precedentemente effettuato l'accesso al sistema e la sessione è attiva.|
+| **Postcondizioni** |La sessione è terminata e le funzionalità del sistema non sono accessibili fino a un nuovo accesso. L'archivio resta invariato.|
+| **Effetti collaterali** |Nessuno.|
+| **Requisiti/Dati necessari** |DF-18, DF-18.3, A-8, UI-2 e UI-7.|
 | **Casi d'uso correlati** |**Da collegare**|
 
 #### IF-1.1 – *Creazione aula*
