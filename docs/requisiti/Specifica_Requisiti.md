@@ -179,43 +179,44 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 ### 2.2 Individual Functionality (IF) — schede strutturate
 
 #### 2.2.0 Funzionalità Autenticazione e Account (BF-5 e BF-6)
-##### [IF-0.1](#if-01--accesso-al-sistema) – Accesso al sistema
-##### [IF-0.2](#if-02--creazione-account) – Creazione account
-##### [IF-0.3](#if-03--visualizzazione-degli-account) – Visualizzazione degli account
-##### [IF-0.4](#if-04--rimozione-account) – Rimozione account
-##### [IF-0.5](#if-05--ripristino-password-account) – Ripristino password account
-##### [IF-0.6](#if-06--disconnessione-account) – Disconnessione account
+##### [IF-0.1](#if-01) – Accesso al sistema
+##### [IF-0.2](#if-02) – Creazione account
+##### [IF-0.3](#if-03) – Visualizzazione degli account
+##### [IF-0.4](#if-04) – Rimozione account
+##### [IF-0.5](#if-05) – Ripristino password account
+##### [IF-0.6](#if-06) – Disconnessione account
 ---
 #### 2.2.1 Funzionalità Aule (BF-1)
-##### [IF-1.1](#if-11--creazione-aula-1) – Creazione aula
-##### [IF-1.2](#if-12--modifica-aula-1) – Modifica aula
-##### [IF-1.3](#if-13--cancellazione-aula-1) – Cancellazione aula
-##### [IF-1.4](#if-14--visualizzazione-lista-aule-1) – Visualizzazione lista aule
-##### [IF-1.5](#if-15--ricerca-aula) – Ricerca aula
-##### [IF-1.6](#if-16--ricerca-aule-disponibili) - Ricerca aule disponibili
+##### [IF-1.1](#if-11) – Creazione aula
+##### [IF-1.2](#if-12) – Modifica aula
+##### [IF-1.3](#if-13) – Cancellazione aula
+##### [IF-1.4](#if-14) – Visualizzazione lista aule
+##### [IF-1.5](#if-15) – Ricerca aula
+##### [IF-1.6](#if-16) - Ricerca aule disponibili
 ---
 #### 2.2.2 Funzionalità Docenti (BF-2)
-##### [IF-2.1](#if-21--creazione-docente-1) – Creazione docente
-##### [IF-2.2](#if-22--modifica-docente-1) – Modifica docente
-##### [IF-2.3](#if-23--cancellazione-docente-1) – Cancellazione docente
-##### [IF-2.4](#if-24--visualizzazione-lista-docenti-1) – Visualizzazione lista docenti
-##### [IF-2.5](#if-25--ricerca-docente-1) – Ricerca docente
+##### [IF-2.1](#if-21) – Creazione docente
+##### [IF-2.2](#if-22) – Modifica docente
+##### [IF-2.3](#if-23) – Cancellazione docente
+##### [IF-2.4](#if-24) – Visualizzazione lista docenti
+##### [IF-2.5](#if-25) – Ricerca docente
 ---
 #### 2.2.3 Funzionalità Prenotazioni (BF-3 e BF-4)
-##### [IF-3.1](#if-31--inserimento-prenotazione-singola-1) – Inserimento prenotazione singola
-##### [IF-3.2](#if-32--inserimento-prenotazione-ricorrente-1) – Inserimento prenotazione ricorrente
-##### [IF-3.3](#if-33--modifica-prenotazione-1) – Modifica prenotazione
-##### [IF-3.4](#if-34--cancellazione-prenotazione-singola) - Cancellazione prenotazione singola
-##### [IF-3.5](#if-35--cancellazione-prenotazione-ricorrente) – Cancellazione prenotazioni ricorrente
-##### [IF-3.6](#if-36--visualizzazione-prenotazioni-1) – Visualizzazione prenotazioni
-##### [IF-3.7](#if-37---visualizzazione-prenotazioni-filtrate) – Visualizzazione prenotazioni filtrate
-##### [IF-3.8](#if-38---ricerca-prenotazioni) – Ricerca prenotazioni
-##### [IF-3.9](#if-39---invio-e-mail-di-conferma-prenotazione) – Invio e-mail di conferma prenotazione
+##### [IF-3.1](#if-31) – Inserimento prenotazione singola
+##### [IF-3.2](#if-32) – Inserimento prenotazione ricorrente
+##### [IF-3.3](#if-33) – Modifica prenotazione
+##### [IF-3.4](#if-34) - Cancellazione prenotazione singola
+##### [IF-3.5](#if-35) – Cancellazione prenotazioni ricorrente
+##### [IF-3.6](#if-36) – Visualizzazione prenotazioni
+##### [IF-3.7](#if-37) – Visualizzazione prenotazioni filtrate
+##### [IF-3.8](#if-38) – Ricerca prenotazioni
+##### [IF-3.9](#if-39) – Invio e-mail di conferma prenotazione
 ---
-##### 2.2.4 Funzionalità di Configurazione (**BF-5 e BF-6**)
-##### [IF-4.1](#if-41--configurazione-del-periodo-delle-attività-accademiche-1) – Configurazione del periodo delle attività accademiche
+#### 2.2.4 Funzionalità di Configurazione (BF-5 e BF-6)
+##### [IF-4.1](#if-41) – Configurazione del periodo delle attività accademiche
+---
 
-
+<a id="if-01"></a>
 #### IF-0.1 – *Accesso al sistema*
 
 | Identificatore | Priorità | Fonte |
@@ -235,6 +236,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-17, DF-18, A-2, A-8, IF-0.2, UI-2 e UI-7.|
 | **Casi d'uso correlati** |UC-01|
 
+<a id="if-02"></a>
 #### IF-0.2 – *Creazione account*
 
 | Identificatore |  Priorità | Fonte |
@@ -254,7 +256,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-17, DF-18, DF-18.1, DF-18.2, A-2, A-7, A-8, UI-2 e UI-8|
 | **Casi d'uso correlati** |**Da collegare**|
 
-
+<a id="if-03"></a>
 #### IF-0.3 – *Visualizzazione degli account*
 
 | Identificatore |  Priorità | Fonte |
@@ -274,6 +276,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-17, DF-18, A-8, UI-2 e UI-9|
 | **Casi d'uso correlati** |**da collegare**|
 
+<a id="if-04"></a>
 #### IF-0.4 – *Rimozione account*
 
 | Identificatore |  Priorità | Fonte |
@@ -293,6 +296,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-17, DF-18, DF-18.2, A-2, UI-2 e UI-9|
 | **Casi d'uso correlati** |**Da collegare**|
 
+<a id="if-05"></a>
 #### IF-0.5 – *Ripristino password account*
 
 | Identificatore |  Priorità | Fonte |
@@ -312,6 +316,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-17, DF-18, DF-18.1, DF-18.3, A-2, A-8,UI-2 e UI-9|
 | **Casi d'uso correlati** |**Da collegare**|
 
+<a id="if-06"></a>
 #### IF-0.6 – *Disconnessione account*
 
 | Identificatore |  Priorità | Fonte |
@@ -331,6 +336,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-18, DF-18.3, A-8, UI-2 e UI-7.|
 | **Casi d'uso correlati** |**Da collegare**|
 
+<a id="if-11"></a>
 #### IF-1.1 – *Creazione aula*
 
 | Identificatore |  Priorità | Fonte |
@@ -350,7 +356,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-7, DF-8, DF-9, DF-10, DF-11, DF-17, A-2 e UI-2.|
 | **Casi d'uso correlati** |**da collegare**|
 
-
+<a id="if-12"></a>
 #### IF-1.2 – *Modifica aula*
 
 | Identificatore |  Priorità | Fonte |
@@ -370,6 +376,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-7, DF-8, DF-9, DF-10, DF-11, DF-17, A-2, A-4 e UI-2|
 | **Casi d'uso correlati** |**da collegare**|
 
+<a id="if-13"></a>
 #### IF-1.3 – *Cancellazione aula*
 
 | Identificatore | Priorità | Fonte |
@@ -389,6 +396,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-7, DF-12, DF-17, A-5 e UI-2.|
 | **Casi d'uso correlati** |**da collegare**|
 
+<a id="if-14"></a>
 #### IF-1.4 – *Visualizzazione lista aule*
 
 | Identificatore |  Priorità | Fonte |
@@ -408,6 +416,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-7, DF-17 e UI-2|
 | **Casi d'uso correlati** |**da collegare**|
 
+<a id="if-15"></a>
 #### IF-1.5 – *Ricerca aula*
 
 | Identificatore | Priorità | Fonte |
@@ -427,7 +436,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-7, DF-17, A-2 e UI-2|
 | **Casi d'uso correlati** |**da collegare**|
 
-
+<a id="if-16"></a>
 #### IF-1.6 – *Ricerca aule disponibili*
 
 | Identificatore  | Priorità | Fonte |
@@ -449,6 +458,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 ---
 
+<a id="if-21"></a>
 #### IF-2.1 – *Creazione docente*
 
 | Identificatore |  Priorità | Fonte |
@@ -468,6 +478,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-1, DF-2, DF-3, DF-4, DF-5, DF-6, DF-17, A-1, A-2 e UI-2.|
 | **Casi d'uso correlati** |**da collegare**|
 
+<a id="if-22"></a>
 #### IF-2.2 – *Modifica docente*
 
 | Identificatore | Priorità | Fonte |
@@ -487,6 +498,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-1, DF-2, DF-3, DF-4, DF-5, DF-6, DF-17, A-1, A-2, A-4 e UI-2.|
 | **Casi d'uso correlati** |**da collegare**|
 
+<a id="if-23"></a>
 #### IF-2.3 – *Cancellazione docente*
 
 | Identificatore |  Priorità | Fonte |
@@ -506,6 +518,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-1, DF-3, DF-5, DF-12, DF-17, A-5 e UI-2.|
 | **Casi d'uso correlati** |**da collegare**|
 
+<a id="if-24"></a>
 #### IF-2.4 – *Visualizzazione lista docenti*
 
 | Identificatore  | Priorità | Fonte |
@@ -525,6 +538,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-1, DF-17, A-2 e UI-2.|
 | **Casi d'uso correlati** |**da collegare**|
 
+<a id="if-25"></a>
 #### IF-2.5 – *Ricerca docente*
 
 | Identificatore | Priorità | Fonte |
@@ -545,6 +559,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Casi d'uso correlati** |**da collegare**|
 ---
 
+<a id="if-31"></a>
 #### IF-3.1 – *Inserimento prenotazione singola*
 
 | Identificatore |  Priorità | Fonte |
@@ -564,6 +579,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-13, DF-14, DF-15, DF-17, DF-19 e UI-2.|
 | **Casi d'uso correlati** |**da collegare**|
 
+<a id="if-32"></a>
 #### IF-3.2 – *Inserimento prenotazione ricorrente*
 
 | Identificatore |  Priorità | Fonte |
@@ -583,7 +599,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-13, DF-14, DF-15, DF-17, DF-19, A-6 e UI-2.|
 | **Casi d'uso correlati** |**da collegare**|
 
-
+<a id="if-33"></a>
 #### IF-3.3 – *Modifica prenotazione*
 
 | Identificatore | Priorità | Fonte |
@@ -603,6 +619,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** | DF-13, DF-14, DF-15, DF-17, DF-19, A-4, A-6 e UI-2. |
 | **Casi d'uso correlati** | **da collegare** |
 
+<a id="if-34"></a>
 #### IF-3.4 – *Cancellazione prenotazione singola*
 
 | Identificatore |  Priorità | Fonte |
@@ -622,6 +639,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-13, DF-17 e UI-2.|
 | **Casi d'uso correlati** |**da collegare**|
 
+<a id="if-35"></a>
 #### IF-3.5 – *Cancellazione prenotazione ricorrente*
 
 | Identificatore |  Priorità | Fonte |
@@ -641,6 +659,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-13, DF-17 e UI-2|
 | **Casi d'uso correlati** |**da collegare**|
 
+<a id="if-36"></a>
 #### IF-3.6 – *Visualizzazione prenotazioni*
 
 | Identificatore |  Priorità | Fonte |
@@ -660,6 +679,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-13, DF-17 e UI-2.|
 | **Casi d'uso correlati** |**da collegare**|
 
+<a id="if-37"></a>
 #### IF-3.7 – *Visualizzazione prenotazioni filtrate*
 
 | Identificatore |  Priorità | Fonte |
@@ -679,6 +699,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-1, DF-7, DF-13, DF-17, IF-3.8 e UI-2.|
 | **Casi d'uso correlati** |**da collegare**|
 
+<a id="if-38"></a>
 #### IF-3.8 – *Ricerca prenotazioni*
 
 | Identificatore |  Priorità | Fonte |
@@ -698,6 +719,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-13, DF-17, DF-19 e UI-2.|
 | **Casi d'uso correlati** |**da collegare**|
 
+<a id="if-39"></a>
 #### IF-3.9 – *Invio e-mail di conferma prenotazione*
 
 | Identificatore | Priorità | Fonte |
@@ -714,11 +736,12 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Precondizioni** | L'archivio è caricato in memoria.|
 | **Postcondizioni** | In caso di successo, l'e-mail è stata inviata al docente; in caso di fallimento, l'utente viene notificato del mancato recapito della comunicazione.|
 | **Effetti collaterali** | Nessuno |
-| **Requisiti/Dati necessari** | DF-1, DF-13, DF-17, IF-3.1, IF-3.2, IF-3.3,IF-3.5, IF-3.6, IS-1, NFC-25, NFC-28 e UI-2.|
+| **Requisiti/Dati necessari** | DF-1, DF-13, DF-17, IF-3.1, IF-3.2, IF-3.3,IF-3.5, IS-1, NFC-25, NFC-28 e UI-2.|
 | **Casi d'uso correlati** | UC-15, UC-21, UC-23 |
 
 ---
 
+<a id="if-41"></a>
 #### IF-4.1 – *Configurazione del periodo delle attività accademiche*
 
 | Identificatore | Priorità | Fonte |
@@ -1097,7 +1120,7 @@ Il diagramma (Figura 4.1) rappresenta le funzionalità che UniSpace offre ai suo
 
 | Campo | Descrizione |
 |---|---|
- **Attori partecipanti** | Segretario Amministratore |
+| **Attori partecipanti** | Segretario Amministratore |
 | **Precondizioni** | L'utente è autenticato come Segretario Amministratore, l'archivio delle configurazioni e delle prenotazioni è caricato in memoria ed è visibile la schermata di configurazione del periodo accademico (UI-6). |
 | **Postcondizioni** | Le date di inizio e fine del periodo delle attività accademiche e l'elenco delle giornate festive sono aggiornati in archivio e salvati in modo persistente su file locale (DF-17). |
 | **Flusso normale** | 1. L'amministratore accede alla sezione di configurazione del periodo delle attività accademiche (UI-6).<br>2. L'utente inserisce o modifica la data di inizio, la data di fine delle attività accademiche e le date delle giornate festive.<br>3. L'utente conferma il salvataggio.<br>4. Il sistema valida i dati verificando il formato delle date (*DF-19*), che la data di fine sia successiva a quella di inizio (DF-16.1) e che nessuna prenotazione futura o in corso cada al di fuori del nuovo periodo o in una giornata festiva.<br>5. Il sistema aggiorna le configurazioni in archivio, salva i dati su file locale (DF-17) e mostra un messaggio di conferma (UI-2). |
