@@ -865,98 +865,103 @@ I requisiti NFC qualificano il funzionamento del sistema o il progetto nel suo c
 ```plantuml
 @startuml casi_uso_prenotazione_aule
 ' Diagramma dei casi d'uso - UniSpace, Sistema di Prenotazione Aule (versione definitiva)
-' Allineato al Documento di Specifica dei Requisiti (Gruppo 4).
-' Applicazione standalone su PC condiviso; unici attori umani: i segretari.
-' Scelte del gruppo: ruolo Amministratore (con login) e notifica e-mail (IS-1).
+
+'
+' Ruoli (tabella "Attori e stakeholder", A-8, BF-6, NFC-24):
+'  - Segretario: anagrafiche aule e docenti, prenotazioni, periodo accademico;
+'  - Segretario Amministratore: specializzazione del Segretario, con in piu'
+'    la sola gestione degli account (registrazione, visualizzazione,
+'    rimozione, ripristino password).
+' Ogni caso d'uso e' tracciato su una o piu' IF (vedi tabella nella sezione 4.1).
 
 title Diagramma dei casi d'uso - UniSpace (Gruppo 4)
 left to right direction
-skinparam shadowing false
-skinparam defaultFontName Arial
-skinparam actorStyle awesome
-skinparam packageStyle rectangle
-skinparam usecase {
-  BackgroundColor #FFFFFF
-  BorderColor #3B5998
-  ArrowColor #333333
-}
-skinparam rectangle {
-  BorderColor #555555
-}
-skinparam ArrowFontSize 11
+
 
 actor "Segretario" as SEG
 actor "Segretario\nAmministratore" as ADM
 actor "Mail Server" as MAIL <<sistema>>
 
-' Specializzazione: freccia verso l'elemento piu' generale
+' Specializzazione: freccia verso l'attore piu' generale
 SEG <|-- ADM
 
 rectangle "UniSpace - Sistema Prenotazione Aule" {
 
-  usecase "UC-01 Accedi al sistema" as UC01
+  package "Autenticazione" {
+    usecase "UC-01 Accedi al sistema" as UC01
+    usecase "UC-28 Esci dal sistema\n(logout)" as UC28
+  }
 
-  package "Amministrazione (solo Segretario Amministratore)" {
+  package "Gestione account (solo Segretario Amministratore)" {
+    usecase "UC-02 Registra account" as UC02
+    usecase "UC-25 Visualizza account" as UC25
+    usecase "UC-26 Rimuovi account" as UC26
+    usecase "UC-27 Ripristina password\naccount" as UC27
+  }
+
+  package "Gestione anagrafiche" {
     package "Anagrafica aule" {
       usecase "UC-03 Inserisci aula" as UC03
       usecase "UC-04 Modifica aula" as UC04
       usecase "UC-05 Cancella aula" as UC05
+      usecase "UC-06 Visualizza lista aule" as UC06
+      usecase "UC-07 Cerca aula\n(nome, codice o capienza minima)" as UC07
     }
-    usecase "UC-13 Verifica prenotazioni\ncollegate" as UC13
+    usecase "UC-13 Verifica prenotazioni\nfuture o in corso collegate" as UC13
     package "Anagrafica docenti" {
-      usecase "UC-10 Cancella docente" as UC10
-      usecase "UC-09 Modifica docente" as UC09
       usecase "UC-08 Inserisci docente" as UC08
-    }
-    package "Configurazione" {
-      usecase "UC-02 Gestisci account\nsegretari" as UC02
-      usecase "UC-24 Configura periodo\nattivita' accademiche" as UC24
+      usecase "UC-09 Modifica docente" as UC09
+      usecase "UC-10 Cancella docente" as UC10
+      usecase "UC-11 Visualizza lista docenti\n(ordinata per cognome o nome)" as UC11
+      usecase "UC-12 Cerca docente\n(cognome o e-mail istituzionale)" as UC12
     }
   }
 
-  package "Gestione Prenotazioni" {
+  package "Gestione prenotazioni" {
     usecase "UC-14 Cerca aule disponibili\n(data e fascia oraria)" as UC14
     usecase "UC-15 Inserisci prenotazione" as UC15
     usecase "UC-16 Definisci ricorrenza\nsettimanale" as UC16
-    usecase "UC-20 Modifica prenotazione" as UC20
     usecase "UC-17 Verifica sovrapposizioni\n(aula e docente)" as UC17
+    usecase "UC-20 Modifica prenotazione" as UC20
     usecase "UC-18 Visualizza prenotazioni\n(ordinate per data e ora)" as UC18
-    usecase "UC-19 Cerca prenotazioni\n(per aula o docente)" as UC19
+    usecase "UC-19 Filtra prenotazioni\n(per aula o docente)" as UC19
+    usecase "UC-29 Cerca prenotazioni\n(aula, docente, tipo, data\no fascia oraria)" as UC29
     usecase "UC-21 Cancella prenotazione" as UC21
-    usecase "UC-22 Cancella prenotazioni\nfuture della serie" as UC22
+    usecase "UC-22 Cancella occorrenze future\n(o in corso) della serie" as UC22
     usecase "UC-23 Notifica docente\nvia e-mail" as UC23
   }
 
-  package "Consultazione Anagrafiche" {
-    usecase "UC-06 Visualizza lista aule" as UC06
-    usecase "UC-07 Cerca aula\n(nome, codice, capienza min.)" as UC07
-    usecase "UC-11 Visualizza lista docenti\n(ordinata per cognome e nome)" as UC11
-    usecase "UC-12 Cerca docente\n(cognome o e-mail)" as UC12
+  package "Configurazione" {
+    usecase "UC-24 Configura periodo accademico\ne festivita'" as UC24
   }
 }
 
-' --- Segretario (ereditato anche dall'Amministratore) ---
+' --- Segretario (ereditato anche dal Segretario Amministratore) ---
 SEG -- UC01
+SEG -- UC28
+SEG -- UC03
+SEG -- UC04
+SEG -- UC05
+SEG -- UC06
+SEG -- UC07
+SEG -- UC08
+SEG -- UC09
+SEG -- UC10
+SEG -- UC11
+SEG -- UC12
 SEG -- UC14
 SEG -- UC15
 SEG -- UC20
 SEG -- UC18
-SEG -- UC19
+SEG -- UC29
 SEG -- UC21
-SEG -- UC06
-SEG -- UC07
-SEG -- UC11
-SEG -- UC12
+SEG -- UC24
 
 ' --- Solo Segretario Amministratore ---
 ADM -- UC02
-ADM -- UC03
-ADM -- UC04
-ADM -- UC05
-ADM -- UC08
-ADM -- UC09
-ADM -- UC10
-ADM -- UC24
+ADM -- UC25
+ADM -- UC26
+ADM -- UC27
 
 ' --- include: sempre eseguito (freccia verso il caso incluso) ---
 UC15 ..> UC17 : <<include>>
@@ -966,15 +971,21 @@ UC20 ..> UC23 : <<include>>
 UC21 ..> UC23 : <<include>>
 UC05 ..> UC13 : <<include>>
 UC10 ..> UC13 : <<include>>
+UC19 ..> UC29 : <<include>>
 
 ' --- extend: solo sotto condizione (freccia verso il caso esteso) ---
-UC15 <.. UC16 : <<extend>>
-UC21 <.. UC22 : <<extend>>
+UC15 <.. UC16 : <<extend>>\n[ricorrenza selezionata]
+UC18 <.. UC19 : <<extend>>\n[filtro per aula o docente]
+UC21 <.. UC22 : <<extend>>\n[serie ricorrente e scelta\n"occorrenze future"]
+
+' --- Layout: collegamento invisibile per portare il package Configurazione in fondo ---
+UC29 -[hidden]-> UC24
 
 ' --- Attore secondario ---
 UC23 -- MAIL
 
 @enduml
+
 
 ```
 
@@ -985,22 +996,29 @@ UC23 -- MAIL
 
 ### Descrizione del diagramma dei casi d’uso
 
-Il diagramma (Figura 4.1) rappresenta le funzionalità che UniSpace offre ai suoi attori. I casi d'uso sono raggruppati in tre aree: *Gestione Prenotazioni*, *Consultazione Anagrafiche* e *Amministrazione*. Il caso d'uso `UC-01 Accedi al sistema` è separato dalle tre aree, perché l'autenticazione è una precondizione di tutti gli altri casi d'uso.
+Il diagramma (Figura 4.1) rappresenta i servizi che UniSpace offre ai suoi attori. Ogni caso d'uso corrisponde a una o più funzionalità individuali (IF) della sezione 2.2; la corrispondenza completa è riportata nella tabella in fondo a questa sezione. I casi d'uso sono raggruppati in cinque aree: *Autenticazione*, *Gestione account*, *Gestione anagrafiche*, *Gestione prenotazioni* e *Configurazione*.
+
+L'autenticazione (`UC-01 Accedi al sistema`) è una precondizione di tutti gli altri casi d'uso e per questo non è collegata a essi con relazioni «include». L'unica eccezione è `UC-02 Registra account` al primo avvio del sistema (vedi punto 1).
 
 1. **Attori primari.**
-   - Il **Segretario** si autentica (`UC-01`), consulta le anagrafiche di aule e docenti (`UC-06`, `UC-07`, `UC-11`, `UC-12`) e gestisce le prenotazioni: ricerca delle aule disponibili (`UC-14`), inserimento (`UC-15`), modifica (`UC-20`), visualizzazione (`UC-18`), ricerca (`UC-19`) e cancellazione (`UC-21`).
-   - Il **Segretario Amministratore** è una specializzazione del Segretario. La relazione di specializzazione è rappresentata dalla freccia con punta a triangolo rivolta verso il Segretario, cioè verso l'attore più generale. L'Amministratore eredita quindi tutti i casi d'uso del Segretario senza che sia necessario ricollegarli. In più, ha accesso esclusivo a: gestione degli account dei segretari (`UC-02`), inserimento, modifica e cancellazione delle aule (`UC-03`, `UC-04`, `UC-05`) e dei docenti (`UC-08`, `UC-09`, `UC-10`), configurazione del periodo delle attività accademiche (`UC-24`).
+   - Il **Segretario** si autentica (`UC-01`) e termina la sessione (`UC-28`). Gestisce l'anagrafica delle aule (`UC-03`–`UC-07`) e quella dei docenti (`UC-08`–`UC-12`). Gestisce le prenotazioni: ricerca delle aule disponibili (`UC-14`), inserimento (`UC-15`), modifica (`UC-20`), visualizzazione (`UC-18`), ricerca (`UC-29`) e cancellazione (`UC-21`). Configura infine il periodo delle attività accademiche e le festività (`UC-24`). Questa ripartizione segue la tabella *Attori e stakeholder*, che NFC-24 indica come riferimento per i privilegi.
+   - Il **Segretario Amministratore** è una specializzazione del Segretario. La relazione è rappresentata dalla freccia con punta a triangolo rivolta verso il Segretario, cioè verso l'attore più generale. L'Amministratore eredita quindi tutti i casi d'uso del Segretario senza che sia necessario ricollegarli. In più gestisce in modo esclusivo gli account (A-8, BF-6): registrazione (`UC-02`), visualizzazione (`UC-25`), rimozione (`UC-26`) e ripristino della password (`UC-27`).
+   - **Primo avvio.** Quando l'archivio degli account è vuoto (NFC-18), `UC-02` si esegue senza autenticazione, dalla schermata di registrazione (UI-8), e l'account creato assume il ruolo di Segretario Amministratore (A-7, DF-18.2). Da quel momento solo l'Amministratore può registrare nuovi account, che hanno ruolo Segretario.
 
-2. **Attore secondario.** Il **Mail Server** («sistema») partecipa soltanto a `UC-23 Notifica docente via e-mail`, attraverso il quale il sistema invia al docente la ricevuta dell'operazione eseguita. Se l'invio fallisce, l'operazione sulla prenotazione resta valida e il segretario viene avvisato (IS-1).
+2. **Attore secondario.** Il **Mail Server** («sistema») partecipa soltanto a `UC-23 Notifica docente via e-mail` (IF-3.9, IS-1). L'invio avviene dopo il salvataggio e non ne modifica l'esito: se fallisce, l'operazione resta salvata e il segretario riceve un avviso (NFC-25).
 
-3. **Relazioni «include».** Si usano quando il caso d'uso incluso viene eseguito *sempre* come passo del caso d'uso che lo include; la freccia è rivolta verso il caso d'uso incluso.
-   - `UC-15 Inserisci prenotazione` e `UC-20 Modifica prenotazione` includono `UC-17 Verifica sovrapposizioni`, che controlla che né l'aula né il docente siano già impegnati nella stessa fascia oraria. Per una prenotazione ricorrente il controllo riguarda ogni occorrenza della serie (A-6). Nella modifica, la prenotazione originale è esclusa dal controllo.
-   - `UC-15`, `UC-20` e `UC-21 Cancella prenotazione` includono `UC-23 Notifica docente via e-mail`, così la ricevuta del docente resta sempre coerente con l'archivio.
-   - `UC-05 Cancella aula` e `UC-10 Cancella docente` includono `UC-13 Verifica prenotazioni collegate`: la cancellazione viene rifiutata se all'aula o al docente è associata almeno una prenotazione (A-5, DF-12).
+3. **Relazioni «include».** Si usano quando il caso d'uso incluso viene eseguito *sempre* come passo del caso d'uso che lo include. La freccia è rivolta verso il caso d'uso incluso.
+   - `UC-15 Inserisci prenotazione` e `UC-20 Modifica prenotazione` includono `UC-17 Verifica sovrapposizioni`. Il caso d'uso controlla che né l'aula (NFC-2) né il docente (NFC-3) siano già impegnati nella stessa data e fascia oraria. Due fasce con il solo estremo in comune non sono sovrapposte. Per una prenotazione ricorrente il controllo riguarda ogni occorrenza della serie e, in caso di conflitto, la serie è rifiutata per intero (A-6). Nella modifica sono escluse dal controllo la prenotazione originale e, se ricorrente, le sue occorrenze future (IF-3.3).
+   - `UC-15`, `UC-20` e `UC-21 Cancella prenotazione` includono `UC-23 Notifica docente via e-mail`: ogni inserimento, modifica o cancellazione di una prenotazione produce una ricevuta per il docente (IF-3.9).
+   - `UC-05 Cancella aula` e `UC-10 Cancella docente` includono `UC-13 Verifica prenotazioni future o in corso collegate`. La cancellazione è rifiutata se all'aula o al docente è associata almeno una prenotazione futura o in corso (A-5, DF-12). Se esistono solo prenotazioni passate, la cancellazione procede e le rimuove insieme all'aula o al docente (IF-1.3, IF-2.3).
+   - `UC-19 Filtra prenotazioni` include `UC-29 Cerca prenotazioni`, perché il filtro per aula o docente si realizza con la ricerca delle prenotazioni (IF-3.7 usa IF-3.8).
 
-4. **Relazioni «extend».** Si usano quando il caso d'uso che estende viene eseguito *solo al verificarsi di una condizione*; la freccia è rivolta verso il caso d'uso esteso.
-   - `UC-16 Definisci ricorrenza settimanale` estende `UC-15 Inserisci prenotazione` quando il segretario sceglie di ripetere l'attività ogni settimana fino a una data di termine.
-   - `UC-22 Cancella prenotazioni future della serie` estende `UC-21 Cancella prenotazione` quando la prenotazione selezionata fa parte di una serie ricorrente e il segretario sceglie di eliminare tutte le occorrenze dalla data corrente in poi. Le occorrenze passate restano invariate. Poiché `UC-22` estende `UC-21`, anche in questo caso il docente riceve la notifica tramite `UC-23`.
+4. **Relazioni «extend».** Si usano quando il caso d'uso che estende viene eseguito *solo al verificarsi di una condizione*, indicata tra parentesi quadre sulla freccia. La freccia è rivolta verso il caso d'uso esteso.
+   - `UC-16 Definisci ricorrenza settimanale` estende `UC-15 Inserisci prenotazione` quando il segretario seleziona la ricorrenza. La prenotazione si ripete ogni settimana, nello stesso giorno della data di inizio, fino alla data di termine inclusa (IF-3.2). Le date delle occorrenze sono soggette agli stessi vincoli della data di inizio (DF-15.2) e la serie è inserita solo se nessuna occorrenza è in conflitto (A-6).
+   - `UC-19 Filtra prenotazioni (per aula o docente)` estende `UC-18 Visualizza prenotazioni` quando il segretario applica un filtro all'elenco. L'elenco filtrato resta ordinato per data e ora (IF-3.7).
+   - `UC-22 Cancella occorrenze future (o in corso) della serie` estende `UC-21 Cancella prenotazione`. Si applica quando la prenotazione selezionata fa parte di una serie ricorrente e il segretario sceglie di eliminare tutte le occorrenze non ancora passate, cioè quelle future o in corso secondo il Glossario (IF-3.5). Le occorrenze passate restano invariate. Senza questa scelta, `UC-21` elimina la sola prenotazione singola o la sola occorrenza selezionata (IF-3.4). Poiché `UC-22` estende `UC-21`, anche in questo caso il docente riceve la ricevuta tramite `UC-23`.
+
+5. **Elementi non rappresentati come casi d'uso.** La finestra di conferma delle operazioni (UI-10, NFC-7) e i messaggi di esito (UI-2) sono elementi dell'interfaccia che compaiono all'interno dei casi d'uso, non obiettivi autonomi dell'attore. Per questo sono descritti nei flussi testuali e non compaiono nel diagramma.
 
 
 
