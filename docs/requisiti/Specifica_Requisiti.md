@@ -425,7 +425,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Postcondizioni** |L'archivio resta inalterato.|
 | **Effetti collaterali** |Nessuno|
 | **Requisiti/Dati necessari** |DF-7, DF-15.2, DF-15.3, DF-17, DF-19 e UI-2|
-| **Casi d'uso correlati** |**da collegare**|
+| **Casi d'uso correlati** |UC-14|
 
 ---
 
@@ -1041,7 +1041,28 @@ Il diagramma (Figura 4.1) rappresenta le funzionalità che UniSpace offre ai suo
 | **Requisiti correlati** | IF-1.1, DF-7, DF-8, DF-9, DF-10, DF-11 e DF-17.|
 
 ---
+### UC-14 – Cerca aule disponibili
 
+| Campo | Descrizione |
+|---|---|
+| **Attori partecipanti** | Segretario (o Segretario Amministratore) |
+| **Precondizioni** | L'utente è autenticato nel sistema (`UC-01`) e l'archivio delle aule e delle prenotazioni è caricato in memoria (*DF-17*). |
+| **Postcondizioni** | L'elenco delle aule disponibili nella data e nella fascia oraria specificate è visibile a schermo in sola lettura. L'archivio resta invariato. |
+| **Flusso normale** | 1. L'utente accede alla sezione dedicata alla ricerca delle aule disponibili.<br>2. L'utente inserisce la data e la fascia oraria (ora di inizio e ora di fine) desiderate.<br>3. L'utente conferma l'avvio della ricerca.<br>4. Il sistema valida i parametri inseriti verificando il formato di data e ora (DF-19), la validità della data rispetto ai giorni lavorativi e al periodo accademico (DF-15.2) e che l'ora di fine sia successiva all'ora di inizio (DF-15.3).<br>5. Il sistema filtra le aule presenti in archivio (DF-7) selezionando esclusivamente quelle prive di prenotazioni sovrapposte nella data e fascia oraria indicate (due fasce con il solo estremo in comune non sono considerate sovrapposte).<br>6. Il sistema mostra a schermo, in sola lettura, la lista delle aule disponibili. |
+| **Flussi alternativi** | **4a. Data o fascia oraria non valide:**<br>1. Il sistema rileva una violazione di formato o di validità (es. data passata, festiva, fuori dal periodo accademico oppure ora di fine non successiva all'ora di inizio) e segnala l'errore a video (UI-2).<br>2. L'utente può correggere i parametri e ripetere la ricerca.<br>**6a. Nessuna aula disponibile:**<br>1. Nessuna aula risulta libera nell'intervallo richiesto (oppure l'archivio delle aule è vuoto).<br>2. Il sistema mostra un messaggio esplicativo che indica l'assenza di aule disponibili (UI-2). |
+| **Requisiti correlati** |IF-1.6, DF-7, DF-15.2, DF-15.3, DF-17, DF-19 e UI-2. |
+---
+### UC-08 – Inserisci docente
+
+| Campo | Descrizione |
+|---|---|
+| **Attori partecipanti** | Segretario amministratore |
+| **Precondizioni** | L'utente è autenticato come Amministratore e si trova nella sezione "Gestione docenti". |
+| **Postcondizioni** | Il nuovo docente è registrato nell'archivio e salvata in modo persistente su file locale.|
+| **Flusso normale** |  |
+| **Flussi alternativi** | |
+| **Requisiti correlati** | |
+---
 ### UC-15 – Inserisci prenotazione
 
 | Campo | Descrizione |
