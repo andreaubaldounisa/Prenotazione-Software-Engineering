@@ -1,97 +1,101 @@
 @startuml casi_uso_prenotazione_aule
-' Diagramma dei casi d'uso - UniSpace, Sistema di Prenotazione Aule (versione definitiva)
-' Allineato al Documento di Specifica dei Requisiti (Gruppo 4).
-' Applicazione standalone su PC condiviso; unici attori umani: i segretari.
-' Scelte del gruppo: ruolo Amministratore (con login) e notifica e-mail (IS-1).
+' Diagramma dei casi d'uso - UniSpace, Sistema di Prenotazione Aule 
+' 
+' Ruoli (tabella "Attori e stakeholder", A-8, BF-6, NFC-24):
+'  - Segretario: anagrafiche aule e docenti, prenotazioni, periodo accademico;
+'  - Segretario Amministratore: specializzazione del Segretario, con in piu'
+'    la sola gestione degli account (registrazione, visualizzazione,
+'    rimozione, ripristino password).
+' Ogni caso d'uso e' tracciato su una o piu' IF (vedi tabella nella sezione 4.1).
 
 title Diagramma dei casi d'uso - UniSpace (Gruppo 4)
 left to right direction
-skinparam shadowing false
-skinparam defaultFontName Arial
-skinparam actorStyle awesome
-skinparam packageStyle rectangle
-skinparam usecase {
-  BackgroundColor #FFFFFF
-  BorderColor #3B5998
-  ArrowColor #333333
-}
-skinparam rectangle {
-  BorderColor #555555
-}
-skinparam ArrowFontSize 11
+
 
 actor "Segretario" as SEG
 actor "Segretario\nAmministratore" as ADM
 actor "Mail Server" as MAIL <<sistema>>
 
-' Specializzazione: freccia verso l'elemento piu' generale
+' Specializzazione: freccia verso l'attore piu' generale
 SEG <|-- ADM
 
 rectangle "UniSpace - Sistema Prenotazione Aule" {
 
-  usecase "UC-01 Accedi al sistema" as UC01
+  package "Autenticazione" {
+    usecase "UC-01 Accedi al sistema" as UC01
+    usecase "UC-28 Esci dal sistema\n(logout)" as UC28
+  }
 
-  package "Amministrazione (solo Segretario Amministratore)" {
+  package "Gestione account (solo Segretario Amministratore)" {
+    usecase "UC-02 Registra account" as UC02
+    usecase "UC-25 Visualizza account" as UC25
+    usecase "UC-26 Rimuovi account" as UC26
+    usecase "UC-27 Ripristina password\naccount" as UC27
+  }
+
+  package "Gestione anagrafiche" {
     package "Anagrafica aule" {
       usecase "UC-03 Inserisci aula" as UC03
       usecase "UC-04 Modifica aula" as UC04
       usecase "UC-05 Cancella aula" as UC05
+      usecase "UC-06 Visualizza lista aule" as UC06
+      usecase "UC-07 Cerca aula\n(nome, codice o capienza minima)" as UC07
     }
-    usecase "UC-13 Verifica prenotazioni\ncollegate" as UC13
+    usecase "UC-13 Verifica prenotazioni\nfuture o in corso collegate" as UC13
     package "Anagrafica docenti" {
-      usecase "UC-10 Cancella docente" as UC10
-      usecase "UC-09 Modifica docente" as UC09
       usecase "UC-08 Inserisci docente" as UC08
-    }
-    package "Configurazione" {
-      usecase "UC-02 Gestisci account\nsegretari" as UC02
-      usecase "UC-24 Configura periodo\nattivita' accademiche" as UC24
+      usecase "UC-09 Modifica docente" as UC09
+      usecase "UC-10 Cancella docente" as UC10
+      usecase "UC-11 Visualizza lista docenti\n(ordinata per cognome o nome)" as UC11
+      usecase "UC-12 Cerca docente\n(cognome o e-mail istituzionale)" as UC12
     }
   }
 
-  package "Gestione Prenotazioni" {
+  package "Gestione prenotazioni" {
     usecase "UC-14 Cerca aule disponibili\n(data e fascia oraria)" as UC14
     usecase "UC-15 Inserisci prenotazione" as UC15
     usecase "UC-16 Definisci ricorrenza\nsettimanale" as UC16
-    usecase "UC-20 Modifica prenotazione" as UC20
     usecase "UC-17 Verifica sovrapposizioni\n(aula e docente)" as UC17
+    usecase "UC-20 Modifica prenotazione" as UC20
     usecase "UC-18 Visualizza prenotazioni\n(ordinate per data e ora)" as UC18
-    usecase "UC-19 Cerca prenotazioni\n(per aula o docente)" as UC19
+    usecase "UC-19 Filtra prenotazioni\n(per aula o docente)" as UC19
+    usecase "UC-29 Cerca prenotazioni\n(aula, docente, tipo, data\no fascia oraria)" as UC29
     usecase "UC-21 Cancella prenotazione" as UC21
-    usecase "UC-22 Cancella prenotazioni\nfuture della serie" as UC22
+    usecase "UC-22 Cancella occorrenze future\n(o in corso) della serie" as UC22
     usecase "UC-23 Notifica docente\nvia e-mail" as UC23
   }
 
-  package "Consultazione Anagrafiche" {
-    usecase "UC-06 Visualizza lista aule" as UC06
-    usecase "UC-07 Cerca aula\n(nome, codice, capienza min.)" as UC07
-    usecase "UC-11 Visualizza lista docenti\n(ordinata per cognome e nome)" as UC11
-    usecase "UC-12 Cerca docente\n(cognome o e-mail)" as UC12
+  package "Configurazione" {
+    usecase "UC-24 Configura periodo accademico\ne festivita'" as UC24
   }
 }
 
-' --- Segretario (ereditato anche dall'Amministratore) ---
+' --- Segretario (ereditato anche dal Segretario Amministratore) ---
 SEG -- UC01
+SEG -- UC28
+SEG -- UC03
+SEG -- UC04
+SEG -- UC05
+SEG -- UC06
+SEG -- UC07
+SEG -- UC08
+SEG -- UC09
+SEG -- UC10
+SEG -- UC11
+SEG -- UC12
 SEG -- UC14
 SEG -- UC15
 SEG -- UC20
 SEG -- UC18
-SEG -- UC19
+SEG -- UC29
 SEG -- UC21
-SEG -- UC06
-SEG -- UC07
-SEG -- UC11
-SEG -- UC12
+SEG -- UC24
 
 ' --- Solo Segretario Amministratore ---
 ADM -- UC02
-ADM -- UC03
-ADM -- UC04
-ADM -- UC05
-ADM -- UC08
-ADM -- UC09
-ADM -- UC10
-ADM -- UC24
+ADM -- UC25
+ADM -- UC26
+ADM -- UC27
 
 ' --- include: sempre eseguito (freccia verso il caso incluso) ---
 UC15 ..> UC17 : <<include>>
@@ -101,10 +105,15 @@ UC20 ..> UC23 : <<include>>
 UC21 ..> UC23 : <<include>>
 UC05 ..> UC13 : <<include>>
 UC10 ..> UC13 : <<include>>
+UC19 ..> UC29 : <<include>>
 
 ' --- extend: solo sotto condizione (freccia verso il caso esteso) ---
-UC15 <.. UC16 : <<extend>>
-UC21 <.. UC22 : <<extend>>
+UC15 <.. UC16 : <<extend>>\n[ricorrenza selezionata]
+UC18 <.. UC19 : <<extend>>\n[filtro per aula o docente]
+UC21 <.. UC22 : <<extend>>\n[serie ricorrente e scelta\n"occorrenze future"]
+
+' --- Layout: collegamento invisibile per portare il package Configurazione in fondo ---
+UC29 -[hidden]-> UC24
 
 ' --- Attore secondario ---
 UC23 -- MAIL
