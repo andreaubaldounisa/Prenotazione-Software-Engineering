@@ -147,6 +147,7 @@ Sono **fuori ambito**:
 |Prenotazione passata| Indica una prenotazione (o un'occorrenza di una serie ricorrente) la cui ora di termine è trascorsa. Per le prenotazioni ricorrenti, laddove non specificato l'occorrenza, ci si riferisce all'esaurimento della serie.|
 |Prenotazione futura| Indica una prenotazione la cui ora di inizio non è ancora trascorsa.|
 |Prenotazione in corso| Indica una prenotazione che non è passata e non è futura.|
+|Utente|Laddove non specificato, si intende il *Segretario* (e quindi, per la relazione di specializzazione che sussiste tra le due figure, anche il *Segretario amministratore*)|
 
 #### Assunzioni
 
@@ -185,7 +186,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | BF-5|Autenticazione di un account| MUST|Il segretario per interagire col sistema si autentica con nome utente e password. L'account può poi essere disconnesso.|UC-01, UC-28|
 | BF-6|Registrazione di un account| MUST|Il segretario amministratore può aggiungere degli account per altri segretari. Se non c'è alcun Segretario amministratore, il primo account che verrà creato ricoprirà tale ruolo.|UC-02|
 | BF-7|Gestione degli account| MUST|Il segretario amministratore può visualizzare l'elenco degli account registrati nel sistema, può rimuoverli e ripristinare le loro password.|UC-25, UC-26 e UC-27|
-| BF-8|Impostazione dei dati di configurazione| MUST|Il segretario può impostare i dati utili (periodo accademico e dominio e-mail istituzionale) per il corretto funzionamento del sistema.|UC-24 + **Da collegare**|
+| BF-8|Impostazione dei dati di configurazione| MUST|Il segretario può impostare i dati utili (periodo accademico e dominio e-mail istituzionale) per il corretto funzionamento del sistema.|UC-24 e UC-30|
 
 ### 2.2 Individual Functionality (IF) — schede strutturate
 
@@ -280,12 +281,12 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Nome**|Visualizzazione degli account.|
 | **Descrizione** |Il sistema permette al *Segretario amministratore* la visualizzazione dell'elenco completo degli account presenti in archivio (*DF-17* e *UI-9*).|
 | **Input** |*Richiesta* di *visualizzazione* dell'elenco degli *account*|
-| **Output** |Viene mostrato a schermo l'elenco degli account registrati nel sistema. Se non ce ne sono, il sistema mostra un messaggio che ne indica l'assenza dall'archivio (*UI-2*).|
+| **Output** |Viene mostrato a schermo l'elenco degli account registrati nel sistema.|
 | **Elaborazione** |Il sistema accede all'archivio, legge gli account ivi memorizzati (DF-18) e presenta i loro *nomi utente* all'utente|
 | **Precondizioni** |L'archivio degli account (*DF-17*) è caricato in memoria.|
 | **Postcondizioni** |L'archivio resta invariato.|
 | **Effetti collaterali** |Nessuno.|
-| **Requisiti/Dati necessari** |DF-17, DF-18, A-8, UI-2 e UI-9|
+| **Requisiti/Dati necessari** |DF-17, DF-18, A-8 e UI-9|
 | **Casi d'uso correlati** |UC-25|
 
 <a id="if-04"></a>
@@ -318,10 +319,10 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | Campo | Descrizione |
 |---|---|
 | **Nome**|Ripristino password account.|
-| **Descrizione** |Il sistema permette al *Segretario amministratore* il ripristino della password di un account *Segretario* che ha fatto richiesta di ripristino (*A-8* e *UI-9*).|
-| **Input** |*Nome utente* dell'account del quale ripristinare la password <br> *Richiesta* di ripristino<br> *Nuova password*|
+| **Descrizione** |Il sistema permette al *Segretario amministratore* il ripristino della password di un account *Segretario* (*A-8* e *UI-9*).|
+| **Input** |*Nome utente* dell'account del quale ripristinare la password <br> *Nuova password*|
 | **Output** |In caso di successo, il sistema restituisce un messaggio di conferma (*UI-2*); altrimenti restituisce un messaggio di errore con relativa specifica del vincolo violato.|
-| **Elaborazione** |Se è stata fatta richiesta di ripristino password, il sistema accede all' archivio (*DF-17*), cerca l'account del quale ripristinare la password (*DF-18* e *DF-18.3*) ed imposta una nuova password che deve essere in accordo a *DF-18.1*.|
+| **Elaborazione** |Il sistema accede all' archivio (*DF-17*), cerca l'account del quale ripristinare la password (*DF-18* e *DF-18.3*) ed imposta una nuova password che deve essere in accordo a *DF-18.1*.|
 | **Precondizioni** |L'archivio degli account (*DF-17*) è caricato in memoria e l'account del quale fare il ripristino della password è stato precedentemente registrato nel sistema.|
 | **Postcondizioni** |In caso di successo, l'account è presente nell'archivio con una nuova password (*DF-17*); in caso di errore, l'archivio resta invariato.|
 | **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (*DF-17*).|
@@ -791,7 +792,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Postcondizioni** | In caso di successo, il dominio è salvato in archivio; in caso di fallimento, l'archivio rimarrà invariato.|
 | **Effetti collaterali** | Aggiornamento dell'archivio. |
 | **Requisiti/Dati necessari** | DF-5, DF-17, UI-2 e UI-6|
-| **Casi d'uso correlati** | **da collegare**|
+| **Casi d'uso correlati** | UC-30|
 
 ### 2.3 Requisiti relativi ai dati e ai formati (DF)
 
@@ -1274,6 +1275,58 @@ Le tabelle seguenti descrivono tutti i casi d'uso del diagramma (Figura 4.1), in
 | **Requisiti correlati** | IF-4.1, DF-16, DF-16.1, DF-17, DF-19, UI-2 e UI-6. |
 ---
 
+### UC-25 – Visualizza account
+ 
+| Campo | Descrizione |
+|---|---|
+| **Attori partecipanti** | Segretario Amministratore |
+| **Precondizioni** | L'utente è autenticato come Segretario Amministratore (`UC-01`) e l'archivio degli account è caricato in memoria (*DF-17*). |
+| **Postcondizioni** | L'elenco dei nomi utente degli account registrati è visibile a schermo. L'archivio resta invariato. |
+| **Flusso normale** | 1. L'amministratore accede alla schermata di gestione degli account (*UI-9*).<br>2. Il sistema accede all'archivio (*DF-17*) e legge gli account lì registrati (*DF-18*).<br>3. Il sistema mostra l'elenco dei relativi nomi utente, senza mostrare le password né i loro hash (*NFC-22*, *NFC-23*). |
+| **Flussi alternativi** | Nessuno. L'elenco contiene sempre almeno un account: quello del Segretario Amministratore autenticato. |
+| **Requisiti correlati** | IF-0.3, DF-17, DF-18, A-8, NFC-22, NFC-23, NFC-24 e UI-9. |
+ 
+---
+
+ 
+### UC-26 – Rimuovi account
+ 
+| Campo | Descrizione |
+|---|---|
+| **Attori partecipanti** | Segretario Amministratore |
+| **Precondizioni** | L'utente è autenticato come Segretario Amministratore (`UC-01`), si trova nella schermata di gestione degli account (*UI-9*) e l'account da rimuovere è presente in archivio. |
+| **Postcondizioni** | L'account selezionato non è più presente in archivio e la modifica è salvata su file (*DF-17*). |
+| **Flusso normale** | 1. L'amministratore seleziona un account dall'elenco degli account *Segretari* registrati nel sistema.<br>2. L'amministratore seleziona il pulsante di rimozione.<br>3. Il sistema verifica che l'account non sia quello del Segretario Amministratore.<br>4. Il sistema mostra la finestra di conferma con il riepilogo dell'account da rimuovere (*UI-10*).<br>5. L'amministratore conferma.<br>6. Il sistema rimuove l'account e salva l'archivio (*NFC-16*).<br>7. Il sistema mostra un messaggio di conferma (*UI-2*). |
+| **Flussi alternativi** | **3a. Account del Segretario Amministratore selezionato:**<br>1. Il sistema rifiuta la rimozione indicando il vincolo violato (*UI-2*).<br>2. L'archivio resta invariato.<br>**5a. Operazione annullata:**<br>1. L'amministratore sceglie di annullare.<br>2. L'archivio resta invariato.<br>**6a. Salvataggio non riuscito:**<br>1. Il sistema annulla l'operazione e mostra un messaggio di errore (*NFC-17*). |
+| **Requisiti correlati** | IF-0.4, DF-17, DF-18, DF-18.3, A-8, NFC-16, NFC-17, NFC-24, UI-2, UI-9 e UI-10. |
+ 
+---
+
+### UC-27 – Ripristina password account
+ 
+| Campo | Descrizione |
+|---|---|
+| **Attori partecipanti** | Segretario Amministratore |
+| **Precondizioni** | L'utente è autenticato come Segretario Amministratore (`UC-01`) e si trova nella schermata di gestione degli account (*UI-9*). L'account interessato è presente in archivio, ha ruolo Segretario ed è stata fatta richiesta di ripristino all'amministratore. |
+| **Postcondizioni** | L'archivio contiene l'hash della nuova password per l'account selezionato; nome utente e ruolo restano invariati. |
+| **Flusso normale** | 1. L'amministratore seleziona l'account del Segretario.<br>2. L'amministratore seleziona il pulsante di ripristino della password.<br>3. L'amministratore inserisce la nuova password; i caratteri sono mascherati (*NFC-23*).<br>4. L'amministratore conferma l'inserimento.<br>5. Il sistema verifica che la password rispetti i valori ammessi (*DF-18.1*).<br>6. Il sistema calcola l'hash della nuova password (*NFC-22*) e lo salva in archivio (*NFC-16*).<br>7. Il sistema mostra un messaggio di conferma (*UI-2*). |
+| **Flussi alternativi** | **4a. Operazione annullata:**<br>1. L'amministratore annulla l'inserimento.<br>2. L'archivio resta invariato.<br>**5a. Password non conforme:**<br>1. Il sistema indica il vincolo violato (*UI-2*) e l'archivio resta invariato.<br>2. L'amministratore può inserire un'altra password.<br>**6a. Salvataggio non riuscito:**<br>1. Il sistema annulla l'operazione e mostra un messaggio di errore (*NFC-17*). |
+| **Requisiti correlati** | IF-0.5, DF-17, DF-18, DF-18.1, A-8, NFC-16, NFC-17, NFC-22, NFC-23, NFC-24, UI-2 e UI-9. |
+ 
+---
+
+### UC-28 – Esci dal sistema (logout)
+ 
+| Campo | Descrizione |
+|---|---|
+| **Attori partecipanti** | Segretario (o Segretario Amministratore) |
+| **Precondizioni** | L'utente è autenticato e la sessione è attiva (`UC-01`). |
+| **Postcondizioni** | La sessione è terminata, è visibile la schermata di accesso (*UI-7*) e le funzionalità non sono accessibili fino a un nuovo accesso. L'archivio resta invariato. |
+| **Flusso normale** | 1. L'utente seleziona il comando di disconnessione.<br>2. Il sistema termina la sessione corrente.<br>3. Il sistema mostra la schermata di accesso (*UI-7*).<br>4. Il sistema mostra un messaggio di avvenuta disconnessione (*UI-2*). |
+| **Flussi alternativi** | Nessuno. |
+| **Requisiti correlati** | IF-0.6, A-8, UI-2 e UI-7. |
+ 
+---
  
 ### UC-30 – Configura dominio e-mail istituzionale
  
