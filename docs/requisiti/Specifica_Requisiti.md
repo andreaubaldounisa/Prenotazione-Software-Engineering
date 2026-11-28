@@ -926,8 +926,7 @@ I requisiti NFC qualificano il funzionamento del sistema o il progetto nel suo c
 
 ```plantuml
 @startuml casi_uso_prenotazione_aule
-' Diagramma dei casi d'uso - UniSpace, Sistema di Prenotazione Aule (versione definitiva)
-
+' Diagramma dei casi d'uso - UniSpace, Sistema di Gestione e Prenotazione Aule Universitarie
 '
 ' Ruoli (tabella "Attori e stakeholder", A-8, BF-6, NFC-24):
 '  - Segretario: anagrafiche aule e docenti, prenotazioni, periodo accademico;
@@ -986,7 +985,7 @@ rectangle "UniSpace - Sistema Prenotazione Aule" {
     usecase "UC-17 Verifica sovrapposizioni\n(aula e docente)" as UC17
     usecase "UC-20 Modifica prenotazione" as UC20
     usecase "UC-18 Visualizza prenotazioni\n(ordinate per data e ora)" as UC18
-    usecase "UC-19 Filtra prenotazioni\n(per aula o docente)" as UC19
+    usecase "UC-19 Visualizza prenotazioni\nfiltrate (per aula o docente)" as UC19
     usecase "UC-29 Cerca prenotazioni\n(aula, docente, tipo, data\no fascia oraria)" as UC29
     usecase "UC-21 Cancella prenotazione" as UC21
     usecase "UC-22 Cancella occorrenze future\n(o in corso) della serie" as UC22
@@ -995,6 +994,7 @@ rectangle "UniSpace - Sistema Prenotazione Aule" {
 
   package "Configurazione" {
     usecase "UC-24 Configura periodo accademico\ne festivita'" as UC24
+    usecase "UC-30 Configura dominio\ne-mail istituzionale" as UC30
   }
 }
 
@@ -1015,9 +1015,11 @@ SEG -- UC14
 SEG -- UC15
 SEG -- UC20
 SEG -- UC18
+SEG -- UC19
 SEG -- UC29
 SEG -- UC21
 SEG -- UC24
+SEG -- UC30
 
 ' --- Solo Segretario Amministratore ---
 ADM -- UC02
@@ -1026,6 +1028,7 @@ ADM -- UC26
 ADM -- UC27
 
 ' --- include: sempre eseguito (freccia verso il caso incluso) ---
+' ("right" in UC19 -> UC29 serve solo alla disposizione grafica)
 UC15 ..> UC17 : <<include>>
 UC20 ..> UC17 : <<include>>
 UC15 ..> UC23 : <<include>>
@@ -1033,11 +1036,10 @@ UC20 ..> UC23 : <<include>>
 UC21 ..> UC23 : <<include>>
 UC05 ..> UC13 : <<include>>
 UC10 ..> UC13 : <<include>>
-UC19 ..> UC29 : <<include>>
+UC19 .right.> UC29 : <<include>>
 
 ' --- extend: solo sotto condizione (freccia verso il caso esteso) ---
 UC15 <.. UC16 : <<extend>>\n[ricorrenza selezionata]
-UC18 <.. UC19 : <<extend>>\n[filtro per aula o docente]
 UC21 <.. UC22 : <<extend>>\n[serie ricorrente e scelta\n"occorrenze future"]
 
 ' --- Layout: collegamento invisibile per portare il package Configurazione in fondo ---
@@ -1054,58 +1056,98 @@ UC23 -- MAIL
 📁 **File sorgente:** [casi_uso_prenotazione_aule.puml](casi_uso_prenotazione_aule.puml)
 </details>
 
-*(Il codice relativo si trova nella cartella condivisa)*
 
 ### Descrizione del diagramma dei casi d’uso
 
 Il diagramma (Figura 4.1) rappresenta i servizi che UniSpace offre ai suoi attori. Ogni caso d'uso corrisponde a una o più funzionalità individuali (IF) della sezione 2.2; la corrispondenza completa è riportata nella tabella in fondo a questa sezione. I casi d'uso sono raggruppati in cinque aree: *Autenticazione*, *Gestione account*, *Gestione anagrafiche*, *Gestione prenotazioni* e *Configurazione*.
-
+ 
 L'autenticazione (`UC-01 Accedi al sistema`) è una precondizione di tutti gli altri casi d'uso e per questo non è collegata a essi con relazioni «include». L'unica eccezione è `UC-02 Registra account` al primo avvio del sistema (vedi punto 1).
-
+ 
 1. **Attori primari.**
-   - Il **Segretario** si autentica (`UC-01`) e termina la sessione (`UC-28`). Gestisce l'anagrafica delle aule (`UC-03`–`UC-07`) e quella dei docenti (`UC-08`–`UC-12`). Gestisce le prenotazioni: ricerca delle aule disponibili (`UC-14`), inserimento (`UC-15`), modifica (`UC-20`), visualizzazione (`UC-18`), ricerca (`UC-29`) e cancellazione (`UC-21`). Configura infine il periodo delle attività accademiche e le festività (`UC-24`). Questa ripartizione segue la tabella *Attori e stakeholder*, che NFC-24 indica come riferimento per i privilegi.
-   - Il **Segretario Amministratore** è una specializzazione del Segretario. La relazione è rappresentata dalla freccia con punta a triangolo rivolta verso il Segretario, cioè verso l'attore più generale. L'Amministratore eredita quindi tutti i casi d'uso del Segretario senza che sia necessario ricollegarli. In più gestisce in modo esclusivo gli account (A-8, BF-6): registrazione (`UC-02`), visualizzazione (`UC-25`), rimozione (`UC-26`) e ripristino della password (`UC-27`).
-   - **Primo avvio.** Quando l'archivio degli account è vuoto (NFC-18), `UC-02` si esegue senza autenticazione, dalla schermata di registrazione (UI-8), e l'account creato assume il ruolo di Segretario Amministratore (A-7, DF-18.2). Da quel momento solo l'Amministratore può registrare nuovi account, che hanno ruolo Segretario.
-
-2. **Attore secondario.** Il **Mail Server** («sistema») partecipa soltanto a `UC-23 Notifica docente via e-mail` (IF-3.9, IS-1). L'invio avviene dopo il salvataggio e non ne modifica l'esito: se fallisce, l'operazione resta salvata e il segretario riceve un avviso (NFC-25).
-
+   - Il **Segretario** si autentica (`UC-01`) e termina la sessione (`UC-28`). Gestisce l'anagrafica delle aule (`UC-03`–`UC-07`) e quella dei docenti (`UC-08`–`UC-12`). Gestisce le prenotazioni: ricerca delle aule disponibili (`UC-14`), inserimento (`UC-15`), modifica (`UC-20`), visualizzazione completa (`UC-18`) o filtrata per aula o docente (`UC-19`), ricerca (`UC-29`) e cancellazione (`UC-21`). Imposta infine i dati di configurazione: periodo delle attività accademiche e festività (`UC-24`) e dominio dell'e-mail istituzionale (`UC-30`). Questa ripartizione segue la tabella *Attori e stakeholder*, che *NFC-24* indica come riferimento per i privilegi.
+   - Il **Segretario Amministratore** è una specializzazione del Segretario. La relazione è rappresentata dalla freccia con punta a triangolo rivolta verso il Segretario, cioè verso l'attore più generale. L'Amministratore eredita quindi tutti i casi d'uso del Segretario senza che sia necessario ricollegarli. In più gestisce in modo esclusivo gli account (*A-8*, *BF-6*, *BF-7*): registrazione (`UC-02`), visualizzazione (`UC-25`), rimozione (`UC-26`) e ripristino della password (`UC-27`).
+   - **Primo avvio.** Quando l'archivio degli account è vuoto (*NFC-18*), `UC-02` si esegue senza autenticazione, dalla schermata di registrazione (*UI-8*), e l'account creato assume il ruolo di Segretario Amministratore (*A-7*, *DF-18.2*). Da quel momento solo l'Amministratore può registrare nuovi account, che hanno ruolo Segretario.
+2. **Attore secondario.** Il **Mail Server** («sistema») partecipa soltanto a `UC-23 Notifica docente via e-mail` (*IF-3.9*, *IS-1*). L'invio avviene dopo il salvataggio e non ne modifica l'esito: se fallisce, l'operazione resta salvata e il segretario riceve un avviso (*NFC-25*).
 3. **Relazioni «include».** Si usano quando il caso d'uso incluso viene eseguito *sempre* come passo del caso d'uso che lo include. La freccia è rivolta verso il caso d'uso incluso.
-   - `UC-15 Inserisci prenotazione` e `UC-20 Modifica prenotazione` includono `UC-17 Verifica sovrapposizioni`. Il caso d'uso controlla che né l'aula (NFC-2) né il docente (NFC-3) siano già impegnati nella stessa data e fascia oraria. Due fasce con il solo estremo in comune non sono sovrapposte. Per una prenotazione ricorrente il controllo riguarda ogni occorrenza della serie e, in caso di conflitto, la serie è rifiutata per intero (A-6). Nella modifica sono escluse dal controllo la prenotazione originale e, se ricorrente, le sue occorrenze future (IF-3.3).
-   - `UC-15`, `UC-20` e `UC-21 Cancella prenotazione` includono `UC-23 Notifica docente via e-mail`: ogni inserimento, modifica o cancellazione di una prenotazione produce una ricevuta per il docente (IF-3.9).
-   - `UC-05 Cancella aula` e `UC-10 Cancella docente` includono `UC-13 Verifica prenotazioni future o in corso collegate`. La cancellazione è rifiutata se all'aula o al docente è associata almeno una prenotazione futura o in corso (A-5, DF-12). Se esistono solo prenotazioni passate, la cancellazione procede e le rimuove insieme all'aula o al docente (IF-1.3, IF-2.3).
-   - `UC-19 Filtra prenotazioni` include `UC-29 Cerca prenotazioni`, perché il filtro per aula o docente si realizza con la ricerca delle prenotazioni (IF-3.7 usa IF-3.8).
-
+   - `UC-15 Inserisci prenotazione` e `UC-20 Modifica prenotazione` includono `UC-17 Verifica sovrapposizioni`. Il caso d'uso controlla che né l'aula (*NFC-2*) né il docente (*NFC-3*) siano già impegnati nella stessa data e fascia oraria. Due fasce con il solo estremo in comune non sono sovrapposte. Per una prenotazione ricorrente il controllo riguarda ogni occorrenza della serie e, in caso di conflitto, la serie è rifiutata per intero (*A-6*). Nella modifica sono escluse dal controllo la prenotazione originale e, se ricorrente, le sue occorrenze future (*IF-3.3*).
+   - `UC-15`, `UC-20` e `UC-21 Cancella prenotazione` includono `UC-23 Notifica docente via e-mail`: ogni inserimento, modifica o cancellazione di una prenotazione produce una ricevuta per il docente (*IF-3.9*).
+   - `UC-05 Cancella aula` e `UC-10 Cancella docente` includono `UC-13 Verifica prenotazioni future o in corso collegate`. La cancellazione è rifiutata se all'aula o al docente è associata almeno una prenotazione futura o in corso (*A-5*, *DF-12*). Se esistono solo prenotazioni passate, la cancellazione procede e le rimuove insieme all'aula o al docente (*IF-1.3*, *IF-2.3*).
+   - `UC-19 Visualizza prenotazioni filtrate` include `UC-29 Cerca prenotazioni`, perché l'elenco filtrato per aula o docente si ottiene con la ricerca delle prenotazioni (*IF-3.7* usa *IF-3.8*). `UC-29` resta comunque avviabile direttamente dal Segretario.
 4. **Relazioni «extend».** Si usano quando il caso d'uso che estende viene eseguito *solo al verificarsi di una condizione*, indicata tra parentesi quadre sulla freccia. La freccia è rivolta verso il caso d'uso esteso.
-   - `UC-16 Definisci ricorrenza settimanale` estende `UC-15 Inserisci prenotazione` quando il segretario seleziona la ricorrenza. La prenotazione si ripete ogni settimana, nello stesso giorno della data di inizio, fino alla data di termine inclusa (IF-3.2). Le date delle occorrenze sono soggette agli stessi vincoli della data di inizio (DF-15.2) e la serie è inserita solo se nessuna occorrenza è in conflitto (A-6).
-   - `UC-19 Filtra prenotazioni (per aula o docente)` estende `UC-18 Visualizza prenotazioni` quando il segretario applica un filtro all'elenco. L'elenco filtrato resta ordinato per data e ora (IF-3.7).
-   - `UC-22 Cancella occorrenze future (o in corso) della serie` estende `UC-21 Cancella prenotazione`. Si applica quando la prenotazione selezionata fa parte di una serie ricorrente e il segretario sceglie di eliminare tutte le occorrenze non ancora passate, cioè quelle future o in corso secondo il Glossario (IF-3.5). Le occorrenze passate restano invariate. Senza questa scelta, `UC-21` elimina la sola prenotazione singola o la sola occorrenza selezionata (IF-3.4). Poiché `UC-22` estende `UC-21`, anche in questo caso il docente riceve la ricevuta tramite `UC-23`.
+   - `UC-16 Definisci ricorrenza settimanale` estende `UC-15 Inserisci prenotazione` quando il segretario seleziona la ricorrenza. La prenotazione si ripete ogni settimana, nello stesso giorno della data di inizio, fino alla data di termine inclusa (*IF-3.2*). Le date festive non generano occorrenze (*A-6*), così tutte le occorrenze della serie rispettano *DF-15.2*; la serie è inserita solo se nessuna occorrenza è in conflitto (*A-6*).
+   - `UC-22 Cancella occorrenze future (o in corso) della serie` estende `UC-21 Cancella prenotazione`. Si applica quando la prenotazione selezionata fa parte di una serie ricorrente e il segretario sceglie di eliminare tutte le occorrenze non ancora passate, cioè quelle future o in corso secondo il Glossario (*IF-3.5*). Le occorrenze passate restano invariate. Senza questa scelta, `UC-21` elimina la sola prenotazione singola o la sola occorrenza selezionata (*IF-3.4*). Poiché `UC-22` estende `UC-21`, anche in questo caso il docente riceve la ricevuta tramite `UC-23`.
+5. **Elementi non rappresentati come casi d'uso.** La finestra di conferma delle cancellazioni (*UI-10*, *NFC-7*) e i messaggi di esito (*UI-2*) sono elementi dell'interfaccia che compaiono all'interno dei casi d'uso, non obiettivi autonomi dell'attore. Per questo sono descritti nei flussi testuali e non compaiono nel diagramma.
+#### Corrispondenza tra casi d'uso e requisiti
+ 
+La tabella fa da indice dei casi d'uso; l'elenco completo dei requisiti di ciascuno è nel campo *Requisiti correlati* della relativa scheda (sezione 4.2).
+ 
+| Caso d'uso | Attore | Requisiti |
+|---|---|---|
+| UC-01 Accedi al sistema | Segretario | IF-0.1, UI-7 |
+| UC-02 Registra account | Segretario Amministratore | IF-0.2, A-7, DF-18.2, UI-8, NFC-18 |
+| UC-03 Inserisci aula | Segretario | IF-1.1, UI-11 |
+| UC-04 Modifica aula | Segretario | IF-1.2, UI-12 |
+| UC-05 Cancella aula | Segretario | IF-1.3, UI-13 |
+| UC-06 Visualizza lista aule | Segretario | IF-1.4, UI-14 |
+| UC-07 Cerca aula (nome, codice o capienza minima) | Segretario | IF-1.5, UI-14 |
+| UC-08 Inserisci docente | Segretario | IF-2.1, UI-15 |
+| UC-09 Modifica docente | Segretario | IF-2.2, UI-16 |
+| UC-10 Cancella docente | Segretario | IF-2.3, UI-17 |
+| UC-11 Visualizza lista docenti (ordinata per cognome o nome) | Segretario | IF-2.4, UI-17 |
+| UC-12 Cerca docente (cognome o e-mail istituzionale) | Segretario | IF-2.5, UI-17 |
+| UC-13 Verifica prenotazioni future o in corso collegate | — (incluso) | DF-12, A-5 |
+| UC-14 Cerca aule disponibili | Segretario | IF-1.6, UI-14 |
+| UC-15 Inserisci prenotazione | Segretario | IF-3.1, UI-1 |
+| UC-16 Definisci ricorrenza settimanale | — (estende UC-15) | IF-3.2, A-6 |
+| UC-17 Verifica sovrapposizioni | — (incluso) | NFC-2, NFC-3, A-6 |
+| UC-18 Visualizza prenotazioni | Segretario | IF-3.6, UI-3 |
+| UC-19 Visualizza prenotazioni filtrate (per aula o docente) | Segretario | IF-3.7, UI-3 |
+| UC-20 Modifica prenotazione | Segretario | IF-3.3, UI-4 |
+| UC-21 Cancella prenotazione | Segretario | IF-3.4, UI-5 |
+| UC-22 Cancella occorrenze future (o in corso) della serie | — (estende UC-21) | IF-3.5, UI-5 |
+| UC-23 Notifica docente via e-mail | Mail Server | IF-3.9, IS-1, NFC-25 |
+| UC-24 Configura periodo accademico e festività | Segretario | IF-4.1, UI-6 |
+| UC-25 Visualizza account | Segretario Amministratore | IF-0.3, UI-9 |
+| UC-26 Rimuovi account | Segretario Amministratore | IF-0.4, UI-9 |
+| UC-27 Ripristina password account | Segretario Amministratore | IF-0.5, UI-9 |
+| UC-28 Esci dal sistema (logout) | Segretario | IF-0.6 |
+| UC-29 Cerca prenotazioni (aula, docente, tipo, data o fascia oraria) | Segretario | IF-3.8, UI-3 |
+| UC-30 Configura dominio e-mail istituzionale | Segretario | IF-4.2, UI-6 |
 
-5. **Elementi non rappresentati come casi d'uso.** La finestra di conferma delle operazioni (UI-10, NFC-7) e i messaggi di esito (UI-2) sono elementi dell'interfaccia che compaiono all'interno dei casi d'uso, non obiettivi autonomi dell'attore. Per questo sono descritti nei flussi testuali e non compaiono nel diagramma.
-
-
-
+---
+ 
+### 4.2 Descrizioni testuali dei casi d'uso
+ 
+Le tabelle seguenti descrivono tutti i casi d'uso del diagramma (Figura 4.1), in ordine di identificatore. Valgono le convenzioni seguenti:
+ 
+- «Segretario» comprende anche il Segretario Amministratore, che ne eredita i casi d'uso (*A-8*).
+- Ogni caso d'uso richiede che l'utente sia autenticato (`UC-01`), con l'unica eccezione di `UC-02` al primo avvio (*NFC-18*).
+- Le cancellazioni chiedono conferma in una finestra di riepilogo (*UI-10*, *NFC-7*); ogni operazione che modifica l'archivio è salvata su file prima del messaggio di esito positivo (*NFC-16*).
+- Nei flussi alternativi, il codice «4a» indica un'alternativa al passo 4 del flusso normale.
+---
 ### UC-01 – Accedi al sistema
 
 | Campo | Descrizione |
 |---|---|
-| **Attori partecipanti** | Segretario, Segretario Amministratore |
-| **Precondizioni** | L'applicazione è avviata ed è visibile la finestra di accesso (*UI-7*). |
-| **Postcondizioni** | L'utente è autenticato con il profilo e i privilegi operativi associati al proprio ruolo (*IF-0.1*). |
-| **Flusso normale** | 1. L'utente inserisce il proprio username e la password.<br>2. L'utente seleziona il pulsante di *conferma accesso*.<br>3. Il sistema verifica la correttezza delle credenziali.<br>4. Il sistema apre la schermata principale dell'applicazione abilitando le voci di menu appropriate per il ruolo. |
-| **Flussi alternativi** | **3a. Credenziali errate o account disattivato:**<br>1. Il sistema segnala l'errore con un messaggio a video.<br>2. L'utente può reinserire i dati corretti o annullare l'operazione. |
-| **Requisiti correlati** | IF-0.1, DF-18, A-8 e UI-7.|
+| **Attori partecipanti** | Segretario (o Segretario Amministratore) |
+| **Precondizioni** | L'applicazione è avviata, l'archivio degli account è caricato in memoria (*DF-17*) e contiene almeno un account (*IF-0.1*); se l'archivio è vuoto si esegue invece `UC-02` (*NFC-18*). È visibile la schermata di accesso (*UI-7*). |
+| **Postcondizioni** | L'utente è autenticato e ha accesso alle sole funzioni consentite dal ruolo del proprio account (*A-8*, *NFC-24*). |
+| **Flusso normale** | 1. L'utente inserisce nome utente e password; i caratteri della password sono mascherati (*NFC-23*).<br>2. L'utente seleziona il pulsante di accesso.<br>3. Il sistema cerca l'account con il nome utente indicato (*A-2*) e confronta l'hash della password inserita con quello memorizzato (*DF-18*, *NFC-22*).<br>4. Il sistema apre la schermata principale abilitando le funzioni previste dal ruolo dell'account. |
+| **Flussi alternativi** | **3a. Credenziali errate:**<br>1. Il sistema mostra un messaggio generico (es. «Nome utente o password errati»), senza indicare quale dato è sbagliato (*IF-0.1*, *UI-2*).<br>2. L'utente non è autenticato e può ripetere l'inserimento. |
+| **Requisiti correlati** | IF-0.1, DF-17, DF-18, A-2, A-8, NFC-18, NFC-22, NFC-23, NFC-24, UI-2 e UI-7. |
 
+---
 
-### UC-0x – Registrazione
-
+### UC-02 – Registra account
+ 
 | Campo | Descrizione |
 |---|---|
-| **Attori partecipanti** | Segretario Amministratore |
-| **Precondizioni** | L'applicazione è avviata ed è visibile la finestra di registrazione (*UI-8*). |
-| **Postcondizioni** | E' stato creato un nuovo utente di tipo *Segretario* con le credenziali indicate nel modulo di registrazione (*IF-0.2*). |
-| **Flusso normale** | 1. L'attore inserisce l'username e la password del nuovo account (*DF-18*).<br>2. L'attore seleziona il pulsante di *conferma registrazione* (*UI-10*).<br>3. Il sistema verifica la validità dei dati inseriti (*DF-18.1* e *DF-18.3*).<br>4. L'archivio viene persistentemente aggiornato con l'aggiunta del nuovo utente (*DF-17*). |
-| **Flussi alternativi** | **3a. Dati di input errati:**<br>1. Il sistema segnala l'errore con un messaggio a video.<br>2. L'utente può reinserire i dati corretti o annullare l'operazione. |
-| **Requisiti correlati** | IF-0.2, DF-17, DF-18, DF-18.1, DF-18.3, A-7, UI-8 e UI-10.|
+| **Attori partecipanti** | Segretario Amministratore (al primo avvio, il segretario che crea il primo account e ne diventa Amministratore, *A-7*) |
+| **Precondizioni** | L'archivio degli account è caricato in memoria (*DF-17*). L'archivio è vuoto (primo avvio, *NFC-18*) oppure l'utente è autenticato come Segretario Amministratore (`UC-01`). È visibile la schermata di registrazione (*UI-8*). |
+| **Postcondizioni** | Il nuovo account è presente in archivio. Ha ruolo Segretario Amministratore se è il primo account creato, altrimenti ruolo Segretario (*A-7*, *DF-18.2*). |
+| **Flusso normale** | 1. L'utente inserisce il nome utente e la password del nuovo account, digitando la password due volte (*UI-8*); i caratteri sono mascherati (*NFC-23*).<br>2. L'utente seleziona il pulsante di registrazione.<br>3. Il sistema verifica che il nome utente non sia vuoto, che la password rispetti i valori ammessi (*DF-18.1*), che le due password coincidano (*UI-8*) e che il nome utente non sia già usato (*DF-18.3*, *A-2*).<br>4. Il sistema assegna il ruolo Segretario Amministratore se l'archivio non contiene account, altrimenti il ruolo Segretario (*A-7*, *DF-18.2*); calcola l'hash della password (*NFC-22*) e salva nome utente, hash e ruolo (*DF-18*, *NFC-16*).<br>5. Il sistema mostra un messaggio di conferma (*UI-2*). |
+| **Flussi alternativi** | **3a. Dati non validi (nome utente vuoto, password non conforme o password non coincidenti):**<br>1. Il sistema indica il vincolo violato (*UI-2*) e l'archivio resta invariato.<br>2. L'utente può correggere i dati.<br>**3b. Nome utente già esistente:**<br>1. Il sistema rifiuta la registrazione segnalando la violazione dell'unicità (*DF-18.3*).<br>2. L'archivio resta invariato e l'utente può scegliere un altro nome utente.<br>**4a. Salvataggio non riuscito:**<br>1. Il sistema annulla l'operazione, lascia invariati i file e i dati in memoria e mostra un messaggio di errore (*NFC-17*). |
+| **Requisiti correlati** | IF-0.2, DF-17, DF-18, DF-18.1, DF-18.2, DF-18.3, A-2, A-7, A-8, NFC-16, NFC-17, NFC-18, NFC-22, NFC-23, UI-2 e UI-8. |
 
 ---
 
@@ -1113,13 +1155,39 @@ L'autenticazione (`UC-01 Accedi al sistema`) è una precondizione di tutti gli a
 
 | Campo | Descrizione |
 |---|---|
-| **Attori partecipanti** | Segretario Amministratore |
-| **Precondizioni** | L'utente è autenticato come Amministratore e si trova nella sezione "Gestione Aule". |
-| **Postcondizioni** | La nuova aula è registrata nell'archivio e salvata in modo persistente su file locale. |
-| **Flusso normale** | 1. L'amministratore seleziona il comando "+ Nuova Aula".<br>2. L'utente compila i campi: codice identificativo, nome, edificio, piano e capienza.<br>3. L'utente conferma il salvataggio (*UI-10*).<br>4. Il sistema valida i dati (formati, campi obbligatori e unicità del codice identificativo).<br>5. Il sistema aggiunge l'aula all'archivio, aggiorna il file su disco e mostra un messaggio di conferma. |
-| **Flussi alternativi** | **4a. Codice identificativo aula già esistente:**<br>1. Il sistema rifiuta l'inserimento segnalando la violazione dell'unicità.<br>2. L'archivio resta invariato e l'utente può correggere il codice.<br>**4b. Dati incompleti o non validi (capienza < 1, campi vuoti):**<br>1. Il sistema evidenzia i campi non conformi e non procede con il salvataggio. |
-| **Requisiti correlati** | IF-1.1, DF-7, DF-8, DF-9, DF-10, DF-11, DF-17 e UI-10.|
+| **Attori partecipanti** | Segretario (o Segretario Amministratore) |
+| **Precondizioni** | L'utente è autenticato (`UC-01`) e l'archivio delle aule è caricato in memoria (*DF-17*). |
+| **Postcondizioni** | La nuova aula è registrata nell'archivio e salvata su file. |
+| **Flusso normale** | 1. L'utente seleziona il comando «+ Nuova aula» e il sistema mostra il modulo di inserimento (*UI-11*).<br>2. L'utente compila i campi: codice identificativo, nome, edificio, piano e capienza (*DF-7*).<br>3. L'utente richiede il salvataggio.<br>4. Il sistema verifica che i campi obbligatori siano valorizzati (*DF-8*), che il codice non sia già presente in archivio (*DF-9*, *A-2*), che la capienza sia un intero maggiore o uguale a 1 (*DF-10*) e che il piano sia un intero (*DF-11*).<br>5. Il sistema aggiunge l'aula all'archivio e salva su file (*NFC-16*).<br>6. Il sistema mostra un messaggio di conferma (*UI-2*). |
+| **Flussi alternativi** | **4a. Codice identificativo già esistente:**<br>1. Il sistema rifiuta l'inserimento segnalando la violazione dell'unicità (*DF-9*).<br>2. L'archivio resta invariato e l'utente può correggere il codice.<br>**4b. Dati incompleti o non validi (campi vuoti, capienza minore di 1, piano non intero):**<br>1. Il sistema indica i campi non conformi e il vincolo violato (*UI-2*).<br>2. L'archivio resta invariato e l'utente può correggere i dati.<br>**5a. Salvataggio non riuscito:**<br>1. Il sistema annulla l'operazione, lascia invariati i file e i dati in memoria e mostra un messaggio di errore (*NFC-17*). |
+| **Requisiti correlati** | IF-1.1, DF-7, DF-8, DF-9, DF-10, DF-11, DF-17, A-2, NFC-16, NFC-17, UI-2 e UI-11. |
 
+---
+ 
+### UC-04 – Modifica aula
+ 
+| Campo | Descrizione |
+|---|---|
+| **Attori partecipanti** | Segretario (o Segretario Amministratore) |
+| **Precondizioni** | L'utente è autenticato (`UC-01`), l'archivio delle aule e delle prenotazioni è caricato in memoria (*DF-17*) e l'aula da modificare è registrata. |
+| **Postcondizioni** | L'aula è aggiornata in archivio. Se è cambiato il codice identificativo, il nuovo codice è riportato in tutte le prenotazioni collegate all'aula (*A-4*). |
+| **Flusso normale** | 1. L'utente seleziona un'aula dall'elenco (`UC-06`) o dai risultati di una ricerca (`UC-07`) e sceglie il comando di modifica.<br>2. Il sistema mostra i dati attuali dell'aula nella schermata di modifica (*UI-12*).<br>3. L'utente modifica uno o più campi tra codice identificativo, nome, edificio, piano e capienza (*DF-7*).<br>4. L'utente richiede il salvataggio.<br>5. Il sistema verifica che i campi modificati siano valorizzati correttamente (*DF-8*), che il codice non sia già usato da un'altra aula (*DF-9*, *A-2*), che la capienza sia un intero maggiore o uguale a 1 (*DF-10*) e che il piano sia un intero (*DF-11*).<br>6. Il sistema aggiorna l'aula; se il codice è cambiato, lo aggiorna anche nelle prenotazioni passate, in corso e future collegate (*A-4*). Salva su file (*NFC-16*).<br>7. Il sistema mostra un messaggio di conferma (*UI-2*). |
+| **Flussi alternativi** | **5a. Codice identificativo già usato da un'altra aula:**<br>1. Il sistema rifiuta la modifica segnalando la violazione dell'unicità (*DF-9*).<br>2. L'archivio resta invariato e l'utente può correggere il codice.<br>**5b. Dati incompleti o non validi:**<br>1. Il sistema indica i campi non conformi e il vincolo violato (*UI-2*).<br>2. L'archivio resta invariato e l'utente può correggere i dati.<br>**6a. Salvataggio non riuscito:**<br>1. Il sistema annulla l'operazione, lascia invariati i file e i dati in memoria e mostra un messaggio di errore (*NFC-17*). |
+| **Requisiti correlati** | IF-1.2, DF-7, DF-8, DF-9, DF-10, DF-11, DF-17, A-2, A-4, NFC-16, NFC-17, UI-2 e UI-12. |
+ 
+---
+ 
+### UC-05 – Cancella aula
+ 
+| Campo | Descrizione |
+|---|---|
+| **Attori partecipanti** | Segretario (o Segretario Amministratore) |
+| **Precondizioni** | L'utente è autenticato (`UC-01`), l'archivio delle aule e delle prenotazioni è caricato in memoria (*DF-17*) e l'aula da cancellare è registrata. |
+| **Postcondizioni** | L'aula non è più presente in archivio; sono rimosse anche le sue prenotazioni, tutte già passate (*IF-1.3*, *A-5*). |
+| **Flusso normale** | 1. L'utente seleziona un'aula dall'elenco (`UC-06`) o dai risultati di una ricerca (`UC-07`) e sceglie il comando di cancellazione (*UI-13*).<br>2. Il sistema esegue `UC-13 Verifica prenotazioni future o in corso collegate` sull'aula selezionata.<br>3. Il sistema mostra una finestra che riepiloga l'aula da cancellare e chiede conferma (*NFC-7*, *UI-10*).<br>4. L'utente conferma.<br>5. Il sistema rimuove l'aula e le sue prenotazioni passate e salva su file (*NFC-16*).<br>6. Il sistema mostra un messaggio di conferma (*UI-2*). |
+| **Flussi alternativi** | **2a. All'aula sono associate prenotazioni future o in corso:**<br>1. Il sistema rifiuta la cancellazione e ne indica il motivo (*DF-12*, *UI-2*).<br>2. L'archivio resta invariato.<br>**4a. Annullamento:**<br>1. L'utente sceglie «Annulla» nella finestra di conferma e l'aula resta in archivio (*NFC-7*).<br>**5a. Salvataggio non riuscito:**<br>1. Il sistema annulla l'operazione, lascia invariati i file e i dati in memoria e mostra un messaggio di errore (*NFC-17*). |
+| **Requisiti correlati** | IF-1.3, DF-7, DF-12, DF-17, A-5, NFC-7, NFC-16, NFC-17, UI-2, UI-10, UI-13 e UC-13. |
+ 
 ---
 ### UC-14 – Cerca aule disponibili
 
@@ -1147,12 +1215,12 @@ L'autenticazione (`UC-01 Accedi al sistema`) è una precondizione di tutti gli a
 
 | Campo | Descrizione |
 |---|---|
-| **Attori partecipanti** | Segretario (o Segretario Amministratore), Mail Server («sistema») |
-| **Precondizioni** | L'utente è autenticato. L'aula e il docente selezionati sono registrati in archivio. |
-| **Postcondizioni** | La prenotazione è salvata in archivio e su file. Viene inviata la ricevuta al Mail Server. |
-| **Flusso normale** | 1. Il segretario seleziona "+ Nuova Prenotazione".<br>2. L'utente sceglie l'aula, il docente, la tipologia di attività, la data e la fascia oraria (ora inizio e ora fine).<br>3. L'utente conferma l'inserimento (*UI-10*).<br>4. Il sistema esegue `UC-17 Verifica sovrapposizioni` verificando che né l'aula né il docente siano già impegnati nella fascia oraria.<br>5. Il sistema memorizza la prenotazione nell'archivio e salva su file locale.<br>6. Il sistema include `UC-23 Notifica docente via e-mail` inoltrando la ricevuta al Mail Server.<br>7. Il sistema notifica l'avvenuto inserimento all'operatore con un messaggio a video. |
-| **Flussi alternativi** | **4a. Sovrapposizione rilevata (aula occupata o docente impegnato):**<br>1. Il sistema segnala il conflitto indicando la prenotazione già esistente.<br>2. L'inserimento viene bloccato e l'archivio rimane invariato.<br>**5a. Estensione ricorrenza settimanale:**<br>1. Si attiva `UC-16 Definisci ricorrenza settimanale` e il controllo di sovrapposizione viene applicato a tutte le date della serie fino alla data di termine. |
-| **Requisiti correlati** | DF-13, DF-14, DF-15, DF-19, UC-16, UC-17, UC-23, IS-1 e UI-10. |
+| **Attori partecipanti** | Segretario (o Segretario Amministratore); Mail Server («sistema»), tramite `UC-23` |
+| **Precondizioni** | L'utente è autenticato (`UC-01`), l'archivio delle aule, dei docenti, delle prenotazioni e delle configurazioni è caricato in memoria (*DF-17*) e l'aula e il docente da associare sono registrati. |
+| **Postcondizioni** | La prenotazione, o l'intera serie ricorrente, è registrata in archivio e salvata su file. Il docente ha ricevuto la ricevuta oppure il segretario ha visto l'avviso di mancato invio (*NFC-25*). |
+| **Flusso normale** | 1. L'utente seleziona il comando «+ Nuova prenotazione» e il sistema mostra il modulo di inserimento (*UI-1*).<br>2. L'utente sceglie l'aula, il docente e il tipo di attività dagli elenchi proposti (*DF-15.1*) e inserisce la denominazione dell'attività, la data e la fascia oraria (ora di inizio e ora di fine).<br>3. L'utente richiede il salvataggio.<br>4. Il sistema verifica che i campi obbligatori siano valorizzati (*DF-14*), il formato di data e ora (*DF-19*) e i valori ammessi per data e ora (*DF-15.2*, *DF-15.3*).<br>5. Il sistema esegue `UC-17 Verifica sovrapposizioni` per l'aula e per il docente.<br>6. Il sistema registra la prenotazione e salva su file (*NFC-16*).<br>7. Il sistema mostra un messaggio di conferma (*UI-2*).<br>8. Il sistema esegue `UC-23 Notifica docente via e-mail`. |
+| **Flussi alternativi** | **2a. Prenotazione ricorrente:**<br>1. L'utente seleziona la casella della ricorrenza e si esegue `UC-16 Definisci ricorrenza settimanale`.<br>2. I passi 4 e 5 si applicano a tutte le occorrenze della serie.<br>**4a. Dati mancanti o non validi:**<br>1. Il sistema indica il vincolo violato (*UI-2*).<br>2. L'archivio resta invariato e l'utente può correggere i dati.<br>**5a. Sovrapposizione rilevata (aula occupata o docente impegnato):**<br>1. Il sistema segnala il conflitto indicando la prenotazione già esistente.<br>2. L'inserimento è rifiutato per intero e l'archivio resta invariato (*NFC-2*, *NFC-3*).<br>**6a. Salvataggio non riuscito:**<br>1. Il sistema annulla l'operazione, lascia invariati i file e i dati in memoria e mostra un messaggio di errore (*NFC-17*).<br>2. Nessuna ricevuta viene inviata. |
+| **Requisiti correlati** | IF-3.1, IF-3.9, DF-13, DF-14, DF-15, DF-15.1, DF-15.2, DF-15.3, DF-17, DF-19, NFC-2, NFC-3, NFC-16, NFC-17, NFC-25, IS-1, UI-1, UI-2, UC-16, UC-17 e UC-23. |
 
 ---
 ### UC-24 – Configura periodo attività accademiche
@@ -1167,29 +1235,179 @@ L'autenticazione (`UC-01 Accedi al sistema`) è una precondizione di tutti gli a
 | **Requisiti correlati** | IF-4.1, DF-16, DF-16.1, DF-17, DF-19, UI-2 e UI-6. |
 ---
 
+ 
+### UC-30 – Configura dominio e-mail istituzionale
+ 
+| Campo | Descrizione |
+|---|---|
+| **Attori partecipanti** | Segretario (o Segretario Amministratore) |
+| **Precondizioni** | L'utente è autenticato (`UC-01`) e l'archivio delle configurazioni è caricato in memoria (*DF-17*). |
+| **Postcondizioni** | Il dominio dell'e-mail istituzionale è aggiornato in archivio e salvato su file; da questo momento i controlli di *DF-5* usano il nuovo dominio. |
+| **Flusso normale** | 1. L'utente apre la schermata di configurazione (*UI-6*).<br>2. Il sistema mostra il dominio attualmente configurato.<br>3. L'utente inserisce il nuovo dominio (es. `unisa.it`).<br>4. L'utente richiede il salvataggio.<br>5. Il sistema verifica la correttezza del dominio secondo le regole della parte dopo la `@` di *DF-4*: non vuoto, senza spazi, con almeno un punto, senza punti iniziali, finali o consecutivi (*IF-4.2*).<br>6. Il sistema salva il dominio su file (*NFC-16*).<br>7. Il sistema mostra un messaggio di conferma (*UI-2*). |
+| **Flussi alternativi** | **5a. Dominio non valido:**<br>1. Il sistema indica l'errore (*UI-2*).<br>2. L'archivio resta invariato e l'utente può correggere il dominio.<br>**6a. Salvataggio non riuscito:**<br>1. Il sistema annulla l'operazione, lascia invariati i file e i dati in memoria e mostra un messaggio di errore (*NFC-17*). |
+| **Requisiti correlati** | IF-4.2, DF-4, DF-5, DF-17, A-1, NFC-16, NFC-17, UI-2 e UI-6. |
+ 
+---
 ## 5. Tracciabilità
 
 [↩ Torna al sommario](#sommario-rapido)
 
-La matrice collega i requisiti ai casi d’uso. Le colonne relative a package/classi/metodi e casi di test restano volutamente vuote in questa fase e dovranno essere compilate durante progettazione, implementazione e test.
-
-| Requisito | Casi d’uso / ambito | Package / Classi / Metodi | Casi di test | Fonte |
-|---|---|---|---|---|
-| DF-1 | Inserisci docente, Modifica docente, Visualizza docenti | | | Traccia, slide 17 |
-| DF-2 | Inserisci docente, Modifica docente | | | Traccia, slide 17 |
-| DF-3 | Inserisci docente, Modifica docente | | | Traccia, slide 17; A-3 |
-| DF-4 | Inserisci docente, Modifica docente | | | Traccia, slide 17 |
-| DF-5 | Inserisci docente, Modifica docente | | | A-2 |
-| DF-6 | Inserisci docente, Modifica docente | | | Analisi (slide 17) |
-| DF-7 | Inserisci aula, Modifica aula, Visualizza aule | | | Traccia, slide 17 |
-| DF-8 | Inserisci aula, Modifica aula | | | Traccia, slide 17 |
-| DF-9 | Inserisci aula, Modifica aula | | | Traccia, slide 17; A-3 |
-| DF-10 | Inserisci aula, Modifica aula, Cerca aula | | | Traccia, slide 17 |
-| DF-11 | Inserisci aula, Modifica aula | | | Analisi (slide 17) |
-| DF-12 | Modifica docente, Modifica aula | | | Analisi (slide 17–18); A-5 |
-| DF-13 | Cancella docente, Cancella aula | | | Analisi (slide 17–18) |
-| DF-14 | Inserisci prenotazione, Visualizza prenotazioni | | | Traccia, slide 18 |
-| DF-15 | Salvataggio e caricamento archivio | | | Traccia, slide 20 |
+La matrice di tracciabilità collega ogni requisito alla sua **fonte** (tracciabilità all'indietro) e ai **casi d'uso** che lo realizzano (tracciabilità in avanti, sezione 4). 
+ 
+**Come leggere la matrice**
+ 
+- C'è una riga per ogni requisito delle sezioni 2 e 3, raggruppate per tipo (5.1–5.5).
+- Nella colonna *Casi d'uso* dei requisiti funzionali compare prima il caso d'uso principale e, tra parentesi, quelli inclusi o estesi che servono a completarlo. Ad esempio, *IF-1.3* è realizzato da `UC-05`, che include `UC-13`. Le relazioni sono le stesse del diagramma in 4.1.
+- I requisiti non funzionali sono collegati a tutti i casi d'uso in cui si applicano, anche quando la scheda del caso d'uso non li cita esplicitamente (ad esempio *NFC-11* per tutte le consultazioni e *NFC-12*, *NFC-16*, *NFC-17* e *NFC-20* per tutte le operazioni che modificano l'archivio).
+- **Trasversale** indica un requisito che vale per un intero gruppo di casi d'uso e non per uno solo (ad esempio *UI-2* e *DF-17*).
+- **Avvio dell'applicazione** indica un requisito che si verifica prima di qualunque caso d'uso (ad esempio *NFC-13*, *NFC-15* e *NFC-19*).
+- **— (vincolo di piattaforma / di processo)** indica i requisiti che riguardano *come* il sistema è sviluppato (Java 8, portabilità, Maven, git, JUnit, Doxygen) e non *che cosa* fa l'utente. Non hanno un caso d'uso e si verificano con il metodo indicato nella colonna *Verifica* della sezione 3.
+- La colonna *Fonte* riporta la fonte indicata nella definizione del requisito.
+### 5.1 Business Flow
+ 
+| Requisito | Nome | Casi d'uso | Package / Classi / Metodi | Casi di test | Fonte |
+|---|---|---|---|---|---|
+| BF-1 | Gestione anagrafica aule | UC-03, UC-04, UC-05, UC-06, UC-07, UC-13 | | | Documentale: P. 17 e 19 |
+| BF-2 | Gestione anagrafica docenti | UC-08, UC-09, UC-10, UC-11, UC-12, UC-13 | | | Documentale: P. 19 |
+| BF-3 | Prenotazione di un'aula | UC-14, UC-15, UC-16, UC-17, UC-23 | | | Documentale: P. 18 e 20 |
+| BF-4 | Consultazione e eliminazione di una prenotazione | UC-17, UC-18, UC-19, UC-20, UC-21, UC-22, UC-23, UC-29 | | | Documentale: P. 20 |
+| BF-5 | Autenticazione di un account | UC-01, UC-28 | | | Intervista |
+| BF-6 | Registrazione di un account | UC-02 | | | Intervista |
+| BF-7 | Gestione degli account | UC-25, UC-26, UC-27 | | | Intervista |
+| BF-8 | Impostazione dei dati di configurazione | UC-24, UC-30 | | | Intervista |
+ 
+### 5.2 Funzionalità individuali
+ 
+| Requisito | Nome | Casi d'uso | Package / Classi / Metodi | Casi di test | Fonte |
+|---|---|---|---|---|---|
+| IF-0.1 | Accesso al sistema | UC-01 | | | Intervista |
+| IF-0.2 | Creazione account | UC-02 | | | Intervista |
+| IF-0.3 | Visualizzazione degli account | UC-25 | | | Intervista |
+| IF-0.4 | Rimozione account | UC-26 | | | Intervista |
+| IF-0.5 | Ripristino password account | UC-27 | | | Intervista |
+| IF-0.6 | Disconnessione account | UC-28 | | | Intervista |
+| IF-1.1 | Creazione aula | UC-03 | | | Documentale: P. 17 e 19 |
+| IF-1.2 | Modifica aula | UC-04 | | | Documentale: P. 19 |
+| IF-1.3 | Cancellazione aula | UC-05 (include UC-13) | | | Documentale: P. 19 |
+| IF-1.4 | Visualizzazione lista aule | UC-06 | | | Documentale: P. 17 e 19 |
+| IF-1.5 | Ricerca aula | UC-07 | | | Documentale: P. 17 e 19 |
+| IF-1.6 | Ricerca aule disponibili | UC-14 | | | Documentale: P. 20 |
+| IF-2.1 | Creazione docente | UC-08 | | | Documentale: P. 19 |
+| IF-2.2 | Modifica docente | UC-09 | | | Documentale: P. 19 |
+| IF-2.3 | Cancellazione docente | UC-10 (include UC-13) | | | Documentale: P. 19 |
+| IF-2.4 | Visualizzazione lista docenti | UC-11 | | | Documentale: P. 19 |
+| IF-2.5 | Ricerca docente | UC-12 | | | Documentale: P. 19 |
+| IF-3.1 | Inserimento prenotazione singola | UC-15 (include UC-17, UC-23) | | | Documentale: P. 20 |
+| IF-3.2 | Inserimento prenotazione ricorrente | UC-16 (estende UC-15), UC-17 | | | Documentale: P. 20 |
+| IF-3.3 | Modifica prenotazione | UC-20 (include UC-17, UC-23) | | | Intervista |
+| IF-3.4 | Cancellazione prenotazione singola | UC-21 (include UC-23) | | | Documentale: P. 20 |
+| IF-3.5 | Cancellazione prenotazione ricorrente | UC-22 (estende UC-21) | | | Documentale: P. 20 |
+| IF-3.6 | Visualizzazione prenotazioni | UC-18 | | | Documentale: P. 20 |
+| IF-3.7 | Visualizzazione prenotazioni filtrate | UC-19 (include UC-29) | | | Documentale: P. 20 |
+| IF-3.8 | Ricerca prenotazioni | UC-29 (incluso da UC-19) | | | Intervista |
+| IF-3.9 | Invio e-mail di conferma prenotazione | UC-23 (incluso da UC-15, UC-20, UC-21) | | | Intervista |
+| IF-4.1 | Configurazione del periodo delle attività accademiche | UC-24 | | | Intervista |
+| IF-4.2 | Configurazione dominio e-mail istituzionale | UC-30 | | | Intervista |
+ 
+### 5.3 Requisiti sui dati e sui formati
+ 
+| Requisito | Nome | Casi d'uso | Package / Classi / Metodi | Casi di test | Fonte |
+|---|---|---|---|---|---|
+| DF-1 | Dati del docente | UC-08, UC-09, UC-10, UC-11, UC-12, UC-19, UC-23 | | | Documentale: P. 17 |
+| DF-2 | Obbligatorietà dei dati del docente | UC-08, UC-09 | | | Documentale: P. 17 |
+| DF-3 | Unicità dell'e-mail del docente | UC-08, UC-09 | | | Documentale: P. 17; A-2 |
+| DF-4 | Formato dell'e-mail | UC-08, UC-09, UC-30 | | | Documentale: P. 17 |
+| DF-5 | Dominio istituzionale dell'e-mail | UC-08, UC-09, UC-30 | | | A-1 |
+| DF-6 | Caratteri ammessi in nome e cognome | UC-08, UC-09 | | | Analisi (slide 17) |
+| DF-7 | Dati dell'aula | UC-03, UC-04, UC-05, UC-06, UC-07, UC-14, UC-19 | | | Documentale: P. 17 |
+| DF-8 | Obbligatorietà dei dati dell'aula | UC-03, UC-04 | | | Documentale: P. 17 |
+| DF-9 | Unicità del codice aula | UC-03, UC-04 | | | Documentale: P. 17; A-2 |
+| DF-10 | Valori ammessi per la capienza | UC-03, UC-04 | | | Documentale: P. 17 |
+| DF-11 | Valori ammessi per il piano | UC-03, UC-04 | | | Analisi (slide 17) |
+| DF-12 | Cancellazione con prenotazioni associate | UC-05, UC-10, UC-13 | | | Analisi (slide 17–18) e A-5 |
+| DF-13 | Dati della prenotazione | UC-13, UC-15, UC-16, UC-17, UC-18, UC-19, UC-20, UC-21, UC-22, UC-23, UC-29 | | | Documentale: P. 18 |
+| DF-14 | Obbligatorietà dei dati della prenotazione | UC-15, UC-16, UC-20 | | | Documentale: P. 18 |
+| DF-15 | Valori ammessi per i dati della prenotazione | UC-15, UC-16, UC-20 | | | Intervista |
+| DF-15.1 | Valori ammessi per tipo di attività nelle prenotazioni | UC-15, UC-20 | | | Intervista |
+| DF-15.2 | Valori ammessi per la data nelle prenotazioni | UC-14, UC-15, UC-16, UC-20, UC-24 | | | Intervista |
+| DF-15.3 | Valori ammessi per l'ora nelle prenotazioni | UC-14, UC-15, UC-20 | | | Intervista |
+| DF-16 | Dati circa le norme generali dell'accademia | UC-16, UC-24 | | | Intervista |
+| DF-16.1 | Valori ammessi per il periodo accademico | UC-24 | | | Intervista |
+| DF-17 | Persistenza dell'archivio | Trasversale: tutti i casi d'uso che leggono o salvano l'archivio (tutti tranne UC-23, UC-28) | | | Documentale: P. 20 |
+| DF-18 | Dati dell'account | UC-01, UC-02, UC-25, UC-26, UC-27 | | | Intervista |
+| DF-18.1 | Valori ammessi per i dati dell'account | UC-02, UC-27 | | | Intervista |
+| DF-18.2 | Nomina del segretario amministratore | UC-02, UC-26 | | | Intervista |
+| DF-18.3 | Unicità del nome utente | UC-02, UC-27 | | | Intervista |
+| DF-19 | Formato della data e dell'ora | UC-14, UC-15, UC-20, UC-24, UC-29 | | | Intervista |
+ 
+### 5.4 Interfaccia utente e interfacce con altri sistemi
+ 
+| Requisito | Nome | Casi d'uso | Package / Classi / Metodi | Casi di test | Fonte |
+|---|---|---|---|---|---|
+| UI-1 | Modulo di inserimento di una prenotazione | UC-15, UC-16 | | | Documentale: P. 18 |
+| UI-2 | Presentazione degli esiti delle operazioni | Trasversale: tutti i casi d'uso tranne UC-13, UC-17 (verifiche interne) | | | Intervista |
+| UI-3 | Riepilogo e Ricerca delle prenotazioni | UC-18, UC-19, UC-29 | | | Intervista |
+| UI-4 | Modifica delle prenotazioni | UC-20 | | | Intervista |
+| UI-5 | Cancellazione delle prenotazioni | UC-21, UC-22 | | | Documentale: P. 20 |
+| UI-6 | Modulo dei dati sulle norme generali dell'accademia | UC-24, UC-30 | | | Intervista |
+| UI-7 | Schermata di accesso | UC-01, UC-28 | | | Intervista |
+| UI-8 | Schermata di registrazione | UC-02 | | | Intervista |
+| UI-9 | Schermata di gestione degli account | UC-25, UC-26, UC-27 | | | Intervista |
+| UI-10 | Finestra di richiesta conferma operazione | UC-05, UC-10, UC-21, UC-22, UC-26 | | | Intervista |
+| UI-11 | Modulo di inserimento di un'aula | UC-03 | | | Documentale: P. 19 |
+| UI-12 | Modifica delle aule | UC-04 | | | Documentale: P. 19 |
+| UI-13 | Cancellazione delle aule | UC-05 | | | Documentale: P. 19 |
+| UI-14 | Riepilogo e ricerca delle aule | UC-06, UC-07, UC-14 | | | Documentale: P. 19 |
+| UI-15 | Modulo di inserimento dei docenti | UC-08 | | | Documentale: P. 19 |
+| UI-16 | Modifica dei docenti | UC-09 | | | Documentale: P. 19 |
+| UI-17 | Riepilogo, ricerca e cancellazione dei docenti | UC-10, UC-11, UC-12 | | | Documentale: P. 19 |
+| IS-1 | Interfacciamento del sistema con un Mail Server | UC-23 (incluso da UC-15, UC-20, UC-21) | | | Intervista |
+ 
+### 5.5 Requisiti non funzionali e vincoli
+ 
+| Requisito | Nome | Casi d'uso | Package / Classi / Metodi | Casi di test | Fonte |
+|---|---|---|---|---|---|
+| NFC-1 | Interfaccia grafica | Trasversale: tutti i casi d'uso | | | Documentale: P. 18 |
+| NFC-2 | Integrità – Non sovrapposizione aula | UC-14, UC-17 (incluso da UC-15, UC-20) | | | Documentale: P. 20 |
+| NFC-3 | Integrità – Non sovrapposizione docente | UC-17 (incluso da UC-15, UC-20) | | | Documentale: P. 20 |
+| NFC-4 | Integrità – Data e ora correnti | UC-13, UC-14, UC-15, UC-16, UC-20, UC-22 | | | Analisi del gruppo |
+| NFC-5 | Usabilità – Lingua | Trasversale: tutti i casi d'uso, in particolare UC-23 | | | Analisi del gruppo |
+| NFC-6 | Usabilità – Messaggi senza dettagli tecnici | Trasversale: tutti i casi d'uso | | | Analisi del gruppo (UI-2) |
+| NFC-7 | Usabilità – Conferma delle cancellazioni | UC-05, UC-10, UC-21, UC-22 | | | Analisi del gruppo (A-5) |
+| NFC-8 | Usabilità – Risoluzione minima | Trasversale: tutte le schermate | | | Analisi del gruppo |
+| NFC-9 | Usabilità – Facilità di apprendimento | UC-15 | | | Analisi del gruppo |
+| NFC-10 | Capacità | Trasversale: tutti i casi d'uso | | | Analisi del gruppo |
+| NFC-11 | Prestazioni – Consultazione | UC-06, UC-07, UC-11, UC-12, UC-14, UC-18, UC-19, UC-25, UC-29 | | | Analisi del gruppo |
+| NFC-12 | Prestazioni – Aggiornamento | UC-02, UC-03, UC-04, UC-05, UC-08, UC-09, UC-10, UC-15, UC-16, UC-20, UC-21, UC-22, UC-24, UC-26, UC-27, UC-30 | | | Analisi del gruppo |
+| NFC-13 | Prestazioni – Avvio | Avvio dell'applicazione (prima di UC-01) | | | Analisi del gruppo |
+| NFC-14 | Persistenza – Posizione dell'archivio | Trasversale: archivio (DF-17) | | | Analisi del gruppo |
+| NFC-15 | Affidabilità – Istanza unica | Avvio dell'applicazione | | | Analisi del gruppo |
+| NFC-16 | Persistenza – Salvataggio immediato | UC-02, UC-03, UC-04, UC-05, UC-08, UC-09, UC-10, UC-15, UC-16, UC-20, UC-21, UC-22, UC-24, UC-26, UC-27, UC-30 | | | Documentale: P. 20; Analisi del gruppo |
+| NFC-17 | Affidabilità – Salvataggio senza effetti parziali | UC-02, UC-03, UC-04, UC-05, UC-08, UC-09, UC-10, UC-15, UC-16, UC-20, UC-21, UC-22, UC-24, UC-26, UC-27, UC-30 | | | Analisi del gruppo (DF-17) |
+| NFC-18 | Persistenza – Primo avvio | UC-02 al primo avvio, poi UC-01 | | | Analisi del gruppo (A-7) |
+| NFC-19 | Affidabilità – Archivio danneggiato o incompleto | Avvio dell'applicazione | | | Analisi del gruppo |
+| NFC-20 | Affidabilità – Copia di sicurezza | UC-02, UC-03, UC-04, UC-05, UC-08, UC-09, UC-10, UC-15, UC-16, UC-20, UC-21, UC-22, UC-24, UC-26, UC-27, UC-30 | | | Analisi del gruppo |
+| NFC-21 | Persistenza – Codifica dei caratteri | Trasversale: archivio (DF-17) | | | Analisi del gruppo (DF-6) |
+| NFC-22 | Sicurezza – Memorizzazione delle password degli account | UC-01, UC-02, UC-27 | | | Analisi del gruppo (DF-18) |
+| NFC-23 | Sicurezza – Inserimento mascherato | UC-01, UC-02, UC-25, UC-27 | | | Analisi del gruppo |
+| NFC-24 | Sicurezza – Controllo dei privilegi | UC-01, UC-02, UC-25, UC-26, UC-27 | | | Analisi del gruppo (A-8) |
+| NFC-25 | Mail – Esito indipendente dall'invio | UC-23 (incluso da UC-15, UC-20, UC-21) | | | Analisi del gruppo (IS-1) |
+| NFC-26 | Mail – Interfaccia reattiva durante l'invio | UC-23 | | | Analisi del gruppo |
+| NFC-27 | Mail – Connessione cifrata | UC-23 | | | Analisi del gruppo |
+| NFC-28 | Mail – Parametri esterni al codice | UC-23 | | | Analisi del gruppo |
+| NFC-29 | Piattaforma – Linguaggio e GUI | — (vincolo di piattaforma) | | | Documentale: P. 4; Analisi del gruppo |
+| NFC-30 | Portabilità | — (vincolo di piattaforma) | | | Analisi del gruppo |
+| NFC-31 | Sviluppo – Build automatica | — (vincolo di processo) | | | Documentale: P. 4, P. 16 |
+| NFC-32 | Sviluppo – Controllo di versione | — (vincolo di processo) | | | Documentale: P. 4, P. 5, P. 16 |
+| NFC-33 | Sviluppo – Test automatici | — (vincolo di processo) | | | Documentale: P. 8, P. 16 |
+| NFC-34 | Sviluppo – Documentazione del codice | — (vincolo di processo) | | | Documentale: P. 7, P. 16 |
+ 
+### 5.6 Verifica della copertura
+ 
+- **Ogni requisito è tracciato.** La matrice contiene tutti i requisiti definiti: *BF-1*–*BF-8*, *IF-0.1*–*IF-4.2*, *DF-1*–*DF-19* (compresi i sotto-requisiti), *UI-1*–*UI-17*, *IS-1* e *NFC-1*–*NFC-34*.
+- **Nessun requisito funzionale è senza caso d'uso.** Ogni BF e ogni IF è realizzato da almeno un caso d'uso.
+- **Nessun caso d'uso è senza requisito.** Ognuno dei casi d'uso `UC-01`–`UC-30` compare in almeno un BF e in almeno un IF. I casi d'uso di supporto `UC-13` e `UC-17` sono tracciati tramite i requisiti dei casi d'uso che li includono (*IF-1.3*, *IF-2.3*, *IF-3.1*–*IF-3.3*) e tramite *DF-12*, *NFC-2* e *NFC-3*.
+- **Le assunzioni non compaiono come righe.** Le assunzioni *A-1*–*A-8* non sono requisiti ma decisioni di analisi. Sono tracciate attraverso i requisiti e le schede dei casi d'uso che le applicano (ad esempio *A-5* in *DF-12* e in `UC-13`).
 
 ---
 
