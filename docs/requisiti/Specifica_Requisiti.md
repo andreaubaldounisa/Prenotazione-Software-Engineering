@@ -82,6 +82,7 @@ L’applicazione UniSpace permette alla segreteria di un dipartimento universita
 
 - **Configurazione:**
   - **Inserimento del periodo delle attività accademiche:** il sistema consente l'impostazione del periodo nel quale sarà possibile effettuare prenotazioni.
+  - **Configurazione dominio e-mail istituzionale:** il sistema consente la specificazione del dominio da usare per le e-mail istituzionali.
 
 ### Criterio di redazione dei requisiti
 
