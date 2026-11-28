@@ -179,42 +179,44 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 ### 2.2 Individual Functionality (IF) — schede strutturate
 
 #### 2.2.0 Funzionalità Autenticazione e Account (BF-5 e BF-6)
-##### [IF-0.1](#if-01--accesso-al-sistema) – Accesso al sistema
-##### [IF-0.2](#if-02--creazione-account) – Creazione account
-##### [IF-0.3](#if-03--visualizzazione-degli-account) – Visualizzazione degli account
-##### [IF-0.4](#if-04--rimozione-account) – Rimozione account
-##### [IF-0.5](#if-05--ripristino-password-account) – Ripristino password account
-
+##### [IF-0.1](#if-01) – Accesso al sistema
+##### [IF-0.2](#if-02) – Creazione account
+##### [IF-0.3](#if-03) – Visualizzazione degli account
+##### [IF-0.4](#if-04) – Rimozione account
+##### [IF-0.5](#if-05) – Ripristino password account
+##### [IF-0.6](#if-06) – Disconnessione account
 ---
 #### 2.2.1 Funzionalità Aule (BF-1)
-##### [IF-1.1](#if-11--creazione-aula-1) – Creazione aula
-##### [IF-1.2](#if-12--modifica-aula-1) – Modifica aula
-##### [IF-1.3](#if-13--cancellazione-aula-1) – Cancellazione aula
-##### [IF-1.4](#if-14--visualizzazione-lista-aule-1) – Visualizzazione lista aule
-##### [IF-1.5](#if-15--ricerca-aula) – Ricerca aula
-##### [IF-1.6](#if-16--ricerca-aule-disponibili) - Ricerca aule disponibili
+##### [IF-1.1](#if-11) – Creazione aula
+##### [IF-1.2](#if-12) – Modifica aula
+##### [IF-1.3](#if-13) – Cancellazione aula
+##### [IF-1.4](#if-14) – Visualizzazione lista aule
+##### [IF-1.5](#if-15) – Ricerca aula
+##### [IF-1.6](#if-16) - Ricerca aule disponibili
 ---
 #### 2.2.2 Funzionalità Docenti (BF-2)
-##### [IF-2.1](#if-21--creazione-docente-1) – Creazione docente
-##### [IF-2.2](#if-22--modifica-docente-1) – Modifica docente
-##### [IF-2.3](#if-23--cancellazione-docente-1) – Cancellazione docente
-##### [IF-2.4](#if-24--visualizzazione-lista-docenti-1) – Visualizzazione lista docenti
-##### [IF-2.5](#if-25--ricerca-docente-1) – Ricerca docente
+##### [IF-2.1](#if-21) – Creazione docente
+##### [IF-2.2](#if-22) – Modifica docente
+##### [IF-2.3](#if-23) – Cancellazione docente
+##### [IF-2.4](#if-24) – Visualizzazione lista docenti
+##### [IF-2.5](#if-25) – Ricerca docente
 ---
 #### 2.2.3 Funzionalità Prenotazioni (BF-3 e BF-4)
-##### [IF-3.1](#if-31--inserimento-prenotazione-singola-1) – Inserimento prenotazione singola
-##### [IF-3.2](#if-32--inserimento-prenotazione-ricorrente-1) – Inserimento prenotazione ricorrente
-##### [IF-3.3](#if-33--modifica-prenotazione-1) – Modifica prenotazione
-##### [IF-3.4](#if-34--cancellazione-prenotazione-singola) - Cancellazione prenotazione singola
-##### [IF-3.5](#if-35--cancellazione-prenotazione-ricorrente) – Cancellazione prenotazioni ricorrente
-##### [IF-3.6](#if-36--visualizzazione-prenotazioni-1) – Visualizzazione prenotazioni
-##### [IF-3.7](#if-37---visualizzazione-prenotazioni-filtrate) – Visualizzazione prenotazioni filtrate
-##### [IF-3.8](#if-38---ricerca-prenotazioni) – Ricerca prenotazioni
+##### [IF-3.1](#if-31) – Inserimento prenotazione singola
+##### [IF-3.2](#if-32) – Inserimento prenotazione ricorrente
+##### [IF-3.3](#if-33) – Modifica prenotazione
+##### [IF-3.4](#if-34) - Cancellazione prenotazione singola
+##### [IF-3.5](#if-35) – Cancellazione prenotazioni ricorrente
+##### [IF-3.6](#if-36) – Visualizzazione prenotazioni
+##### [IF-3.7](#if-37) – Visualizzazione prenotazioni filtrate
+##### [IF-3.8](#if-38) – Ricerca prenotazioni
+##### [IF-3.9](#if-39) – Invio e-mail di conferma prenotazione
 ---
-##### 2.2.4 Funzionalità di Configurazione (**BF-5 e BF-6**)
-##### [IF-4.1](#if-41--configurazione-del-periodo-delle-attività-accademiche-1) – Configurazione del periodo delle attività accademiche
+#### 2.2.4 Funzionalità di Configurazione (BF-5 e BF-6)
+##### [IF-4.1](#if-41) – Configurazione del periodo delle attività accademiche
+---
 
-
+<a id="if-01"></a>
 #### IF-0.1 – *Accesso al sistema*
 
 | Identificatore | Priorità | Fonte |
@@ -234,6 +236,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-17, DF-18, A-2, A-8, IF-0.2, UI-2 e UI-7.|
 | **Casi d'uso correlati** |UC-01|
 
+<a id="if-02"></a>
 #### IF-0.2 – *Creazione account*
 
 | Identificatore |  Priorità | Fonte |
@@ -253,7 +256,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-17, DF-18, DF-18.1, DF-18.2, A-2, A-7, A-8, UI-2 e UI-8|
 | **Casi d'uso correlati** |**Da collegare**|
 
-
+<a id="if-03"></a>
 #### IF-0.3 – *Visualizzazione degli account*
 
 | Identificatore |  Priorità | Fonte |
@@ -273,6 +276,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-17, DF-18, A-8, UI-2 e UI-9|
 | **Casi d'uso correlati** |**da collegare**|
 
+<a id="if-04"></a>
 #### IF-0.4 – *Rimozione account*
 
 | Identificatore |  Priorità | Fonte |
@@ -292,6 +296,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-17, DF-18, DF-18.2, A-2, UI-2 e UI-9|
 | **Casi d'uso correlati** |**Da collegare**|
 
+<a id="if-05"></a>
 #### IF-0.5 – *Ripristino password account*
 
 | Identificatore |  Priorità | Fonte |
@@ -304,13 +309,34 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Descrizione** |Il sistema permette al *Segretario amministratore* il ripristino della password di un account *Segretario* che ha fatto richiesta di ripristino(*A-8* e *UI-9*).|
 | **Input** |*Nome utente* dell'account del quale ripristina la password <br> *Richiesta* di ripristino|
 | **Output** |In caso di successo, il sistema restituisce un messaggio di conferma (*UI-2*); altrimenti restituisce un messaggio di errore con relativa specifica del vincolo violato.|
-| **Elaborazione** |Se è stata fatta richiesta di ripristino password, il sistema accede all' archivio (*DF-17*), cerca l'account del quale ripristinare la password (*DF-18* e *DF-18.3*) ed imposta una nuova password **deve essere temporanea per obbligare l'account a cambiarla senza che l'amministratore possa vederla?**.|
+| **Elaborazione** |Se è stata fatta richiesta di ripristino password, il sistema accede all' archivio (*DF-17*), cerca l'account del quale ripristinare la password (*DF-18* e *DF-18.3*) ed imposta una nuova password.|
 | **Precondizioni** |L'archivio degli account (*DF-17*) è caricato in memoria e l'account del quale fare il ripristino della password è stato precedentemente registrato nel sistema.|
 | **Postcondizioni** |In caso di successo, l'account è presente nell'archivio con una nuova password (*DF-17*); in caso di errore, l'archivio resta invariato.|
 | **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (*DF-17*).|
 | **Requisiti/Dati necessari** |DF-17, DF-18, DF-18.1, DF-18.3, A-2, A-8,UI-2 e UI-9|
 | **Casi d'uso correlati** |**Da collegare**|
 
+<a id="if-06"></a>
+#### IF-0.6 – *Disconnessione account*
+
+| Identificatore |  Priorità | Fonte |
+|---|---|---|
+| IF-0.6 | MUST | Intervista|
+
+| Campo | Descrizione |
+|---|---|
+| **Nome**|Disconnessione account.|
+| **Descrizione** |Il sistema permette all'utente autenticato di terminare la propria sessione (log-out). Per usare di nuovo il sistema è necessario effettuare un nuovo accesso (*A-8*).|
+| **Input** |Richiesta di disconnessione|
+| **Output** |Il sistema restituisce un messaggio di avvennuta disconnessione (*UI-2*).|
+| **Elaborazione** |Il sistema termina la sessione corrente e mostra la schermata di log-in(*UI-7*).|
+| **Precondizioni** |Un utente ha precedentemente effettuato l'accesso al sistema e la sessione è attiva.|
+| **Postcondizioni** |La sessione è terminata e le funzionalità del sistema non sono accessibili fino a un nuovo accesso. L'archivio resta invariato.|
+| **Effetti collaterali** |Nessuno.|
+| **Requisiti/Dati necessari** |DF-18, DF-18.3, A-8, UI-2 e UI-7.|
+| **Casi d'uso correlati** |**Da collegare**|
+
+<a id="if-11"></a>
 #### IF-1.1 – *Creazione aula*
 
 | Identificatore |  Priorità | Fonte |
@@ -330,7 +356,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-7, DF-8, DF-9, DF-10, DF-11, DF-17, A-2 e UI-2.|
 | **Casi d'uso correlati** |**da collegare**|
 
-
+<a id="if-12"></a>
 #### IF-1.2 – *Modifica aula*
 
 | Identificatore |  Priorità | Fonte |
@@ -350,6 +376,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-7, DF-8, DF-9, DF-10, DF-11, DF-17, A-2, A-4 e UI-2|
 | **Casi d'uso correlati** |**da collegare**|
 
+<a id="if-13"></a>
 #### IF-1.3 – *Cancellazione aula*
 
 | Identificatore | Priorità | Fonte |
@@ -369,6 +396,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-7, DF-12, DF-17, A-5 e UI-2.|
 | **Casi d'uso correlati** |**da collegare**|
 
+<a id="if-14"></a>
 #### IF-1.4 – *Visualizzazione lista aule*
 
 | Identificatore |  Priorità | Fonte |
@@ -388,6 +416,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-7, DF-17 e UI-2|
 | **Casi d'uso correlati** |**da collegare**|
 
+<a id="if-15"></a>
 #### IF-1.5 – *Ricerca aula*
 
 | Identificatore | Priorità | Fonte |
@@ -407,7 +436,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-7, DF-17, A-2 e UI-2|
 | **Casi d'uso correlati** |**da collegare**|
 
-
+<a id="if-16"></a>
 #### IF-1.6 – *Ricerca aule disponibili*
 
 | Identificatore  | Priorità | Fonte |
@@ -429,6 +458,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 ---
 
+<a id="if-21"></a>
 #### IF-2.1 – *Creazione docente*
 
 | Identificatore |  Priorità | Fonte |
@@ -448,6 +478,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-1, DF-2, DF-3, DF-4, DF-5, DF-6, DF-17, A-1, A-2 e UI-2.|
 | **Casi d'uso correlati** |**da collegare**|
 
+<a id="if-22"></a>
 #### IF-2.2 – *Modifica docente*
 
 | Identificatore | Priorità | Fonte |
@@ -467,6 +498,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-1, DF-2, DF-3, DF-4, DF-5, DF-6, DF-17, A-1, A-2, A-4 e UI-2.|
 | **Casi d'uso correlati** |**da collegare**|
 
+<a id="if-23"></a>
 #### IF-2.3 – *Cancellazione docente*
 
 | Identificatore |  Priorità | Fonte |
@@ -486,6 +518,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-1, DF-3, DF-5, DF-12, DF-17, A-5 e UI-2.|
 | **Casi d'uso correlati** |**da collegare**|
 
+<a id="if-24"></a>
 #### IF-2.4 – *Visualizzazione lista docenti*
 
 | Identificatore  | Priorità | Fonte |
@@ -505,6 +538,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-1, DF-17, A-2 e UI-2.|
 | **Casi d'uso correlati** |**da collegare**|
 
+<a id="if-25"></a>
 #### IF-2.5 – *Ricerca docente*
 
 | Identificatore | Priorità | Fonte |
@@ -525,6 +559,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Casi d'uso correlati** |**da collegare**|
 ---
 
+<a id="if-31"></a>
 #### IF-3.1 – *Inserimento prenotazione singola*
 
 | Identificatore |  Priorità | Fonte |
@@ -544,6 +579,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-13, DF-14, DF-15, DF-17, DF-19 e UI-2.|
 | **Casi d'uso correlati** |**da collegare**|
 
+<a id="if-32"></a>
 #### IF-3.2 – *Inserimento prenotazione ricorrente*
 
 | Identificatore |  Priorità | Fonte |
@@ -563,7 +599,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-13, DF-14, DF-15, DF-17, DF-19, A-6 e UI-2.|
 | **Casi d'uso correlati** |**da collegare**|
 
-
+<a id="if-33"></a>
 #### IF-3.3 – *Modifica prenotazione*
 
 | Identificatore | Priorità | Fonte |
@@ -583,6 +619,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** | DF-13, DF-14, DF-15, DF-17, DF-19, A-4, A-6 e UI-2. |
 | **Casi d'uso correlati** | **da collegare** |
 
+<a id="if-34"></a>
 #### IF-3.4 – *Cancellazione prenotazione singola*
 
 | Identificatore |  Priorità | Fonte |
@@ -602,6 +639,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-13, DF-17 e UI-2.|
 | **Casi d'uso correlati** |**da collegare**|
 
+<a id="if-35"></a>
 #### IF-3.5 – *Cancellazione prenotazione ricorrente*
 
 | Identificatore |  Priorità | Fonte |
@@ -621,6 +659,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-13, DF-17 e UI-2|
 | **Casi d'uso correlati** |**da collegare**|
 
+<a id="if-36"></a>
 #### IF-3.6 – *Visualizzazione prenotazioni*
 
 | Identificatore |  Priorità | Fonte |
@@ -640,6 +679,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-13, DF-17 e UI-2.|
 | **Casi d'uso correlati** |**da collegare**|
 
+<a id="if-37"></a>
 #### IF-3.7 – *Visualizzazione prenotazioni filtrate*
 
 | Identificatore |  Priorità | Fonte |
@@ -659,6 +699,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-1, DF-7, DF-13, DF-17, IF-3.8 e UI-2.|
 | **Casi d'uso correlati** |**da collegare**|
 
+<a id="if-38"></a>
 #### IF-3.8 – *Ricerca prenotazioni*
 
 | Identificatore |  Priorità | Fonte |
@@ -678,9 +719,29 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Requisiti/Dati necessari** |DF-13, DF-17, DF-19 e UI-2.|
 | **Casi d'uso correlati** |**da collegare**|
 
+<a id="if-39"></a>
+#### IF-3.9 – *Invio e-mail di conferma prenotazione*
+
+| Identificatore | Priorità | Fonte |
+|---|---|---|
+| IF-3.9 | MUST | Intervista |
+
+| Campo | Descrizione |
+|---|---|
+| **Nome** | Invio e-mail di conferma prenotazione.|
+| **Descrizione** | Il sistema, dopo aver inserito, modificato o cancellato una prenotazione (*IF-3.1*, *IF-3.2*, *IF-3.3*, *IF-3.5*, *IF-3.6*), invia all'e-mail del docente richiedente una conferma circa l'esito positivo dell'operazione.|
+| **Input** | Prenotazione della quale inviare la conferma|
+| **Output** | In caso di successo, viene inviata un'e-mail al docente associato alla prenotazione e all'utente viene mostrato un messaggio circa il successo dell'operazione; in caso di fallimento, viene mostato all'utente un avviso circa il mancato recapito della comunicazione (*IS-1* e *NFC-25*).|
+| **Elaborazione** | 1. Il sistema legge i dati della prenotazioni ricevuta in input (*DF-13*) <br>2. Il sistema recupara, dall'archivio (*DF-17*), l'e-mail del docente associato alla prenotazione (*DF-1*) <br>3. Il sistema affida al mail server (*IS-1* e *NFC-28*) la comunicazione da inviare al docente.|
+| **Precondizioni** | L'archivio è caricato in memoria.|
+| **Postcondizioni** | In caso di successo, l'e-mail è stata inviata al docente; in caso di fallimento, l'utente viene notificato del mancato recapito della comunicazione.|
+| **Effetti collaterali** | Nessuno |
+| **Requisiti/Dati necessari** | DF-1, DF-13, DF-17, IF-3.1, IF-3.2, IF-3.3, IF-3.5, IS-1, NFC-25, NFC-28 e UI-2.|
+| **Casi d'uso correlati** | UC-15, UC-21, UC-23 |
+
 ---
 
-
+<a id="if-41"></a>
 #### IF-4.1 – *Configurazione del periodo delle attività accademiche*
 
 | Identificatore | Priorità | Fonte |
@@ -693,7 +754,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | **Descrizione** | Il sistema permette all'utente la definizione e la modifica della data di inizio e della data di fine delle attività accademiche oltre che delle festività.|
 | **Input** | Data di inizio delle attività accademiche<br>Data di fine delle attività accademiche<br>Date delle festività|
 | **Output** | In caso di successo, un messaggio di conferma; in caso di fallimento, un messaggio che ne esplicita la causa (*UI-2*).|
-| **Elaborazione** | <br>a. La data di inizio deve precedere quella di fine<br>b. Nessuna prenotazione esistente (a meno che non sia già passata) deve cadere fuori dal nuovo periodo<br>c. Salvataggio delle date in modo persistente (come da *DF-17*) |
+| **Elaborazione** | a. La data di inizio deve precedere quella di fine<br>b. Nessuna prenotazione esistente (a meno che non sia già passata) deve cadere fuori dal nuovo periodo<br>c. Salvataggio delle date in modo persistente (come da *DF-17*) |
 | **Precondizioni** | L'archivio delle configurazioni è caricato in memoria.|
 | **Postcondizioni** | In caso di successo, le date del periodo accademico salvate in archivio verranno aggiornate; in caso di fallimento, l'archivio rimarrà invariato.|
 | **Effetti collaterali** | Nessuno |
@@ -744,6 +805,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | UI-7 | Schermata di accesso | UI - Account| MUST | Un utente si autentica nel sistema mediante la schermata di accesso (*A-8*). Essa è composta da campi di testo per l'inserimento di *nome utente* e *password* e di un pulsante per **recuparare la password**| Intervista |
 | UI-8 | Schermata di registrazione | UI - Account| MUST | Un utente si può registrare nel sistema mediante la schermata di registrazione. Essa è composta da campi di testo per l'inserimento di *nome utente* e *password* (da scrivere 2 volte per conferma). Tale schermata è visibile solo ai Segretari amministratori o a tutti per la prima configurazione del sistema (quando non esiste ancora alcun Segretario amministratore) (*A-7*)| Intervista |
 | UI-9 | Schermata di gestione degli account | UI - Account| MUST |Il sistema deve disporre di una schermata nella quale è mostrato a video l'elenco degli account *Segretari* registrati. La schermata permette, mediante pulsanti e caselle di testo, la rimozione di un account e la modifica della sua password.| Intervista |
+|UI-10|Finestra di richiesta conferma operazione| UI-Operazioni| MUST | Il sistema associa alle operazioni di inserimento, modifica e cancellazione dei dati in archivio, una finestra per confermare la volontà di effettuare le modifiche all'archivio. Tale riquadro consta di un riepilogo dell'attività che verrà svolta in caso di conferma e di due pulsanti: uno per continuare ed uno per annullare l'operazione. | Intervista|
 
 ### 2.5 Interfacce con altri sistemi (IS)
 
@@ -780,7 +842,7 @@ I requisiti NFC qualificano il funzionamento del sistema o il progetto nel suo c
 |---|---|---|---|---|---|
 | NFC-5 | Usabilità – Lingua | MUST | Tutti i testi dell'interfaccia grafica, i messaggi all'utente e le ricevute e-mail (IS-1) sono in lingua italiana. | Analisi del gruppo | Ispezione di ogni schermata, di ogni messaggio prodotto dai casi di collaudo e di una ricevuta per ciascun tipo (inserimento, modifica, cancellazione). |
 | NFC-6 | Usabilità – Messaggi senza dettagli tecnici | MUST | Nessun messaggio mostrato all'utente contiene dettagli tecnici (nomi di eccezioni, stack trace, nomi di classi o metodi). In caso di errore imprevisto il sistema mostra un messaggio generico e resta in esecuzione. | Analisi del gruppo (UI-2) | Ispezione dei messaggi mostrati in tutti i casi di collaudo con esito negativo, compreso il fallimento del salvataggio (NFC-17): nessun dettaglio tecnico e applicazione ancora in esecuzione dopo la chiusura del messaggio. |
-| NFC-7 | Usabilità – Conferma delle cancellazioni | MUST | Ogni cancellazione (aula, docente, prenotazione singola, occorrenza di una serie, occorrenze future di una serie) è eseguita solo dopo la conferma esplicita dell'utente in una finestra che riepiloga l'elemento da cancellare. Se l'utente annulla, l'archivio resta invariato. | Analisi del gruppo (A-5) | Per ciascun tipo di cancellazione:<br>&bull; scelta «Annulla» → elemento ancora presente in archivio;<br>&bull; scelta «Conferma» → elemento rimosso. |
+| NFC-7 | Usabilità – Conferma delle cancellazioni | MUST | Ogni cancellazione (aula, docente, prenotazione singola, occorrenza di una serie, occorrenze future di una serie) è eseguita solo dopo la conferma esplicita dell'utente in una finestra che riepiloga l'elemento da cancellare (*UI-10*). Se l'utente annulla, l'archivio resta invariato. | Analisi del gruppo (A-5) | Per ciascun tipo di cancellazione:<br>&bull; scelta «Annulla» → elemento ancora presente in archivio;<br>&bull; scelta «Conferma» → elemento rimosso. |
 | NFC-8 | Usabilità – Risoluzione minima | SHOULD | Tutte le schermate sono utilizzabili, senza elementi tagliati o sovrapposti, con una risoluzione dello schermo di 1920x1080 e 1280x720 pixel. | Analisi del gruppo | Ispezione di ogni schermata a 1920x1080 e 1280x720. |
 | NFC-9 | Usabilità – Facilità di apprendimento | SHOULD | Un utente che non ha mai usato il sistema, senza formazione né manuale, completa l'inserimento di una prenotazione singola entro 3 minuti dalla comparsa della schermata principale. | Analisi del gruppo | Prova con almeno 3 persone esterne al gruppo, con aula e docente già presenti in archivio: il requisito è soddisfatto se tutte completano l'inserimento entro 3 minuti. |
  
@@ -1041,9 +1103,9 @@ L'autenticazione (`UC-01 Accedi al sistema`) è una precondizione di tutti gli a
 | **Attori partecipanti** | Segretario Amministratore |
 | **Precondizioni** | L'applicazione è avviata ed è visibile la finestra di registrazione (*UI-8*). |
 | **Postcondizioni** | E' stato creato un nuovo utente di tipo *Segretario* con le credenziali indicate nel modulo di registrazione (*IF-0.2*). |
-| **Flusso normale** | 1. L'attore inserisce l'username e la password del nuovo account (*DF-18*).<br>2. L'attore seleziona il pulsante di *conferma registrazione*.<br>3. Il sistema verifica la validità dei dati inseriti (*DF-18.1* e *DF-18.3*).<br>4. L'archivio viene persistentemente aggiornato con l'aggiunta del nuovo utente (*DF-17*). |
+| **Flusso normale** | 1. L'attore inserisce l'username e la password del nuovo account (*DF-18*).<br>2. L'attore seleziona il pulsante di *conferma registrazione* (*UI-10*).<br>3. Il sistema verifica la validità dei dati inseriti (*DF-18.1* e *DF-18.3*).<br>4. L'archivio viene persistentemente aggiornato con l'aggiunta del nuovo utente (*DF-17*). |
 | **Flussi alternativi** | **3a. Dati di input errati:**<br>1. Il sistema segnala l'errore con un messaggio a video.<br>2. L'utente può reinserire i dati corretti o annullare l'operazione. |
-| **Requisiti correlati** | IF-0.2, DF-17, DF-18, DF-18.1, DF-18.3, A-7 e UI-8.|
+| **Requisiti correlati** | IF-0.2, DF-17, DF-18, DF-18.1, DF-18.3, A-7, UI-8 e UI-10.|
 
 ---
 
@@ -1054,9 +1116,9 @@ L'autenticazione (`UC-01 Accedi al sistema`) è una precondizione di tutti gli a
 | **Attori partecipanti** | Segretario Amministratore |
 | **Precondizioni** | L'utente è autenticato come Amministratore e si trova nella sezione "Gestione Aule". |
 | **Postcondizioni** | La nuova aula è registrata nell'archivio e salvata in modo persistente su file locale. |
-| **Flusso normale** | 1. L'amministratore seleziona il comando "+ Nuova Aula".<br>2. L'utente compila i campi: codice identificativo, nome, edificio, piano e capienza.<br>3. L'utente conferma il salvataggio.<br>4. Il sistema valida i dati (formati, campi obbligatori e unicità del codice identificativo).<br>5. Il sistema aggiunge l'aula all'archivio, aggiorna il file su disco e mostra un messaggio di conferma. |
+| **Flusso normale** | 1. L'amministratore seleziona il comando "+ Nuova Aula".<br>2. L'utente compila i campi: codice identificativo, nome, edificio, piano e capienza.<br>3. L'utente conferma il salvataggio (*UI-10*).<br>4. Il sistema valida i dati (formati, campi obbligatori e unicità del codice identificativo).<br>5. Il sistema aggiunge l'aula all'archivio, aggiorna il file su disco e mostra un messaggio di conferma. |
 | **Flussi alternativi** | **4a. Codice identificativo aula già esistente:**<br>1. Il sistema rifiuta l'inserimento segnalando la violazione dell'unicità.<br>2. L'archivio resta invariato e l'utente può correggere il codice.<br>**4b. Dati incompleti o non validi (capienza < 1, campi vuoti):**<br>1. Il sistema evidenzia i campi non conformi e non procede con il salvataggio. |
-| **Requisiti correlati** | IF-1.1, DF-7, DF-8, DF-9, DF-10, DF-11 e DF-17.|
+| **Requisiti correlati** | IF-1.1, DF-7, DF-8, DF-9, DF-10, DF-11, DF-17 e UI-10.|
 
 ---
 ### UC-14 – Cerca aule disponibili
@@ -1088,9 +1150,10 @@ L'autenticazione (`UC-01 Accedi al sistema`) è una precondizione di tutti gli a
 | **Attori partecipanti** | Segretario (o Segretario Amministratore), Mail Server («sistema») |
 | **Precondizioni** | L'utente è autenticato. L'aula e il docente selezionati sono registrati in archivio. |
 | **Postcondizioni** | La prenotazione è salvata in archivio e su file. Viene inviata la ricevuta al Mail Server. |
-| **Flusso normale** | 1. Il segretario seleziona "+ Nuova Prenotazione".<br>2. L'utente sceglie l'aula, il docente, la tipologia di attività, la data e la fascia oraria (ora inizio e ora fine).<br>3. L'utente conferma l'inserimento.<br>4. Il sistema esegue `UC-17 Verifica sovrapposizioni` verificando che né l'aula né il docente siano già impegnati nella fascia oraria.<br>5. Il sistema memorizza la prenotazione nell'archivio e salva su file locale.<br>6. Il sistema include `UC-23 Notifica docente via e-mail` inoltrando la ricevuta al Mail Server.<br>7. Il sistema notifica l'avvenuto inserimento all'operatore con un messaggio a video. |
+| **Flusso normale** | 1. Il segretario seleziona "+ Nuova Prenotazione".<br>2. L'utente sceglie l'aula, il docente, la tipologia di attività, la data e la fascia oraria (ora inizio e ora fine).<br>3. L'utente conferma l'inserimento (*UI-10*).<br>4. Il sistema esegue `UC-17 Verifica sovrapposizioni` verificando che né l'aula né il docente siano già impegnati nella fascia oraria.<br>5. Il sistema memorizza la prenotazione nell'archivio e salva su file locale.<br>6. Il sistema include `UC-23 Notifica docente via e-mail` inoltrando la ricevuta al Mail Server.<br>7. Il sistema notifica l'avvenuto inserimento all'operatore con un messaggio a video. |
 | **Flussi alternativi** | **4a. Sovrapposizione rilevata (aula occupata o docente impegnato):**<br>1. Il sistema segnala il conflitto indicando la prenotazione già esistente.<br>2. L'inserimento viene bloccato e l'archivio rimane invariato.<br>**5a. Estensione ricorrenza settimanale:**<br>1. Si attiva `UC-16 Definisci ricorrenza settimanale` e il controllo di sovrapposizione viene applicato a tutte le date della serie fino alla data di termine. |
-| **Requisiti correlati** | DF-13, DF-14, DF-15, DF-19, UC-16, UC-17, UC-23 e IS-1. |
+| **Requisiti correlati** | DF-13, DF-14, DF-15, DF-19, UC-16, UC-17, UC-23, IS-1 e UI-10. |
+
 ---
 ### UC-24 – Configura periodo attività accademiche
 
