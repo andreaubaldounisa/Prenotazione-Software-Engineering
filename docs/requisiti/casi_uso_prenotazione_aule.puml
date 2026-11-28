@@ -1,6 +1,6 @@
 @startuml casi_uso_prenotazione_aule
-' Diagramma dei casi d'uso - UniSpace, Sistema di Prenotazione Aule 
-' 
+' Diagramma dei casi d'uso - UniSpace, Sistema di Gestione e Prenotazione Aule Universitarie
+'
 ' Ruoli (tabella "Attori e stakeholder", A-8, BF-6, NFC-24):
 '  - Segretario: anagrafiche aule e docenti, prenotazioni, periodo accademico;
 '  - Segretario Amministratore: specializzazione del Segretario, con in piu'
@@ -58,7 +58,7 @@ rectangle "UniSpace - Sistema Prenotazione Aule" {
     usecase "UC-17 Verifica sovrapposizioni\n(aula e docente)" as UC17
     usecase "UC-20 Modifica prenotazione" as UC20
     usecase "UC-18 Visualizza prenotazioni\n(ordinate per data e ora)" as UC18
-    usecase "UC-19 Filtra prenotazioni\n(per aula o docente)" as UC19
+    usecase "UC-19 Visualizza prenotazioni\nfiltrate (per aula o docente)" as UC19
     usecase "UC-29 Cerca prenotazioni\n(aula, docente, tipo, data\no fascia oraria)" as UC29
     usecase "UC-21 Cancella prenotazione" as UC21
     usecase "UC-22 Cancella occorrenze future\n(o in corso) della serie" as UC22
@@ -67,6 +67,7 @@ rectangle "UniSpace - Sistema Prenotazione Aule" {
 
   package "Configurazione" {
     usecase "UC-24 Configura periodo accademico\ne festivita'" as UC24
+    usecase "UC-30 Configura dominio\ne-mail istituzionale" as UC30
   }
 }
 
@@ -87,9 +88,11 @@ SEG -- UC14
 SEG -- UC15
 SEG -- UC20
 SEG -- UC18
+SEG -- UC19
 SEG -- UC29
 SEG -- UC21
 SEG -- UC24
+SEG -- UC30
 
 ' --- Solo Segretario Amministratore ---
 ADM -- UC02
@@ -98,6 +101,7 @@ ADM -- UC26
 ADM -- UC27
 
 ' --- include: sempre eseguito (freccia verso il caso incluso) ---
+' ("right" in UC19 -> UC29 serve solo alla disposizione grafica)
 UC15 ..> UC17 : <<include>>
 UC20 ..> UC17 : <<include>>
 UC15 ..> UC23 : <<include>>
@@ -105,11 +109,10 @@ UC20 ..> UC23 : <<include>>
 UC21 ..> UC23 : <<include>>
 UC05 ..> UC13 : <<include>>
 UC10 ..> UC13 : <<include>>
-UC19 ..> UC29 : <<include>>
+UC19 .right.> UC29 : <<include>>
 
 ' --- extend: solo sotto condizione (freccia verso il caso esteso) ---
 UC15 <.. UC16 : <<extend>>\n[ricorrenza selezionata]
-UC18 <.. UC19 : <<extend>>\n[filtro per aula o docente]
 UC21 <.. UC22 : <<extend>>\n[serie ricorrente e scelta\n"occorrenze future"]
 
 ' --- Layout: collegamento invisibile per portare il package Configurazione in fondo ---
