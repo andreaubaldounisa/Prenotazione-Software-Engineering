@@ -1241,7 +1241,20 @@ Le tabelle seguenti descrivono tutti i casi d'uso del diagramma (Figura 4.1), in
 | **Requisiti correlati** | IF-1.4, DF-7, DF-17, UI-2 e UI-14. |
  
 ---
+
+### UC-08 – Inserisci docente
  
+| Campo | Descrizione |
+|---|---|
+| **Attori partecipanti** | Segretario |
+| **Precondizioni** | L'utente è autenticato (`UC-01`), l'archivio dei docenti e delle configurazioni è caricato in memoria (*DF-17*) e il dominio istituzionale è stato configurato (`UC-30`). |
+| **Postcondizioni** | Il nuovo docente è registrato nell'archivio e salvato in modo persistente su file locale. |
+| **Flusso normale** | 1. L'utente accede alla sezione di gestione dei docenti e seleziona il comando di inserimento di un nuovo docente.<br>2. Il sistema mostra il modulo di inserimento (*UI-15*).<br>3. L'utente inserisce e-mail istituzionale, nome e cognome.<br>4. L'utente richiede il salvataggio.<br>5. Il sistema verifica che i campi siano valorizzati (*DF-2*), il formato dell'e-mail (*DF-4*), il dominio istituzionale (*DF-5*) e i caratteri di nome e cognome (*DF-6*).<br>6. Il sistema verifica che l'e-mail non sia già presente in archivio (*DF-3*, *A-2*).<br>7. Il sistema aggiunge il docente (*DF-1*) e salva su file (*NFC-16*).<br>8. Il sistema mostra un messaggio di conferma (*UI-2*). |
+| **Flussi alternativi** | **4a. Operazione annullata:**<br>1. L'utente abbandona l'inserimento e l'archivio resta invariato.<br>**5a. Dati mancanti o non validi:**<br>1. Il sistema indica il vincolo violato (*UI-2*).<br>2. L'archivio resta invariato e l'utente può correggere i dati.<br>**6a. E-mail già presente:**<br>1. Il sistema rifiuta l'inserimento segnalando la violazione dell'unicità (*UI-2*).<br>2. L'archivio resta invariato e l'utente può correggere l'e-mail.<br>**7a. Salvataggio non riuscito:**<br>1. Il sistema annulla l'operazione, lascia invariati i file e i dati in memoria e mostra un messaggio di errore (*NFC-17*). |
+| **Requisiti correlati** | IF-2.1, DF-1, DF-2, DF-3, DF-4, DF-5, DF-6, DF-17, A-1, A-2, NFC-16, NFC-17, UI-2 e UI-15. |
+ 
+---
+
 ### UC-10 – Cancella docente
  
 | Campo | Descrizione |
@@ -1304,18 +1317,9 @@ Le tabelle seguenti descrivono tutti i casi d'uso del diagramma (Figura 4.1), in
 | **Flusso normale** | 1. L'utente accede alla sezione dedicata alla ricerca delle aule disponibili.<br>2. L'utente inserisce la data e la fascia oraria (ora di inizio e ora di fine) desiderate.<br>3. L'utente conferma l'avvio della ricerca.<br>4. Il sistema valida i parametri inseriti verificando il formato di data e ora (DF-19), la validità della data rispetto ai giorni lavorativi e al periodo accademico (DF-15.2) e che l'ora di fine sia successiva all'ora di inizio (DF-15.3).<br>5. Il sistema filtra le aule presenti in archivio (DF-7) selezionando esclusivamente quelle prive di prenotazioni sovrapposte nella data e fascia oraria indicate (due fasce con il solo estremo in comune non sono considerate sovrapposte).<br>6. Il sistema mostra a schermo, in sola lettura, la lista delle aule disponibili. |
 | **Flussi alternativi** | **4a. Data o fascia oraria non valide:**<br>1. Il sistema rileva una violazione di formato o di validità (es. data passata, festiva, fuori dal periodo accademico oppure ora di fine non successiva all'ora di inizio) e segnala l'errore a video (UI-2).<br>2. L'utente può correggere i parametri e ripetere la ricerca.<br>**6a. Nessuna aula disponibile:**<br>1. Nessuna aula risulta libera nell'intervallo richiesto (oppure l'archivio delle aule è vuoto).<br>2. Il sistema mostra un messaggio esplicativo che indica l'assenza di aule disponibili (UI-2). |
 | **Requisiti correlati** |IF-1.6, DF-7, DF-15.2, DF-15.3, DF-17, DF-19 e UI-2. |
----
-### UC-08 – Inserisci docente
 
-| Campo | Descrizione |
-|---|---|
-| **Attori partecipanti** | Segretario |
-| **Precondizioni** | L'utente è autenticato e si trova nella sezione "Gestione docenti". |
-| **Postcondizioni** | Il nuovo docente è registrato nell'archivio e salvata in modo persistente su file locale.|
-| **Flusso normale** |  |
-| **Flussi alternativi** | |
-| **Requisiti correlati** | |
 ---
+
 ### UC-15 – Inserisci prenotazione
 
 | Campo | Descrizione |
