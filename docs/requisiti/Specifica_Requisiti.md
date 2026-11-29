@@ -1649,7 +1649,9 @@ La seguente tabella elenca le schermate previste per l'interfaccia grafica dell'
 | **03 – Nuova Prenotazione** | Modulo per l'inserimento di prenotazioni singole o ricorrenti settimanali, con selezione di aula e docente e controllo sovrapposizioni. | [`03_nuova_prenotazione.fxml`](../../prenotazioniSw/src/main/resources/03_nuova_prenotazione.fxml) |
 | **04 – Gestione Aule** | Anagrafica e consultazione delle aule del dipartimento, con filtri per codice o capienza minima e pannello di modifica. | [`04_gestione_aule.fxml`](../../prenotazioniSw/src/main/resources/04_gestione_aule.fxml)|
 | **05 – Gestione Docenti** | Elenco docenti ordinato per cognome e nome, ricerca per e-mail istituzionale e pannello di inserimento/modifica anagrafica. | [`05_gestione_docenti.fxml`](../../prenotazioniSw/src/main/resources/05_gestione_docenti.fxml)|
-
+| **06 – Il mio account** | Riepilogo dei dati dell'account con cui si è effettuato l'accesso e comando di disconnessione. | [`06_account.fxml`](../../prenotazioniSw/src/main/resources/06_account.fxml) |
+| **07 – Configurazione** | Impostazioni valide per tutti gli utenti, modificabili solo dal Segretario Amministratore: periodo delle attività accademiche, orari e calendario, dati e backup. | [`07_configurazione.fxml`](../../prenotazioniSw/src/main/resources/07_configurazione.fxml) |
+| **08 – Registrazione** | Modulo per la creazione di un nuovo account, con conferma della password e verifica dei requisiti di sicurezza. | [`08_registrazione.fxml`](../../prenotazioniSw/src/main/resources/08_registrazione.fxml) |
 
 
 ### Figura A.0
@@ -1683,4 +1685,18 @@ La seguente tabella elenca le schermate previste per l'interfaccia grafica dell'
 
 *Figura A.5 – Gestione Docenti: ricerca, controllo di univocità dell'e-mail istituzionale, inserimento ed eliminazione di un docente.*
 
+### Figura A.6
+![Demo di Il mio account](img/06_account.gif)
+
+*Figura A.6 – Il mio account: visualizzazione dei dati dell'account autenticato e disconnessione.*
+
+### Figura A.7
+![Demo di Configurazione](img/07_configurazione.gif)
+
+*Figura A.7 – Configurazione: impostazione del periodo delle attività accademiche e salvataggio delle modifiche.*
+
+### Figura A.8
+![Demo di Registrazione](img/08_registrazione.gif)
+
+*Figura A.8 – Registrazione: compilazione del modulo di creazione account e controllo dei requisiti della password.*
 
