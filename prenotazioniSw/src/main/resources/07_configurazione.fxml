@@ -200,10 +200,6 @@
                            <font><Font size="14.0" /></font>
                            <padding><Insets top="2.0" /></padding>
                         </Label>
-                        <Label text="Utenti e ruoli" textFill="#64748b" style="-fx-cursor: hand;">
-                           <font><Font size="14.0" /></font>
-                           <padding><Insets top="2.0" /></padding>
-                        </Label>
                      </children>
                   </HBox>
                   
