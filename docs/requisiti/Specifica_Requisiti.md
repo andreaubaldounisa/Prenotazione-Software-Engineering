@@ -1457,11 +1457,17 @@ La matrice di tracciabilità collega ogni requisito alla sua **fonte** (tracciab
 La seguente tabella elenca le schermate previste per l'interfaccia grafica dell'applicazione UniSpace. I mock-up sono realizzati con **JavaFX Scene Builder** garantendo la compatibilità con il target Java 8.
 | Schermata | Descrizione | File FXML (Scene Builder) |
 |---|---|---|
+| **00 – Autenticazione (Login)** | Schermata di accesso con credenziali (nome utente e password) per l'abilitazione delle funzionalità del profilo operatore. | [`00_login.fxml`](../../prenotazioniSw/src/main/resources/00_login.fxml) |
 | **01 – Dashboard Home** | Panoramica del sistema, contatori di riepilogo delle attività odierne, orario giornaliero e barra di monitoraggio utilizzo aule. | [`01_home.fxml`](../../prenotazioniSw/src/main/resources/01_home.fxml) |
 | **02 – Prenotazioni e Disponibilità** | Visualizzazione dell'elenco prenotazioni ordinate per data e ora, filtri di ricerca disponibilità aule e categorizzazione colorata delle attività. | [`02_prenotazioni.fxml`](../../prenotazioniSw/src/main/resources/02_prenotazioni.fxml)|
 | **03 – Nuova Prenotazione** | Modulo per l'inserimento di prenotazioni singole o ricorrenti settimanali, con selezione di aula e docente e controllo sovrapposizioni. | [`03_nuova_prenotazione.fxml`](../../prenotazioniSw/src/main/resources/03_nuova_prenotazione.fxml) |
-| **04 – Gestione Aule** | Anagrafica e consultazione delle aule del dipartimento, con filtri per codice o capienza minima e pannello di modifica. | *In definizione* |
-| **05 – Gestione Docenti** | Elenco docenti ordinato per cognome e nome, ricerca per e-mail istituzionale e pannello di inserimento/modifica anagrafica. | *In definizione* |
+| **04 – Gestione Aule** | Anagrafica e consultazione delle aule del dipartimento, con filtri per codice o capienza minima e pannello di modifica. | [`04_gestione_aule.fxml`](../../prenotazioniSw/src/main/resources/04_gestione_aule.fxml)  |
+| **05 – Gestione Docenti** | Elenco docenti ordinato per cognome e nome, ricerca per e-mail istituzionale e pannello di inserimento/modifica anagrafica. | [`05_gestione_docenti.fxml`](../../prenotazioniSw/src/main/resources/05_gestione_docenti.fxml) |
+
+### Figura A.0
+![Demo della Schermata di Accesso](img/00_login.gif)
+
+*Figura A.0 – Schermata di Accesso: inserimento credenziali operatore, mascheramento password e controllo accessi.*
 
 ### Figura A.1
 ![Demo della Dashboard Home](img/01_home.gif)
