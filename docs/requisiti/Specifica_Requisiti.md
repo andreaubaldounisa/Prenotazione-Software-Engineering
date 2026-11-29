@@ -234,7 +234,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 | Identificatore | Priorità | Fonte |
 |---|---|---|
-| IF-0.1 | MUST | Intervista |
+| IF-0.1 | MUST | Deduzione |
 
 | Campo | Descrizione |
 |---|---|
@@ -254,7 +254,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 | Identificatore |  Priorità | Fonte |
 |---|---|---|
-| IF-0.2 | MUST | Intervista|
+| IF-0.2 | MUST | Deduzione|
 
 | Campo | Descrizione |
 |---|---|
@@ -274,7 +274,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 | Identificatore |  Priorità | Fonte |
 |---|---|---|
-| IF-0.3 | MUST | Intervista|
+| IF-0.3 | MUST | Deduzione|
 
 | Campo | Descrizione |
 |---|---|
@@ -294,7 +294,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 | Identificatore |  Priorità | Fonte |
 |---|---|---|
-| IF-0.4 | MUST | Intervista|
+| IF-0.4 | MUST | Deduzione|
 
 | Campo | Descrizione |
 |---|---|
@@ -314,7 +314,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 | Identificatore |  Priorità | Fonte |
 |---|---|---|
-| IF-0.5 | MUST | Intervista|
+| IF-0.5 | MUST | Deduzione|
 
 | Campo | Descrizione |
 |---|---|
@@ -334,7 +334,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 | Identificatore |  Priorità | Fonte |
 |---|---|---|
-| IF-0.6 | MUST | Intervista|
+| IF-0.6 | MUST | Deduzione|
 
 | Campo | Descrizione |
 |---|---|
@@ -617,7 +617,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 | Identificatore | Priorità | Fonte |
 |---|---|---|
-| IF-3.3 | SHOULD| Intervista|
+| IF-3.3 | SHOULD| Deduzione|
 
 | Campo | Descrizione |
 |---|---|
@@ -717,7 +717,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 | Identificatore |  Priorità | Fonte |
 |---|---|---|
-| IF-3.8 | MUST | Intervista|
+| IF-3.8 | MUST | Deduzione|
 
 | Campo | Descrizione |
 |---|---|
@@ -737,7 +737,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 | Identificatore | Priorità | Fonte |
 |---|---|---|
-| IF-3.9 | MUST | Intervista |
+| IF-3.9 | MUST | Deduzione |
 
 | Campo | Descrizione |
 |---|---|
@@ -759,7 +759,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 | Identificatore | Priorità | Fonte |
 |---|---|---|
-| IF-4.1 | MUST | Intervista |
+| IF-4.1 | MUST | Deduzione |
 
 | Campo | Descrizione |
 |---|---|
@@ -779,7 +779,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 | Identificatore | Priorità | Fonte |
 |---|---|---|
-| IF-4.2 | MUST | Intervista |
+| IF-4.2 | MUST | Deduzione |
 
 | Campo | Descrizione |
 |---|---|
@@ -812,33 +812,33 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | DF-12 | Cancellazione con prenotazioni associate | Dati – Integrità | MUST | Il sistema non consente la cancellazione di un docente o di un'aula cui è associata almeno una prenotazione futura o in corso e segnala all'operatore il motivo del rifiuto. | Analisi (slide 17–18) e *A-5*|
 | DF-13 | Dati della prenotazione | Dati – Prenotazione | MUST | Per ogni prenotazione il sistema memorizza: aula prenotata, docente richiedente, tipo di attività, denominazione attività, data di inizio, ora di inizio, ora di fine e, per prenotazioni ricorrenti, data di termine. | Documentale: P.18 |
 | DF-14 | Obbligatorietà dei dati della prenotazione | Dati – Prenotazione | MUST | Il sistema non registra una prenotazione se aula prenotata, docente richiedente, tipo di attività, data di inizio, data di termine (solo se la prenotazione è ricorrente), ora di inizio o ora di fine non sono valorizzati o se la denominazione dell'attività è vuota o composta solo da spazi. | Documentale: P.18 |
-| DF-15 | Valori ammessi per i dati della prenotazione | Dati - Prenotazione| MUST| I campi di una prenotazione devono verificare le condizioni espresse in: *DF-15.1*,*DF-15.2* e *DF-15.3*| Intervista|
-| DF-15.1 | Valori ammessi per tipo di attività nelle prenotazioni | Dati - Prenotazione| MUST| Il tipo di attività è un valore scelto tra: *lezione*, *esame*, *seminario*,*altro*. | Intervista|
-| DF-15.2 | Valori ammessi per la data nelle prenotazioni | Dati - Prenotazione| MUST| La data di inizio non precede la data corrente. La data di inizio e le date delle occorrenze cadono in un giorno lavorativo, ovvero compreso tra `Lunedì` e `Sabato` (inclusi), e non in una data festiva. La data di inizio e la data di termine (se presente) rientrano nel periodo delle attività accademiche (*DF-16*). La data di termine, se presente, è successiva alla data di inizio.  | Intervista|
-| DF-15.3 | Valori ammessi per l'ora nelle prenotazioni | Dati - Prenotazione| MUST| L'ora di fine è successiva all'ora di inizio. |Intervista|
-| DF-16 | Dati circa le norme generali dell'accademia| Dati - Configurazione| MUST| Il sistema memorizza il periodo delle attività accademiche, costituito da una data di inizio, da una data di fine (entrambe incluse nel periodo) e dall'elenco delle date festive. | Intervista|
-| DF-16.1 | Valori ammessi per il periodo accademico | Dati - Configurazione| MUST| La data di fine del periodo accademico è successiva a quella di inizio.| Intervista|
+| DF-15 | Valori ammessi per i dati della prenotazione | Dati - Prenotazione| MUST| I campi di una prenotazione devono verificare le condizioni espresse in: *DF-15.1*,*DF-15.2* e *DF-15.3*| Deduzione|
+| DF-15.1 | Valori ammessi per tipo di attività nelle prenotazioni | Dati - Prenotazione| MUST| Il tipo di attività è un valore scelto tra: *lezione*, *esame*, *seminario*,*altro*. | Deduzione|
+| DF-15.2 | Valori ammessi per la data nelle prenotazioni | Dati - Prenotazione| MUST| La data di inizio non precede la data corrente. La data di inizio e le date delle occorrenze cadono in un giorno lavorativo, ovvero compreso tra `Lunedì` e `Sabato` (inclusi), e non in una data festiva. La data di inizio e la data di termine (se presente) rientrano nel periodo delle attività accademiche (*DF-16*). La data di termine, se presente, è successiva alla data di inizio.  | Deduzione|
+| DF-15.3 | Valori ammessi per l'ora nelle prenotazioni | Dati - Prenotazione| MUST| L'ora di fine è successiva all'ora di inizio. |Deduzione|
+| DF-16 | Dati circa le norme generali dell'accademia| Dati - Configurazione| MUST| Il sistema memorizza il periodo delle attività accademiche, costituito da una data di inizio, da una data di fine (entrambe incluse nel periodo) e dall'elenco delle date festive. | Deduzione|
+| DF-16.1 | Valori ammessi per il periodo accademico | Dati - Configurazione| MUST| La data di fine del periodo accademico è successiva a quella di inizio.| Deduzione|
 | DF-17 | Persistenza dell'archivio | Dati - Persistenza | MUST | Il sistema salva in modo persistente i dati da esso trattati (aule, docenti, prenotazioni, informazioni di configurazione, account degli utenti) su file locale. | Documentale: P. 20 |
-| DF-18 | Dati dell'account| Dati - Account | MUST | Per ogni account il sistema memorizza: nome utente, hash della password e ruolo| Intervista|
-| DF-18.1 | Valori ammessi per i dati dell'account| Dati - Account| MUST | Il nome dell'account non è né vuoto né composto da soli spazi. La password scelta ha almeno 7 caratteri, di cui almeno 2 cifre ed 1 speciale (!,",^,?,/,&,$,%,£,\,(,),[,],{,}). Il ruolo è uno tra *Segretario* e *Segretario Amministratore*| Intervista|
-| DF-18.2 | Nomina del segretario amministratore | Dati - Account| MUST | Il *segretario amministratore* è unico.| Intervista|
-| DF-18.3 | Unicità del nome utente | Dati - Account| MUST | Non possono esistere due account con lo stesso nome utente (cf. *A-2*). Un inserimento che violi il vincolo viene rifiutato e l'archivio resta invariato.| Intervista|
-| DF-19 | Formato della data e dell'ora | Dati - Formato | MUST | Tutte le date e le ore gestite dall'applicazione sono espresse nei seguenti formati:<br>&bull; Data: `gg-mm-aaaa`, corrispondente ad una data esistente del calendario <br>&bull; Ora: `hh:mm` (in formato 24h), con *hh* compreso tra 00 e 23 e *mm* compreso tra 00 e 59. | Intervista|
+| DF-18 | Dati dell'account| Dati - Account | MUST | Per ogni account il sistema memorizza: nome utente, hash della password e ruolo| Deduzione|
+| DF-18.1 | Valori ammessi per i dati dell'account| Dati - Account| MUST | Il nome dell'account non è né vuoto né composto da soli spazi. La password scelta ha almeno 7 caratteri, di cui almeno 2 cifre ed 1 speciale (!,",^,?,/,&,$,%,£,\,(,),[,],{,}). Il ruolo è uno tra *Segretario* e *Segretario Amministratore*| Deduzione|
+| DF-18.2 | Nomina del segretario amministratore | Dati - Account| MUST | Il *segretario amministratore* è unico.| Deduzione|
+| DF-18.3 | Unicità del nome utente | Dati - Account| MUST | Non possono esistere due account con lo stesso nome utente (cf. *A-2*). Un inserimento che violi il vincolo viene rifiutato e l'archivio resta invariato.| Deduzione|
+| DF-19 | Formato della data e dell'ora | Dati - Formato | MUST | Tutte le date e le ore gestite dall'applicazione sono espresse nei seguenti formati:<br>&bull; Data: `gg-mm-aaaa`, corrispondente ad una data esistente del calendario <br>&bull; Ora: `hh:mm` (in formato 24h), con *hh* compreso tra 00 e 23 e *mm* compreso tra 00 e 59. | Deduzione|
 
 ### 2.4 Requisiti dell’interfaccia utente (UI)
 
 | Codice | Requisito | Categoria | Priorità | Descrizione | Fonte |
 |---|---|---|---|---|---|
 | UI-1 | Modulo di inserimento di una prenotazione| UI-Prenotazioni| MUST | La GUI deve fornire all'utente un modulo per l'inserimento di una prenotazione (*IF-3.1* e *IF-3.2*). Essa deve permettere:<br>&bull; La scelta del docente, dell'aula e del tipo di attività da un elenco di voci provenienti da quelle precedentemente immesse nel sistema<br>&bull; Dei campi di testo per la specifica della denominazione dell'attività <br>&bull; Delle aree per la selezione della data di inizio occupazione e della fascia oraria interessata<br>&bull; Una checkbox per definire la ricorrenza della prenotazione. Se la checkbox è selezionata è possibile indicare la data di termine per le attività; altrimenti il campo non è modificabile| Documentale: P.18 |
-| UI-2 | Presentazione degli esiti delle operazioni| UI-Avvisi| MUST | La GUI deve presentare all'utente dei messaggi circa l'esito dell'operazione che è stata completata | Intervista |
-| UI-3| Riepilogo e Ricerca delle prenotazioni | UI-Prenotazioni | MUST | La GUI deve fornire all'utente una schermata di riepilogo delle prenotazioni registrate nel sistema (*IF-3.6*). Lì deve essere possibile anche ricercare le prenotazioni in accordo ai criteri specificati in *IF-3.7* e *IF-3.8*| Intervista |
-| UI-4| Modifica delle prenotazioni | UI-Prenotazioni | SHOULD | Il sistema deve disporre di una schermata nella quale sia possibile modificare i campi di una prenotazione in accordo con *IF-3.3*| Intervista |
+| UI-2 | Presentazione degli esiti delle operazioni| UI-Avvisi| MUST | La GUI deve presentare all'utente dei messaggi circa l'esito dell'operazione che è stata completata | Deduzione |
+| UI-3| Riepilogo e Ricerca delle prenotazioni | UI-Prenotazioni | MUST | La GUI deve fornire all'utente una schermata di riepilogo delle prenotazioni registrate nel sistema (*IF-3.6*). Lì deve essere possibile anche ricercare le prenotazioni in accordo ai criteri specificati in *IF-3.7* e *IF-3.8*| Deduzione |
+| UI-4| Modifica delle prenotazioni | UI-Prenotazioni | SHOULD | Il sistema deve disporre di una schermata nella quale sia possibile modificare i campi di una prenotazione in accordo con *IF-3.3*| Deduzione |
 | UI-5| Cancellazione delle prenotazioni | UI-Prenotazioni | MUST | Il sistema deve disporre di una schermata nella quale sia possibile cancellare una prenotazione singola o, per una ricorrente, una sua occorrenza o tutte quelle future a partire dalla data corrente in accordo con *IF-3.4* e *IF-3.5*| Documentale: P.20 |
-| UI-6 | Modulo di inserimento dei dati circa le norme generali dell'accademia| UI-Configurazione| MUST | La GUI deve fornire all'utente un modulo per inserire nel sistema le informazioni circa le norme generali dell'accademia (*IF-4.1* e *IF-4.2*). In particolar modo, deve fornire un'area per la selezione delle date di inizio e fine attività accademiche e delle giornate festive. A ciò è da aggiungersi anche la possibilità di specificare il dominio dell'e-mail istituzionale dei docenti.| Intervista |
-| UI-7 | Schermata di accesso | UI - Account| MUST | Un utente si autentica nel sistema mediante la schermata di accesso (*A-8*). Essa è composta da campi di testo per l'inserimento di *nome utente* e *password* e di un pulsante per **recuperare la password**| Intervista |
-| UI-8 | Schermata di registrazione | UI - Account| MUST | Un utente si può registrare nel sistema mediante la schermata di registrazione. Essa è composta da campi di testo per l'inserimento di *nome utente* e *password* (da scrivere 2 volte per conferma). Tale schermata è visibile solo ai Segretari amministratori o a tutti per la prima configurazione del sistema (quando non esiste ancora alcun Segretario amministratore) (*A-7*)| Intervista |
-| UI-9 | Schermata di gestione degli account | UI - Account| MUST |Il sistema deve disporre di una schermata nella quale è mostrato a video l'elenco degli account registrati. La schermata permette, mediante pulsanti e caselle di testo, la rimozione di un account e la modifica della sua password.| Intervista |
-|UI-10|Finestra di richiesta conferma operazione| UI-Avvisi | MUST | Il sistema associa alle operazioni di cancellazione dei dati in archivio, una finestra per confermare la volontà di effettuare modifiche all'archivio. Tale riquadro consta di un riepilogo dell'attività che verrà svolta in caso di conferma e di due pulsanti: uno per continuare ed uno per annullare l'operazione. | Intervista|
+| UI-6 | Modulo di inserimento dei dati circa le norme generali dell'accademia| UI-Configurazione| MUST | La GUI deve fornire all'utente un modulo per inserire nel sistema le informazioni circa le norme generali dell'accademia (*IF-4.1* e *IF-4.2*). In particolar modo, deve fornire un'area per la selezione delle date di inizio e fine attività accademiche e delle giornate festive. A ciò è da aggiungersi anche la possibilità di specificare il dominio dell'e-mail istituzionale dei docenti.| Deduzione |
+| UI-7 | Schermata di accesso | UI - Account| MUST | Un utente si autentica nel sistema mediante la schermata di accesso (*A-8*). Essa è composta da campi di testo per l'inserimento di *nome utente* e *password* e di un pulsante per **recuperare la password**| Deduzione |
+| UI-8 | Schermata di registrazione | UI - Account| MUST | Un utente si può registrare nel sistema mediante la schermata di registrazione. Essa è composta da campi di testo per l'inserimento di *nome utente* e *password* (da scrivere 2 volte per conferma). Tale schermata è visibile solo ai Segretari amministratori o a tutti per la prima configurazione del sistema (quando non esiste ancora alcun Segretario amministratore) (*A-7*)| Deduzione |
+| UI-9 | Schermata di gestione degli account | UI - Account| MUST |Il sistema deve disporre di una schermata nella quale è mostrato a video l'elenco degli account registrati. La schermata permette, mediante pulsanti e caselle di testo, la rimozione di un account e la modifica della sua password.| Deduzione |
+|UI-10|Finestra di richiesta conferma operazione| UI-Avvisi | MUST | Il sistema associa alle operazioni di cancellazione dei dati in archivio, una finestra per confermare la volontà di effettuare modifiche all'archivio. Tale riquadro consta di un riepilogo dell'attività che verrà svolta in caso di conferma e di due pulsanti: uno per continuare ed uno per annullare l'operazione. | Deduzione|
 | UI-11 | Modulo di inserimento di un'aula| UI-Aule| MUST | La GUI deve fornire all'utente un modulo per l'inserimento di un'aula (*IF-1.1*).| Documentale: P.19 |
 | UI-12 | Modifica delle aule| UI-Aule| MUST | La GUI deve fornire una schermata nella quale è possibile modificare i dati di un'aula (*IF-1.2*).| Documentale: P.19 |
 | UI-13 | Cancellazione delle aule | UI-Aule| MUST | La GUI deve fornire una schermata per cancellare le aule (*IF-1.3*).| Documentale: P.19 |
@@ -851,7 +851,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 
 | Codice | Requisito | Categoria | Priorità | Descrizione | Fonte |
 |---|---|---|---|---|---|
-| IS-1 | Interfacciamento del sistema con un Mail Server| Comunicazione | MUST | Il sistema si interfaccia con un mail server per inviare la conferma delle prenotazioni alle e-mail dei docenti. | Intervista. |
+| IS-1 | Interfacciamento del sistema con un Mail Server| Comunicazione | MUST | Il sistema si interfaccia con un mail server per inviare la conferma delle prenotazioni alle e-mail dei docenti. | Deduzione. |
 
 ---
 
@@ -1496,21 +1496,21 @@ La matrice di tracciabilità collega ogni requisito alla sua **fonte** (tracciab
 | BF-2 | Gestione anagrafica docenti | UC-08, UC-09, UC-10, UC-11, UC-12, UC-13 | | | Documentale: P. 19 |
 | BF-3 | Prenotazione di un'aula | UC-14, UC-15, UC-16, UC-17, UC-23 | | | Documentale: P. 18 e 20 |
 | BF-4 | Consultazione e eliminazione di una prenotazione | UC-17, UC-18, UC-19, UC-20, UC-21, UC-22, UC-23, UC-29 | | | Documentale: P. 20 |
-| BF-5 | Autenticazione di un account | UC-01, UC-28 | | | Intervista |
-| BF-6 | Registrazione di un account | UC-02 | | | Intervista |
-| BF-7 | Gestione degli account | UC-25, UC-26, UC-27 | | | Intervista |
-| BF-8 | Impostazione dei dati di configurazione | UC-24, UC-30 | | | Intervista |
+| BF-5 | Autenticazione di un account | UC-01, UC-28 | | | Deduzione |
+| BF-6 | Registrazione di un account | UC-02 | | | Deduzione |
+| BF-7 | Gestione degli account | UC-25, UC-26, UC-27 | | | Deduzione |
+| BF-8 | Impostazione dei dati di configurazione | UC-24, UC-30 | | | Deduzione |
  
 ### 5.2 Funzionalità individuali
  
 | Requisito | Nome | Casi d'uso | Package / Classi / Metodi | Casi di test | Fonte |
 |---|---|---|---|---|---|
-| IF-0.1 | Accesso al sistema | UC-01 | | | Intervista |
-| IF-0.2 | Creazione account | UC-02 | | | Intervista |
-| IF-0.3 | Visualizzazione degli account | UC-25 | | | Intervista |
-| IF-0.4 | Rimozione account | UC-26 | | | Intervista |
-| IF-0.5 | Ripristino password account | UC-27 | | | Intervista |
-| IF-0.6 | Disconnessione account | UC-28 | | | Intervista |
+| IF-0.1 | Accesso al sistema | UC-01 | | | Deduzione |
+| IF-0.2 | Creazione account | UC-02 | | | Deduzione |
+| IF-0.3 | Visualizzazione degli account | UC-25 | | | Deduzione |
+| IF-0.4 | Rimozione account | UC-26 | | | Deduzione |
+| IF-0.5 | Ripristino password account | UC-27 | | | Deduzione |
+| IF-0.6 | Disconnessione account | UC-28 | | | Deduzione |
 | IF-1.1 | Creazione aula | UC-03 | | | Documentale: P. 17 e 19 |
 | IF-1.2 | Modifica aula | UC-04 | | | Documentale: P. 19 |
 | IF-1.3 | Cancellazione aula | UC-05 (include UC-13) | | | Documentale: P. 19 |
@@ -1524,15 +1524,15 @@ La matrice di tracciabilità collega ogni requisito alla sua **fonte** (tracciab
 | IF-2.5 | Ricerca docente | UC-12 | | | Documentale: P. 19 |
 | IF-3.1 | Inserimento prenotazione singola | UC-15 (include UC-17, UC-23) | | | Documentale: P. 20 |
 | IF-3.2 | Inserimento prenotazione ricorrente | UC-16 (estende UC-15), UC-17 | | | Documentale: P. 20 |
-| IF-3.3 | Modifica prenotazione | UC-20 (include UC-17, UC-23) | | | Intervista |
+| IF-3.3 | Modifica prenotazione | UC-20 (include UC-17, UC-23) | | | Deduzione |
 | IF-3.4 | Cancellazione prenotazione singola | UC-21 (include UC-23) | | | Documentale: P. 20 |
 | IF-3.5 | Cancellazione prenotazione ricorrente | UC-22 (estende UC-21) | | | Documentale: P. 20 |
 | IF-3.6 | Visualizzazione prenotazioni | UC-18 | | | Documentale: P. 20 |
 | IF-3.7 | Visualizzazione prenotazioni filtrate | UC-19 (include UC-29) | | | Documentale: P. 20 |
-| IF-3.8 | Ricerca prenotazioni | UC-29 (incluso da UC-19) | | | Intervista |
-| IF-3.9 | Invio e-mail di conferma prenotazione | UC-23 (incluso da UC-15, UC-20, UC-21) | | | Intervista |
-| IF-4.1 | Configurazione del periodo delle attività accademiche | UC-24 | | | Intervista |
-| IF-4.2 | Configurazione dominio e-mail istituzionale | UC-30 | | | Intervista |
+| IF-3.8 | Ricerca prenotazioni | UC-29 (incluso da UC-19) | | | Deduzione |
+| IF-3.9 | Invio e-mail di conferma prenotazione | UC-23 (incluso da UC-15, UC-20, UC-21) | | | Deduzione |
+| IF-4.1 | Configurazione del periodo delle attività accademiche | UC-24 | | | Deduzione |
+| IF-4.2 | Configurazione dominio e-mail istituzionale | UC-30 | | | Deduzione |
  
 ### 5.3 Requisiti sui dati e sui formati
  
@@ -1552,33 +1552,33 @@ La matrice di tracciabilità collega ogni requisito alla sua **fonte** (tracciab
 | DF-12 | Cancellazione con prenotazioni associate | UC-05, UC-10, UC-13 | | | Analisi (slide 17–18) e A-5 |
 | DF-13 | Dati della prenotazione | UC-13, UC-15, UC-16, UC-17, UC-18, UC-19, UC-20, UC-21, UC-22, UC-23, UC-29 | | | Documentale: P. 18 |
 | DF-14 | Obbligatorietà dei dati della prenotazione | UC-15, UC-16, UC-20 | | | Documentale: P. 18 |
-| DF-15 | Valori ammessi per i dati della prenotazione | UC-15, UC-16, UC-20 | | | Intervista |
-| DF-15.1 | Valori ammessi per tipo di attività nelle prenotazioni | UC-15, UC-20 | | | Intervista |
-| DF-15.2 | Valori ammessi per la data nelle prenotazioni | UC-14, UC-15, UC-16, UC-20, UC-24 | | | Intervista |
-| DF-15.3 | Valori ammessi per l'ora nelle prenotazioni | UC-14, UC-15, UC-20 | | | Intervista |
-| DF-16 | Dati circa le norme generali dell'accademia | UC-16, UC-24 | | | Intervista |
-| DF-16.1 | Valori ammessi per il periodo accademico | UC-24 | | | Intervista |
+| DF-15 | Valori ammessi per i dati della prenotazione | UC-15, UC-16, UC-20 | | | Deduzione |
+| DF-15.1 | Valori ammessi per tipo di attività nelle prenotazioni | UC-15, UC-20 | | | Deduzione |
+| DF-15.2 | Valori ammessi per la data nelle prenotazioni | UC-14, UC-15, UC-16, UC-20, UC-24 | | | Deduzione |
+| DF-15.3 | Valori ammessi per l'ora nelle prenotazioni | UC-14, UC-15, UC-20 | | | Deduzione |
+| DF-16 | Dati circa le norme generali dell'accademia | UC-16, UC-24 | | | Deduzione |
+| DF-16.1 | Valori ammessi per il periodo accademico | UC-24 | | | Deduzione |
 | DF-17 | Persistenza dell'archivio | Trasversale: tutti i casi d'uso che leggono o salvano l'archivio (tutti tranne UC-23, UC-28) | | | Documentale: P. 20 |
-| DF-18 | Dati dell'account | UC-01, UC-02, UC-25, UC-26, UC-27 | | | Intervista |
-| DF-18.1 | Valori ammessi per i dati dell'account | UC-02, UC-27 | | | Intervista |
-| DF-18.2 | Nomina del segretario amministratore | UC-02, UC-26 | | | Intervista |
-| DF-18.3 | Unicità del nome utente | UC-02, UC-27 | | | Intervista |
-| DF-19 | Formato della data e dell'ora | UC-14, UC-15, UC-20, UC-24, UC-29 | | | Intervista |
+| DF-18 | Dati dell'account | UC-01, UC-02, UC-25, UC-26, UC-27 | | | Deduzione |
+| DF-18.1 | Valori ammessi per i dati dell'account | UC-02, UC-27 | | | Deduzione |
+| DF-18.2 | Nomina del segretario amministratore | UC-02, UC-26 | | | Deduzione |
+| DF-18.3 | Unicità del nome utente | UC-02, UC-27 | | | Deduzione |
+| DF-19 | Formato della data e dell'ora | UC-14, UC-15, UC-20, UC-24, UC-29 | | | Deduzione |
  
 ### 5.4 Interfaccia utente e interfacce con altri sistemi
  
 | Requisito | Nome | Casi d'uso | Package / Classi / Metodi | Casi di test | Fonte |
 |---|---|---|---|---|---|
 | UI-1 | Modulo di inserimento di una prenotazione | UC-15, UC-16 | | | Documentale: P. 18 |
-| UI-2 | Presentazione degli esiti delle operazioni | Trasversale: tutti i casi d'uso tranne UC-13, UC-17 (verifiche interne) | | | Intervista |
-| UI-3 | Riepilogo e Ricerca delle prenotazioni | UC-18, UC-19, UC-29 | | | Intervista |
-| UI-4 | Modifica delle prenotazioni | UC-20 | | | Intervista |
+| UI-2 | Presentazione degli esiti delle operazioni | Trasversale: tutti i casi d'uso tranne UC-13, UC-17 (verifiche interne) | | | Deduzione |
+| UI-3 | Riepilogo e Ricerca delle prenotazioni | UC-18, UC-19, UC-29 | | | Deduzione |
+| UI-4 | Modifica delle prenotazioni | UC-20 | | | Deduzione |
 | UI-5 | Cancellazione delle prenotazioni | UC-21, UC-22 | | | Documentale: P. 20 |
-| UI-6 | Modulo dei dati sulle norme generali dell'accademia | UC-24, UC-30 | | | Intervista |
-| UI-7 | Schermata di accesso | UC-01, UC-28 | | | Intervista |
-| UI-8 | Schermata di registrazione | UC-02 | | | Intervista |
-| UI-9 | Schermata di gestione degli account | UC-25, UC-26, UC-27 | | | Intervista |
-| UI-10 | Finestra di richiesta conferma operazione | UC-05, UC-10, UC-21, UC-22, UC-26 | | | Intervista |
+| UI-6 | Modulo dei dati sulle norme generali dell'accademia | UC-24, UC-30 | | | Deduzione |
+| UI-7 | Schermata di accesso | UC-01, UC-28 | | | Deduzione |
+| UI-8 | Schermata di registrazione | UC-02 | | | Deduzione |
+| UI-9 | Schermata di gestione degli account | UC-25, UC-26, UC-27 | | | Deduzione |
+| UI-10 | Finestra di richiesta conferma operazione | UC-05, UC-10, UC-21, UC-22, UC-26 | | | Deduzione |
 | UI-11 | Modulo di inserimento di un'aula | UC-03 | | | Documentale: P. 19 |
 | UI-12 | Modifica delle aule | UC-04 | | | Documentale: P. 19 |
 | UI-13 | Cancellazione delle aule | UC-05 | | | Documentale: P. 19 |
@@ -1586,7 +1586,7 @@ La matrice di tracciabilità collega ogni requisito alla sua **fonte** (tracciab
 | UI-15 | Modulo di inserimento dei docenti | UC-08 | | | Documentale: P. 19 |
 | UI-16 | Modifica dei docenti | UC-09 | | | Documentale: P. 19 |
 | UI-17 | Riepilogo, ricerca e cancellazione dei docenti | UC-10, UC-11, UC-12 | | | Documentale: P. 19 |
-| IS-1 | Interfacciamento del sistema con un Mail Server | UC-23 (incluso da UC-15, UC-20, UC-21) | | | Intervista |
+| IS-1 | Interfacciamento del sistema con un Mail Server | UC-23 (incluso da UC-15, UC-20, UC-21) | | | Deduzione |
  
 ### 5.5 Requisiti non funzionali e vincoli
  
