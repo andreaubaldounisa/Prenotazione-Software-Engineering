@@ -1241,7 +1241,20 @@ Le tabelle seguenti descrivono tutti i casi d'uso del diagramma (Figura 4.1), in
 | **Requisiti correlati** | IF-1.4, DF-7, DF-17, UI-2 e UI-14. |
  
 ---
+
+### UC-08 – Inserisci docente
  
+| Campo | Descrizione |
+|---|---|
+| **Attori partecipanti** | Segretario |
+| **Precondizioni** | L'utente è autenticato (`UC-01`), l'archivio dei docenti e delle configurazioni è caricato in memoria (*DF-17*) e il dominio istituzionale è stato configurato (`UC-30`). |
+| **Postcondizioni** | Il nuovo docente è registrato nell'archivio e salvato in modo persistente su file locale. |
+| **Flusso normale** | 1. L'utente accede alla sezione di gestione dei docenti e seleziona il comando di inserimento di un nuovo docente.<br>2. Il sistema mostra il modulo di inserimento (*UI-15*).<br>3. L'utente inserisce e-mail istituzionale, nome e cognome.<br>4. L'utente richiede il salvataggio.<br>5. Il sistema verifica che i campi siano valorizzati (*DF-2*), il formato dell'e-mail (*DF-4*), il dominio istituzionale (*DF-5*) e i caratteri di nome e cognome (*DF-6*).<br>6. Il sistema verifica che l'e-mail non sia già presente in archivio (*DF-3*, *A-2*).<br>7. Il sistema aggiunge il docente (*DF-1*) e salva su file (*NFC-16*).<br>8. Il sistema mostra un messaggio di conferma (*UI-2*). |
+| **Flussi alternativi** | **4a. Operazione annullata:**<br>1. L'utente abbandona l'inserimento e l'archivio resta invariato.<br>**5a. Dati mancanti o non validi:**<br>1. Il sistema indica il vincolo violato (*UI-2*).<br>2. L'archivio resta invariato e l'utente può correggere i dati.<br>**6a. E-mail già presente:**<br>1. Il sistema rifiuta l'inserimento segnalando la violazione dell'unicità (*UI-2*).<br>2. L'archivio resta invariato e l'utente può correggere l'e-mail.<br>**7a. Salvataggio non riuscito:**<br>1. Il sistema annulla l'operazione, lascia invariati i file e i dati in memoria e mostra un messaggio di errore (*NFC-17*). |
+| **Requisiti correlati** | IF-2.1, DF-1, DF-2, DF-3, DF-4, DF-5, DF-6, DF-17, A-1, A-2, NFC-16, NFC-17, UI-2 e UI-15. |
+ 
+---
+
 ### UC-10 – Cancella docente
  
 | Campo | Descrizione |
@@ -1304,18 +1317,9 @@ Le tabelle seguenti descrivono tutti i casi d'uso del diagramma (Figura 4.1), in
 | **Flusso normale** | 1. L'utente accede alla sezione dedicata alla ricerca delle aule disponibili.<br>2. L'utente inserisce la data e la fascia oraria (ora di inizio e ora di fine) desiderate.<br>3. L'utente conferma l'avvio della ricerca.<br>4. Il sistema valida i parametri inseriti verificando il formato di data e ora (DF-19), la validità della data rispetto ai giorni lavorativi e al periodo accademico (DF-15.2) e che l'ora di fine sia successiva all'ora di inizio (DF-15.3).<br>5. Il sistema filtra le aule presenti in archivio (DF-7) selezionando esclusivamente quelle prive di prenotazioni sovrapposte nella data e fascia oraria indicate (due fasce con il solo estremo in comune non sono considerate sovrapposte).<br>6. Il sistema mostra a schermo, in sola lettura, la lista delle aule disponibili. |
 | **Flussi alternativi** | **4a. Data o fascia oraria non valide:**<br>1. Il sistema rileva una violazione di formato o di validità (es. data passata, festiva, fuori dal periodo accademico oppure ora di fine non successiva all'ora di inizio) e segnala l'errore a video (UI-2).<br>2. L'utente può correggere i parametri e ripetere la ricerca.<br>**6a. Nessuna aula disponibile:**<br>1. Nessuna aula risulta libera nell'intervallo richiesto (oppure l'archivio delle aule è vuoto).<br>2. Il sistema mostra un messaggio esplicativo che indica l'assenza di aule disponibili (UI-2). |
 | **Requisiti correlati** |IF-1.6, DF-7, DF-15.2, DF-15.3, DF-17, DF-19 e UI-2. |
----
-### UC-08 – Inserisci docente
 
-| Campo | Descrizione |
-|---|---|
-| **Attori partecipanti** | Segretario |
-| **Precondizioni** | L'utente è autenticato e si trova nella sezione "Gestione docenti". |
-| **Postcondizioni** | Il nuovo docente è registrato nell'archivio e salvata in modo persistente su file locale.|
-| **Flusso normale** |  |
-| **Flussi alternativi** | |
-| **Requisiti correlati** | |
 ---
+
 ### UC-15 – Inserisci prenotazione
 
 | Campo | Descrizione |
@@ -1328,6 +1332,70 @@ Le tabelle seguenti descrivono tutti i casi d'uso del diagramma (Figura 4.1), in
 | **Requisiti correlati** | IF-3.1, IF-3.9, DF-13, DF-14, DF-15, DF-15.1, DF-15.2, DF-15.3, DF-17, DF-19, NFC-2, NFC-3, NFC-16, NFC-17, NFC-25, IS-1, UI-1, UI-2, UC-16, UC-17 e UC-23. |
 
 ---
+## UC-16 – Definisci ricorrenza settimanale
+ 
+| Campo | Descrizione |
+|---|---|
+| **Attori partecipanti** | Segretario |
+| **Precondizioni** | È in corso `UC-15 Inserisci prenotazione`, la data di inizio è stata inserita e l'utente ha selezionato la casella della ricorrenza (*UI-1*). |
+| **Postcondizioni** | La data di termine è acquisita ed è determinato l'elenco delle occorrenze della serie, sottoposto ai controlli di `UC-15`. L'archivio resta invariato fino alla registrazione. |
+| **Flusso normale** | 1. Il sistema abilita il campo della data di termine (*UI-1*).<br>2. L'utente inserisce la data di termine.<br>3. Il sistema verifica che la data sia nel formato previsto (*DF-19*), successiva alla data di inizio e compresa nel periodo delle attività accademiche (*DF-15.2*, *DF-16*).<br>4. Il sistema genera le occorrenze settimanali, nello stesso giorno della settimana della data di inizio, fino alla data di termine inclusa, escludendo le date festive (*A-6*).<br>5. Il flusso torna a `UC-15`. |
+| **Flussi alternativi** | **3a. Data di termine mancante o non valida:**<br>1. Il sistema indica il vincolo violato (*UI-2*).<br>2. L'utente può correggere la data oppure deselezionare la ricorrenza. |
+| **Requisiti correlati** | IF-3.2, A-6, DF-13, DF-14, DF-15, DF-15.2, DF-16, DF-19, UI-1 e UI-2. |
+ 
+---
+ 
+### UC-17 – Verifica sovrapposizioni (aula e docente)
+ 
+| Campo | Descrizione |
+|---|---|
+| **Attori partecipanti** | Nessuno in modo diretto: è incluso in `UC-15` e `UC-20`. |
+| **Precondizioni** | Sono disponibili aula, docente, fascia oraria e data (o elenco delle occorrenze) della prenotazione da verificare, già validati. L'archivio delle prenotazioni è caricato in memoria. |
+| **Postcondizioni** | Il caso d'uso chiamante riceve l'esito della verifica. L'archivio resta invariato. |
+| **Flusso normale** | 1. Per ogni data da verificare, il sistema individua le prenotazioni dello stesso giorno relative alla stessa aula o allo stesso docente.<br>2. Il sistema controlla che nessuna di esse abbia una fascia oraria sovrapposta (*NFC-2*, *NFC-3*). Due fasce con in comune il solo estremo, di termine per l'una e di inizio per l'altra, non sono sovrapposte.<br>3. Il sistema restituisce l'esito «nessun conflitto». |
+| **Flussi alternativi** | **1a. Verifica richiesta da una modifica:**<br>1. Il sistema esclude dal confronto la prenotazione originale e, se ricorrente, le sue occorrenze future o in corso.<br>2. Il flusso prosegue dal passo 2.<br>**2a. Sovrapposizione rilevata sull'aula o sul docente:**<br>1. Il sistema restituisce l'esito negativo con le prenotazioni in conflitto.<br>2. Il caso d'uso chiamante rifiuta l'intera operazione, anche se il conflitto riguarda una sola occorrenza di una serie (*A-6*). |
+| **Requisiti correlati** | NFC-2, NFC-3, A-6 e DF-13. |
+ 
+---
+### UC-18 – Visualizza prenotazioni
+ 
+| Campo | Descrizione |
+|---|---|
+| **Attori partecipanti** | Segretario |
+| **Precondizioni** | L'utente è autenticato (`UC-01`) e l'archivio delle prenotazioni è caricato in memoria (*DF-17*). |
+| **Postcondizioni** | L'elenco completo delle prenotazioni è visibile in sola lettura, ordinato per data e ora. L'archivio resta invariato. |
+| **Flusso normale** | 1. L'utente accede alla schermata di riepilogo delle prenotazioni (*UI-3*).<br>2. Il sistema legge le prenotazioni presenti in archivio (*DF-13*).<br>3. Il sistema le ordina per data e ora.<br>4. Il sistema mostra l'elenco. |
+| **Flussi alternativi** | **2a. Nessuna prenotazione registrata:**<br>1. Il sistema mostra un messaggio che indica l'assenza di prenotazioni (*UI-2*). |
+| **Requisiti correlati** | IF-3.6, DF-13, DF-17, UI-2 e UI-3. |
+ 
+---
+ 
+### UC-19 – Visualizza prenotazioni filtrate (per aula o docente)
+ 
+| Campo | Descrizione |
+|---|---|
+| **Attori partecipanti** | Segretario |
+| **Precondizioni** | L'utente è autenticato (`UC-01`) e l'archivio delle prenotazioni è caricato in memoria (*DF-17*). |
+| **Postcondizioni** | Le prenotazioni relative all'aula o al docente scelto sono visibili in sola lettura, ordinate per data e ora. L'archivio resta invariato. |
+| **Flusso normale** | 1. L'utente accede alla schermata di riepilogo delle prenotazioni (*UI-3*).<br>2. L'utente sceglie il filtro, per aula o per docente, e il relativo valore.<br>3. Il sistema esegue `UC-29 Cerca prenotazioni` con il criterio e il valore scelti.<br>4. Il sistema mostra le prenotazioni trovate, ordinate per data e ora. |
+| **Flussi alternativi** | **3a. Nessuna prenotazione soddisfa il filtro:**<br>1. Il sistema mostra un messaggio che indica l'esito nullo (*UI-2*).<br>2. L'utente può scegliere un altro filtro. |
+| **Requisiti correlati** | IF-3.7, IF-3.8, DF-1, DF-7, DF-13, DF-17, UI-2, UI-3 e UC-29. |
+ 
+---
+ 
+### UC-20 – Modifica prenotazione
+ 
+| Campo | Descrizione |
+|---|---|
+| **Attori partecipanti** | Segretario; Mail Server («sistema»), tramite `UC-23` |
+| **Precondizioni** | L'utente è autenticato (`UC-01`), gli archivi sono caricati in memoria (*DF-17*) e la prenotazione da modificare è registrata e non passata. |
+| **Postcondizioni** | La prenotazione (per una serie, le sole occorrenze future o in corso) è aggiornata in archivio e su file. Il docente ha ricevuto la ricevuta oppure il segretario ha visto l'avviso di mancato invio (*NFC-25*). |
+| **Flusso normale** | 1. L'utente seleziona una prenotazione e il comando di modifica.<br>2. Il sistema mostra la schermata di modifica con i dati attuali (*UI-4*).<br>3. L'utente modifica uno o più tra: aula, docente, tipo di attività, denominazione, data di inizio (solo se la prima occorrenza non è passata), fascia oraria e, per una serie, data di termine. La natura singola o ricorrente non è modificabile.<br>4. L'utente richiede il salvataggio.<br>5. Il sistema verifica campi obbligatori (*DF-14*), formati (*DF-19*) e valori ammessi (*DF-15.1*, *DF-15.2*, *DF-15.3*).<br>6. Il sistema esegue `UC-17 Verifica sovrapposizioni`.<br>7. Il sistema aggiorna la prenotazione e salva su file (*NFC-16*).<br>8. Il sistema mostra un messaggio di conferma (*UI-2*).<br>9. Il sistema esegue `UC-23 Notifica docente via e-mail`. |
+| **Flussi alternativi** | **4a. Operazione annullata:**<br>1. L'utente abbandona la modifica e l'archivio resta invariato.<br>**5a. Dati mancanti o non validi:**<br>1. Il sistema indica il vincolo violato (*UI-2*).<br>2. L'archivio resta invariato e l'utente può correggere i dati.<br>**6a. Sovrapposizione rilevata:**<br>1. Il sistema segnala il conflitto indicando la prenotazione già esistente.<br>2. La modifica è rifiutata e l'archivio resta invariato (*NFC-2*, *NFC-3*).<br>**7a. Salvataggio non riuscito:**<br>1. Il sistema annulla l'operazione e mostra un messaggio di errore (*NFC-17*).<br>2. Nessuna ricevuta viene inviata. |
+| **Requisiti correlati** | IF-3.3, IF-3.9, A-4, A-6, DF-13, DF-14, DF-15, DF-15.1, DF-15.2, DF-15.3, DF-17, DF-19, NFC-2, NFC-3, NFC-16, NFC-17, NFC-25, IS-1, UI-2, UI-4, UC-17 e UC-23. |
+ 
+---
+
 ### UC-24 – Configura periodo attività accademiche
 
 | Campo | Descrizione |
