@@ -642,11 +642,11 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | Campo | Descrizione |
 |---|---|
 | **Nome**|Cancellazione prenotazione singola.|
-| **Descrizione** |Il sistema permette all'utente la cancellazione dall'archivio di una prenotazione singola (oppure una singola occorrenza di una serie ricorrente).|
+| **Descrizione** |Il sistema permette all'utente la cancellazione dall'archivio di una prenotazione singola non passata (oppure una singola occorenza non passata di una serie ricorrente).|
 | **Input** |*Prenotazione da cancellare* dall'archivio|
 | **Output** |Il sistema restituisce un messaggio di conferma se la cancellazione è avvenuta con successo; altrimenti restituisce un messaggio di errore specificando la causa (*UI-2*).|
-| **Elaborazione** |Accede all'archivio e rimuove la prenotazione selezionata. Se la prenotazione fa parte di una serie ricorrente, elimina esclusivamente l'occorrenza indicata lasciando invariate tutte le altre.|
-| **Precondizioni** |L'archivio delle prenotazioni è caricato in memoria e la prenotazione selezionata è stata precedentemente immessa nell'archivio.|
+| **Elaborazione** |Accede all'archivio, verifica che la prenotazione selezionata non sia passata, e rimuove la prenotazione selezionata. Se la prenotazione fa parte di una serie ricorrente, elimina esclusivamente l'occorrenza indicata lasciando invariate tutte le altre.|
+| **Precondizioni** |L'archivio delle prenotazioni è caricato in memoria e la prenotazione selezionata è stata precedentemente immessa nell'archivio e non è passata.|
 | **Postcondizioni** |In caso di successo, la prenotazione non è più presente nell'archivio e sia l'aula sia il docente ad essa associata tornano disponibili nella data e fascia oraria liberate; in caso di errore, l'archivio resta invariato.|
 | **Effetti collaterali** |Aggiornamento persistente del file locale di archivio (*DF-17*).|
 | **Requisiti/Dati necessari** |DF-13, DF-17, UI-2 e UI-5.|
@@ -1254,6 +1254,18 @@ Le tabelle seguenti descrivono tutti i casi d'uso del diagramma (Figura 4.1), in
 | **Requisiti correlati** | IF-2.1, DF-1, DF-2, DF-3, DF-4, DF-5, DF-6, DF-17, A-1, A-2, NFC-16, NFC-17, UI-2 e UI-15. |
  
 ---
+### UC-09 – Modifica docente
+ 
+| Campo | Descrizione |
+|---|---|
+| **Attori partecipanti** | Segretario |
+| **Precondizioni** | L'utente è autenticato (`UC-01`), l'archivio è caricato in memoria (*DF-17*) e il docente da modificare è presente nell'archivio. |
+| **Postcondizioni** |Il docente è aggiornato in archivio e salvato su file. Se è cambiata l'e-mail istituzionale, il nuovo indirizzo è riportato in tutte le prenotazioni collegate al docente (*A-4*).  |
+| **Flusso normale** |1. L'utente seleziona un docente dall'elenco (`UC-11`) o dai risultati di una ricerca (`UC-12`) e sceglie il comando di modifica.<br>2. Il sistema mostra i dati attuali del docente nella schermata di modifica (*UI-16*).<br>3. L'utente modifica uno o più campi tra e-mail istituzionale, nome e cognome (*DF-1*).<br>4. L'utente richiede il salvataggio.<br>5. Il sistema verifica che i campi siano valorizzati (*DF-2*), il formato dell'e-mail (*DF-4*), il dominio istituzionale (*DF-5*), i caratteri di nome e cognome (*DF-6*) e che l'e-mail non sia già usata da un altro docente (*DF-3*, *A-2*).<br>6. Il sistema aggiorna il docente; se l'e-mail istituzionale è cambiata, la aggiorna anche nelle prenotazioni passate, in corso e future collegate (*A-4*). Salva su file (*NFC-16*).<br>7. Il sistema mostra un messaggio di conferma (*UI-2*).  |
+| **Flussi alternativi** | **4a. Operazione annullata:**<br>1. L'utente abbandona la modifica e l'archivio resta invariato.<br>**5a. E-mail istituzionale già usata da un altro docente:**<br>1. Il sistema rifiuta la modifica segnalando la violazione dell'unicità (*DF-3*, *UI-2*).<br>2. L'archivio resta invariato e l'utente può correggere l'e-mail.<br>**5b. Dati incompleti o non validi:**<br>1. Il sistema indica i campi non conformi e il vincolo violato (*UI-2*).<br>2. L'archivio resta invariato e l'utente può correggere i dati.<br>**6a. Salvataggio non riuscito:**<br>1. Il sistema annulla l'operazione, lascia invariati i file e i dati in memoria e mostra un messaggio di errore (*NFC-17*). |
+| **Requisiti correlati** | IF-2.2, DF-1, DF-2, DF-3, DF-4, DF-5, DF-6, DF-17, A-1, A-2, A-4, NFC-16, NFC-17, UI-2 e UI-16. |
+ 
+---
 
 ### UC-10 – Cancella docente
  
@@ -1395,6 +1407,42 @@ Le tabelle seguenti descrivono tutti i casi d'uso del diagramma (Figura 4.1), in
 | **Requisiti correlati** | IF-3.3, IF-3.9, A-4, A-6, DF-13, DF-14, DF-15, DF-15.1, DF-15.2, DF-15.3, DF-17, DF-19, NFC-2, NFC-3, NFC-16, NFC-17, NFC-25, IS-1, UI-2, UI-4, UC-17 e UC-23. |
  
 ---
+### UC-21 – Cancella prenotazione
+
+| Campo | Descrizione |
+|---|---|
+| **Attori partecipanti** | Segretario (o Segretario Amministratore), Mail server (sistema) |
+| **Precondizioni** | L'utente è autenticato (`UC-01`), l'archivio delle prenotazioni è caricato in memoria (*DF-17*) e la prenotazione da cancellare è registrata e non è passata. |
+| **Postcondizioni** | La prenotazione singola (o la sola occorrenza selezionata di una serie ricorrente) non è più presente in archivio e sia l'aula sia il docente tornano disponibili nella data e fascia oraria liberate. Il docente ha ricevuto la ricevuta oppure il segretario ha visto l'avviso di mancato invio (*NFC-25*). |
+| **Flusso normale** | 1. L'utente seleziona una prenotazione dall'elenco (`UC-18`), dall'elenco filtrato (`UC-19`) o dai risultati di una ricerca (`UC-29`) e sceglie il comando di cancellazione (*UI-5*).<br>2. Il sistema verifica che la prenotazione selezionata non sia passata rispetto alla data e all'ora correnti della postazione (*NFC-4*).<br>3. Il sistema mostra una finestra che riepiloga la prenotazione da cancellare e chiede conferma (*UI-10*, *NFC-7*).<br>4. L'utente conferma.<br>5. Il sistema rimuove dall'archivio la prenotazione selezionata (se appartiene a una serie ricorrente, elimina esclusivamente l'occorrenza indicata lasciando invariate tutte le altre) e salva su file (*NFC-16*).<br>6. Il sistema mostra un messaggio di conferma (*UI-2*).<br>7. Il sistema esegue `UC-23 Notifica docente via e-mail`. |
+| **Flussi alternativi** | **1a. Serie ricorrente con scelta di cancellazione delle occorrenze future (o in corso):**<br>1. La prenotazione selezionata fa parte di una serie ricorrente e l'utente sceglie di eliminare tutte le occorrenze future o in corso.<br>2. Si esegue `UC-22 Cancella occorrenze future (o in corso) della serie`.<br>3. Se la cancellazione va a buon fine, il flusso prosegue dal passo 7 (`UC-23`).<br>**2a. Prenotazione già passata:**<br>1. Il sistema rifiuta la cancellazione segnalando l'impossibilità di eliminare prenotazioni passate (*UI-2*).<br>2. L'archivio resta invariato.<br>**4a. Annullamento:**<br>1. L'utente sceglie «Annulla» nella finestra di conferma e la prenotazione resta in archivio (*NFC-7*).<br>**5a. Salvataggio non riuscito:**<br>1. Il sistema annulla l'operazione, lascia invariati i file e i dati in memoria e mostra un messaggio di errore (*NFC-17*).<br>2. Nessuna ricevuta viene inviata. |
+| **Requisiti correlati** | IF-3.4, IF-3.9, DF-13, DF-17, NFC-4, NFC-7, NFC-16, NFC-17, NFC-25, IS-1, UI-2, UI-5, UI-10, UC-22 e UC-23. |
+
+---
+### UC-22 – Cancella occorrenze future (o in corso) della serie
+
+| Campo | Descrizione |
+|---|---|
+| **Attori partecipanti** | Segretario (o Segretario Amministratore), Mail server (sistema) |
+| **Precondizioni** | È in corso `UC-21 Cancella prenotazione`, la prenotazione selezionata appartiene a una serie ricorrente e l'utente ha scelto di cancellare tutte le occorrenze future o in corso (*UI-5*). |
+| **Postcondizioni** | Tutte le occorrenze future o in corso della serie sono rimosse dall'archivio; le occorrenze passate restano invariate. Sia l'aula sia il docente tornano disponibili nelle date e fasce orarie liberate. Il flusso torna a `UC-21` per la notifica via e-mail (`UC-23`). |
+| **Flusso normale** | 1. Il sistema individua tutte le occorrenze della serie ricorrente che risultano future o in corso rispetto alla data e all'ora correnti della postazione (*NFC-4*).<br>2. Il sistema mostra una finestra di conferma che riepiloga la serie e le occorrenze che verranno rimosse (*UI-10*, *NFC-7*).<br>3. L'utente conferma.<br>4. Il sistema rimuove dall'archivio tutte le occorrenze future o in corso della serie, lasciando invariate quelle passate, e salva su file (*NFC-16*).<br>5. Il sistema mostra un messaggio di conferma (*UI-2*).<br>6. Il flusso torna a `UC-21`. |
+| **Flussi alternativi** | **1a. Nessuna occorrenza futura o in corso nella serie:**<br>1. Tutte le occorrenze della serie risultano già passate; il sistema segnala l'impossibilità di procedere (*UI-2*) e l'archivio resta invariato.<br>**3a. Annullamento:**<br>1. L'utente sceglie «Annulla» nella finestra di conferma e l'archivio resta invariato (*NFC-7*).<br>**4a. Salvataggio non riuscito:**<br>1. Il sistema annulla l'operazione, lascia invariati i file e i dati in memoria e mostra un messaggio di errore (*NFC-17*).<br>2. Nessuna ricevuta viene inviata. |
+| **Requisiti correlati** | IF-3.5, DF-13, DF-17, NFC-4, NFC-7, NFC-16, NFC-17, UI-2, UI-5 e UI-10. |
+
+---
+### UC-23 – Notifica docente via e-mail
+
+| Campo | Descrizione |
+|---|---|
+| **Attori partecipanti** | Mail Server (sistema) |
+| **Precondizioni** | Un'operazione di inserimento (`UC-15`), modifica (`UC-20`) o cancellazione (`UC-21`, eventualmente esteso da `UC-22`) di una prenotazione è stata completata e salvata su file (*NFC-16*, *NFC-25*). L'archivio dei docenti è caricato in memoria (*DF-17*). |
+| **Postcondizioni** | La ricevuta (*NFC-5*) è stata affidata al Mail Server per il recapito al docente, oppure all'utente è stato mostrato un avviso di mancato invio (*NFC-25*). L'archivio resta invariato. |
+| **Flusso normale** | 1. Il sistema legge i dati della prenotazione interessata (*DF-13*) e recupera dall'archivio l'e-mail istituzionale del docente associato (*DF-1*).<br>2. Il sistema legge i parametri di connessione al Mail Server dal file di configurazione esterno (*NFC-28*) e prepara la ricevuta in lingua italiana (*NFC-5*) con il riepilogo dell'operazione effettuata.<br>3. Il sistema avvia l'invio dell'e-mail tramite il Mail Server (*IS-1*) su canale cifrato (*NFC-27*) senza bloccare l'interfaccia grafica (*NFC-26*).<br>4. Il Mail Server accetta la comunicazione entro 15 secondi (*NFC-25*).<br>5. Il sistema mostra all'utente un messaggio di conferma dell'avvenuto invio (*UI-2*). |
+| **Flussi alternativi** | **2a. File di configurazione del Mail Server assente o incompleto:**<br>1. Il sistema non avvia l'invio e mostra un avviso che indica che il docente non è stato notificato (*NFC-25*, *NFC-28*, *UI-2*).<br>2. L'operazione sulla prenotazione resta salvata in archivio.<br>**4a. Invio fallito o scadenza del timeout di 15 secondi (server non raggiungibile o invio rifiutato):**<br>1. Il sistema interrompe l'invio senza effettuare nuovi tentativi automatici e mostra un avviso privo di dettagli tecnici che informa l'utente del mancato recapito (*NFC-6*, *NFC-25*, *UI-2*).<br>2. L'operazione sulla prenotazione resta salvata in archivio. |
+| **Requisiti correlati** | IF-3.9, DF-1, DF-13, DF-17, IS-1, NFC-5, NFC-6, NFC-25, NFC-26, NFC-27, NFC-28 e UI-2. |
+
+---
 
 ### UC-24 – Configura periodo attività accademiche
 
@@ -1459,6 +1507,18 @@ Le tabelle seguenti descrivono tutti i casi d'uso del diagramma (Figura 4.1), in
 | **Flussi alternativi** | Nessuno. |
 | **Requisiti correlati** | IF-0.6, A-8, UI-2 e UI-7. |
  
+---
+### UC-29 – Cerca prenotazioni
+
+| Campo | Descrizione |
+|---|---|
+| **Attori partecipanti** | Segretario (o Segretario Amministratore); incluso anche da `UC-19` |
+| **Precondizioni** | L'utente è autenticato (`UC-01`) e l'archivio delle prenotazioni è caricato in memoria (*DF-17*). |
+| **Postcondizioni** | L'elenco delle prenotazioni che soddisfano il criterio di ricerca è visibile in sola lettura. L'archivio resta invariato. |
+| **Flusso normale** | 1. Dalla schermata di riepilogo delle prenotazioni (*UI-3*), l'utente sceglie un criterio di ricerca tra aula prenotata, docente richiedente, tipo di attività, data di inizio prenotazione e fascia oraria (*IF-3.8*).<br>2. L'utente inserisce o seleziona il valore da cercare.<br>3. L'utente avvia la ricerca.<br>4. Se il criterio scelto riguarda una data o una fascia oraria, il sistema ne verifica il formato (*DF-19*).<br>5. Il sistema confronta il valore inserito con le prenotazioni presenti in archivio (*DF-13*) e seleziona quelle corrispondenti al criterio indicato.<br>6. Il sistema mostra in sola lettura l'elenco delle prenotazioni trovate. |
+| **Flussi alternativi** | **4a. Valore di ricerca non valido (es. data o fascia oraria non conforme a *DF-19*):**<br>1. Il sistema segnala l'errore (*UI-2*) e l'utente può correggere il valore inserito.<br>**5a. Nessuna prenotazione corrisponde al criterio:**<br>1. Il sistema mostra un messaggio che attesta l'esito nullo della ricerca (*UI-2*). |
+| **Requisiti correlati** | IF-3.8, DF-13, DF-17, DF-19, NFC-11, UI-2 e UI-3. |
+
 ---
  
 ### UC-30 – Configura dominio e-mail istituzionale
