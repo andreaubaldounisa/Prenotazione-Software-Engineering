@@ -1226,7 +1226,72 @@ Le tabelle seguenti descrivono tutti i casi d'uso del diagramma (Figura 4.1), in
 | **Flusso normale** | 1. L'utente seleziona un'aula dall'elenco (`UC-06`) o dai risultati di una ricerca (`UC-07`) e sceglie il comando di cancellazione (*UI-13*).<br>2. Il sistema esegue `UC-13 Verifica prenotazioni future o in corso collegate` sull'aula selezionata.<br>3. Il sistema mostra una finestra che riepiloga l'aula da cancellare e chiede conferma (*NFC-7*, *UI-10*).<br>4. L'utente conferma.<br>5. Il sistema rimuove l'aula e le sue prenotazioni passate e salva su file (*NFC-16*).<br>6. Il sistema mostra un messaggio di conferma (*UI-2*). |
 | **Flussi alternativi** | **2a. All'aula sono associate prenotazioni future o in corso:**<br>1. Il sistema rifiuta la cancellazione e ne indica il motivo (*DF-12*, *UI-2*).<br>2. L'archivio resta invariato.<br>**4a. Annullamento:**<br>1. L'utente sceglie «Annulla» nella finestra di conferma e l'aula resta in archivio (*NFC-7*).<br>**5a. Salvataggio non riuscito:**<br>1. Il sistema annulla l'operazione, lascia invariati i file e i dati in memoria e mostra un messaggio di errore (*NFC-17*). |
 | **Requisiti correlati** | IF-1.3, DF-7, DF-12, DF-17, A-5, NFC-7, NFC-16, NFC-17, UI-2, UI-10, UI-13 e UC-13. |
+ ---
  
+### UC-06 – Visualizza lista aule
+ 
+| Campo | Descrizione |
+|---|---|
+| **Attori partecipanti** | Segretario (o Segretario Amministratore) |
+| **Precondizioni** | L'utente è autenticato (`UC-01`) e l'archivio delle aule è caricato in memoria (*DF-17*). |
+| **Postcondizioni** | L'elenco delle aule è visibile in sola lettura. L'archivio resta invariato. |
+| **Flusso normale** | 1. L'utente apre la schermata di riepilogo delle aule (*UI-14*).<br>2. Il sistema legge le aule presenti in archivio (*DF-7*).<br>3. Il sistema mostra in sola lettura l'elenco delle aule con codice, nome, edificio, piano e capienza. |
+| **Flussi alternativi** | **2a. Nessuna aula registrata:**<br>1. Il sistema mostra un messaggio che indica l'assenza di aule (*UI-2*). |
+| **Requisiti correlati** | IF-1.4, DF-7, DF-17, UI-2 e UI-14. |
+ 
+---
+ 
+### UC-10 – Cancella docente
+ 
+| Campo | Descrizione |
+|---|---|
+| **Attori partecipanti** | Segretario (o Segretario Amministratore) |
+| **Precondizioni** | L'utente è autenticato (`UC-01`), l'archivio dei docenti e delle prenotazioni è caricato in memoria (*DF-17*) e il docente da cancellare è registrato. |
+| **Postcondizioni** | Il docente non è più presente in archivio; sono rimosse anche le sue prenotazioni, tutte già passate (*IF-2.3*, *A-5*). |
+| **Flusso normale** | 1. L'utente seleziona un docente dall'elenco (`UC-11`) o dai risultati di una ricerca (`UC-12`) e sceglie il comando di cancellazione (*UI-17*).<br>2. Il sistema esegue `UC-13 Verifica prenotazioni future o in corso collegate` sul docente selezionato.<br>3. Il sistema mostra una finestra che riepiloga il docente da cancellare e chiede conferma (*NFC-7*, *UI-10*).<br>4. L'utente conferma.<br>5. Il sistema rimuove il docente e le sue prenotazioni passate e salva su file (*NFC-16*).<br>6. Il sistema mostra un messaggio di conferma (*UI-2*). |
+| **Flussi alternativi** | **2a. Al docente sono associate prenotazioni future o in corso:**<br>1. Il sistema rifiuta la cancellazione e ne indica il motivo (*DF-12*, *UI-2*).<br>2. L'archivio resta invariato.<br>**4a. Annullamento:**<br>1. L'utente sceglie «Annulla» nella finestra di conferma e il docente resta in archivio (*NFC-7*).<br>**5a. Salvataggio non riuscito:**<br>1. Il sistema annulla l'operazione, lascia invariati i file e i dati in memoria e mostra un messaggio di errore (*NFC-17*). |
+| **Requisiti correlati** | IF-2.3, DF-1, DF-12, DF-17, A-5, NFC-7, NFC-16, NFC-17, UI-2, UI-10, UI-17 e UC-13. |
+ 
+---
+ 
+### UC-11 – Visualizza lista docenti
+ 
+| Campo | Descrizione |
+|---|---|
+| **Attori partecipanti** | Segretario (o Segretario Amministratore) |
+| **Precondizioni** | L'utente è autenticato (`UC-01`) e l'archivio dei docenti è caricato in memoria (*DF-17*). |
+| **Postcondizioni** | L'elenco dei docenti, ordinato secondo il criterio scelto, è visibile in sola lettura. L'archivio resta invariato. |
+| **Flusso normale** | 1. L'utente apre la schermata di riepilogo dei docenti (*UI-17*).<br>2. L'utente sceglie il criterio di ordinamento: cognome o nome.<br>3. Il sistema legge i docenti presenti in archivio (*DF-1*) e li ordina secondo il criterio scelto; a parità di valore, usa l'altro criterio (*IF-2.4*).<br>4. Il sistema mostra in sola lettura l'elenco dei docenti con e-mail, nome e cognome. |
+| **Flussi alternativi** | **2a. Nessun criterio scelto:**<br>1. Il sistema ordina i docenti per cognome (*IF-2.4*).<br>**3a. Nessun docente registrato:**<br>1. Il sistema mostra un messaggio che indica l'assenza di docenti (*UI-2*). |
+| **Requisiti correlati** | IF-2.4, DF-1, DF-17, A-2, UI-2 e UI-17. |
+ 
+---
+ 
+### UC-12 – Cerca docente
+ 
+| Campo | Descrizione |
+|---|---|
+| **Attori partecipanti** | Segretario (o Segretario Amministratore) |
+| **Precondizioni** | L'utente è autenticato (`UC-01`) e l'archivio dei docenti è caricato in memoria (*DF-17*). |
+| **Postcondizioni** | L'elenco dei docenti che soddisfano il criterio è visibile in sola lettura. L'archivio resta invariato. |
+| **Flusso normale** | 1. Dalla schermata di riepilogo dei docenti (*UI-17*), l'utente sceglie un criterio di ricerca tra cognome ed e-mail istituzionale.<br>2. L'utente inserisce il valore da cercare.<br>3. L'utente avvia la ricerca.<br>4. Il sistema seleziona i docenti il cui cognome o la cui e-mail, secondo il criterio scelto, corrisponde al valore inserito (*A-2*).<br>5. Il sistema mostra in sola lettura l'elenco dei docenti trovati. |
+| **Flussi alternativi** | **4a. Nessun docente corrisponde al criterio:**<br>1. Il sistema mostra un messaggio che attesta l'esito nullo della ricerca (*UI-2*). |
+| **Requisiti correlati** | IF-2.5, DF-1, DF-17, A-2, UI-2 e UI-17. |
+ 
+---
+ 
+### UC-13 – Verifica prenotazioni future o in corso collegate
+ 
+| Campo | Descrizione |
+|---|---|
+| **Attori partecipanti** | Nessun attore diretto: caso d'uso incluso da `UC-05` e `UC-10` |
+| **Precondizioni** | L'archivio delle prenotazioni è caricato in memoria (*DF-17*) ed è stata selezionata l'aula o il docente da cancellare. |
+| **Postcondizioni** | Il caso d'uso chiamante riceve l'esito della verifica. L'archivio resta invariato. |
+| **Flusso normale** | 1. Il sistema individua le prenotazioni associate all'aula o al docente selezionato (*DF-13*).<br>2. Il sistema classifica ogni prenotazione, e per le serie ricorrenti ogni occorrenza, come passata, in corso o futura (Glossario), usando la data e l'ora correnti della postazione (*NFC-4*).<br>3. Nessuna prenotazione è futura o in corso: il sistema restituisce esito positivo e il caso d'uso chiamante prosegue. |
+| **Flussi alternativi** | **3a. Almeno una prenotazione è futura o in corso:**<br>1. Il sistema restituisce esito negativo.<br>2. Il caso d'uso chiamante rifiuta la cancellazione e ne indica il motivo (*DF-12*, *A-5*). |
+| **Requisiti correlati** | DF-12, DF-13, DF-17, A-5 e NFC-4. |
+ 
+
 ---
 ### UC-14 – Cerca aule disponibili
 
