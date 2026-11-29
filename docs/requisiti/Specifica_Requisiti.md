@@ -1582,6 +1582,14 @@ La seguente tabella elenca le schermate previste per l'interfaccia grafica dell'
 | **04 – Gestione Aule** | Anagrafica e consultazione delle aule del dipartimento, con filtri per codice o capienza minima e pannello di modifica. | [`04_gestione_aule.fxml`](../../prenotazioniSw/src/main/resources/04_gestione_aule.fxml)|
 | **05 – Gestione Docenti** | Elenco docenti ordinato per cognome e nome, ricerca per e-mail istituzionale e pannello di inserimento/modifica anagrafica. | [`05_gestione_docenti.fxml`](../../prenotazioniSw/src/main/resources/05_gestione_docenti.fxml)|
 
+
+
+### Figura A.0
+![Demo della Schermata di Accesso](img/00_login.gif)
+
+*Figura A.0 – Schermata di Accesso: inserimento credenziali operatore, mascheramento password e controllo accessi.*
+
+
 ### Figura A.1
 ![Demo della Dashboard Home](img/01_home.gif)
 
