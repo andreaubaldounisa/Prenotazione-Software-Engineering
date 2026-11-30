@@ -13,7 +13,7 @@
 
 <br>
 <p align="center">
-  <img src="https://img.shields.io/badge/Stato-Bozza_in_lavorazione-yellow" />
+  <img src="https://img.shields.io/badge/Stato-Definitivo-green" />
   <img src="https://img.shields.io/badge/Gruppo-04-green" />
   <img src="https://img.shields.io/badge/Target-Java_8_/_JavaFX-orange" />
 </p>
@@ -28,7 +28,7 @@
 | **Committente** | Dipartimento Universitario (DIEM) |
 | **Gruppo di Lavoro** | Gruppo 4 |
 | **Data di Riferimento** | 30 Novembre 2026 |
-| **Stato Specifica** | Bozza in corso di redazione *(documento non definitivo)* |
+| **Stato Specifica** | Definitivo|
 | **Base Documentale** | Documentazione PDF di descrizione del progetto |
 
 
