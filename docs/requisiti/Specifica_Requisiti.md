@@ -1242,6 +1242,19 @@ Le tabelle seguenti descrivono tutti i casi d'uso del diagramma (Figura 4.1), in
  
 ---
 
+### UC-07 – Cerca aule
+ 
+| Campo | Descrizione |
+|---|---|
+| **Attori partecipanti** |Segretario (o Segretario Amministratore)|
+| **Precondizioni** |L'utente è autenticato (UC-01) e l'archivio delle aule è caricato in memoria (DF-17).|
+| **Postcondizioni** |L'elenco delle aule che soddisfano il criterio è visibile in sola lettura. L'archivio resta invariato.|
+| **Flusso normale** |1. Dalla schermata di riepilogo delle aule (*UI-14*), l'utente sceglie un criterio di ricerca tra nome, codice identificativo e capienza massima.<br>2. L'utente inserisce il valore da cercare.<br>3. L'utente avvia la ricerca.<br>4. Il sistema seleziona le aule il cui nome, codice identificativo o capienza massima, secondo il criterio scelto, corrisponde al valore inserito (*A-2*, *A-3*).<br>5. Il sistema mostra in sola lettura l'elenco delle aule trovate. |
+| **Flussi alternativi** | **4a. Nessun aula corrisponde al criterio:**<br>1. Il sistema mostra un messaggio che attesta l'esito nullo della ricerca (*UI-2*). |
+| **Requisiti correlati** |IF-1.5, DF-7, DF-17, A-2, A-3, UI-2 e UI-14.|
+ 
+---
+
 ### UC-08 – Inserisci docente
  
 | Campo | Descrizione |
