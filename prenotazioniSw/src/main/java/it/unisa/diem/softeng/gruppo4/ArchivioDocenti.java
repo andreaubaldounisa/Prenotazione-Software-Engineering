@@ -10,7 +10,7 @@ import java.util.*;
  * @author Franc
  */
 public class ArchivioDocenti {
-    private final Map<String, Docente> docenti = new HashMap<>();
+    private final Map<String, Docente> docente = new HashMap<>();
     // metodo per aggiungere un docente alla mappa
     public void aggiungiDocente(Docente d){
     
