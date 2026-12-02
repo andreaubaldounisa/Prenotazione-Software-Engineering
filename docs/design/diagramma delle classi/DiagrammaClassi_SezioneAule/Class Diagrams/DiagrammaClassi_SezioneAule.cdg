@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ClassDiagram name="DiagrammaClassi_SezioneAule">
+  <ClassDiagramComponents>
+    <Enum name="CriterioRicercaAula" package="" visibility="public" xPosition="48.0" yPosition="50.0">
+      <Literals>
+        <Literal name="NOME"/>
+        <Literal name="CODICE"/>
+        <Literal name="CAPIENZA_MINIMA"/>
+      </Literals>
+    </Enum>
+    <Class name="ArchivioAule" package="" visibility="public" xPosition="9.0" yPosition="361.0">
+      <Fields>
+        <Field name="Aula" type="List&lt;Aule&gt;" visibility="private"/>
+        <Field name="fileArchivio" type="File" visibility="private"/>
+        <Field name="fileBackup" type="File" visibility="private"/>
+        <Field name="archivioPrenotazioni" type="ArchivioPrenotazioni" visibility="private"/>
+      </Fields>
+      <Constructors/>
+      <Methods>
+        <Method name="caricaDaFile" returnType="void" visibility="public"/>
+        <Method name="salvaSuFile" returnType="void" visibility="public"/>
+        <Method name="aggiungiAula" returnType="Aula" visibility="public">
+          <Argument type="Aula" name="aula"/>
+        </Method>
+        <Method name="modificaAula" returnType="Aula" visibility="public">
+          <Argument type="String" name="codiceOriginale"/>
+          <Argument type="Aula" name="aulaAggiornata"/>
+        </Method>
+        <Method name="rimuoviAula" returnType="String" visibility="public">
+          <Argument type="String" name="codice"/>
+        </Method>
+        <Method name="getTutteLeAule" returnType="List&lt;Aula&gt;" visibility="public"/>
+        <Method name="untitledMethod" returnType="void" visibility="public"/>
+        <Method name="cercaAule" returnType="String" visibility="public">
+          <Argument type="CriterioRicercaAula" name="criterio"/>
+          <Argument type="String" name="valore"/>
+        </Method>
+        <Method name="cercaAuleDisponibili" returnType="LocalTime" visibility="public">
+          <Argument type="LocalDate" name="data"/>
+          <Argument type="LocalTime" name="oraInizio"/>
+          <Argument type="LocalTime" name="oraFine"/>
+        </Method>
+        <Method name="esisteCodice" returnType="String" visibility="public">
+          <Argument type="String" name="codice"/>
+        </Method>
+        <Method name="validaDatiAula" returnType="Aula" visibility="public">
+          <Argument type="Aula" name="aula"/>
+        </Method>
+        <Method name="ArchivioAule" returnType="void" visibility="public">
+          <Argument type="File" name="fileArchivio"/>
+          <Argument type="ArchivioPrenotazioni" name="archivioPrenotazioni"/>
+        </Method>
+      </Methods>
+    </Class>
+    <Class name="Aula" package="" visibility="public" xPosition="570.0" yPosition="33.0">
+      <Fields>
+        <Field name="codice" type="String" visibility="private"/>
+        <Field name="nome" type="String" visibility="private"/>
+        <Field name="edificio" type="String" visibility="private"/>
+        <Field name="piano" type="int" visibility="private"/>
+        <Field name="capienza" type="int" visibility="private"/>
+      </Fields>
+      <Constructors/>
+      <Methods>
+        <Method name="Aula" returnType="void" visibility="public">
+          <Argument type="String" name="codice"/>
+          <Argument type="String" name="nome"/>
+          <Argument type="String" name="edificio"/>
+          <Argument type="int" name="piano"/>
+          <Argument type="int" name="capienza"/>
+        </Method>
+        <Method name="getCodice" returnType="String" visibility="public"/>
+        <Method name="setCodice" returnType="void" visibility="public">
+          <Argument type="String" name="codice"/>
+        </Method>
+        <Method name="getNome" returnType="String" visibility="public"/>
+        <Method name="setNome" returnType="void" visibility="public">
+          <Argument type="String" name="nome"/>
+        </Method>
+        <Method name="getEdificio" returnType="String" visibility="public"/>
+        <Method name="setEdificio" returnType="void" visibility="public">
+          <Argument type="String" name="edificio"/>
+        </Method>
+        <Method name="getPiano" returnType="int" visibility="public"/>
+        <Method name="setPiano" returnType="void" visibility="public">
+          <Argument type="int" name="piano"/>
+        </Method>
+        <Method name="getCapienza" returnType="int" visibility="public"/>
+        <Method name="setCapienza" returnType="void" visibility="public">
+          <Argument type="int" name="capienza"/>
+        </Method>
+        <Method name="equals" returnType="boolean" visibility="public">
+          <Argument type="Object" name="obj"/>
+        </Method>
+        <Method name="hashCode" returnType="int" visibility="public"/>
+        <Method name="toString" returnType="String" visibility="public"/>
+      </Methods>
+    </Class>
+    <Class name="ViewAule" package="" visibility="public" xPosition="806.0" yPosition="572.0">
+      <Fields/>
+      <Constructors/>
+      <Methods/>
+    </Class>
+    <Class name="ControllerAule" package="" visibility="public" xPosition="604.0" yPosition="732.0">
+      <Fields/>
+      <Constructors/>
+      <Methods/>
+    </Class>
+  </ClassDiagramComponents>
+  <ClassDiagramRelations>
+    <HasRelation name="Controller" source="ControllerAule" target="ArchivioAule" type="Default" sourceCardinality="0..1" targetCardinality="1..1"/>
+    <HasRelation name="Controller_View" source="ControllerAule" target="ViewAule" type="Default" sourceCardinality="0..1" targetCardinality="1..1"/>
+    <HasRelation name="Aule" source="ArchivioAule" target="Aula" type="Composition" sourceCardinality="0..1" targetCardinality="0..*" collectionType="List"/>
+    <HasRelation name="Ricerca" source="ArchivioAule" target="CriterioRicercaAula" type="Default" sourceCardinality="0..1" targetCardinality="1..1"/>
+  </ClassDiagramRelations>
+</ClassDiagram>
