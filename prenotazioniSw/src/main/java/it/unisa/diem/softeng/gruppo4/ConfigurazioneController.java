@@ -21,8 +21,13 @@ public class ConfigurazioneController {
     // mostra i valori attuali
     private void bindings() {
         // TODO: precarica i campi con view.setPeriodo(...), view.setFestivita(...), view.setDominio(...)
-        // TODO: scrive nelle etichette «attuale» i valori di model.getConfigurazione()
+        // TODO: aggiornaValoriAttuali()
         // TODO: Salva periodo disabilitato se manca una data; Salva dominio con il campo vuoto
+    }
+
+    // scrive nelle etichette «attuale» i valori salvati (usato all'avvio e dopo ogni salvataggio)
+    private void aggiornaValoriAttuali() {
+        // TODO: testo di lblPeriodoAttuale e lblDominioAttuale da model.getConfigurazione()
     }
 
     // azioni dei pulsanti
@@ -39,10 +44,14 @@ public class ConfigurazioneController {
     }
 
     private void onSalvaPeriodo() {
-        // TODO: model.salvaPeriodo(...), poi aggiorna l'etichetta e mostra l'esito con Dialoghi
+        // TODO: legge date e festività dalla view e chiama model.salvaPeriodo(...)
+        // TODO: se riesce aggiornaValoriAttuali() e Dialoghi.mostraInfo(...)
+        // TODO: catch IllegalArgumentException e IOException -> Dialoghi.mostraErrore(...)
     }
 
     private void onSalvaDominio() {
-        // TODO: model.salvaDominioEmail(...), poi aggiorna l'etichetta e mostra l'esito con Dialoghi
+        // TODO: model.salvaDominioEmail(view.getTfDominio().getText())
+        // TODO: se riesce aggiornaValoriAttuali() e Dialoghi.mostraInfo(...)
+        // TODO: catch IllegalArgumentException e IOException -> Dialoghi.mostraErrore(...)
     }
 }
