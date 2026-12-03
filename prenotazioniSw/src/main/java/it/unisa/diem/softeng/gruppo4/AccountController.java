@@ -35,10 +35,13 @@ public class AccountController {
     }
 
     private void onRimuoviAccount() {
-        // TODO: Dialoghi.chiediConferma(...) e poi model.rimuovi(...)
+        // TODO: Dialoghi.chiediConferma(...) e poi model.rimuovi(account selezionato)
+        // TODO: catch IllegalArgumentException, IllegalStateException e IOException -> Dialoghi.mostraErrore(...)
     }
 
     private void onRipristinaPassword() {
-        // TODO: model.ripristinaPassword(...) e messaggio con Dialoghi
+        // TODO: legge account selezionato e nuova password dalla view, poi model.ripristinaPassword(...)
+        // TODO: se riesce view.pulisciNuovaPassword() e Dialoghi.mostraInfo(...)
+        // TODO: catch IllegalArgumentException, IllegalStateException e IOException -> Dialoghi.mostraErrore(...)
     }
 }
