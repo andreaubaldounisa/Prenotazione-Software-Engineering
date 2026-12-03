@@ -7,36 +7,34 @@ skinparam nodesep 60
 skinparam ranksep 70
 hide empty members
 
-package controller {
-  class AccountController {
-    +AccountController(view: AccountView, model: GestoreAccount)
-    -bindings(): void
-    -setBehaviours(): void
-    -onEsci(): void
-    -onRimuoviAccount(): void
-    -onRipristinaPassword(): void
-  }
-  class ConfigurazioneController {
-    +ConfigurazioneController(view: ConfigurazioneView, model: GestoreConfigurazione)
-    -bindings(): void
-    -setBehaviours(): void
-    -onAggiungiFestivita(): void
-    -onRimuoviFestivita(): void
-    -onSalvaPeriodo(): void
-    -onSalvaDominio(): void
-  }
+class AccountController {
+  +AccountController(view: AccountView, model: GestoreAccount)
+  -bindings(): void
+  -setBehaviours(): void
+  -onEsci(): void
+  -onRimuoviAccount(): void
+  -onRipristinaPassword(): void
 }
 
-package view {
-  class AccountView
-  class ConfigurazioneView
-  class Dialoghi <<utility>>
+class ConfigurazioneController {
+  +ConfigurazioneController(view: ConfigurazioneView, model: GestoreConfigurazione)
+  -bindings(): void
+  -setBehaviours(): void
+  -onAggiungiFestivita(): void
+  -onRimuoviFestivita(): void
+  -onSalvaPeriodo(): void
+  -onSalvaDominio(): void
 }
 
-package model {
-  class GestoreAccount
-  class GestoreConfigurazione
-}
+class AccountView <<view>>
+
+class ConfigurazioneView <<view>>
+
+class Dialoghi <<utility>>
+
+class GestoreAccount <<model>>
+
+class GestoreConfigurazione <<model>>
 
 AccountController "1" --> "1" AccountView : view
 AccountController "1" --> "1" GestoreAccount : model
