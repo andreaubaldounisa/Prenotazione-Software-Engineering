@@ -21,6 +21,18 @@ public class Configurazione {
     public Configurazione() {
     }
 
+    /**
+     * @brief Crea una copia di altra.
+     * Serve a GestoreConfigurazione per salvare i nuovi valori senza toccare l'originale (NFC-17).
+     * @pre altra non null
+     */
+    public Configurazione(Configurazione altra) {
+        this.inizioPeriodo = altra.inizioPeriodo;
+        this.finePeriodo = altra.finePeriodo;
+        this.festivita.addAll(altra.festivita);
+        this.dominioEmail = altra.dominioEmail;
+    }
+
     public LocalDate getInizioPeriodo() {
         return inizioPeriodo;
     }
