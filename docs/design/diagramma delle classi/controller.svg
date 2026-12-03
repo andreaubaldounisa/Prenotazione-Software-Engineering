@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="CLASS" height="414px" preserveAspectRatio="none" style="width:1059px;height:414px;background:#FFFFFF;" version="1.1" viewBox="0 0 1059 414" width="1059px" zoomAndPan="magnify">
+    <title>UniSpace - Controller: scene Account e Configurazione</title>
+    <defs/>
+    <g>
+        <g class="title" data-source-line="1">
+            <text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="368.7168" x="338.1416" y="24.5332">UniSpace - Controller: scene Account e Configurazione</text>
+        </g>
+        <!--cluster controller-->
+        <g class="cluster" data-entity="controller" data-source-line="9" data-uid="ent0002" id="cluster_controller">
+            <path d="M8.5,44.6094 L74.0654,44.6094 A3.75,3.75 0 0 1 76.5654,47.1094 L83.5654,68.2188 L1049.5,68.2188 A2.5,2.5 0 0 1 1052,70.7188 L1052,257.1094 A2.5,2.5 0 0 1 1049.5,259.6094 L8.5,259.6094 A2.5,2.5 0 0 1 6,257.1094 L6,47.1094 A2.5,2.5 0 0 1 8.5,44.6094" fill="none" style="stroke:#000000;stroke-width:1.5;"/>
+            <line style="stroke:#000000;stroke-width:1.5;" x1="6" x2="83.5654" y1="68.2188" y2="68.2188"/>
+            <text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="64.5654" x="10" y="61.1426">controller</text>
+        </g>
+        <!--cluster view-->
+        <g class="cluster" data-entity="view" data-source-line="29" data-uid="ent0005" id="cluster_view">
+            <path d="M31.5,312.6094 L62.8516,312.6094 A3.75,3.75 0 0 1 65.3516,315.1094 L72.3516,336.2188 L532.5,336.2188 A2.5,2.5 0 0 1 535,338.7188 L535,405.1094 A2.5,2.5 0 0 1 532.5,407.6094 L31.5,407.6094 A2.5,2.5 0 0 1 29,405.1094 L29,315.1094 A2.5,2.5 0 0 1 31.5,312.6094" fill="none" style="stroke:#000000;stroke-width:1.5;"/>
+            <line style="stroke:#000000;stroke-width:1.5;" x1="29" x2="72.3516" y1="336.2188" y2="336.2188"/>
+            <text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="30.3516" x="33" y="329.1426">view</text>
+        </g>
+        <!--cluster model-->
+        <g class="cluster" data-entity="model" data-source-line="35" data-uid="ent0009" id="cluster_model">
+            <path d="M565.5,318.1094 L607.7275,318.1094 A3.75,3.75 0 0 1 610.2275,320.6094 L617.2275,341.7188 L960.5,341.7188 A2.5,2.5 0 0 1 963,344.2188 L963,399.6094 A2.5,2.5 0 0 1 960.5,402.1094 L565.5,402.1094 A2.5,2.5 0 0 1 563,399.6094 L563,320.6094 A2.5,2.5 0 0 1 565.5,318.1094" fill="none" style="stroke:#000000;stroke-width:1.5;"/>
+            <line style="stroke:#000000;stroke-width:1.5;" x1="563" x2="617.2275" y1="341.7188" y2="341.7188"/>
+            <text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="41.2275" x="567" y="334.6426">model</text>
+        </g>
+        <!--class AccountController-->
+        <g class="entity" data-entity="AccountController" data-source-line="10" data-uid="ent0003" id="entity_AccountController">
+            <rect fill="#F1F1F1" height="145.6563" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="411.5674" x="22" y="89.1094"/>
+            <ellipse cx="167.896" cy="105.1094" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+            <path d="M170.6616,100.9844 Q170.8179,100.7656 171.0054,100.6563 Q171.1929,100.5469 171.4116,100.5469 Q171.7866,100.5469 172.021,100.8125 Q172.2554,101.0625 172.2554,101.6719 L172.2554,103.125 Q172.2554,103.7344 172.021,104 Q171.7866,104.2656 171.4116,104.2656 Q171.0679,104.2656 170.8647,104.0625 Q170.6616,103.875 170.5522,103.3594 Q170.5054,103 170.3179,102.8125 Q169.9897,102.4375 169.3804,102.2188 Q168.771,102 168.146,102 Q167.3804,102 166.7397,102.3281 Q166.1147,102.6563 165.6147,103.4063 Q165.1304,104.1563 165.1304,105.1875 L165.1304,106.2813 Q165.1304,107.5156 166.021,108.3438 Q166.9116,109.1563 168.5054,109.1563 Q169.4429,109.1563 170.0991,108.9063 Q170.4897,108.75 170.9116,108.3125 Q171.1772,108.0469 171.3179,107.9688 Q171.4741,107.8906 171.6772,107.8906 Q172.0054,107.8906 172.2554,108.1563 Q172.521,108.4063 172.521,108.75 Q172.521,109.0938 172.1772,109.5 Q171.6772,110.0781 170.8804,110.4063 Q169.8022,110.8594 168.5054,110.8594 Q166.9897,110.8594 165.7866,110.2344 Q164.8022,109.7344 164.1147,108.6719 Q163.4272,107.5938 163.4272,106.3125 L163.4272,105.1563 Q163.4272,103.8281 164.0366,102.6875 Q164.6616,101.5313 165.7554,100.9219 Q166.8491,100.2969 168.0835,100.2969 Q168.8179,100.2969 169.4585,100.4688 Q170.1147,100.625 170.6616,100.9844 Z " fill="#000000"/>
+            <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="111.2754" x="188.396" y="110.8379">AccountController</text>
+            <line style="stroke:#181818;stroke-width:0.5;" x1="23" x2="432.5674" y1="121.1094" y2="121.1094"/>
+            <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="399.5674" x="28" y="139.6426">+AccountController(view: AccountView, model: GestoreAccount)</text>
+            <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="99.5996" x="28" y="157.252">-bindings(): void</text>
+            <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="136.165" x="28" y="174.8613">-setBehaviours(): void</text>
+            <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="89.4688" x="28" y="192.4707">-onEsci(): void</text>
+            <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="164.1719" x="28" y="210.0801">-onRimuoviAccount(): void</text>
+            <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="182.8408" x="28" y="227.6895">-onRipristinaPassword(): void</text>
+        </g>
+        <!--class ConfigurazioneController-->
+        <g class="entity" data-entity="ConfigurazioneController" data-source-line="18" data-uid="ent0004" id="entity_ConfigurazioneController">
+            <rect fill="#F1F1F1" height="163.2656" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="542.3252" x="494" y="80.6094"/>
+            <ellipse cx="683.4819" cy="96.6094" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+            <path d="M686.2476,92.4844 Q686.4038,92.2656 686.5913,92.1563 Q686.7788,92.0469 686.9976,92.0469 Q687.3726,92.0469 687.6069,92.3125 Q687.8413,92.5625 687.8413,93.1719 L687.8413,94.625 Q687.8413,95.2344 687.6069,95.5 Q687.3726,95.7656 686.9976,95.7656 Q686.6538,95.7656 686.4507,95.5625 Q686.2476,95.375 686.1382,94.8594 Q686.0913,94.5 685.9038,94.3125 Q685.5757,93.9375 684.9663,93.7188 Q684.3569,93.5 683.7319,93.5 Q682.9663,93.5 682.3257,93.8281 Q681.7007,94.1563 681.2007,94.9063 Q680.7163,95.6563 680.7163,96.6875 L680.7163,97.7813 Q680.7163,99.0156 681.6069,99.8438 Q682.4976,100.6563 684.0913,100.6563 Q685.0288,100.6563 685.6851,100.4063 Q686.0757,100.25 686.4976,99.8125 Q686.7632,99.5469 686.9038,99.4688 Q687.0601,99.3906 687.2632,99.3906 Q687.5913,99.3906 687.8413,99.6563 Q688.1069,99.9063 688.1069,100.25 Q688.1069,100.5938 687.7632,101 Q687.2632,101.5781 686.4663,101.9063 Q685.3882,102.3594 684.0913,102.3594 Q682.5757,102.3594 681.3726,101.7344 Q680.3882,101.2344 679.7007,100.1719 Q679.0132,99.0938 679.0132,97.8125 L679.0132,96.6563 Q679.0132,95.3281 679.6226,94.1875 Q680.2476,93.0313 681.3413,92.4219 Q682.4351,91.7969 683.6694,91.7969 Q684.4038,91.7969 685.0444,91.9688 Q685.7007,92.125 686.2476,92.4844 Z " fill="#000000"/>
+            <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="154.8613" x="703.9819" y="102.3379">ConfigurazioneController</text>
+            <line style="stroke:#181818;stroke-width:0.5;" x1="495" x2="1035.3252" y1="112.6094" y2="112.6094"/>
+            <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="530.3252" x="500" y="131.1426">+ConfigurazioneController(view: ConfigurazioneView, model: GestoreConfigurazione)</text>
+            <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="99.5996" x="500" y="148.752">-bindings(): void</text>
+            <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="136.165" x="500" y="166.3613">-setBehaviours(): void</text>
+            <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="169.6338" x="500" y="183.9707">-onAggiungiFestivita(): void</text>
+            <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="165.71" x="500" y="201.5801">-onRimuoviFestivita(): void</text>
+            <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="146.2959" x="500" y="219.1895">-onSalvaPeriodo(): void</text>
+            <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="149.3926" x="500" y="236.7988">-onSalvaDominio(): void</text>
+        </g>
+        <!--class AccountView-->
+        <g class="entity" data-entity="AccountView" data-source-line="30" data-uid="ent0006" id="entity_AccountView">
+            <rect fill="#F1F1F1" height="32" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="112.9307" x="45.5" y="354.1094"/>
+            <ellipse cx="60.5" cy="370.1094" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+            <path d="M63.2656,365.9844 Q63.4219,365.7656 63.6094,365.6563 Q63.7969,365.5469 64.0156,365.5469 Q64.3906,365.5469 64.625,365.8125 Q64.8594,366.0625 64.8594,366.6719 L64.8594,368.125 Q64.8594,368.7344 64.625,369 Q64.3906,369.2656 64.0156,369.2656 Q63.6719,369.2656 63.4688,369.0625 Q63.2656,368.875 63.1563,368.3594 Q63.1094,368 62.9219,367.8125 Q62.5938,367.4375 61.9844,367.2188 Q61.375,367 60.75,367 Q59.9844,367 59.3438,367.3281 Q58.7188,367.6563 58.2188,368.4063 Q57.7344,369.1563 57.7344,370.1875 L57.7344,371.2813 Q57.7344,372.5156 58.625,373.3438 Q59.5156,374.1563 61.1094,374.1563 Q62.0469,374.1563 62.7031,373.9063 Q63.0938,373.75 63.5156,373.3125 Q63.7813,373.0469 63.9219,372.9688 Q64.0781,372.8906 64.2813,372.8906 Q64.6094,372.8906 64.8594,373.1563 Q65.125,373.4063 65.125,373.75 Q65.125,374.0938 64.7813,374.5 Q64.2813,375.0781 63.4844,375.4063 Q62.4063,375.8594 61.1094,375.8594 Q59.5938,375.8594 58.3906,375.2344 Q57.4063,374.7344 56.7188,373.6719 Q56.0313,372.5938 56.0313,371.3125 L56.0313,370.1563 Q56.0313,368.8281 56.6406,367.6875 Q57.2656,366.5313 58.3594,365.9219 Q59.4531,365.2969 60.6875,365.2969 Q61.4219,365.2969 62.0625,365.4688 Q62.7188,365.625 63.2656,365.9844 Z " fill="#000000"/>
+            <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="80.9307" x="74.5" y="375.8379">AccountView</text>
+        </g>
+        <!--class ConfigurazioneView-->
+        <g class="entity" data-entity="ConfigurazioneView" data-source-line="31" data-uid="ent0007" id="entity_ConfigurazioneView">
+            <rect fill="#F1F1F1" height="32" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="156.5166" x="361.5" y="354.1094"/>
+            <ellipse cx="376.5" cy="370.1094" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+            <path d="M379.2656,365.9844 Q379.4219,365.7656 379.6094,365.6563 Q379.7969,365.5469 380.0156,365.5469 Q380.3906,365.5469 380.625,365.8125 Q380.8594,366.0625 380.8594,366.6719 L380.8594,368.125 Q380.8594,368.7344 380.625,369 Q380.3906,369.2656 380.0156,369.2656 Q379.6719,369.2656 379.4688,369.0625 Q379.2656,368.875 379.1563,368.3594 Q379.1094,368 378.9219,367.8125 Q378.5938,367.4375 377.9844,367.2188 Q377.375,367 376.75,367 Q375.9844,367 375.3438,367.3281 Q374.7188,367.6563 374.2188,368.4063 Q373.7344,369.1563 373.7344,370.1875 L373.7344,371.2813 Q373.7344,372.5156 374.625,373.3438 Q375.5156,374.1563 377.1094,374.1563 Q378.0469,374.1563 378.7031,373.9063 Q379.0938,373.75 379.5156,373.3125 Q379.7813,373.0469 379.9219,372.9688 Q380.0781,372.8906 380.2813,372.8906 Q380.6094,372.8906 380.8594,373.1563 Q381.125,373.4063 381.125,373.75 Q381.125,374.0938 380.7813,374.5 Q380.2813,375.0781 379.4844,375.4063 Q378.4063,375.8594 377.1094,375.8594 Q375.5938,375.8594 374.3906,375.2344 Q373.4063,374.7344 372.7188,373.6719 Q372.0313,372.5938 372.0313,371.3125 L372.0313,370.1563 Q372.0313,368.8281 372.6406,367.6875 Q373.2656,366.5313 374.3594,365.9219 Q375.4531,365.2969 376.6875,365.2969 Q377.4219,365.2969 378.0625,365.4688 Q378.7188,365.625 379.2656,365.9844 Z " fill="#000000"/>
+            <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="124.5166" x="390.5" y="375.8379">ConfigurazioneView</text>
+        </g>
+        <!--class Dialoghi-->
+        <g class="entity" data-entity="Dialoghi" data-source-line="32" data-uid="ent0008" id="entity_Dialoghi">
+            <rect fill="#F1F1F1" height="42.7031" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="82.5859" x="218.5" y="348.6094"/>
+            <ellipse cx="233.5" cy="369.9609" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+            <path d="M236.2656,365.8359 Q236.4219,365.6172 236.6094,365.5078 Q236.7969,365.3984 237.0156,365.3984 Q237.3906,365.3984 237.625,365.6641 Q237.8594,365.9141 237.8594,366.5234 L237.8594,367.9766 Q237.8594,368.5859 237.625,368.8516 Q237.3906,369.1172 237.0156,369.1172 Q236.6719,369.1172 236.4688,368.9141 Q236.2656,368.7266 236.1563,368.2109 Q236.1094,367.8516 235.9219,367.6641 Q235.5938,367.2891 234.9844,367.0703 Q234.375,366.8516 233.75,366.8516 Q232.9844,366.8516 232.3438,367.1797 Q231.7188,367.5078 231.2188,368.2578 Q230.7344,369.0078 230.7344,370.0391 L230.7344,371.1328 Q230.7344,372.3672 231.625,373.1953 Q232.5156,374.0078 234.1094,374.0078 Q235.0469,374.0078 235.7031,373.7578 Q236.0938,373.6016 236.5156,373.1641 Q236.7813,372.8984 236.9219,372.8203 Q237.0781,372.7422 237.2813,372.7422 Q237.6094,372.7422 237.8594,373.0078 Q238.125,373.2578 238.125,373.6016 Q238.125,373.9453 237.7813,374.3516 Q237.2813,374.9297 236.4844,375.2578 Q235.4063,375.7109 234.1094,375.7109 Q232.5938,375.7109 231.3906,375.0859 Q230.4063,374.5859 229.7188,373.5234 Q229.0313,372.4453 229.0313,371.1641 L229.0313,370.0078 Q229.0313,368.6797 229.6406,367.5391 Q230.2656,366.3828 231.3594,365.7734 Q232.4531,365.1484 233.6875,365.1484 Q234.4219,365.1484 235.0625,365.3203 Q235.7188,365.4766 236.2656,365.8359 Z " fill="#000000"/>
+            <text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="40.6875" x="252.4492" y="366.0664">«utility»</text>
+            <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="50.5859" x="247.5" y="383.2363">Dialoghi</text>
+        </g>
+        <!--class GestoreAccount-->
+        <g class="entity" data-entity="GestoreAccount" data-source-line="36" data-uid="ent0010" id="entity_GestoreAccount">
+            <rect fill="#F1F1F1" height="32" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="132.3857" x="579" y="354.1094"/>
+            <ellipse cx="594" cy="370.1094" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+            <path d="M596.7656,365.9844 Q596.9219,365.7656 597.1094,365.6563 Q597.2969,365.5469 597.5156,365.5469 Q597.8906,365.5469 598.125,365.8125 Q598.3594,366.0625 598.3594,366.6719 L598.3594,368.125 Q598.3594,368.7344 598.125,369 Q597.8906,369.2656 597.5156,369.2656 Q597.1719,369.2656 596.9688,369.0625 Q596.7656,368.875 596.6563,368.3594 Q596.6094,368 596.4219,367.8125 Q596.0938,367.4375 595.4844,367.2188 Q594.875,367 594.25,367 Q593.4844,367 592.8438,367.3281 Q592.2188,367.6563 591.7188,368.4063 Q591.2344,369.1563 591.2344,370.1875 L591.2344,371.2813 Q591.2344,372.5156 592.125,373.3438 Q593.0156,374.1563 594.6094,374.1563 Q595.5469,374.1563 596.2031,373.9063 Q596.5938,373.75 597.0156,373.3125 Q597.2813,373.0469 597.4219,372.9688 Q597.5781,372.8906 597.7813,372.8906 Q598.1094,372.8906 598.3594,373.1563 Q598.625,373.4063 598.625,373.75 Q598.625,374.0938 598.2813,374.5 Q597.7813,375.0781 596.9844,375.4063 Q595.9063,375.8594 594.6094,375.8594 Q593.0938,375.8594 591.8906,375.2344 Q590.9063,374.7344 590.2188,373.6719 Q589.5313,372.5938 589.5313,371.3125 L589.5313,370.1563 Q589.5313,368.8281 590.1406,367.6875 Q590.7656,366.5313 591.8594,365.9219 Q592.9531,365.2969 594.1875,365.2969 Q594.9219,365.2969 595.5625,365.4688 Q596.2188,365.625 596.7656,365.9844 Z " fill="#000000"/>
+            <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="100.3857" x="608" y="375.8379">GestoreAccount</text>
+        </g>
+        <!--class GestoreConfigurazione-->
+        <g class="entity" data-entity="GestoreConfigurazione" data-source-line="37" data-uid="ent0011" id="entity_GestoreConfigurazione">
+            <rect fill="#F1F1F1" height="32" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="175.9717" x="771" y="354.1094"/>
+            <ellipse cx="786" cy="370.1094" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+            <path d="M788.7656,365.9844 Q788.9219,365.7656 789.1094,365.6563 Q789.2969,365.5469 789.5156,365.5469 Q789.8906,365.5469 790.125,365.8125 Q790.3594,366.0625 790.3594,366.6719 L790.3594,368.125 Q790.3594,368.7344 790.125,369 Q789.8906,369.2656 789.5156,369.2656 Q789.1719,369.2656 788.9688,369.0625 Q788.7656,368.875 788.6563,368.3594 Q788.6094,368 788.4219,367.8125 Q788.0938,367.4375 787.4844,367.2188 Q786.875,367 786.25,367 Q785.4844,367 784.8438,367.3281 Q784.2188,367.6563 783.7188,368.4063 Q783.2344,369.1563 783.2344,370.1875 L783.2344,371.2813 Q783.2344,372.5156 784.125,373.3438 Q785.0156,374.1563 786.6094,374.1563 Q787.5469,374.1563 788.2031,373.9063 Q788.5938,373.75 789.0156,373.3125 Q789.2813,373.0469 789.4219,372.9688 Q789.5781,372.8906 789.7813,372.8906 Q790.1094,372.8906 790.3594,373.1563 Q790.625,373.4063 790.625,373.75 Q790.625,374.0938 790.2813,374.5 Q789.7813,375.0781 788.9844,375.4063 Q787.9063,375.8594 786.6094,375.8594 Q785.0938,375.8594 783.8906,375.2344 Q782.9063,374.7344 782.2188,373.6719 Q781.5313,372.5938 781.5313,371.3125 L781.5313,370.1563 Q781.5313,368.8281 782.1406,367.6875 Q782.7656,366.5313 783.8594,365.9219 Q784.9531,365.2969 786.1875,365.2969 Q786.9219,365.2969 787.5625,365.4688 Q788.2188,365.625 788.7656,365.9844 Z " fill="#000000"/>
+            <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="143.9717" x="800" y="375.8379">GestoreConfigurazione</text>
+        </g>
+        <!--link AccountController to AccountView-->
+        <g class="link" data-entity-1="AccountController" data-entity-2="AccountView" data-source-line="40" data-uid="lnk12" id="link_AccountController_AccountView">
+            <path codeLine="40" d="M183.93,235.1594 C157.67,278.0894 129.7107,323.8009 114.4807,348.7009" fill="none" id="AccountController-to-AccountView" style="stroke:#181818;stroke-width:1;"/>
+            <polygon fill="#181818" points="111.35,353.8194,119.4584,348.2288,113.9589,349.554,112.6337,344.0545,111.35,353.8194" style="stroke:#181818;stroke-width:1;"/>
+            <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="26.0063" x="155" y="293.1045">view</text>
+            <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="7.23" x="172.5752" y="256.1583">1</text>
+            <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="7.23" x="106.3374" y="343.3267">1</text>
+        </g>
+        <!--link AccountController to GestoreAccount-->
+        <g class="link" data-entity-1="AccountController" data-entity-2="GestoreAccount" data-source-line="41" data-uid="lnk13" id="link_AccountController_GestoreAccount">
+            <path codeLine="41" d="M388.22,235.3094 C465.63,270.1994 542,304.6094 542,304.6094 C542,304.6094 585.3254,331.734 615.7654,350.804" fill="none" id="AccountController-to-GestoreAccount" style="stroke:#181818;stroke-width:1;"/>
+            <polygon fill="#181818" points="620.85,353.9894,615.3467,345.8215,616.6128,351.3349,611.0995,352.601,620.85,353.9894" style="stroke:#181818;stroke-width:1;"/>
+            <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="35.4072" x="522" y="293.1045">model</text>
+            <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="7.23" x="395.6982" y="256.3222">1</text>
+            <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="7.23" x="604.3185" y="343.2537">1</text>
+        </g>
+        <!--link AccountController to Dialoghi-->
+        <g class="link" data-entity-1="AccountController" data-entity-2="Dialoghi" data-source-line="42" data-uid="lnk14" id="link_AccountController_Dialoghi">
+            <path codeLine="42" d="M239.19,235.1594 C245.39,275.0694 251.7285,315.8906 255.8285,342.2706" fill="none" id="AccountController-to-Dialoghi" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;"/>
+            <polygon fill="#181818" points="256.75,348.1994,259.3204,338.6918,255.9821,343.2587,251.4153,339.9205,256.75,348.1994" style="stroke:#181818;stroke-width:1;"/>
+            <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="35.4199" x="250" y="293.1045">«use»</text>
+        </g>
+        <!--link ConfigurazioneController to ConfigurazioneView-->
+        <g class="link" data-entity-1="ConfigurazioneController" data-entity-2="ConfigurazioneView" data-source-line="43" data-uid="lnk15" id="link_ConfigurazioneController_ConfigurazioneView">
+            <path codeLine="43" d="M676.1,243.8494 C645.14,271.9594 618,296.6094 618,296.6094 C618,296.6094 556,304.6094 556,304.6094 C556,304.6094 506.7233,332.0025 472.4433,351.0725" fill="none" id="ConfigurazioneController-to-ConfigurazioneView" style="stroke:#181818;stroke-width:1;"/>
+            <polygon fill="#181818" points="467.2,353.9894,477.0095,353.1096,471.5694,351.5587,473.1204,346.1186,467.2,353.9894" style="stroke:#181818;stroke-width:1;"/>
+            <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="26.0063" x="637" y="293.1045">view</text>
+            <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="7.23" x="660.8664" y="265.3408">1</text>
+            <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="7.23" x="468.4695" y="343.2537">1</text>
+        </g>
+        <!--link ConfigurazioneController to GestoreConfigurazione-->
+        <g class="link" data-entity-1="ConfigurazioneController" data-entity-2="GestoreConfigurazione" data-source-line="44" data-uid="lnk16" id="link_ConfigurazioneController_GestoreConfigurazione">
+            <path codeLine="44" d="M801.75,243.6394 C820.49,284.7194 839.0303,325.3403 849.6203,348.5603" fill="none" id="ConfigurazioneController-to-GestoreConfigurazione" style="stroke:#181818;stroke-width:1;"/>
+            <polygon fill="#181818" points="852.11,354.0194,852.0148,344.171,850.0352,349.4702,844.736,347.4906,852.11,354.0194" style="stroke:#181818;stroke-width:1;"/>
+            <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="35.4072" x="826" y="293.1045">model</text>
+            <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="7.23" x="797.8108" y="265.392">1</text>
+            <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="7.23" x="841.5828" y="343.294">1</text>
+        </g>
+        <!--link ConfigurazioneController to Dialoghi-->
+        <g class="link" data-entity-1="ConfigurazioneController" data-entity-2="Dialoghi" data-source-line="45" data-uid="lnk17" id="link_ConfigurazioneController_Dialoghi">
+            <path codeLine="45" d="M533.06,243.6394 C493.03,257.5294 464,267.6094 464,267.6094 C464,267.6094 331,304.6094 331,304.6094 C331,304.6094 308.05,325.4538 287.3,344.3138" fill="none" id="ConfigurazioneController-to-Dialoghi" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;"/>
+            <polygon fill="#181818" points="282.86,348.3494,292.2104,345.256,286.56,344.9864,286.8296,339.3359,282.86,348.3494" style="stroke:#181818;stroke-width:1;"/>
+            <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="35.4199" x="422" y="293.1045">«use»</text>
+        </g>
+        <!--SRC=[dPDFJy904CNl_HGJJX25u4MJXf0WgF5697fVsg5CsEuqkziID7vtj-NVbj9eF3MTj_Fs_QPJIrOYl2jQP292wCEKbTKi9UeGJ8GAOH95d2iBM6ehId8jFeaL1cP3AXDQf119OSp4MatBtE9hn6f1dmX3xuXPYvYtf19O2MdyPaaAxIv3o5ZkoXTFKnoZmGpkVIijrAOiFWo3DSK8c6Ps1occIzGc21p8HYG8qOa4lWBOPpp2JEiQm4r3w1Q4s_3OyE5URY5rSMG8BsWiQpn8lSgWloGLEppJxOLGCCNxga7xY6jH4EVwGcBrP2AwhBrHcdD11- -cccaobfIOEvejwzWxyNsYh7-e9coRVc2kozVGwoV-Fu59ab2k4dfsjbIG5ItZQDKNGXPYZfeuvglQZ5DInBKnVP-Nf0HkhaU9t3BCcZGZ8JbP4un6kIL9TZSU- -xLq3px-k9SbYz-B-VJtDRENGVw_N7rzC92M97yqb2_tlLK-Quq3GRZCrjOqXbqPArhvL_I7DSnt9_QhyxY5BNLeYNn3m00]-->
+    </g>
+</svg>

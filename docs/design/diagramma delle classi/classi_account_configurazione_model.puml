@@ -1,0 +1,114 @@
+@startuml
+title UniSpace - Model: Account e Configurazione
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam nodesep 60
+skinparam ranksep 70
+hide empty members
+
+package model {
+  enum Ruolo {
+    SEGRETARIO
+    SEGRETARIO_AMMINISTRATORE
+    --
+    -etichetta: String
+    --
+    -Ruolo(etichetta: String)
+    +toString(): String
+  }
+  class Account {
+    -nomeUtente: String
+    -sale: String
+    -hashPassword: String
+    --
+    +Account(nomeUtente: String, ruolo: Ruolo, sale: String, hashPassword: String)
+    +getNomeUtente(): String
+    +getRuolo(): Ruolo
+    +getSale(): String
+    +getHashPassword(): String
+    +impostaCredenziali(sale: String, hashPassword: String): void
+    +isAmministratore(): boolean
+    +toString(): String
+  }
+  class GestoreAccount {
+    {static} -LUNGHEZZA_MINIMA_PASSWORD: int
+    {static} -CIFRE_MINIME_PASSWORD: int
+    {static} -CARATTERI_SPECIALI_AMMESSI: String
+    --
+    +GestoreAccount(elencoIniziale: List<Account>, archivio: Archivio)
+    +isPrimoAvvio(): boolean
+    +getAccountCorrente(): Account
+    +accountCorrenteProperty(): ReadOnlyObjectProperty<Account>
+    +isAmministratoreAutenticato(): boolean
+    +getElencoAccount(): ObservableList<Account>
+    +accedi(nomeUtente: String, password: String): Account
+    +esci(): void
+    +registra(nomeUtente: String, password: String, conferma: String): Account
+    +rimuovi(account: Account): void
+    +ripristinaPassword(account: Account, nuovaPassword: String): void
+    {static} +isPasswordValida(password: String): boolean
+  }
+  class HashPassword <<utility>> {
+    {static} -ALGORITMO: String
+    {static} -ITERAZIONI: int
+    {static} -BYTE_SALE: int
+    --
+    -HashPassword()
+    {static} +generaSale(): String
+    {static} +calcolaHash(password: String, sale: String): String
+    {static} +verifica(password: String, sale: String, hashAtteso: String): boolean
+  }
+  class Configurazione {
+    -inizioPeriodo: LocalDate
+    -finePeriodo: LocalDate
+    -festivita: ObservableList<LocalDate>
+    -dominioEmail: String
+    --
+    +Configurazione()
+    +getInizioPeriodo(): LocalDate
+    +getFinePeriodo(): LocalDate
+    +getFestivita(): ObservableList<LocalDate>
+    +getDominioEmail(): String
+    +impostaPeriodo(inizio: LocalDate, fine: LocalDate, nuoveFestivita: Collection<LocalDate>): void
+    +impostaDominioEmail(dominio: String): void
+    +isNelPeriodo(data: LocalDate): boolean
+    +isFestivo(data: LocalDate): boolean
+    +isGiornoPrenotabile(data: LocalDate): boolean
+    +isEmailIstituzionale(email: String): boolean
+    {static} +isDominioValido(dominio: String): boolean
+  }
+  class GestoreConfigurazione {
+    +GestoreConfigurazione(configurazione: Configurazione, archivio: Archivio, controlloPrenotazioni: ControlloCompatibilitaPeriodo)
+    +getConfigurazione(): Configurazione
+    +salvaPeriodo(inizio: LocalDate, fine: LocalDate, festivita: Collection<LocalDate>): void
+    +salvaDominioEmail(dominio: String): void
+  }
+  interface ControlloCompatibilitaPeriodo {
+    +isCompatibile(inizio: LocalDate, fine: LocalDate, festivita: Collection<LocalDate>): boolean
+  }
+  class GestorePrenotazioni <<altro membro>>
+}
+
+package persistenza {
+  interface Archivio {
+    +caricaAccount(): List<Account>
+    +salvaAccount(account: List<Account>): void
+    +caricaConfigurazione(): Configurazione
+    +salvaConfigurazione(configurazione: Configurazione): void
+  }
+}
+
+GestoreAccount "1" --> "*" Account : elencoAccount
+GestoreAccount "1" --> "0..1" Account : accountCorrente
+GestoreAccount "1" --> "1" Archivio : archivio
+GestoreAccount ..> HashPassword : <<use>>
+Account "1" --> "1" Ruolo : ruolo
+GestoreConfigurazione "1" --> "1" Configurazione : configurazione
+GestoreConfigurazione "1" --> "1" Archivio : archivio
+GestoreConfigurazione "1" --> "1" ControlloCompatibilitaPeriodo : controlloPrenotazioni
+GestorePrenotazioni ..|> ControlloCompatibilitaPeriodo
+Archivio ..> Account : <<use>>
+Archivio ..> Configurazione : <<use>>
+
+@enduml

@@ -1,0 +1,86 @@
+@startuml
+title UniSpace - View: scene Account e Configurazione
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam nodesep 60
+skinparam ranksep 70
+hide empty members
+
+class AccountView {
+  -root: BorderPane
+  -lblNomeUtente: Label
+  -lblRuolo: Label
+  -btnEsci: Button
+  -boxAmministrazione: VBox
+  -tvAccount: TableView<Account>
+  -colNomeUtente: TableColumn<Account, String>
+  -colRuolo: TableColumn<Account, Ruolo>
+  -pfNuovaPassword: PasswordField
+  -btnRipristinaPassword: Button
+  -btnRimuoviAccount: Button
+  --
+  +AccountView()
+  -layout(): void
+  +getRoot(): BorderPane
+  +getLblNomeUtente(): Label
+  +getLblRuolo(): Label
+  +getBtnEsci(): Button
+  +getBoxAmministrazione(): VBox
+  +getTvAccount(): TableView<Account>
+  +getColNomeUtente(): TableColumn<Account, String>
+  +getColRuolo(): TableColumn<Account, Ruolo>
+  +getPfNuovaPassword(): PasswordField
+  +getBtnRipristinaPassword(): Button
+  +getBtnRimuoviAccount(): Button
+  +pulisciNuovaPassword(): void
+}
+
+class ConfigurazioneView {
+  -root: BorderPane
+  -lblPeriodoAttuale: Label
+  -dpInizio: DatePicker
+  -dpFine: DatePicker
+  -dpFestivita: DatePicker
+  -lvFestivita: ListView<LocalDate>
+  -btnAggiungiFestivita: Button
+  -btnRimuoviFestivita: Button
+  -btnSalvaPeriodo: Button
+  -lblDominioAttuale: Label
+  -tfDominio: TextField
+  -btnSalvaDominio: Button
+  --
+  +ConfigurazioneView()
+  -layout(): void
+  +getRoot(): BorderPane
+  +getLblPeriodoAttuale(): Label
+  +getDpInizio(): DatePicker
+  +getDpFine(): DatePicker
+  +getDpFestivita(): DatePicker
+  +getLvFestivita(): ListView<LocalDate>
+  +getBtnAggiungiFestivita(): Button
+  +getBtnRimuoviFestivita(): Button
+  +getBtnSalvaPeriodo(): Button
+  +getLblDominioAttuale(): Label
+  +getTfDominio(): TextField
+  +getBtnSalvaDominio(): Button
+  +setPeriodo(inizio: LocalDate, fine: LocalDate): void
+  +setFestivita(festivita: Collection<LocalDate>): void
+  +setDominio(dominio: String): void
+}
+
+class Dialoghi <<utility>> {
+  -Dialoghi()
+  {static} +mostraInfo(messaggio: String): void
+  {static} +mostraErrore(messaggio: String): void
+  {static} +chiediConferma(messaggio: String): boolean
+}
+
+class Account <<model>>
+
+enum Ruolo
+
+AccountView ..> Account : <<use>>
+AccountView ..> Ruolo : <<use>>
+
+@enduml
