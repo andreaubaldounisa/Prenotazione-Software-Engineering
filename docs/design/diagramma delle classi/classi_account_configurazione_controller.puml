@@ -1,0 +1,46 @@
+@startuml
+title UniSpace - Controller: scene Account e Configurazione
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam nodesep 60
+skinparam ranksep 70
+hide empty members
+
+class AccountController {
+  +AccountController(view: AccountView, model: GestoreAccount)
+  -bindings(): void
+  -setBehaviours(): void
+  -onEsci(): void
+  -onRimuoviAccount(): void
+  -onRipristinaPassword(): void
+}
+
+class ConfigurazioneController {
+  +ConfigurazioneController(view: ConfigurazioneView, model: GestoreConfigurazione)
+  -bindings(): void
+  -setBehaviours(): void
+  -onAggiungiFestivita(): void
+  -onRimuoviFestivita(): void
+  -onSalvaPeriodo(): void
+  -onSalvaDominio(): void
+}
+
+class AccountView <<view>>
+
+class ConfigurazioneView <<view>>
+
+class Dialoghi <<utility>>
+
+class GestoreAccount <<model>>
+
+class GestoreConfigurazione <<model>>
+
+AccountController "1" --> "1" AccountView : view
+AccountController "1" --> "1" GestoreAccount : model
+AccountController ..> Dialoghi : <<use>>
+ConfigurazioneController "1" --> "1" ConfigurazioneView : view
+ConfigurazioneController "1" --> "1" GestoreConfigurazione : model
+ConfigurazioneController ..> Dialoghi : <<use>>
+
+@enduml

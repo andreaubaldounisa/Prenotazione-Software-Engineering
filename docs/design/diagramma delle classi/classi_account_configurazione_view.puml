@@ -1,0 +1,86 @@
+@startuml
+title UniSpace - View: scene Account e Configurazione
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam nodesep 60
+skinparam ranksep 70
+hide empty members
+
+class AccountView {
+  -root: BorderPane
+  -lblNomeUtente: Label
+  -lblRuolo: Label
+  -btnEsci: Button
+  -boxAmministrazione: VBox
+  -tvAccount: TableView<Account>
+  -colNomeUtente: TableColumn<Account, String>
+  -colRuolo: TableColumn<Account, Ruolo>
+  -pfNuovaPassword: PasswordField
+  -btnRipristinaPassword: Button
+  -btnRimuoviAccount: Button
+  --
+  +AccountView()
+  -layout(): void
+  -configuraColonne(): void
+  +getRoot(): Parent
+  +nomeUtenteProperty(): StringProperty
+  +ruoloProperty(): StringProperty
+  +mostraSezioneAmministrazione(visibile: boolean): void
+  +setAccount(account: List<Account>): void
+  +getAccountSelezionato(): Account
+  +getNuovaPassword(): String
+  +pulisciNuovaPassword(): void
+  +setOnEsci(gestore: EventHandler<ActionEvent>): void
+  +setOnRipristinaPassword(gestore: EventHandler<ActionEvent>): void
+  +setOnRimuoviAccount(gestore: EventHandler<ActionEvent>): void
+}
+
+class ConfigurazioneView {
+  -root: BorderPane
+  -lblPeriodoAttuale: Label
+  -dpInizio: DatePicker
+  -dpFine: DatePicker
+  -dpFestivita: DatePicker
+  -lvFestivita: ListView<LocalDate>
+  -btnAggiungiFestivita: Button
+  -btnRimuoviFestivita: Button
+  -btnSalvaPeriodo: Button
+  -lblDominioAttuale: Label
+  -tfDominio: TextField
+  -btnSalvaDominio: Button
+  --
+  +ConfigurazioneView()
+  -layout(): void
+  +getRoot(): Parent
+  +periodoAttualeProperty(): StringProperty
+  +dominioAttualeProperty(): StringProperty
+  +setPeriodo(inizio: LocalDate, fine: LocalDate): void
+  +getDataInizio(): LocalDate
+  +getDataFine(): LocalDate
+  +setFestivita(festivita: Collection<LocalDate>): void
+  +getFestivita(): List<LocalDate>
+  +getFestivitaDaAggiungere(): LocalDate
+  +getFestivitaSelezionata(): LocalDate
+  +setDominio(dominio: String): void
+  +getDominio(): String
+  +setOnAggiungiFestivita(gestore: EventHandler<ActionEvent>): void
+  +setOnRimuoviFestivita(gestore: EventHandler<ActionEvent>): void
+  +setOnSalvaPeriodo(gestore: EventHandler<ActionEvent>): void
+  +setOnSalvaDominio(gestore: EventHandler<ActionEvent>): void
+}
+
+class Dialoghi <<utility>> {
+  -Dialoghi()
+  +{static} mostraInfo(messaggio: String): void
+  +{static} mostraErrore(messaggio: String): void
+  +{static} chiediConferma(messaggio: String): boolean
+}
+
+class Account <<model>>
+enum Ruolo
+
+AccountView ..> Account : <<use>>
+AccountView ..> Ruolo : <<use>>
+
+@enduml
