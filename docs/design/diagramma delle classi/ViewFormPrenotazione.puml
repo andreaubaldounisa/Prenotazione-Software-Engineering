@@ -1,0 +1,128 @@
+@startuml
+
+' Stile e impostazioni generali
+skinparam classFontSize 13
+skinparam classFontName MV Boli
+
+
+'==================================================================================================================
+'VIEW secondaria: modulo di inserimento / modifica di una prenotazione (UI-1, UI-4; IF-3.1, IF-3.2, IF-3.3, DF-19)
+'==================================================================================================================
+class FormPrenotazioneView
+{
+    'Attributi d'istanza private: contenitori principali
+    root : BorderPane
+    intestazione : VBox
+    centralPane : ScrollPane
+
+    'Intestazione
+    hboxLogo : HBox
+    logo : ImageView
+    intestazioneVBox : VBox
+    lbTitoloView : Label
+    lbDescrizioneView : Label
+
+    'centralPane
+    centralPaneHBox : HBox
+
+    vboxLf : VBox
+    vboxRt : VBox
+
+    'Tipologia
+    tipologiaBox : VBox
+    lbTipologia : Label
+    tipologiaRow : HBox
+    rbSingola : RadioButton
+    rbRicorrente : RadioButton
+
+    'Aula e docente
+    rigaAulaDocente : HBox
+    aulaVBox : VBox
+    lbAula : Label
+    cbAula : ComboBox<Aula>
+    docenteVBox : VBox
+    lbDocente : Label
+    cbDocente : ComboBox<Docente>
+
+    'Tipo attivita' e denominazione
+    rigaAttivita : HBox
+    tipoVBox : VBox
+    lbTipoAttivita : Label
+    cbTipoAttivita : ComboBox<TipoAttivita>
+    denominazioneVBox : VBox
+    lbDenominazione : Label
+    tfDenominazione : TextField
+
+    'Date e orari
+    rigaDataOrario : HBox
+    dataInizioVBox : VBox
+    lbDataInizio : Label
+    dpDataInizio : DatePicker
+    dataTermineVBox : VBox
+    lbDataTermine : Label
+    dpDataTermine : DatePicker
+    oraInizioVBox : VBox
+    lbOraInizio : Label
+    tfOraInizio : TextField
+    oraFineVBox : VBox
+    lbOraFine : Label
+    tfOraFine : TextField
+
+    'Pulsanti
+    separatore : Separator
+    rigaPulsanti : HBox
+    btAnnulla : Button
+    btSalva : Button
+
+    'Colonna destra (informazioni)
+    colonnaInfo : VBox
+    boxVerificaConflitti : VBox
+    lbTitoloVerifica : Label
+    lbTestoVerifica : Label
+    boxLegenda : VBox
+    lbLegendaColori : Label
+    lbLezione : Label
+    lbEsame : Label
+    lbSeminario : Label
+    lbAltro : Label
+
+    'Metodi:
+    + FormPrenotazioneView()
+    - layout() : void
+
+    + getRoot() : Parent
+
+    'Getter delle Property (campi di input e selezione)
+    + getRbRicorrenteSelectedProperty(): BooleanProperty
+    + getCbAulaValueProperty(): ObjectProperty<Aula>
+    + getCbDocenteValueProperty(): ObjectProperty<Docente>
+    + getCbTipoAttivitaValueProperty(): ObjectProperty<TipoAttivita>
+    + getCfDenominazioneTextProperty(): StringProperty
+    + getDpDataInizioValueProperty(): ObjectProperty<LocalDate>
+    + getDpDataTermineValueProperty(): ObjectProperty<LocalDate>
+    + getTfOraInizioTextProperty(): StringProperty
+    + getTfOraFineTextProperty(): StringProperty
+
+    'Setter dei comportamenti dei pulsanti
+    + btSalvaSetOnAction(e: EventHandler<ActionEvent>): void
+    + btAnnullaSetOnAction(e: EventHandler<ActionEvent>): void
+    + btSalvaSetDisableProperty(booleanObservable: ObservableValue<Boolean>): void
+    + dpDataTermineSetDisableProperty(booleanObservable: ObservableValue<Boolean>): void
+
+    'Altro: voci del menu a tendina
+    + setAule(aule: Collection<Aula>): void
+    + setDocenti(docenti: Collection<Docente>): void
+    ' Blocca i campi non modificabili in modalita' modifica (UI-4)
+    + setCampiModificabili(natura: boolean, dataInizio: boolean): void
+    + pulisci(): void
+}
+
+
+'==================================================================
+'RELAZIONI:
+'==================================================================
+FormPrenotazioneView ..> Aula : <<usa>>
+FormPrenotazioneView ..> Docente : <<usa>>
+FormPrenotazioneView ..> TipoAttivita : <<usa>>
+
+@enduml
