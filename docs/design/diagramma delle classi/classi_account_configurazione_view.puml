@@ -22,18 +22,18 @@ class AccountView {
   --
   +AccountView()
   -layout(): void
-  +getRoot(): BorderPane
-  +getLblNomeUtente(): Label
-  +getLblRuolo(): Label
-  +getBtnEsci(): Button
-  +getBoxAmministrazione(): VBox
-  +getTvAccount(): TableView<Account>
-  +getColNomeUtente(): TableColumn<Account, String>
-  +getColRuolo(): TableColumn<Account, Ruolo>
-  +getPfNuovaPassword(): PasswordField
-  +getBtnRipristinaPassword(): Button
-  +getBtnRimuoviAccount(): Button
+  -configuraColonne(): void
+  +getRoot(): Parent
+  +nomeUtenteProperty(): StringProperty
+  +ruoloProperty(): StringProperty
+  +mostraSezioneAmministrazione(visibile: boolean): void
+  +setAccount(account: List<Account>): void
+  +getAccountSelezionato(): Account
+  +getNuovaPassword(): String
   +pulisciNuovaPassword(): void
+  +setOnEsci(gestore: EventHandler<ActionEvent>): void
+  +setOnRipristinaPassword(gestore: EventHandler<ActionEvent>): void
+  +setOnRimuoviAccount(gestore: EventHandler<ActionEvent>): void
 }
 
 class ConfigurazioneView {
@@ -52,32 +52,32 @@ class ConfigurazioneView {
   --
   +ConfigurazioneView()
   -layout(): void
-  +getRoot(): BorderPane
-  +getLblPeriodoAttuale(): Label
-  +getDpInizio(): DatePicker
-  +getDpFine(): DatePicker
-  +getDpFestivita(): DatePicker
-  +getLvFestivita(): ListView<LocalDate>
-  +getBtnAggiungiFestivita(): Button
-  +getBtnRimuoviFestivita(): Button
-  +getBtnSalvaPeriodo(): Button
-  +getLblDominioAttuale(): Label
-  +getTfDominio(): TextField
-  +getBtnSalvaDominio(): Button
+  +getRoot(): Parent
+  +periodoAttualeProperty(): StringProperty
+  +dominioAttualeProperty(): StringProperty
   +setPeriodo(inizio: LocalDate, fine: LocalDate): void
+  +getDataInizio(): LocalDate
+  +getDataFine(): LocalDate
   +setFestivita(festivita: Collection<LocalDate>): void
+  +getFestivita(): List<LocalDate>
+  +getFestivitaDaAggiungere(): LocalDate
+  +getFestivitaSelezionata(): LocalDate
   +setDominio(dominio: String): void
+  +getDominio(): String
+  +setOnAggiungiFestivita(gestore: EventHandler<ActionEvent>): void
+  +setOnRimuoviFestivita(gestore: EventHandler<ActionEvent>): void
+  +setOnSalvaPeriodo(gestore: EventHandler<ActionEvent>): void
+  +setOnSalvaDominio(gestore: EventHandler<ActionEvent>): void
 }
 
 class Dialoghi <<utility>> {
   -Dialoghi()
-  {static} +mostraInfo(messaggio: String): void
-  {static} +mostraErrore(messaggio: String): void
-  {static} +chiediConferma(messaggio: String): boolean
+  +{static} mostraInfo(messaggio: String): void
+  +{static} mostraErrore(messaggio: String): void
+  +{static} chiediConferma(messaggio: String): boolean
 }
 
 class Account <<model>>
-
 enum Ruolo
 
 AccountView ..> Account : <<use>>
