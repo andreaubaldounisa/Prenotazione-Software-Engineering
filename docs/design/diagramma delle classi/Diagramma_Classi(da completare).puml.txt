@@ -1,0 +1,115 @@
+@startuml diagramma_classi_aule_docenti
+title Diagramma delle Classi – Gestione Aule e Docenti (UniSpace)
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #3B5998
+  ArrowColor #333333
+}
+
+package "it.unisa.diem.softeng.gruppo4" {
+
+  ' --- SEZIONE AULE ---
+  enum CriterioRicercaAule {
+    NOME
+    CODICE
+    CAPIENZA_MINIMA
+  }
+
+  class Aula {
+    - codice : String
+    - nome : String
+    - edificio : String
+    - piano : int
+    - capienza : int
+    --
+    + Aula(codice : String, nome : String, edificio : String, piano : int, capienza : int)
+    + getCodice() : String
+    + setCodice(codice : String) : void
+    + getNome() : String
+    + setNome(nome : String) : void
+    + getEdificio() : String
+    + setEdificio(edificio : String) : void
+    + getPiano() : int
+    + setPiano(piano : int) : void
+    + getCapienza() : int
+    + setCapienza(capienza : int) : void
+    + equals(obj : Object) : boolean
+    + hashCode() : int
+    + toString() : String
+  }
+
+  class ArchivioAule {
+    - aule : List<Aula>
+    - fileArchivio : File
+    - fileBackup : File
+    - archivioPrenotazioni : ArchivioPrenotazioni
+    --
+    + ArchivioAule(fileArchivio : File, archivioPrenotazioni : ArchivioPrenotazioni)
+    + caricaDaFile() : void
+    + salvaSuFile() : void
+    + aggiungiAula(aula : Aula) : void
+    + modificaAula(codiceOriginale : String, aulaAggiornata : Aula) : void
+    + rimuoviAula(codice : String) : void
+    + getTutteLeAule() : List<Aula>
+    + cercaAule(criterio : CriterioRicercaAule, valore : String) : List<Aula>
+    + cercaAuleDisponibili(data : LocalDate, oraInizio : LocalTime, oraFine : LocalTime) : List<Aula>
+    + esisteCodice(codice : String) : boolean
+    - validaDatiAula(aula : Aula) : void
+  }
+
+  class GestioneAule {
+  }
+
+  class VisualizzazioneAule {
+  }
+
+  ' --- SEZIONE DOCENTI ---
+  enum CriterioOrdinamento {
+    COGNOME
+    NOME
+  }
+
+  class Docente {
+    - nome : String
+    - cognome : String
+    - email : String
+    --
+    + Docente(nome : String, cognome : String, email : String)
+    + getNome() : String
+    + getCognome() : String
+    + getEmail() : String
+    + setNome(nome : String) : void
+    + setCognome(cognome : String) : void
+    + setEmail(email : String) : void
+    + equals(o : Object) : boolean
+    + hashCode() : int
+  }
+
+  class ArchivioDocenti {
+    - docente : Map<String, Docente>
+    --
+    + aggiungiDocente(d : Docente) : void
+    + modificaDocente(vecchiaEmail : String, nuoviDati : Docente) : void
+    + rimuoviDocente(email : String) : void
+    + getListaDocenti(criterio : CriterioOrdinamento) : List<Docente>
+    + cercaPerCognome(cognome : String) : List<Docente>
+    + cercaPerEmail(email : String) : Docente
+  }
+
+  ' --- RIFERIMENTO ESTERNO ---
+  class ArchivioPrenotazioni <<esterno>>
+
+  ' --- RELAZIONI ---
+  ArchivioAule "1" o-- "0..*" Aula : gestisce >
+  ArchivioAule --> "1" ArchivioPrenotazioni : utilizza >
+  ArchivioAule ..> CriterioRicercaAule : <<use>>
+
+  ArchivioDocenti "1" o-- "0..*" Docente : gestisce >
+  ArchivioDocenti ..> CriterioOrdinamento : <<use>>
+}
+
+@enduml
