@@ -1,0 +1,444 @@
+@startuml
+
+' Stile e impostazioni generali
+skinparam classFontSize 13
+skinparam classFontName MV Boli
+
+'==================================================================
+'ELEMENTI ESTERNI AL DIAGRAMMA CORRENTE
+'==================================================================
+package "Esterno"
+{
+    'Lo devono completare gli altri membri del gruppo
+    class Aula 
+    {
+    }
+
+    'Lo devono completare gli altri membri del gruppo
+    class Docente 
+    {
+    }
+
+    'Lo devono completare gli altri membri del gruppo: deve contenere periodo accademico, festività  e dominio e-mail
+    class Configurazione
+    {
+    }
+
+}
+
+'==================================================================
+'FILTRI:
+'==================================================================
+package "Filtri"
+{
+    'Interfaccia per le ricerche
+    interface Filtrabile
+    {
+        'Verifica se la prenotazione verifica il criterio
+        + checkFilter(p : Prenotazione) : boolean
+    }
+
+    class FiltroAula
+    {
+        'Costruttore:
+        + FiltroAula(aula: Aula)
+
+        'Override: true se l'aula.isEqual(aula)
+        + checkFilter(p : Prenotazione ) : boolean 
+    }
+
+    class FiltroDocente
+    {
+        'Costruttore:
+        + FiltroDocente(docente : Docente)
+
+        'Override:
+        + checkFilter(p : Prenotazione ) : boolean
+    }
+
+    class FiltroTipoAttivita
+    {
+        'Costruttore:
+        + FiltroTipoAttivita(tipoAttivita : TipoAttivita)
+
+        'Override:
+        + checkFilter(p : Prenotazione) : boolean
+    }
+
+    class FiltroFasciaOraria
+    {
+        'Costruttore:
+        + FiltroFasciaOraria(fasciaOraria : FasciaOraria )
+
+        'Override:
+        + checkFilter(p : Prenotazione) : boolean 
+    }
+
+    class FiltroDataInizio
+    {
+        'Costruttore:
+        + FiltroDataInizio(dataInizio : LocalDate)
+
+        'Override:
+        + checkFilter(p : Prenotazione) : boolean 
+    }
+}
+
+'==================================================================
+'ECCEZIONI
+'==================================================================
+package "Eccezioni"
+{
+    class ArchivioException <<exception>>
+    {
+        + ArchivioException()
+        + ArchivioException(msg : String)
+    }
+
+    class PrenotazioneNonValidaException <<exception>>
+    {
+        + PrenotazioneNonValidaException()
+        + PrenotazioneNonValidaException(msg : String)
+    }
+    
+    class AulaNonValidaException <<exception>>
+    {
+        + AulaNonValidaException()
+        + AulaNonValidaException(msg : String)
+    }
+    
+    class DocenteNonValidoException <<exception>>
+    {
+        + DocenteNonValidoException()
+        + DocenteNonValidoException(msg : String)
+    }
+    
+    class ValidazioneException<<exception>>
+    {
+        + ValidazioneException()
+        + ValidazioneException(msg : String)
+    }
+
+    class SovrapposizioneException<<exception>>
+    {
+        + SovrapposizioneException()
+        + SovrapposizioneException(msg : String)
+    }
+
+    class NotificaException <<exception>>
+    {
+        + NotificaException()
+        + NotificaException(msg : String)
+    }
+    
+    'Per rifiutare la modifica e la cancellazione di prenotazioni passate
+    class PrenotazionePassataException <<exception>>
+    {
+        + PrenotazionePassataException()
+        + PrenotazionePassataException(msg : String)
+    }
+}
+'==================================================================
+'NOTIFICATORE: INVIO DI UNA RICEVUTA AL DOCENTE
+'==================================================================
+package "Notifica"
+{
+    interface Notificatore
+    {
+        'Invia un messaggio accompagnato dai dati della prenotazione
+        + inviaRicevuta(p : Prenotazione, msg : String) : void
+    }
+
+    class NotificaEmail
+    {   
+        - ConfigurazioneMail configurazione
+
+        + NotificaEmail(configurazione : ConfigurazioneMail)
+        + inviaRicevuta(p : Prenotazione, msg : String) : void
+    }
+
+    class ConfigurazioneMail
+    {
+        - host : String 
+        - porta : int 
+        - mittente : String 
+        - utente : String 
+        - password : String 
+
+        'Legge i parametri dal file; se manca o è incompleto non interrompe l'applicazione (NFC-25)
+        + ConfigurazioneMail(fileConfigurazione : File)
+        
+        + getHost() : String 
+        + getPorta() : int 
+        + getMittente() : String 
+        + getUtente() : String 
+        - getPassword() : String 
+    }
+}
+
+'==================================================================
+'VALIDAZIONE: INTERFACCIA PER RENDERE VALIDABILI I DATI DELL'APPLICAZIONE E SUE IMPLEMENTAZIONI
+'==================================================================
+package "Validazione"
+{
+    interface Validatore<T>
+    {
+        + {abstract} valida(elemento : T) : void
+    }
+
+    class ValidatorePrenotazione 
+    {
+        - configurazione : Configurazione
+        - clock : Clock
+
+        + ValidatorePrenotazione(configurazione : Configurazione , clock : Clock )
+        + valida(p : Prenotazione) : void 
+    }
+}
+
+'==================================================================
+'NUCLEO: PRENOTAZIONE E SUE SPECIALIZZAZIONI
+'==================================================================
+package "Prenotazione"
+{
+    abstract class Prenotazione <<abstract>> 
+    {
+        'Attributi d'istanza
+        - denominazioneAttivita : String
+        - dataInizio : LocalDate
+        'Identificatore della prenotazione: è un dettaglio tecnico, pertanto può non comparire nel SRS
+        - final id : UUID  
+        'Costruttore:
+        + Prenotazione(aula : Aula , docente : Docente , tipoAttivita : TipoAttivita , denominazioneAttivita : String , fasciaOraria : FasciaOraria , dataInizio : LocalDate )
+
+        'Getter:
+        + getAula() : Aula 
+        + getDocente() : Docente 
+        + getTipoAttivita() : TipoAttivita 
+        + getDenominazioneAttivita() : String 
+        + getFasciaOraria() : FasciaOraria 
+        + getDataInizio() : LocalDate 
+        + getId() : UUID 
+
+        'Altri metodi di utilità
+        + {abstract} isRicorrente() : boolean 
+        'Ha un solo valore per una prenotazione singola, >1 valore per una ricorrente
+        + {abstract} getDateOccorrenze() : SortedSet<LocalDate> 
+
+        'Stato della prenotazione nel suo complesso (per le singole coincide con l'overload), devo usare Clock in accordo agli NFC
+        + getStato(clock : Clock) : StatoPrenotazione 
+        'Stato dell'occorrenza identificata dalla data in input
+        + getStato(data : LocalDate, clock : Clock) : StatoPrenotazione
+
+        'Verifica se l'occorrenza corrente si sovrappone temporalmente (data e ora con un'altra occorrenza)
+        + siSovrappone(otherPrenotazione : Prenotazione) : boolean
+
+        'Metodi di confronto basati sull'id:
+        + equals(obj : Object) : boolean 
+        + hashCode() : int 
+
+        'toString
+        + toString() : String 
+    }
+
+    class PrenotazioneRicorrente 
+    {
+        'Identificativo comune alle versioni della stessa serie dopo una modifica
+        - final idSerie : UUID
+
+        'Attributi d'istanza:
+        - dataTermine : LocalDate
+        'Tiene conto delle occorrenze cancellate
+        - dateEscluse : Set<LocalDate>
+        
+        'Costruttore (genera un nuovo idSerie):
+        + PrenotazioneRicorrente(aula : Aula, docente : Docente,  tipoAttivita : TipoAttivita, denominazioneAttivita : String, fasciaOraria : FasciaOraria, dataInizio : LocalDate, dataTermine : LocalDate)
+        'Costruttore usato per creare una nuova versione mantenendo l'identità della serie
+        + PrenotazioneRicorrente(aula : Aula,  docente : Docente, tipoAttivita : TipoAttivita,  denominazioneAttivita : String, fasciaOraria : FasciaOraria, dataInizio : LocalDate,  dataTermine : LocalDate, idSerie : UUID)
+        
+        'Getter:
+        + getDataTermine() : LocalDate 
+        + getDateEscluse() : Set<LocalDate>
+        + getIdSerie() : UUID
+        
+        'Setter:
+        + addDataEsclusa(dataEsclusa : LocalDate) : void 
+
+        'Override dei metodi della superclasse
+        + isRicorrente() : boolean 
+        + getDateOccorrenze() : SortedSet<LocalDate>
+    }
+
+    class PrenotazioneSingola 
+    {
+        'Costruttore
+        + PrenotazioneSingola(aula : Aula, docente : Docente, tipoAttivita : TipoAttivita, denominazioneAttivita : String, fasciaOraria : FasciaOraria, dataInizio : LocalDate)
+
+        'Override dei metodi della superclasse
+        + isRicorrente() : boolean
+        + getDateOccorrenze() : SortedSet<LocalDate>
+    }
+
+    class FasciaOraria 
+    {
+        - oraInizio : LocalTime 
+        - oraFine : LocalTime
+
+        + FasciaOraria(oraInizio : LocalTime, oraFine : LocalTime)
+        + getOraInizio() : LocalTime
+        + getOraFine() : LocalTime 
+
+        'Verifica se la fascia oraria corrente si sovrappone temporalmente (ora) con un'altra fascia oraria
+        'E' usata da siSovrappone di Prenotazione
+        + siSovrappone(otherFasciaOraria : FasciaOraria) : boolean 
+        
+        + equals(obj : Object) : boolean 
+        + hashCode() : int 
+    }
+
+    'Enumerazione delle attività associabili ad una prenotazione
+    enum TipoAttivita <<enumeration>> 
+    {
+        LEZIONE 
+        ESAME
+        SEMINARIO
+        ALTRO
+    }
+
+    'Definisce lo stato della prenotazione (cfr. glossario) in base all'orario corrente
+    enum StatoPrenotazione
+    {
+        PASSATA
+        IN_CORSO
+        FUTURA
+    }
+
+}
+
+'==================================================================
+'ARCHIVIO:
+'==================================================================
+package "Persistenza e Gestione delle Prenotazioni"
+{
+    interface Archivio<T>
+    {
+        + {abstract} salva(dati : T) : void 
+        + {abstract} carica() : T 
+    }
+
+    'Si occupa dell'Input/Output su File
+    class ArchivioPrenotazioniFile
+    {
+        - fileArchivio : File 
+        - archivioAule : ArchivioAule
+        - archivioDocenti : ArchivioDocenti
+
+        + ArchivioPrenotazioniFile(fileArchivio : File, archivioAule : ArchivioAule,archivioDocenti :  ArchivioDocenti)
+
+        'Input/Output:
+        + salva(dati : Set<Prenotazione>) : void
+        + carica() : Set<Prenotazione> 
+    }
+
+    'Gestisce le prenotazioni salvate in archivio
+    class RegistroPrenotazioni
+    {
+        'Attributi d'istanza: 
+        - registro: Set<Prenotazione>
+        - validatorePrenotazione : Validatore<Prenotazione> 
+        - archivio : Archivio<Set<Prenotazione>>  
+        - clock : Clock
+
+        'Costruttore:
+        + RegistroPrenotazioni(validatorePrenotazione : Validatore<Prenotazione> , archivio : Archivio<Set<Prenotazione>>, clock : Clock )
+
+        'Metodi di utilità:
+        + aggiungiPrenotazione(p : Prenotazione) : void 
+        'Per una serie già iniziata: conserva la versione originale come storico,
+        'escludendone le occorrenze future/in corso; registra una nuova versione
+        'con lo stesso idSerie e la stessa dataInizio (ancora della cadenza settimanale),
+        'escludendo da essa le occorrenze passate. Le esclusioni manuali già presenti
+        'vanno preservate nella versione a cui appartengono. 
+        + modifica(Prenotazione pAggiornata, Prenotazione pOriginale): void 
+        + rimuoviPrenotazioneSingola(p : Prenotazione) : void 
+        + rimuoviPrenotazioneOccorrenza(data : Prenotazione, data : LocalDate) : void 
+        + rimuoviOccorrenzeNonPassate(p : PrenotazioneRicorrente) : void 
+        
+        
+        + getElencoPrenotazioniOrdinate() : List<Prenotazione>
+        + cerca(filtro : Filtrabile) : Set<Prenotazione> 
+        'Verifica se la prenotazione modificata/nuova è in conflitto con le altre (considerando anche aula e docente). Se la prenotazione candidata è una modifica, quella da ignorare, per evitare false segnalazioni, è quella originale
+        'Internamente usa il siSovrappone di Prenotazione
+        - verificaConflitti(candidata : Prenotazione, daIgnorare : Prenotazione) : void
+        
+        'Altri:
+        
+        'Verificano se la prenotazione può essere cancellata
+        + haPrenotazioniAttivePerAula(aula : Aula) : boolean
+        + haPrenotazioniAttivePerDocente(docente : Docente) : boolean
+        + haPrenotazioniNonPassateFuoriPeriodo(inizio : LocalDate, fine : LocalDate) : boolean
+        
+        'Per una pulizia completa (*)
+        '+ rimuoviPrenotazioniPassatePerAula(aula : Aula) : void
+        '+ rimuoviPrenotazioniPassatePerDocente(docente : Docente) : void
+    }
+}
+
+'==================================================================
+'RELAZIONI:
+'==================================================================
+'Relazioni di aggregazione diretta (navigabili da Prenotazione)
+Prenotazione o--> "1..1" Aula : aula
+Prenotazione o--> "1..1" Docente : docente
+Prenotazione *--> "1..1" FasciaOraria : fasciaOraria
+
+Prenotazione --> "1..1" TipoAttivita : tipoAttivita
+
+'Relazioni di dipendenza generale
+Prenotazione ..> StatoPrenotazione : dipende da
+
+'Relazioni di ereditarietà
+Prenotazione <|-- PrenotazioneRicorrente : is
+Prenotazione <|-- PrenotazioneSingola : is
+
+RegistroPrenotazioni  *--> "*" Prenotazione
+RegistroPrenotazioni --> Archivio
+RegistroPrenotazioni ..> ArchivioException : può sollevare
+RegistroPrenotazioni ..> SovrapposizioneException : può sollevare
+RegistroPrenotazioni --> Validatore
+RegistroPrenotazioni ..> Filtrabile
+RegistroPrenotazioni ..> PrenotazionePassataException : può sollevare
+Validatore ..> ValidazioneException : può sollevare
+
+Archivio <|.. ArchivioPrenotazioniFile: implementa
+ArchivioPrenotazioniFile ..> ArchivioException : solleva
+ArchivioPrenotazioniFile ..> Prenotazione
+
+Filtrabile <|.. FiltroAula : implementa
+Filtrabile <|.. FiltroDocente : implementa
+Filtrabile <|.. FiltroTipoAttivita: implementa
+Filtrabile <|.. FiltroFasciaOraria : implementa
+Filtrabile <|.. FiltroDataInizio: implementa
+
+Filtrabile ..> Prenotazione
+FiltroAula --> Aula
+FiltroDocente --> Docente
+FiltroTipoAttivita --> TipoAttivita
+FiltroFasciaOraria --> FasciaOraria
+
+Validatore <|.. ValidatorePrenotazione : implementa
+ValidatorePrenotazione ..> Prenotazione
+ValidatorePrenotazione ..> PrenotazioneNonValidaException : può sollevare
+ValidatorePrenotazione ..> Configurazione : dipende da
+
+ValidazioneException <|-- PrenotazioneNonValidaException : specializza
+ValidazioneException <|-- AulaNonValidaException : specializza
+ValidazioneException <|-- DocenteNonValidoException : specializza
+
+
+Notificatore <|.. NotificaEmail : implementa
+NotificaEmail ..> NotificaException : può sollevare
+NotificaEmail ..> Docente : dipende da
+NotificaEmail ..> Prenotazione : dipende da
+NotificaEmail --> ConfigurazioneMail
+@enduml

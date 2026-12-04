@@ -1,0 +1,157 @@
+@startuml
+
+' Stile e impostazioni generali
+skinparam classFontSize 13
+skinparam classFontName MV Boli
+
+'==================================================================
+'VIEW principale:
+'==================================================================
+class PrenotazioneView
+{
+    'Attributi d'istanza private: contenitori principali
+    root : BorderPane
+    sidebar : VBox
+    centralPane : ScrollPane
+
+    'Sidebar:
+    hboxLogo : HBox
+    logo : ImageView
+    lbUniSpace : Label
+
+    separatore : Separator
+    lbGestionePrenotazioni : Label
+    lbAnagrafiche : Label
+    btDashBoardView : Button
+    btPrenotazioniView : Button
+    btAuleView : Button
+    btDocentiView : Button
+    spaziatoreSideBar : Region
+
+    hboxStato : HBox
+    lbStato : Label
+
+    'CentralPane
+    centralVbox : VBox
+    firstRow : HBox
+    secondRow : HBox
+    tabella : TableView<RigaPrenotazione>
+    lastRow : HBox
+
+    'FirstRow
+    firstRowVBox : VBox
+    lbTitoloView : Label
+    lbDescrizioneView : Label
+    spaziatoreFirstRow : Region
+    btNuovaPrenotazione : Button
+
+    'SecondRow
+    secondRowVBox1 : VBox
+    lbDataRicerca : Label
+    datePicker : DatePicker
+    secondRowVBox2 : VBox
+    lbFasciaOraria : Label
+    innerHBox2Row : HBox
+    tfStartHour : TextField
+    tfEndHour : TextField
+    secondRowVBox3 : VBox
+    lbFiltraAula : Label
+    tfCodiceAula : TextField
+    lbFiltraDocente : Label
+    tfEmailDocente : TextField
+    secondRowVBox4 : VBox
+    lbTipoAttivita : Label
+    cbTipoAttivita : ComboBox<TipoAttivita>
+
+    btCercaDisponibilita : Button
+    btReset : Button
+
+    'TableView
+    tcData : TableColumn<RigaPrenotazione, String>
+    tcOrario : TableColumn<RigaPrenotazione, String>
+    tcAula : TableColumn<RigaPrenotazione, String>
+    tcDocente : TableColumn<RigaPrenotazione, String>
+    tcTipologiaAttivita : TableColumn<RigaPrenotazione, String>
+    tcInsegnamentoAScelta : TableColumn<RigaPrenotazione, String>
+    tcRicorrenza : TableColumn<RigaPrenotazione, String>
+
+    'LastRow
+    lbLegendaColori : Label
+    lbLezione : Label
+    lbEsame : Label
+    lbSeminario : Label
+    lbAltro : Label
+    spaziatoreLastRow : Region
+    btModificaPrenotazione : Button
+    btRimuoviPrenotazione : Button
+    btRimuoviOccorrenza : Button
+    'Metodi:
+    + PrenotazioneView()
+    - layout() : void 
+    + getRoot() : Parent
+    
+    'Getter delle Property (campi di input e selezione)
+    + getDatePickerValueProperty(): ObjectProperty<LocalDate>
+    + getTfStartHourTextProperty(): StringProperty
+    + getTfEndHourTextProperty(): StringProperty
+    + getTfCodiceAulaTextProperty(): StringProperty
+    + getTfEmailDocenteTextProperty(): StringProperty
+    + getCbTipoAttivitaValueProperty(): ObjectProperty<TipoAttivita>
+
+    'Gestione della tabella
+    + setPrenotazioni(prenotazioni: ObservableList<RigaPrenotazione>): void
+    + getPrenotazioneSelezionata(): RigaPrenotazione
+    + getTabellaSelectedItemProperty(): ReadOnlyObjectProperty<RigaPrenotazione>
+    '+ configuraColonne(dataFactory: Callback<CellDataFeatures<RigaPrenotazione, String>, ObservableValue<String>>, orarioFactory: Callback<CellDataFeatures<RigaPrenotazione, String>, ObservableValue<String>>, aulaFactory: Callback<CellDataFeatures<RigaPrenotazione, String>, ObservableValue<String>>, docenteFactory: Callback<CellDataFeatures<RigaPrenotazione, String>, ObservableValue<String>>, tipologiaFactory: Callback<CellDataFeatures<RigaPrenotazione, String>, ObservableValue<String>>, insegnamentoFactory: Callback<CellDataFeatures<RigaPrenotazione, String>, ObservableValue<String>>, ricorrenzaFactory: Callback<CellDataFeatures<RigaPrenotazione, String>, ObservableValue<String>>): void
+
+    'Setter dei comportamenti dei pulsanti centrali
+    + btNuovaPrenotazioneSetOnAction(e: EventHandler<ActionEvent>): void
+    + btCercaDisponibilitaSetOnAction(e: EventHandler<ActionEvent>): void
+    + btResetSetOnAction(e: EventHandler<ActionEvent>): void
+    + btModificaPrenotazioneSetOnAction(e: EventHandler<ActionEvent>): void
+    + btRimuoviPrenotazioneSetOnAction(e: EventHandler<ActionEvent>): void
+    + btRimuoviOccorrenzaSetOnAction(e: EventHandler<ActionEvent>): void
+    + btModificaPrenotazioneSetDisableProperty(booleanObservable: ObservableValue<Boolean>): void
+    + btRimuoviPrenotazioneSetDisableProperty(booleanObservable: ObservableValue<Boolean>): void
+    + btRimuoviOccorrenzaSetDisableProperty(booleanObservable: ObservableValue<Boolean>): void
+    
+    'Setter dei comportamenti dei pulsanti della sidebar
+    + btDashBoardViewSetOnAction(e: EventHandler<ActionEvent>): void
+    + btPrenotazioniViewSetOnAction(e: EventHandler<ActionEvent>): void
+    + btAuleViewSetOnAction(e: EventHandler<ActionEvent>): void
+    + btDocentiViewSetOnAction(e: EventHandler<ActionEvent>): void
+
+    'Altro:
+    ' Colora le righe in base al tipo di attivita'
+    - impostaColoriRighe(): void
+    + resetFiltri(): void
+}
+
+class RigaPrenotazione 
+{
+  - prenotazione: Prenotazione
+  - dataOccorrenza: LocalDate
+  --
+  + RigaPrenotazione(prenotazione: Prenotazione, dataOccorrenza: LocalDate)
+  + getPrenotazione(): Prenotazione
+  + getDataOccorrenza(): LocalDate
+
+  ' Testi per le colonne (formato DF-19)
+  + getData(): String
+  + getOrario(): String
+  + getAula(): String
+  + getDocente(): String
+  + getTipologia(): String
+  + getDenominazione(): String
+  + getRicorrenza(): String
+}
+
+
+'==================================================================
+'RELAZIONI:
+'==================================================================
+PrenotazioneView ..> RigaPrenotazione : <<usa>>
+PrenotazioneView ..> TipoAttivita : <<usa>>
+RigaPrenotazione "1" --> "1" Prenotazione : prenotazione
+
+@enduml
