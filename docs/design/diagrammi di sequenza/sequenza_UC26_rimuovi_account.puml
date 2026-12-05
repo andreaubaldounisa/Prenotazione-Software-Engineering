@@ -1,0 +1,91 @@
+@startuml
+title UC-26 – Rimuovi account
+
+skin rose
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 8
+skinparam ParticipantPadding 12
+hide footbox
+
+'==================================================================
+'PARTECIPANTI
+'==================================================================
+actor "Segretario\nAmministratore" as A
+
+box "View" #FFF0F5
+    boundary "__:AccountView__" as V
+    boundary "Dialoghi" as D
+end box
+
+box "Controller" #FFFDE7
+    control "__:AccountController__" as C
+end box
+
+box "Model" #FFF8E1
+    entity "__:GestoreAccount__" as G
+    entity "__sel : Account__" as SEL
+    entity "__copia : ArrayList<Account>__" as CP
+    collections "__elencoAccount : ObservableList<Account>__" as L
+end box
+
+box "Persistenza" #F8EEF2
+    database "__archivio : Archivio<List<Account>>__" as AR
+end box
+
+'==================================================================
+'SCENARIO
+'==================================================================
+A -> V : seleziona un Segretario e preme «Rimuovi account»
+V -> C ++ : onRimuoviAccount()
+C -> V ++ : getAccountSelezionato()
+return sel
+C -> SEL ++ : getNomeUtente()
+return nome
+
+'Conferma della cancellazione (UI-10, NFC-7)
+C -> D ++ : chiediConferma("Rimuovere l'account " + nome + "?")
+D -> A : finestra di conferma con il riepilogo
+A -> D : sceglie «Conferma» o «Annulla»
+return confermato
+
+opt #E2F4DF confermato (con «Annulla» l'archivio resta invariato, 5a)
+    C -> G ++ : rimuovi(sel)
+
+    'Controlli anche nella logica, non solo nell'interfaccia (NFC-24, DF-18.2)
+    G -> G ++ : isAmministratoreAutenticato()
+    deactivate G
+    G -> SEL ++ : isAmministratore()
+    return false
+
+    'Si salva prima una copia: la memoria cambia solo se il salvataggio riesce (NFC-16, NFC-17)
+    create CP
+    G -> CP ++ : <<create>> ArrayList(elencoAccount)
+    return
+    G -> CP ++ : remove(sel)
+    return
+    G -> AR ++ : salva(copia)
+
+    alt #E2F4DF salvataggio riuscito
+        AR --> G --
+        G -> L ++ : remove(sel)
+        L -> V ++ : onChanged(modifica) tramite la SortedList: la tabella si aggiorna
+        return
+        return
+        G --> C --
+        C -> D ++ : mostraInfo("Account rimosso")
+        return
+    else #DCEBFA ArchivioException (6a)
+        activate G
+        activate AR
+        AR -[#E65100]-> G -- : ArchivioException
+        G -[#E65100]-> C -- : ArchivioException (elenco invariato)
+        C -> D ++ : mostraErrore(e.getMessage())
+        return
+    end
+    destroy CP
+end
+deactivate C
+
+@enduml
