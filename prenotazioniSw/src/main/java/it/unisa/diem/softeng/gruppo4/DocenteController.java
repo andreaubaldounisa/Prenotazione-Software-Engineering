@@ -7,8 +7,8 @@ package it.unisa.diem.softeng.gruppo4;
 
 /**
  *
- * @author Francesco
+ * @author Franc
  */
-public class VisualizzazioneAule {
+public class DocenteController {
     
 }

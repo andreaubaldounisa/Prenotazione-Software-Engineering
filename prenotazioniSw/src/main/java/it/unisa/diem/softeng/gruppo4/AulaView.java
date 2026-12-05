@@ -9,6 +9,6 @@ package it.unisa.diem.softeng.gruppo4;
  *
  * @author Francesco
  */
-public class GestioneAule {
+public class AulaView {
     
 }
