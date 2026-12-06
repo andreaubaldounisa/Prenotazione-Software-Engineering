@@ -1,0 +1,96 @@
+@startuml
+
+' Stile e impostazioni generali
+skinparam classFontSize 13
+
+'!include eccezioni.puml
+!include prenotazione.puml
+!include filtri.puml
+!include validazione.puml
+
+remove ValidatorePrenotazione
+remove <<external>>
+
+package "Persistenza e Gestione delle Prenotazioni"
+{
+    interface Archivio<T>
+    {
+        + {abstract} salva(dati : T) : void 
+        + {abstract} carica() : T 
+    }
+
+    'Si occupa dell'Input/Output su File
+    class ArchivioPrenotazioniFile
+    {
+        - fileArchivio : File 
+        - archivioAule : ArchivioAule
+        - archivioDocenti : ArchivioDocenti
+
+        + ArchivioPrenotazioniFile(fileArchivio : File, archivioAule : ArchivioAule,archivioDocenti :  ArchivioDocenti)
+
+        'Input/Output:
+        + salva(dati : Set<Prenotazione>) : void
+        + carica() : Set<Prenotazione> 
+    }
+
+    'Gestisce le prenotazioni salvate in archivio
+    class RegistroPrenotazioni
+    {
+        'Attributi d'istanza: 
+        - registro: Set<Prenotazione>
+        - validatorePrenotazione : Validatore<Prenotazione> 
+        - archivio : Archivio<Set<Prenotazione>>  
+        - clock : Clock
+
+        'Costruttore:
+        + RegistroPrenotazioni(validatorePrenotazione : Validatore<Prenotazione> , archivio : Archivio<Set<Prenotazione>>, clock : Clock )
+
+        'Metodi di utilità:
+        + aggiungiPrenotazione(p : Prenotazione) : void 
+        'Per una serie già iniziata: conserva la versione originale come storico,
+        'escludendone le occorrenze future/in corso; registra una nuova versione
+        'con lo stesso idSerie e la stessa dataInizio (ancora della cadenza settimanale),
+        'escludendo da essa le occorrenze passate. Le esclusioni manuali già presenti
+        'vanno preservate nella versione a cui appartengono. 
+        + modifica(Prenotazione pAggiornata, Prenotazione pOriginale): void 
+        + rimuoviPrenotazioneSingola(p : Prenotazione) : void 
+        + rimuoviPrenotazioneOccorrenza(p : Prenotazione, dataOccorrenza : LocalDate) : void 
+        + rimuoviOccorrenzeNonPassate(p : PrenotazioneRicorrente) : void 
+        
+        
+        + getElencoPrenotazioniOrdinate() : List<Prenotazione>
+        + cerca(filtro : Filtrabile) : List<Prenotazione> 
+        'Verifica se la prenotazione modificata/nuova è in conflitto con le altre (considerando anche aula e docente). Se la prenotazione candidata è una modifica, quella da ignorare, per evitare false segnalazioni, è quella originale
+        'Internamente usa il siSovrappone di Prenotazione
+        - verificaConflitti(candidata : Prenotazione, daIgnorare : Prenotazione) : void
+        
+        'Altri:
+        
+        'Verificano se la prenotazione può essere cancellata
+        + haPrenotazioniAttivePerAula(aula : Aula) : boolean
+        + haPrenotazioniAttivePerDocente(docente : Docente) : boolean
+        + haPrenotazioniNonPassateFuoriPeriodo(inizio : LocalDate, fine : LocalDate) : boolean
+        
+        'Per una pulizia completa (*)
+        '+ rimuoviPrenotazioniPassatePerAula(aula : Aula) : void
+        '+ rimuoviPrenotazioniPassatePerDocente(docente : Docente) : void
+    }
+}
+
+'============================
+'Relazioni:
+'============================
+RegistroPrenotazioni  *--> "*" Prenotazione
+RegistroPrenotazioni --> Archivio
+RegistroPrenotazioni ..> ArchivioException : può sollevare
+RegistroPrenotazioni ..> SovrapposizioneException : può sollevare
+RegistroPrenotazioni --> Validatore
+RegistroPrenotazioni ..> Filtrabile
+RegistroPrenotazioni ..> PrenotazionePassataException : può sollevare
+Validatore ..> ValidazioneException : può sollevare
+
+Archivio <|.. ArchivioPrenotazioniFile: implementa
+ArchivioPrenotazioniFile ..> ArchivioException : solleva
+ArchivioPrenotazioniFile ..> Prenotazione
+
+@enduml

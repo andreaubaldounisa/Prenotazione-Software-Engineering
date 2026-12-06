@@ -2,7 +2,16 @@
 
 ' Stile e impostazioni generali
 skinparam classFontSize 13
-skinparam classFontName MV Boli
+
+!include prenotazione.puml
+
+remove PrenotazioneRicorrente
+remove PrenotazioneSingola
+remove FasciaOraria
+remove StatoPrenotazione
+
+remove Aula
+remove Docente
 
 '==================================================================
 'VIEW principale:
@@ -10,81 +19,81 @@ skinparam classFontName MV Boli
 class PrenotazioneView
 {
     'Attributi d'istanza private: contenitori principali
-    root : BorderPane
-    sidebar : VBox
-    centralPane : ScrollPane
+    - root : BorderPane
+    - sidebar : VBox
+    - centralPane : ScrollPane
 
     'Sidebar:
-    hboxLogo : HBox
-    logo : ImageView
-    lbUniSpace : Label
+    - hboxLogo : HBox
+    - logo : ImageView
+    - lbUniSpace : Label
 
-    separatore : Separator
-    lbGestionePrenotazioni : Label
-    lbAnagrafiche : Label
-    btDashBoardView : Button
-    btPrenotazioniView : Button
-    btAuleView : Button
-    btDocentiView : Button
-    spaziatoreSideBar : Region
+    - separatore : Separator
+    - lbGestionePrenotazioni : Label
+    - lbAnagrafiche : Label
+    - btDashBoardView : Button
+    - btPrenotazioniView : Button
+    - btAuleView : Button
+    - btDocentiView : Button
+    - spaziatoreSideBar : Region
 
-    hboxStato : HBox
-    lbStato : Label
+    - hboxStato : HBox
+    - lbStato : Label
 
     'CentralPane
-    centralVbox : VBox
-    firstRow : HBox
-    secondRow : HBox
-    tabella : TableView<RigaPrenotazione>
-    lastRow : HBox
+    - centralVbox : VBox
+    - firstRow : HBox
+    - secondRow : HBox
+    - tabella : TableView<RigaPrenotazione>
+    - lastRow : HBox
 
     'FirstRow
-    firstRowVBox : VBox
-    lbTitoloView : Label
-    lbDescrizioneView : Label
-    spaziatoreFirstRow : Region
-    btNuovaPrenotazione : Button
+    - firstRowVBox : VBox
+    - lbTitoloView : Label
+    - lbDescrizioneView : Label
+    - spaziatoreFirstRow : Region
+    - btNuovaPrenotazione : Button
 
     'SecondRow
-    secondRowVBox1 : VBox
-    lbDataRicerca : Label
-    datePicker : DatePicker
-    secondRowVBox2 : VBox
-    lbFasciaOraria : Label
-    innerHBox2Row : HBox
-    tfStartHour : TextField
-    tfEndHour : TextField
-    secondRowVBox3 : VBox
-    lbFiltraAula : Label
-    tfCodiceAula : TextField
-    lbFiltraDocente : Label
-    tfEmailDocente : TextField
-    secondRowVBox4 : VBox
-    lbTipoAttivita : Label
-    cbTipoAttivita : ComboBox<TipoAttivita>
+    - secondRowVBox1 : VBox
+    - lbDataRicerca : Label
+    - datePicker : DatePicker
+    - secondRowVBox2 : VBox
+    - lbFasciaOraria : Label
+    - innerHBox2Row : HBox
+    - tfStartHour : TextField
+    - tfEndHour : TextField
+    - secondRowVBox3 : VBox
+    - lbFiltraAula : Label
+    - tfCodiceAula : TextField
+    - lbFiltraDocente : Label
+    - tfEmailDocente : TextField
+    - secondRowVBox4 : VBox
+    - lbTipoAttivita : Label
+    - cbTipoAttivita : ComboBox<TipoAttivita>
 
-    btCercaDisponibilita : Button
-    btReset : Button
+    - btCerca : Button
+    - btReset : Button
 
     'TableView
-    tcData : TableColumn<RigaPrenotazione, String>
-    tcOrario : TableColumn<RigaPrenotazione, String>
-    tcAula : TableColumn<RigaPrenotazione, String>
-    tcDocente : TableColumn<RigaPrenotazione, String>
-    tcTipologiaAttivita : TableColumn<RigaPrenotazione, String>
-    tcInsegnamentoAScelta : TableColumn<RigaPrenotazione, String>
-    tcRicorrenza : TableColumn<RigaPrenotazione, String>
+    - tcData : TableColumn<RigaPrenotazione, String>
+    - tcOrario : TableColumn<RigaPrenotazione, String>
+    - tcAula : TableColumn<RigaPrenotazione, String>
+    - tcDocente : TableColumn<RigaPrenotazione, String>
+    - tcTipologiaAttivita : TableColumn<RigaPrenotazione, String>
+    - tcInsegnamentoAScelta : TableColumn<RigaPrenotazione, String>
+    - tcRicorrenza : TableColumn<RigaPrenotazione, String>
 
     'LastRow
-    lbLegendaColori : Label
-    lbLezione : Label
-    lbEsame : Label
-    lbSeminario : Label
-    lbAltro : Label
-    spaziatoreLastRow : Region
-    btModificaPrenotazione : Button
-    btRimuoviPrenotazione : Button
-    btRimuoviOccorrenza : Button
+    - lbLegendaColori : Label
+    - lbLezione : Label
+    - lbEsame : Label
+    - lbSeminario : Label
+    - lbAltro : Label
+    - spaziatoreLastRow : Region
+    - btModificaPrenotazione : Button
+    - btRimuoviPrenotazione : Button
+    - btRimuoviOccorrenza : Button
     'Metodi:
     + PrenotazioneView()
     - layout() : void 
@@ -106,7 +115,7 @@ class PrenotazioneView
 
     'Setter dei comportamenti dei pulsanti centrali
     + btNuovaPrenotazioneSetOnAction(e: EventHandler<ActionEvent>): void
-    + btCercaDisponibilitaSetOnAction(e: EventHandler<ActionEvent>): void
+    + btCercaSetOnAction(e: EventHandler<ActionEvent>): void
     + btResetSetOnAction(e: EventHandler<ActionEvent>): void
     + btModificaPrenotazioneSetOnAction(e: EventHandler<ActionEvent>): void
     + btRimuoviPrenotazioneSetOnAction(e: EventHandler<ActionEvent>): void

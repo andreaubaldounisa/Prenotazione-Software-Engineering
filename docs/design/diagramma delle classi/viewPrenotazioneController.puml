@@ -1,0 +1,114 @@
+@startuml
+
+'Stile e impostazioni generali
+skinparam classFontSize 13
+
+!include viewPrenotazione.puml
+!include persistenza.puml
+!include notifica.puml
+!include eccezioni.puml
+!include viewFormPrenotazioniController.puml
+
+remove RigaPrenotazione
+remove FormPrenotazioneView
+
+remove Archivio
+remove ArchivioPrenotazioniFile
+remove RegistroPrenotazioni members
+
+remove Notificatore members
+remove NotificaEmail
+remove ConfigurazioneMail
+
+remove Prenotazione
+remove PrenotazioneRicorrente
+remove PrenotazioneSingola
+remove FasciaOraria
+remove TipoAttivita
+remove StatoPrenotazione
+
+remove Validatore
+remove ValidatorePrenotazione
+
+remove Filtrabile
+remove FiltroAula
+remove FiltroDocente
+remove FiltroTipoAttivita
+remove FiltroFasciaOraria
+remove FiltroDataInizio
+
+remove ArchivioException
+remove PrenotazioneNonValidaException
+remove AulaNonValidaException
+remove DocenteNonValidoException
+remove ValidazioneException
+remove SovrapposizioneException
+remove PrenotazionePassataException
+
+
+'==================================================================
+'Controller per la scena di gestione delle prenotazioni
+'==================================================================
+class PrenotazioneController
+{
+    'Attributi d'istanza:
+    - final view : PrenotazioneView
+    - final model : RegistroPrenotazioni
+    - final aule : ArchivioAule 
+    - final docenti : ArchivioDocenti 
+    - final notificatore : Notificatore
+
+    'Lista osservabile mostrata dalla tabella
+    - final righe : ObservableList<RigaPrenotazione>
+
+    'Costruttore con parametri:
+    + PrenotazioneController(view: PrenotazioneView, model: RegistroPrenotazioni, aule: ArchivioAule, docenti: ArchivioDocenti, notificatore: Notificatore)
+
+    'Metodi:
+    ' Collega le property della view: lista della tabella (righe) e abilitazione dei pulsanti
+    ' Modifica / Rimuovi disabilitati finchè non è selezionata una riga;
+    ' Rimuovi occorrenza è abilitato solo se la riga selezionata appartiene a una serie ricorrente
+    - startBindings(): void
+
+    ' Imposta i comportamenti dei pulsanti della view
+    - setBehaviors(): void
+
+    ' Legge le prenotazioni dal model (ordinate) e aggiorna la lista osservabile della tabella
+    - aggiornaTabella(): void
+
+    - costruisciRighe(prenotazioni: List<Prenotazione>): List<RigaPrenotazione>
+
+    ' Legge i campi di ricerca dalla view e crea il filtro adatto
+    - costruisciFiltro(): Filtrabile
+
+    ' Invio in background (NFC-26); se fallisce, l'operazione in memoria resta salvata e si mostra un avviso (NFC-25)
+    - inviaRicevuta(p: Prenotazione, messaggio: String): void
+
+    ' Comportamenti dei pulsanti (usati da setBehaviors)
+    - onCerca(): void
+    - onReset(): void
+    - onNuovaPrenotazione(): void
+    - onModificaPrenotazione(): void
+    ' IF-3.5: elimina la prenotazione singola o le occorrenze non passate della serie (con conferma, UI-10)
+    - onRimuoviPrenotazione(): void
+    ' IF-3.4: elimina la sola occorrenza selezionata (con conferma, UI-10)
+    - onRimuoviOccorrenza(): void
+}
+
+
+
+'==================================================================
+'Relazioni:
+'==================================================================
+PrenotazioneController "1" --> "1" PrenotazioneView : view
+PrenotazioneController "1" --> "1" RegistroPrenotazioni : model
+PrenotazioneController "1" --> "1" ArchivioAule : aule
+PrenotazioneController "1" --> "1" ArchivioDocenti : docenti
+
+PrenotazioneController ..> RigaPrenotazione : <<usa>>
+PrenotazioneController ..> Dialoghi : <<usa>>
+PrenotazioneController ..> NotificaException : <<gestisce>>
+
+PrenotazioneController ..> FormPrenotazioneController : <<crea>>
+PrenotazioneController "1" --> "1" Notificatore : notificatore
+@enduml

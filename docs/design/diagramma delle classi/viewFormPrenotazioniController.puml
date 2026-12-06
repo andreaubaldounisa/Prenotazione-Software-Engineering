@@ -1,0 +1,102 @@
+@startuml
+
+' Stile e impostazioni generali
+skinparam classFontSize 13
+
+!include viewFormPrenotazione.puml
+!include viewPrenotazione.puml
+!include persistenza.puml
+!include notifica.puml
+!include eccezioni.puml
+
+remove PrenotazioneView
+remove RigaPrenotazione
+
+remove Archivio
+remove ArchivioPrenotazioniFile
+remove RegistroPrenotazioni members
+
+remove Notificatore members
+remove NotificaEmail
+remove ConfigurazioneMail
+
+remove Prenotazione
+remove PrenotazioneRicorrente
+remove PrenotazioneSingola
+remove FasciaOraria
+remove TipoAttivita
+remove StatoPrenotazione
+
+remove Validatore
+remove ValidatorePrenotazione
+
+remove Filtrabile
+remove FiltroAula
+remove FiltroDocente
+remove FiltroTipoAttivita
+remove FiltroFasciaOraria
+remove FiltroDataInizio
+
+remove ArchivioException
+remove PrenotazioneNonValidaException
+remove AulaNonValidaException
+remove DocenteNonValidoException
+remove ValidazioneException
+remove SovrapposizioneException
+remove PrenotazionePassataException
+
+'==================================================================
+'Controller per Nuova Prenotazione
+'==================================================================
+class FormPrenotazioneController
+{
+    'Attributi d'istanza:
+    - view : FormPrenotazioneView
+    - model : RegistroPrenotazioni
+    - aule : ArchivioAule
+    - docenti : ArchivioDocenti
+    - notificatore : Notificatore
+    - onSalvato : Runnable
+
+    - daModificare : Prenotazione
+
+    'Costruttore con parametri:
+    + FormPrenotazioneController(view: FormPrenotazioneView, model: RegistroPrenotazioni, aule: ArchivioAule, docenti: ArchivioDocenti, notificatore: Notificatore, onSalvato: Runnable)
+
+    'Metodi:
+    ' Riempie i menu a tendina e collega le property della view:
+    ' dpDataTermine attivo solo se è selezionata la ricorrenza (UI-1);
+    ' btSalva disabilitato fin quando i campi obbligatori non sono compilati (DF-14)
+    - startBindings(): void
+
+    ' Imposta i comportamenti dei pulsanti della view
+    - setBehaviors(): void
+
+    ' Modalità modifica (UI-4, IF-3.3): precompila i campi dalla riga, blocca la tipologia della prenotazione (singola/ricorrente)
+    ' e, per una serie già iniziata, la data di inizio
+    + avviaModifica(riga: RigaPrenotazione): void
+
+    ' Legge le property della view e crea PrenotazioneSingola o PrenotazioneRicorrente
+    - costruisciPrenotazione(): Prenotazione
+
+    ' Invio in background (NFC-26); se fallisce, l'operazione in memoria resta salvata e si mostra un avviso all'utente(NFC-25)
+    - inviaRicevuta(p: Prenotazione, messaggio: String): void
+
+    ' Comportamenti dei pulsanti (usati da setBehaviors)
+    - onSalva(): void
+    - onAnnulla(): void
+}
+
+'=========================
+'Relazioni:
+'=========================
+FormPrenotazioneController "1" --> "1" FormPrenotazioneView : view
+FormPrenotazioneController "1" --> "1" RegistroPrenotazioni : model
+FormPrenotazioneController "1" --> "1" ArchivioAule : aule
+FormPrenotazioneController "1" --> "1" ArchivioDocenti : docenti
+FormPrenotazioneController "1" --> "1" Notificatore : notificatore
+FormPrenotazioneController ..> RigaPrenotazione : <<usa>>
+FormPrenotazioneController ..> Dialoghi : <<usa>>
+FormPrenotazioneController ..> NotificaException : <<gestisce>>
+
+@enduml

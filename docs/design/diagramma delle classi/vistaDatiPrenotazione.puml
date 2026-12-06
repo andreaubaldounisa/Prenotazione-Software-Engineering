@@ -1,0 +1,16 @@
+@startuml
+
+skinparam classFontSize 13
+skinparam shadowing false
+
+!include esterni.puml
+!include prenotazione.puml
+!include validazione.puml
+!include eccezioni.puml
+
+remove <<external>>
+remove ArchivioException
+remove SovrapposizioneException
+remove PrenotazionePassataException
+remove NotificaException
+@enduml

@@ -1,0 +1,69 @@
+@startuml
+
+' Stile e impostazioni generali
+skinparam classFontSize 13
+
+!include eccezioni.puml
+!include prenotazione.puml
+
+remove PrenotazionePassataException
+remove SovrapposizioneException
+remove ArchivioException
+remove ValidazioneException
+remove PrenotazioneNonValidaException
+remove AulaNonValidaException
+remove DocenteNonValidoException
+
+remove PrenotazioneRicorrente
+remove PrenotazioneSingola
+remove FasciaOraria
+remove TipoAttivita
+remove StatoPrenotazione
+
+package "Notifica"
+{
+    interface Notificatore
+    {
+        'Invia un messaggio accompagnato dai dati della prenotazione
+        + inviaRicevuta(p : Prenotazione, msg : String) : void
+    }
+
+    class NotificaEmail
+    {   
+        - configurazione : ConfigurazioneMail
+
+        + NotificaEmail(configurazione : ConfigurazioneMail)
+        + inviaRicevuta(p : Prenotazione, msg : String) : void
+    }
+
+    class ConfigurazioneMail
+    {
+        - host : String 
+        - porta : int 
+        - mittente : String 
+        - utente : String 
+        - password : String 
+
+        'Legge i parametri dal file; se manca o è incompleto non interrompe l'applicazione (NFC-25)
+        + ConfigurazioneMail(fileConfigurazione : File)
+        
+        + getHost() : String 
+        + getPorta() : int 
+        + getMittente() : String 
+        + getUtente() : String 
+        - getPassword() : String 
+        + isCompleta() : boolean
+    }
+}
+
+'===============================
+'Relazioni:
+'===============================
+Notificatore <|.. NotificaEmail : implementa
+Notificatore ..> NotificaException : può sollevare
+
+NotificaEmail ..> NotificaException : può sollevare
+NotificaEmail ..> Docente : dipende da
+NotificaEmail ..> Prenotazione : dipende da
+NotificaEmail --> ConfigurazioneMail
+@enduml

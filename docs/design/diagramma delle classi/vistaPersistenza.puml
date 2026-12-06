@@ -1,0 +1,30 @@
+@startuml
+
+skinparam classFontSize 13
+skinparam shadowing false
+
+!include esterni.puml
+!include prenotazione.puml
+!include filtri.puml
+!include validazione.puml
+!include persistenza.puml
+!include eccezioni.puml
+
+remove <<external>>
+remove PrenotazioneRicorrente members
+remove PrenotazioneSingola members
+remove FasciaOraria members
+remove TipoAttivita
+remove StatoPrenotazione
+remove ValidatorePrenotazione
+remove FiltroAula
+remove FiltroDocente
+remove FiltroTipoAttivita
+remove FiltroFasciaOraria
+remove FiltroDataInizio
+remove AulaNonValidaException
+remove DocenteNonValidoException
+remove PrenotazioneNonValidaException
+remove ValidazioneException
+remove NotificaException
+@enduml

@@ -1,0 +1,144 @@
+@startuml
+
+' Stile e impostazioni generali
+skinparam classFontSize 13
+
+!include esterni.puml
+
+remove ArchivioDocenti
+remove ArchivioAule
+remove Configurazione
+
+package "Prenotazione"
+{
+    abstract class Prenotazione <<abstract>> 
+    {
+        'Attributi d'istanza
+        - denominazioneAttivita : String
+        - dataInizio : LocalDate
+        'Identificatore della prenotazione: è un dettaglio tecnico, pertanto può non comparire nel SRS
+        - final id : UUID  
+        'Costruttore:
+        + Prenotazione(aula : Aula , docente : Docente , tipoAttivita : TipoAttivita , denominazioneAttivita : String , fasciaOraria : FasciaOraria , dataInizio : LocalDate )
+
+        'Getter:
+        + getAula() : Aula 
+        + getDocente() : Docente 
+        + getTipoAttivita() : TipoAttivita 
+        + getDenominazioneAttivita() : String 
+        + getFasciaOraria() : FasciaOraria 
+        + getDataInizio() : LocalDate 
+        + getId() : UUID 
+
+        'Altri metodi di utilità
+        + {abstract} isRicorrente() : boolean 
+        'Ha un solo valore per una prenotazione singola, >1 valore per una ricorrente
+        + {abstract} getDateOccorrenze() : SortedSet<LocalDate> 
+
+        'Stato della prenotazione nel suo complesso (per le singole coincide con l'overload), devo usare Clock in accordo agli NFC
+        + getStato(clock : Clock) : StatoPrenotazione 
+        'Stato dell'occorrenza identificata dalla data in input
+        + getStato(data : LocalDate, clock : Clock) : StatoPrenotazione
+
+        'Verifica se l'occorrenza corrente si sovrappone temporalmente (data e ora con un'altra occorrenza)
+        + siSovrappone(otherPrenotazione : Prenotazione) : boolean
+
+        'Metodi di confronto basati sull'id:
+        + equals(obj : Object) : boolean 
+        + hashCode() : int 
+
+        'toString
+        + toString() : String 
+    }
+
+    class PrenotazioneRicorrente 
+    {
+        'Identificativo comune alle versioni della stessa serie dopo una modifica
+        - final idSerie : UUID
+
+        'Attributi d'istanza:
+        - dataTermine : LocalDate
+        'Tiene conto delle occorrenze cancellate
+        - dateEscluse : Set<LocalDate>
+        
+        'Costruttore (genera un nuovo idSerie):
+        + PrenotazioneRicorrente(aula : Aula, docente : Docente,  tipoAttivita : TipoAttivita, denominazioneAttivita : String, fasciaOraria : FasciaOraria, dataInizio : LocalDate, dataTermine : LocalDate)
+        'Costruttore usato per creare una nuova versione mantenendo l'identità della serie
+        + PrenotazioneRicorrente(aula : Aula,  docente : Docente, tipoAttivita : TipoAttivita,  denominazioneAttivita : String, fasciaOraria : FasciaOraria, dataInizio : LocalDate,  dataTermine : LocalDate, idSerie : UUID)
+        
+        'Getter:
+        + getDataTermine() : LocalDate 
+        + getDateEscluse() : Set<LocalDate>
+        + getIdSerie() : UUID
+        
+        'Setter:
+        + addDataEsclusa(dataEsclusa : LocalDate) : void 
+
+        'Override dei metodi della superclasse
+        + isRicorrente() : boolean 
+        + getDateOccorrenze() : SortedSet<LocalDate>
+    }
+
+    class PrenotazioneSingola 
+    {
+        'Costruttore
+        + PrenotazioneSingola(aula : Aula, docente : Docente, tipoAttivita : TipoAttivita, denominazioneAttivita : String, fasciaOraria : FasciaOraria, dataInizio : LocalDate)
+
+        'Override dei metodi della superclasse
+        + isRicorrente() : boolean
+        + getDateOccorrenze() : SortedSet<LocalDate>
+    }
+
+    class FasciaOraria 
+    {
+        - oraInizio : LocalTime 
+        - oraFine : LocalTime
+
+        + FasciaOraria(oraInizio : LocalTime, oraFine : LocalTime)
+        + getOraInizio() : LocalTime
+        + getOraFine() : LocalTime 
+
+        'Verifica se la fascia oraria corrente si sovrappone temporalmente (ora) con un'altra fascia oraria
+        'E' usata da siSovrappone di Prenotazione
+        + siSovrappone(otherFasciaOraria : FasciaOraria) : boolean 
+        
+        + equals(obj : Object) : boolean 
+        + hashCode() : int 
+    }
+
+    'Enumerazione delle attività associabili ad una prenotazione
+    enum TipoAttivita <<enumeration>> 
+    {
+        LEZIONE 
+        ESAME
+        SEMINARIO
+        ALTRO
+    }
+
+    'Definisce lo stato della prenotazione (cfr. glossario) in base all'orario corrente
+    enum StatoPrenotazione <<enumeration>>
+    {
+        PASSATA
+        IN_CORSO
+        FUTURA
+    }
+
+}
+
+'=======================
+'Relazioni:
+'=======================
+Prenotazione o--> "1..1" Aula : aula
+Prenotazione o--> "1..1" Docente : docente
+Prenotazione *--> "1..1" FasciaOraria : fasciaOraria
+
+Prenotazione --> "1..1" TipoAttivita : tipoAttivita
+
+'Relazioni di dipendenza generale
+Prenotazione ..> StatoPrenotazione : dipende da
+
+'Relazioni di ereditarietà
+Prenotazione <|-- PrenotazioneRicorrente : is
+Prenotazione <|-- PrenotazioneSingola : is
+
+@enduml

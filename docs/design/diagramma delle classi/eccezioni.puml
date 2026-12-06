@@ -1,0 +1,65 @@
+@startuml
+left footer Andrea Ubaldo Buscetto, cfr. SRS
+
+' Stile e impostazioni generali
+skinparam classFontSize 13
+
+package "Eccezioni"
+{
+    class ArchivioException <<exception>>
+    {
+        + ArchivioException()
+        + ArchivioException(msg : String)
+    }
+
+    class PrenotazioneNonValidaException <<exception>>
+    {
+        + PrenotazioneNonValidaException()
+        + PrenotazioneNonValidaException(msg : String)
+    }
+    
+    class AulaNonValidaException <<exception>>
+    {
+        + AulaNonValidaException()
+        + AulaNonValidaException(msg : String)
+    }
+    
+    class DocenteNonValidoException <<exception>>
+    {
+        + DocenteNonValidoException()
+        + DocenteNonValidoException(msg : String)
+    }
+    
+    class ValidazioneException<<exception>>
+    {
+        + ValidazioneException()
+        + ValidazioneException(msg : String)
+    }
+
+    class SovrapposizioneException<<exception>>
+    {
+        + SovrapposizioneException()
+        + SovrapposizioneException(msg : String)
+    }
+
+    class NotificaException <<exception>>
+    {
+        + NotificaException()
+        + NotificaException(msg : String)
+    }
+    
+    'Per rifiutare la modifica e la cancellazione di prenotazioni passate
+    class PrenotazionePassataException <<exception>>
+    {
+        + PrenotazionePassataException()
+        + PrenotazionePassataException(msg : String)
+    }
+}
+
+'========================
+'Relazioni:
+'========================
+ValidazioneException <|-- PrenotazioneNonValidaException : specializza
+ValidazioneException <|-- AulaNonValidaException : specializza
+ValidazioneException <|-- DocenteNonValidoException : specializza
+@enduml
