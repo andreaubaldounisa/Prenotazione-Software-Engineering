@@ -1,0 +1,84 @@
+@startuml
+title UniSpace - Gestione delle prenotazioni: UC-19, Visualizza prenotazioni filtrate (per aula o docente) \nPrecondizioni: L'utente è autenticato (UC-01) e l'archivio delle prenotazioni è caricato in memoria (DF-17).
+left footer Andrea Ubaldo Buscetto, cfr. SRS
+
+'Informazioni di visualizzazione e configurazione
+skinparam shadowing true
+skinparam sequenceMessageAlign center
+autonumber
+
+'====================================
+'Attori del diagramma:
+'====================================
+actor "Segretario/Segretario amministratore" as Segretario
+boundary "PrenotazioneView" as View
+boundary "Dialog" as Dialog
+control "PrenotazioneController" as Controller
+entity "RegistroPrenotazioni" as Model
+
+note left of Segretario
+    ->> : richiesta/azione asincrona
+    -\  : chiamata sincrona
+    -> :  chiamata generica
+    --> : risposta / ritorno
+end note
+
+'====================================
+'1. L'utente accede alla schermata di riepilogo delle prenotazioni (UI-3): stesso flusso di UC-18
+'====================================
+ref over Segretario, View, Controller, Model, Dialog
+    UC-18: Visualizza prenotazioni
+end ref
+
+'============================================================================
+'2. L'utente sceglie il filtro, per aula o per docente, e il relativo valore
+'============================================================================
+Segretario ->> View : Sceglie il filtro e specifica il valore di ricerca: codice aula (tfCodiceAula) oppure email docente (tfEmailDocente)
+activate View
+
+Segretario ->> View : Preme il pulsante di ricerca
+View ->> Controller : Esegue l'handler registrato con btCercaSetOnAction: onCerca()
+deactivate View
+activate Controller
+
+'==================================================================================
+'3. Il sistema esegue UC-29 Cerca prenotazioni con il criterio e il valore scelti
+'==================================================================================
+Controller -\ View : Legge i valori inseriti: tfCodiceAulaTextProperty(), tfEmailDocenteTextProperty()
+activate View
+View --> Controller : Restituisce i valori: String
+deactivate View
+
+Controller -> Controller : Crea il criterio di ricerca: costruisciFiltro()
+
+Controller -\ Model : Include UC-29, cerca con il criterio scelto: cerca(filtro)
+activate Model
+Model --> Controller : Restituisce la lista cronologicamente ordinata: List<Prenotazione>
+deactivate Model
+
+Controller -> Controller : Costruisce le righe della tabella: costruisciRighe(List<Prenotazione>)
+Controller -> Controller : Aggiorna le righe della tabella (operando sulla lista da essa letta): setAll(prenotazioni)
+activate View
+
+'====================================
+'Possibili deviazioni:
+'====================================
+alt Sono state trovate prenotazioni
+    '4. Il sistema mostra le prenotazioni trovate, ordinate per data e ora
+    View -> View : Associa alle prenotazioni il colore adatto: impostaColoriRighe()
+    View -->> Segretario : Mostra all'utente la tabella aggiornata
+
+else Nessuna prenotazione soddisfa il filtro
+    create Dialog
+    Controller -\ Dialog : Invia la richiesta di visualizzazione di un messaggio informativo: mostraInfo(msg)
+    activate Dialog
+    Dialog -->> Segretario : Mostra all'utente il messaggio di esito nullo
+    Segretario ->> Dialog : Chiude il messaggio
+    Dialog --> Controller : Avviso di finestra chiusa
+    deactivate Dialog
+    destroy Dialog
+end alt
+
+deactivate View
+deactivate Controller
+@enduml

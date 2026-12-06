@@ -2,7 +2,13 @@
 
 ' Stile e impostazioni generali
 skinparam classFontSize 13
-skinparam classFontName MV Boli
+
+!include prenotazione.puml
+
+remove PrenotazioneRicorrente
+remove PrenotazioneSingola
+remove FasciaOraria
+remove StatoPrenotazione
 
 
 '==================================================================================================================
@@ -11,80 +17,80 @@ skinparam classFontName MV Boli
 class FormPrenotazioneView
 {
     'Attributi d'istanza private: contenitori principali
-    root : BorderPane
-    intestazione : VBox
-    centralPane : ScrollPane
+    - root : BorderPane
+    - intestazione : VBox
+    - centralPane : ScrollPane
 
     'Intestazione
-    hboxLogo : HBox
-    logo : ImageView
-    intestazioneVBox : VBox
-    lbTitoloView : Label
-    lbDescrizioneView : Label
+    - hboxLogo : HBox
+    - logo : ImageView
+    - intestazioneVBox : VBox
+    - lbTitoloView : Label
+    - lbDescrizioneView : Label
 
     'centralPane
-    centralPaneHBox : HBox
+    - centralPaneHBox : HBox
 
-    vboxLf : VBox
-    vboxRt : VBox
+    - vboxLf : VBox
+    - vboxRt : VBox
 
     'Tipologia
-    tipologiaBox : VBox
-    lbTipologia : Label
-    tipologiaRow : HBox
-    rbSingola : RadioButton
-    rbRicorrente : RadioButton
+    - tipologiaBox : VBox
+    - lbTipologia : Label
+    - tipologiaRow : HBox
+    - rbSingola : RadioButton
+    - rbRicorrente : RadioButton
 
     'Aula e docente
-    rigaAulaDocente : HBox
-    aulaVBox : VBox
-    lbAula : Label
-    cbAula : ComboBox<Aula>
-    docenteVBox : VBox
-    lbDocente : Label
-    cbDocente : ComboBox<Docente>
+    - rigaAulaDocente : HBox
+    - aulaVBox : VBox
+    - lbAula : Label
+    - cbAula : ComboBox<Aula>
+    - docenteVBox : VBox
+    - lbDocente : Label
+    - cbDocente : ComboBox<Docente>
 
     'Tipo attivita' e denominazione
-    rigaAttivita : HBox
-    tipoVBox : VBox
-    lbTipoAttivita : Label
-    cbTipoAttivita : ComboBox<TipoAttivita>
-    denominazioneVBox : VBox
-    lbDenominazione : Label
-    tfDenominazione : TextField
+    - rigaAttivita : HBox
+    - tipoVBox : VBox
+    - lbTipoAttivita : Label
+    - cbTipoAttivita : ComboBox<TipoAttivita>
+    - denominazioneVBox : VBox
+    - lbDenominazione : Label
+    - tfDenominazione : TextField
 
     'Date e orari
-    rigaDataOrario : HBox
-    dataInizioVBox : VBox
-    lbDataInizio : Label
-    dpDataInizio : DatePicker
-    dataTermineVBox : VBox
-    lbDataTermine : Label
-    dpDataTermine : DatePicker
-    oraInizioVBox : VBox
-    lbOraInizio : Label
-    tfOraInizio : TextField
-    oraFineVBox : VBox
-    lbOraFine : Label
-    tfOraFine : TextField
+    - rigaDataOrario : HBox
+    - dataInizioVBox : VBox
+    - lbDataInizio : Label
+    - dpDataInizio : DatePicker
+    - dataTermineVBox : VBox
+    - lbDataTermine : Label
+    - dpDataTermine : DatePicker
+    - oraInizioVBox : VBox
+    - lbOraInizio : Label
+    - tfOraInizio : TextField
+    - oraFineVBox : VBox
+    - lbOraFine : Label
+    - tfOraFine : TextField
 
     'Pulsanti
-    separatore : Separator
-    rigaPulsanti : HBox
-    btAnnulla : Button
-    btSalva : Button
+    - separatore : Separator
+    - rigaPulsanti : HBox
+    - btAnnulla : Button
+    - btSalva : Button
 
     'Colonna destra (informazioni)
-    colonnaInfo : VBox
-    boxVerificaConflitti : VBox
-    lbTitoloVerifica : Label
-    lbTestoVerifica : Label
-    boxLegenda : VBox
-    lbLegendaColori : Label
-    lbLezione : Label
-    lbEsame : Label
-    lbSeminario : Label
-    lbAltro : Label
+    - colonnaInfo : VBox
+    - boxVerificaConflitti : VBox
+    - lbTitoloVerifica : Label
+    - lbTestoVerifica : Label
+    - boxLegenda : VBox
+    - lbLegendaColori : Label
+    - lbLezione : Label
+    - lbEsame : Label
+    - lbSeminario : Label
+    - lbAltro : Label
 
     'Metodi:
     + FormPrenotazioneView()
@@ -97,7 +103,7 @@ class FormPrenotazioneView
     + getCbAulaValueProperty(): ObjectProperty<Aula>
     + getCbDocenteValueProperty(): ObjectProperty<Docente>
     + getCbTipoAttivitaValueProperty(): ObjectProperty<TipoAttivita>
-    + getCfDenominazioneTextProperty(): StringProperty
+    + getTfDenominazioneTextProperty(): StringProperty
     + getDpDataInizioValueProperty(): ObjectProperty<LocalDate>
     + getDpDataTermineValueProperty(): ObjectProperty<LocalDate>
     + getTfOraInizioTextProperty(): StringProperty
@@ -115,6 +121,7 @@ class FormPrenotazioneView
     ' Blocca i campi non modificabili in modalita' modifica (UI-4)
     + setCampiModificabili(natura: boolean, dataInizio: boolean): void
     + pulisci(): void
+    + chiudi() : void
 }
 
 

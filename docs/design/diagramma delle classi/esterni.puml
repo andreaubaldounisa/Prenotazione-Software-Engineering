@@ -1,0 +1,15 @@
+@startuml
+left footer Andrea Ubaldo Buscetto, cfr. SRS
+
+' Stile e impostazioni generali
+skinparam classFontSize 13
+
+package "Esterno"
+{
+    class Aula <<external>>
+    class Docente <<external>>
+    class Configurazione <<external>>
+    class ArchivioAule <<external>>
+    class ArchivioDocenti <<external>>
+}
+@enduml

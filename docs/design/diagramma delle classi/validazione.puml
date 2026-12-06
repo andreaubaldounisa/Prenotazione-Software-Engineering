@@ -1,0 +1,49 @@
+@startuml
+
+' Stile e impostazioni generali
+skinparam classFontSize 13
+
+!include eccezioni.puml
+!include prenotazione.puml
+!include esterni.puml
+
+remove PrenotazioneRicorrente
+remove PrenotazioneSingola
+remove FasciaOraria
+remove TipoAttivita
+remove StatoPrenotazione
+
+remove ArchivioDocenti
+remove ArchivioAule
+
+remove NotificaException
+remove PrenotazionePassataException
+remove SovrapposizioneException
+remove ArchivioException
+
+package "Validazione"
+{
+    interface Validatore<T>
+    {
+        + {abstract} valida(elemento : T) : void
+    }
+
+    class ValidatorePrenotazione 
+    {
+        - configurazione : Configurazione
+        - clock : Clock
+
+        + ValidatorePrenotazione(configurazione : Configurazione , clock : Clock )
+        + valida(p : Prenotazione) : void 
+    }
+}
+
+'==========================
+'Relazioni:
+'==========================
+Validatore <|.. ValidatorePrenotazione : implementa
+Validatore ..> ValidazioneException : può sollevare
+ValidatorePrenotazione ..> Prenotazione
+ValidatorePrenotazione ..> PrenotazioneNonValidaException : può sollevare
+ValidatorePrenotazione ..> Configurazione : dipende da
+@enduml

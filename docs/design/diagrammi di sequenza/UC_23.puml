@@ -1,0 +1,116 @@
+@startuml
+title UniSpace - Gestione delle prenotazioni: UC-23, Notifica docente via e-mail \nPrecondizioni: Un'operazione di inserimento (UC-15), modifica (UC-20) o cancellazione (UC-21, eventualmente esteso da UC-22) di una prenotazione è stata completata e salvata su file (NFC-16, NFC-25). L'archivio dei docenti è caricato in memoria (DF-17).
+left footer Andrea Ubaldo Buscetto, cfr. SRS
+
+'Informazioni di visualizzazione e configurazione
+skinparam shadowing true
+skinparam sequenceMessageAlign center
+autonumber
+
+'=====================================
+'Attori del caso d'uso:
+'=====================================
+actor "Segretario/Segretario amministratore" as Segretario
+boundary "Dialog" as Dialog
+control "Controller chiamante" as Controller
+entity "Notificatore" as Model.Notificatore
+entity "Prenotazione" as Model.Prenotazione
+entity "Docente" as Model.Docente
+entity "Configurazione mail" as Model.ConfigurazioneMail
+actor "Mail Server" as MailServer
+
+note left of Segretario
+    ->> : richiesta/azione asincrona
+    -\  : chiamata sincrona
+    -> :  chiamata generica
+    --> : risposta / ritorno
+end note
+
+note right of Controller
+    Il controller chiamante è chi ha completato l'operazione: 
+    Form prenotazione controller (UC-15, UC-20) oppure 
+    Prenotazione controller (UC-21, UC-22).
+end note
+
+activate Controller
+
+'===========================================================================
+'3. Il sistema avvia l'invio dell'e-mail senza bloccare l'interfaccia grafica (NFC-26):
+'===========================================================================
+Controller ->> Model.Notificatore : Avvia in background l'invio della ricevuta: inviaRicevuta(prenotazione, messaggio)
+activate Model.Notificatore
+
+'===========================================================================
+'1. Il sistema legge i dati della prenotazione interessata (DF-13) e recupera
+'l'e-mail istituzionale del docente associato (DF-1)
+'===========================================================================
+Model.Notificatore -\ Model.Prenotazione : Legge i dati della prenotazione e il docente associato
+activate Model.Prenotazione
+Model.Prenotazione --> Model.Notificatore : Return dati della prenotazione
+deactivate Model.Prenotazione
+
+Model.Notificatore -\ Model.Docente : Recupera l'e-mail istituzionale del docente: getEmail()
+activate Model.Docente
+Model.Docente --> Model.Notificatore : Return indirizzo e-mail
+deactivate Model.Docente
+
+'===========================================================================
+'2. Il sistema legge i parametri di connessione al Mail Server dal file di
+'configurazione esterno (NFC-28)
+'===========================================================================
+Model.Notificatore -\ Model.ConfigurazioneMail : Verifica i parametri di connessione: isCompleta()
+activate Model.ConfigurazioneMail
+Model.ConfigurazioneMail --> Model.Notificatore : Return esito della verifica
+deactivate Model.ConfigurazioneMail
+
+alt File di configurazione del Mail Server assente o incompleto
+    break
+        Model.Notificatore -->> Controller : Solleva NotificaException (nessun invio)
+        create Dialog
+        Controller -\ Dialog : Richiede la visualizzazione di un avviso di mancata notifica: mostraErrore(msg)
+        activate Dialog
+        Dialog -->> Segretario : Mostra l'avviso: il docente non è stato notificato
+        Segretario ->> Dialog : Chiude la finestra
+        Dialog --> Controller : Avviso di finestra chiusa
+        deactivate Dialog
+        destroy Dialog
+    end break
+
+else Parametri di connessione completi
+    Model.Notificatore -\ Model.Notificatore : Prepara la ricevuta in italiano con il riepilogo dell'operazione
+
+    Model.Notificatore ->> MailServer : Invia l'e-mail su canale cifrato, con timeout di 15 secondi
+
+    alt Il Mail Server accetta la comunicazione entro 15 secondi
+        MailServer -->> Model.Notificatore : Accetta la comunicazione
+        Model.Notificatore -->> Controller : Esito positivo dell'invio
+
+        create Dialog
+        Controller -\ Dialog : Richiede la visualizzazione di un messaggio informativo: mostraInfo(msg)
+        activate Dialog
+        Dialog -->> Segretario : Mostra il messaggio di conferma dell'avvenuto invio
+        Segretario ->> Dialog : Chiude la finestra
+        Dialog --> Controller : Avviso di finestra chiusa
+        deactivate Dialog
+        destroy Dialog
+
+    else Invio fallito o scadenza del timeout di 15 secondi
+        break
+            Model.Notificatore -\ Model.Notificatore : Interrompe l'invio, senza nuovi tentativi automatici
+            Model.Notificatore -->> Controller : Solleva NotificaException (messaggio privo di dettagli tecnici)
+            create Dialog
+            Controller -\ Dialog : Richiede la visualizzazione di un avviso di mancato recapito: mostraErrore(msg)
+            activate Dialog
+            Dialog -->> Segretario : Mostra l'avviso di mancato recapito
+            Segretario ->> Dialog : Chiude la finestra
+            Dialog --> Controller : Avviso di finestra chiusa
+            deactivate Dialog
+            destroy Dialog
+        end break
+    end alt
+end alt
+
+deactivate Model.Notificatore
+deactivate Controller
+
+@enduml

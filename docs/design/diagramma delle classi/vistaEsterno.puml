@@ -1,0 +1,23 @@
+@startuml
+
+skinparam classFontSize 13
+skinparam shadowing false
+
+!include esterni.puml
+!include notifica.puml
+!include eccezioni.puml
+!include persistenza.puml
+
+abstract class Prenotazione <<abstract>>
+
+remove Prenotazione members
+remove Archivio
+remove ArchivioPrenotazioniFile
+remove ArchivioException
+remove SovrapposizioneException
+remove PrenotazionePassataException
+remove ValidazioneException
+remove PrenotazioneNonValidaException
+remove AulaNonValidaException
+remove DocenteNonValidoException
+@enduml

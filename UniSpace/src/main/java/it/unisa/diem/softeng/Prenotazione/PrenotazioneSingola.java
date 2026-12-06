@@ -1,0 +1,62 @@
+package it.unisa.diem.softeng.Prenotazione;
+
+import Esterno.*;
+import java.time.LocalDate;
+import java.util.SortedSet;
+
+/**
+ * @brief Specializzazione di Prenotazione: rappresenta una prenotazione valida una tantum (IF-3.1 e DF-13).
+ * @invariant !isRicorrente() && getDateOccorrenze().size() <= 1
+ * @see DF-13
+ * @see DF-14
+ * @see IF-3.1
+ * @see IF-3.4 
+ * @author Andrea Ubaldo Buscetto
+ */
+public class PrenotazioneSingola extends Prenotazione
+{
+    /**
+     * @brief Costruttore con parametri per una prenotazione singola.
+     * @param[in] aula Aula da prenotare.
+     * @param[in] docente Docente richiedente la prenotazione.
+     * @param[in] tipoAttivita Tipologia di attività svolta.
+     * @param[in] denominazioneAttivita Dettagli aggiuntivi sull'attività.
+     * @param[in] fasciaOraria Fascia oraria della prenotazione.
+     * @param[in] dataInizio Data di svolgimento della prenotazione.
+     * @pre Valgono le precondizioni del costruttore di Prenotazione (DF-13, DF-14).
+     * @post L'istanza di PrenotazioneSingola è inizializzata con i dati forniti e un proprio id univoco.
+     */
+    public PrenotazioneSingola(Aula aula, Docente docente, TipoAttivita tipoAttivita, String denominazioneAttivita, FasciaOraria fasciaOraria, LocalDate dataInizio)
+    {
+        super(aula, docente, tipoAttivita, denominazioneAttivita, fasciaOraria, dataInizio);
+    }
+
+    /*
+    ===========================================
+    Metodi di utilità:
+    ===========================================
+    */
+    /**
+     * @brief Indica se la prenotazione è ricorrente. E' l'override del metodo della superclasse.
+     * @pre Nessuna.
+     * @post Lo stato dell'oggetto non viene modificato.
+     * @return false.
+     */
+    @Override
+    public boolean isRicorrente()
+    {
+        return false;
+    }
+
+    /**
+     * @brief Restituisce l'insieme ordinato contenente esclusivamente la data di inizio. E' l'override del metodo della superclasse.
+     * @pre getDataInizio() != null.
+     * @post Lo stato dell'oggetto non viene modificato.
+     * @return Set ordinato con la sola dataInizio.
+     */
+    @Override
+    public SortedSet<LocalDate> getDateOccorrenze()
+    {
+        
+    }
+}

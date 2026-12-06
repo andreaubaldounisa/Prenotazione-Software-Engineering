@@ -1,0 +1,204 @@
+@startuml
+title UniSpace - Gestione delle prenotazioni: UC-20, Modifica prenotazione \nPrecondizioni: L'utente è autenticato (UC-01), gli archivi sono caricati in memoria (DF-17) e la prenotazione da modificare è registrata e non passata.
+left footer Andrea Ubaldo Buscetto, cfr. SRS
+
+'Informazioni di visualizzazione e configurazione
+skinparam shadowing true
+skinparam sequenceMessageAlign center
+autonumber
+
+'=====================================
+'Attori del caso d'uso:
+'=====================================
+actor "Segretario/Segretario amministratore" as Segretario
+boundary "Dialog" as Dialog
+boundary "PrenotazioneView" as PrenotazioneView
+control "Prenotazione controller" as PrenotazioneController
+boundary "FormPrenotazioneView" as FormView
+control "Form prenotazione controller" as FormController
+entity "Registro prenotazioni" as Model.Registro
+entity "Validatore prenotazione" as Model.Validatore
+entity "Archivio prenotazione" as Model.Archivio
+actor "Mail Server" as MailServer
+
+note left of Segretario
+    ->> : richiesta/azione asincrona
+    -\  : chiamata sincrona
+    -> :  chiamata generica
+    --> : risposta / ritorno
+end note
+
+'===========================================================================
+'1. L'utente seleziona una prenotazione ed il comando di modifica
+'===========================================================================
+Segretario ->> PrenotazioneView : Seleziona una prenotazione dalla tabella
+activate PrenotazioneView
+Segretario ->> PrenotazioneView : Clicca il pulsante di modifica: btModificaPrenotazione
+
+PrenotazioneView ->> PrenotazioneController : Esegue l'handler specificato in btModificaPrenotazioneSetOnAction()
+activate PrenotazioneController
+PrenotazioneController -\ PrenotazioneView : Acquisisce la prenotazione selezionata
+PrenotazioneView --> PrenotazioneController : Return prenotazione selezionata
+deactivate PrenotazioneView
+'destroy PrenotazioneView
+
+'===========================================================================
+'2. Il sistema mostra la schermata di modifica con i dati attuali (UI-4)
+'===========================================================================
+create FormView
+PrenotazioneController -\ FormView : Crea FormPrenotazioneView
+activate FormView
+create FormController
+PrenotazioneController -\ FormController : Crea FormPrenotazioneController
+activate FormController
+FormController -\ FormView : Imposta i valori possibili per le comboBox (cbAula, cbDocente)
+
+PrenotazioneController -\ FormController : Avvia la modalità di modifica sulla prenotazione selezionata: avviaModifica(riga)
+FormController -\ FormView : Valorizza i campi della schermata con quanto riportato nella prenotazione selezionata
+FormController -\ FormView : Blocca la natura della prenotazione e, se la prima occorrenza è passata, la data di inizio: setCampiModificabili(natura, dataInizio)
+deactivate FormController
+deactivate PrenotazioneController
+'destroy PrenotazioneController
+
+FormView ->> Segretario : Viene mostrata all'utente la schermata di modifica
+
+'====================================================================================
+'3. L'utente modifica uno o più campi della prenotazione
+'4. L'utente richiede il salvataggio
+'====================================================================================
+Segretario ->> FormView : Modifica i campi della prenotazione selezionata
+
+'4a. L'utente abbandona la modifica e l'archivio resta invariato
+break Viene cliccato il pulsante btAnnulla
+    Segretario ->> FormView : Clicca il pulsante btAnnulla
+    FormView ->> FormController : Esegue l'handler specificato in btAnnullaSetOnAction()
+    activate FormController
+    FormController -\ FormView : Chiude la schermata senza salvare: chiudi()
+    deactivate FormController
+end break
+
+Segretario ->> FormView : Clicca il pulsante di salvataggio: btSalva
+
+FormView ->> FormController : Esegue l'handler specificato in btSalvaSetOnAction()
+activate FormController
+FormController -\ FormView : Acquisisce i dati aggiornati dall'utente
+FormView --> FormController : Return dati
+deactivate FormView
+
+'====================================================================================
+'5. Il sistema verifica i campi obbligatori ed i valori ammessi
+'====================================================================================
+FormController -\ FormController : Crea una prenotazione coi dati aggiornati: costruisciPrenotazione() e verifica il formato di data e ora
+
+break Formato di data o di fascia oraria non valido (DF-19)
+    create Dialog
+    FormController -\ Dialog : Richiede la visualizzazione di un messaggio di errore: mostraErrore(msg)
+    activate Dialog
+    Dialog -->> Segretario : Mostra il messaggio di errore al segretario
+    Segretario ->> Dialog : Chiude la finestra
+    Dialog --> FormController : Avviso di finestra chiusa
+    deactivate Dialog
+    destroy Dialog
+end break
+
+FormController -\ Model.Registro : Richiede la modifica della prenotazione: modifica(pAggiornata, pOriginale)
+activate Model.Registro
+Model.Registro -\ Model.Validatore : Verifica la correttezza sostanziale dei dati: valida(pAggiornata)
+activate Model.Validatore
+Model.Validatore --> Model.Registro : Esito della validazione
+deactivate Model.Validatore
+
+alt Dati non validi (ValidazioneException / PrenotazionePassataException)
+    break
+        Model.Registro --> FormController : Propaga l'eccezione
+        create Dialog
+        FormController -\ Dialog : Richiede la visualizzazione di un messaggio di errore: mostraErrore(msg)
+        activate Dialog
+        Dialog -->> Segretario : Mostra il messaggio di errore al segretario
+        Segretario ->> Dialog : Chiude la finestra
+        Dialog --> FormController : Avviso di finestra chiusa
+        deactivate Dialog
+        destroy Dialog
+    end break
+else Dati validi
+    '=====================================
+    '6. Il sistema esegue UC-17
+    '=====================================
+    ref over Model.Registro
+        UC-17: Controllo delle sovrapposizioni
+        (la prenotazione originale viene ignorata)
+    end ref
+
+    alt Sovrapposizione rilevata
+        break
+            Model.Registro --> FormController : Solleva l'eccezione
+            create Dialog
+            FormController -\ Dialog : Richiede la visualizzazione di un messaggio di errore: mostraErrore(msg)
+            activate Dialog
+            Dialog -->> Segretario : Mostra il messaggio di errore al segretario
+            Segretario ->> Dialog : Chiude la finestra
+            Dialog --> FormController : Avviso di finestra chiusa
+            deactivate Dialog
+            destroy Dialog
+        end break
+
+    else Nessuna sovrapposizione
+        '=====================================
+        '7. Aggiornamento e salvataggio su file
+        '=====================================
+        Model.Registro -\ Model.Registro : Prepara il registro aggiornato sostituendo la prenotazione originale con quella modificata
+        Model.Registro -\ Model.Archivio : Salva la modifica della prenotazione su file: salva(Set<Prenotazione>)
+        activate Model.Archivio
+
+        alt Salvataggio riuscito
+            Model.Archivio --> Model.Registro : Esito positivo salvataggio
+            Model.Registro -> Model.Registro : Sostituisce i dati in memoria con quelli aggiornati
+
+            '=================================================
+            '8. Il sistema mostra un messaggio di conferma
+            '=================================================
+            FormController -\ PrenotazioneController : onSalvato.run()
+            activate PrenotazioneController
+            PrenotazioneController -> PrenotazioneController : Aggiorna la tabella: aggiornaTabella()
+            deactivate PrenotazioneController
+
+            Model.Registro --> FormController : Prenotazione modificata
+            create Dialog
+            FormController -\ Dialog : Richiede la visualizzazione di un messaggio informativo: mostraInfo(msg)
+            activate Dialog
+            Dialog -->> Segretario : Mostra il messaggio informativo al segretario
+            Segretario ->> Dialog : Chiude la finestra
+            Dialog --> FormController : Avviso di finestra chiusa
+            deactivate Dialog
+            destroy Dialog
+
+            '=================================================
+            '9. Il sistema notifica il docente via e-mail
+            '=================================================
+            ref over FormController, MailServer
+                Il sistema esegue UC-23: Notifica docente via e-mail
+            end ref
+
+        else Salvataggio non riuscito (ArchivioException)
+            Model.Archivio -\ Model.Archivio : Annulla la scrittura: ripristina il file precedente
+            break
+                Model.Archivio --> Model.Registro : Solleva ArchivioException
+                Model.Registro --> FormController : Propaga l'eccezione
+                create Dialog
+                FormController -\ Dialog : Richiede la visualizzazione di un messaggio di errore: mostraErrore(msg)
+                activate Dialog
+                Dialog -->> Segretario : Mostra il messaggio di errore al segretario
+                Segretario ->> Dialog : Chiude la finestra
+                Dialog --> FormController : Avviso di finestra chiusa
+                deactivate Dialog
+                destroy Dialog
+            end break
+        end alt
+        deactivate Model.Archivio
+    end alt
+end alt
+
+deactivate Model.Registro
+deactivate FormController
+
+@enduml

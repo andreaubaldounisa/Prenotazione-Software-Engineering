@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="256px" preserveAspectRatio="none" style="width:425px;height:256px;" version="1.1" viewBox="0 0 425 256" width="425px" zoomAndPan="magnify">
+    <defs>
+        <filter height="300%" id="ff975t9bi8doy" width="300%" x="-1" y="-1">
+            <feGaussianBlur result="blurOut" stdDeviation="2.0"/>
+            <feColorMatrix in="blurOut" result="blurOut2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0"/>
+            <feOffset dx="4.0" dy="4.0" in="blurOut2" result="blurOut3"/>
+            <feBlend in="SourceGraphic" in2="blurOut3" mode="normal"/>
+        </filter>
+    </defs>
+    <g>
+        <!--MD5=[506e65512300264f5944e38453eb4230]
+cluster Esterno-->
+        <polygon fill="#FFFFFF" filter="url(#ff975t9bi8doy)" points="16,6,77,6,84,29.6094,408,29.6094,408,232,16,232,16,6" style="stroke:#000000;stroke-width:1.5;"/>
+        <line style="stroke:#000000;stroke-width:1.5;" x1="16" x2="84" y1="29.6094" y2="29.6094"/>
+        <text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="55" x="20" y="22.5332">Esterno</text>
+        <!--MD5=[bf688d0451ee0370df7bd492dc43e9f4]
+class Aula-->
+        <rect codeLine="8" fill="#FEFECE" filter="url(#ff975t9bi8doy)" height="57.4453" id="Aula" style="stroke:#A80036;stroke-width:1.5;" width="86" x="32" y="42"/>
+        <ellipse cx="47" cy="62.7227" fill="#ADD1B2" rx="11" ry="11" style="stroke:#A80036;stroke-width:1.0;"/>
+        <path d="M49.7656,58.5977 Q49.9219,58.3789 50.1094,58.2695 Q50.2969,58.1602 50.5156,58.1602 Q50.8906,58.1602 51.125,58.418 Q51.3594,58.6758 51.3594,59.2852 L51.3594,60.7383 Q51.3594,61.3477 51.125,61.6133 Q50.8906,61.8789 50.5156,61.8789 Q50.1719,61.8789 49.9688,61.6758 Q49.7656,61.4883 49.6563,60.9727 Q49.6094,60.6133 49.4219,60.4258 Q49.0938,60.0508 48.4844,59.832 Q47.875,59.6133 47.25,59.6133 Q46.4844,59.6133 45.8516,59.9414 Q45.2188,60.2695 44.7266,61.0195 Q44.2344,61.7695 44.2344,62.8008 L44.2344,63.8945 Q44.2344,65.1289 45.125,65.9492 Q46.0156,66.7695 47.6094,66.7695 Q48.5469,66.7695 49.2031,66.5195 Q49.5938,66.3633 50.0156,65.9258 Q50.2813,65.6602 50.4297,65.582 Q50.5781,65.5039 50.7813,65.5039 Q51.1094,65.5039 51.3672,65.7617 Q51.625,66.0195 51.625,66.3633 Q51.625,66.707 51.2813,67.1133 Q50.7813,67.6914 49.9844,68.0195 Q48.9063,68.4727 47.6094,68.4727 Q46.0938,68.4727 44.8906,67.8477 Q43.9063,67.3477 43.2188,66.2773 Q42.5313,65.207 42.5313,63.9258 L42.5313,62.7695 Q42.5313,61.4414 43.1484,60.293 Q43.7656,59.1445 44.8594,58.5273 Q45.9531,57.9102 47.1875,57.9102 Q47.9219,57.9102 48.5703,58.0742 Q49.2188,58.2383 49.7656,58.5977 Z " fill="#000000"/>
+        <text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="58" x="59" y="59.457">«external»</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="26" x="75" y="75.5889">Aula</text>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="33" x2="117" y1="83.4453" y2="83.4453"/>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="33" x2="117" y1="91.4453" y2="91.4453"/>
+        <!--MD5=[37ed27c233c092c4ceab49a987de64d4]
+class Docente-->
+        <rect codeLine="9" fill="#FEFECE" filter="url(#ff975t9bi8doy)" height="57.4453" id="Docente" style="stroke:#A80036;stroke-width:1.5;" width="86" x="153" y="42"/>
+        <ellipse cx="168" cy="62.7227" fill="#ADD1B2" rx="11" ry="11" style="stroke:#A80036;stroke-width:1.0;"/>
+        <path d="M170.7656,58.5977 Q170.9219,58.3789 171.1094,58.2695 Q171.2969,58.1602 171.5156,58.1602 Q171.8906,58.1602 172.125,58.418 Q172.3594,58.6758 172.3594,59.2852 L172.3594,60.7383 Q172.3594,61.3477 172.125,61.6133 Q171.8906,61.8789 171.5156,61.8789 Q171.1719,61.8789 170.9688,61.6758 Q170.7656,61.4883 170.6563,60.9727 Q170.6094,60.6133 170.4219,60.4258 Q170.0938,60.0508 169.4844,59.832 Q168.875,59.6133 168.25,59.6133 Q167.4844,59.6133 166.8516,59.9414 Q166.2188,60.2695 165.7266,61.0195 Q165.2344,61.7695 165.2344,62.8008 L165.2344,63.8945 Q165.2344,65.1289 166.125,65.9492 Q167.0156,66.7695 168.6094,66.7695 Q169.5469,66.7695 170.2031,66.5195 Q170.5938,66.3633 171.0156,65.9258 Q171.2813,65.6602 171.4297,65.582 Q171.5781,65.5039 171.7813,65.5039 Q172.1094,65.5039 172.3672,65.7617 Q172.625,66.0195 172.625,66.3633 Q172.625,66.707 172.2813,67.1133 Q171.7813,67.6914 170.9844,68.0195 Q169.9063,68.4727 168.6094,68.4727 Q167.0938,68.4727 165.8906,67.8477 Q164.9063,67.3477 164.2188,66.2773 Q163.5313,65.207 163.5313,63.9258 L163.5313,62.7695 Q163.5313,61.4414 164.1484,60.293 Q164.7656,59.1445 165.8594,58.5273 Q166.9531,57.9102 168.1875,57.9102 Q168.9219,57.9102 169.5703,58.0742 Q170.2188,58.2383 170.7656,58.5977 Z " fill="#000000"/>
+        <text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="58" x="180" y="59.457">«external»</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="48" x="185" y="75.5889">Docente</text>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="154" x2="238" y1="83.4453" y2="83.4453"/>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="154" x2="238" y1="91.4453" y2="91.4453"/>
+        <!--MD5=[2cc09b92c54bfddad13ae3f0b5d2ec5f]
+class Configurazione-->
+        <rect codeLine="10" fill="#FEFECE" filter="url(#ff975t9bi8doy)" height="57.4453" id="Configurazione" style="stroke:#A80036;stroke-width:1.5;" width="117" x="274.5" y="42"/>
+        <ellipse cx="289.5" cy="62.7227" fill="#ADD1B2" rx="11" ry="11" style="stroke:#A80036;stroke-width:1.0;"/>
+        <path d="M292.2656,58.5977 Q292.4219,58.3789 292.6094,58.2695 Q292.7969,58.1602 293.0156,58.1602 Q293.3906,58.1602 293.625,58.418 Q293.8594,58.6758 293.8594,59.2852 L293.8594,60.7383 Q293.8594,61.3477 293.625,61.6133 Q293.3906,61.8789 293.0156,61.8789 Q292.6719,61.8789 292.4688,61.6758 Q292.2656,61.4883 292.1563,60.9727 Q292.1094,60.6133 291.9219,60.4258 Q291.5938,60.0508 290.9844,59.832 Q290.375,59.6133 289.75,59.6133 Q288.9844,59.6133 288.3516,59.9414 Q287.7188,60.2695 287.2266,61.0195 Q286.7344,61.7695 286.7344,62.8008 L286.7344,63.8945 Q286.7344,65.1289 287.625,65.9492 Q288.5156,66.7695 290.1094,66.7695 Q291.0469,66.7695 291.7031,66.5195 Q292.0938,66.3633 292.5156,65.9258 Q292.7813,65.6602 292.9297,65.582 Q293.0781,65.5039 293.2813,65.5039 Q293.6094,65.5039 293.8672,65.7617 Q294.125,66.0195 294.125,66.3633 Q294.125,66.707 293.7813,67.1133 Q293.2813,67.6914 292.4844,68.0195 Q291.4063,68.4727 290.1094,68.4727 Q288.5938,68.4727 287.3906,67.8477 Q286.4063,67.3477 285.7188,66.2773 Q285.0313,65.207 285.0313,63.9258 L285.0313,62.7695 Q285.0313,61.4414 285.6484,60.293 Q286.2656,59.1445 287.3594,58.5273 Q288.4531,57.9102 289.6875,57.9102 Q290.4219,57.9102 291.0703,58.0742 Q291.7188,58.2383 292.2656,58.5977 Z " fill="#000000"/>
+        <text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="58" x="317" y="59.457">«external»</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="85" x="303.5" y="75.5889">Configurazione</text>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="275.5" x2="390.5" y1="83.4453" y2="83.4453"/>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="275.5" x2="390.5" y1="91.4453" y2="91.4453"/>
+        <!--MD5=[5aa568d3f32920de35e5292bdcf8b5a7]
+class ArchivioAule-->
+        <rect codeLine="11" fill="#FEFECE" filter="url(#ff975t9bi8doy)" height="57.4453" id="ArchivioAule" style="stroke:#A80036;stroke-width:1.5;" width="103" x="32.5" y="159"/>
+        <ellipse cx="47.5" cy="179.7227" fill="#ADD1B2" rx="11" ry="11" style="stroke:#A80036;stroke-width:1.0;"/>
+        <path d="M50.2656,175.5977 Q50.4219,175.3789 50.6094,175.2695 Q50.7969,175.1602 51.0156,175.1602 Q51.3906,175.1602 51.625,175.418 Q51.8594,175.6758 51.8594,176.2852 L51.8594,177.7383 Q51.8594,178.3477 51.625,178.6133 Q51.3906,178.8789 51.0156,178.8789 Q50.6719,178.8789 50.4688,178.6758 Q50.2656,178.4883 50.1563,177.9727 Q50.1094,177.6133 49.9219,177.4258 Q49.5938,177.0508 48.9844,176.832 Q48.375,176.6133 47.75,176.6133 Q46.9844,176.6133 46.3516,176.9414 Q45.7188,177.2695 45.2266,178.0195 Q44.7344,178.7695 44.7344,179.8008 L44.7344,180.8945 Q44.7344,182.1289 45.625,182.9492 Q46.5156,183.7695 48.1094,183.7695 Q49.0469,183.7695 49.7031,183.5195 Q50.0938,183.3633 50.5156,182.9258 Q50.7813,182.6602 50.9297,182.582 Q51.0781,182.5039 51.2813,182.5039 Q51.6094,182.5039 51.8672,182.7617 Q52.125,183.0195 52.125,183.3633 Q52.125,183.707 51.7813,184.1133 Q51.2813,184.6914 50.4844,185.0195 Q49.4063,185.4727 48.1094,185.4727 Q46.5938,185.4727 45.3906,184.8477 Q44.4063,184.3477 43.7188,183.2773 Q43.0313,182.207 43.0313,180.9258 L43.0313,179.7695 Q43.0313,178.4414 43.6484,177.293 Q44.2656,176.1445 45.3594,175.5273 Q46.4531,174.9102 47.6875,174.9102 Q48.4219,174.9102 49.0703,175.0742 Q49.7188,175.2383 50.2656,175.5977 Z " fill="#000000"/>
+        <text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="58" x="68" y="176.457">«external»</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="71" x="61.5" y="192.5889">ArchivioAule</text>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="33.5" x2="134.5" y1="200.4453" y2="200.4453"/>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="33.5" x2="134.5" y1="208.4453" y2="208.4453"/>
+        <!--MD5=[568cfe4355332b0e5e5ae59e15c44256]
+class ArchivioDocenti-->
+        <rect codeLine="12" fill="#FEFECE" filter="url(#ff975t9bi8doy)" height="57.4453" id="ArchivioDocenti" style="stroke:#A80036;stroke-width:1.5;" width="121" x="170.5" y="159"/>
+        <ellipse cx="185.5" cy="179.7227" fill="#ADD1B2" rx="11" ry="11" style="stroke:#A80036;stroke-width:1.0;"/>
+        <path d="M188.2656,175.5977 Q188.4219,175.3789 188.6094,175.2695 Q188.7969,175.1602 189.0156,175.1602 Q189.3906,175.1602 189.625,175.418 Q189.8594,175.6758 189.8594,176.2852 L189.8594,177.7383 Q189.8594,178.3477 189.625,178.6133 Q189.3906,178.8789 189.0156,178.8789 Q188.6719,178.8789 188.4688,178.6758 Q188.2656,178.4883 188.1563,177.9727 Q188.1094,177.6133 187.9219,177.4258 Q187.5938,177.0508 186.9844,176.832 Q186.375,176.6133 185.75,176.6133 Q184.9844,176.6133 184.3516,176.9414 Q183.7188,177.2695 183.2266,178.0195 Q182.7344,178.7695 182.7344,179.8008 L182.7344,180.8945 Q182.7344,182.1289 183.625,182.9492 Q184.5156,183.7695 186.1094,183.7695 Q187.0469,183.7695 187.7031,183.5195 Q188.0938,183.3633 188.5156,182.9258 Q188.7813,182.6602 188.9297,182.582 Q189.0781,182.5039 189.2813,182.5039 Q189.6094,182.5039 189.8672,182.7617 Q190.125,183.0195 190.125,183.3633 Q190.125,183.707 189.7813,184.1133 Q189.2813,184.6914 188.4844,185.0195 Q187.4063,185.4727 186.1094,185.4727 Q184.5938,185.4727 183.3906,184.8477 Q182.4063,184.3477 181.7188,183.2773 Q181.0313,182.207 181.0313,180.9258 L181.0313,179.7695 Q181.0313,178.4414 181.6484,177.293 Q182.2656,176.1445 183.3594,175.5273 Q184.4531,174.9102 185.6875,174.9102 Q186.4219,174.9102 187.0703,175.0742 Q187.7188,175.2383 188.2656,175.5977 Z " fill="#000000"/>
+        <text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="58" x="215" y="176.457">«external»</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="89" x="199.5" y="192.5889">ArchivioDocenti</text>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="171.5" x2="290.5" y1="200.4453" y2="200.4453"/>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="171.5" x2="290.5" y1="208.4453" y2="208.4453"/>
+        <!--MD5=[3dbf2e1a423e16ce9c90015252f957f9]
+link Aula to Docente-->
+        <!--MD5=[cfc247bec051a9068ba4c27f5da61c5b]
+link Docente to Configurazione-->
+        <!--MD5=[0dfe4a6cee87b086f7e7055c04d44216]
+link Aula to ArchivioAule-->
+        <!--MD5=[726d59ccf7d7342f1018aad37078cc68]
+link ArchivioAule to ArchivioDocenti-->
+        <text fill="#888888" font-family="sans-serif" font-size="10" lengthAdjust="spacing" textLength="160" x="0" y="248.3809">Andrea Ubaldo Buscetto, cfr. SRS</text>
+        <!--MD5=[9f09000565ed579f2281994d6b653ba7]
+@startuml
+left footer Andrea Ubaldo Buscetto, cfr. SRS
+
+' Stile e impostazioni generali
+skinparam classFontSize 13
+
+package "Esterno"
+{
+    class Aula <<external>>
+    class Docente <<external>>
+    class Configurazione <<external>>
+    class ArchivioAule <<external>>
+    class ArchivioDocenti <<external>>
+}
+@enduml
+
+@startuml
+left footer Andrea Ubaldo Buscetto, cfr. SRS
+
+skinparam classFontSize 13
+
+package "Esterno"
+{
+    class Aula <<external>>
+    class Docente <<external>>
+    class Configurazione <<external>>
+    class ArchivioAule <<external>>
+    class ArchivioDocenti <<external>>
+}
+@enduml
+
+PlantUML version 1.2021.3(Mon Mar 22 17:53:19 CET 2021)
+(GPL source distribution)
+Java Runtime: Java(TM) SE Runtime Environment
+JVM: Java HotSpot(TM) 64-Bit Server VM
+Default Encoding: Cp1252
+Language: it
+Country: IT
+-->
+    </g>
+</svg>

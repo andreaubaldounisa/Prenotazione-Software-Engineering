@@ -1,0 +1,67 @@
+@startuml
+title UniSpace - Gestione delle prenotazioni: UC-18, Visualizza prenotazioni \nPrecondizioni: L'utente è autenticato (UC-01) e l'archivio delle prenotazioni è caricato in memoria (DF-17).
+left footer Andrea Ubaldo Buscetto, cfr. SRS
+
+'Informazioni di visualizzazione e configurazione
+skinparam shadowing true
+skinparam sequenceMessageAlign center
+autonumber
+
+'====================================
+'Attori del diagramma:
+'====================================
+actor "Segretario/Segretario amministratore" as Segretario
+boundary "PrenotazioneView" as View
+boundary "Dialog" as Dialog
+control "PrenotazioneController" as Controller
+entity "RegistroPrenotazioni" as Model
+
+note left of Segretario
+    ->> : richiesta/azione asincrona
+    -\  : chiamata sincrona
+    -> :  chiamata generica
+    --> : risposta / ritorno
+end note
+
+Segretario ->> View : Accede alla schermata di consultazione delle prenotazioni
+activate View
+
+note right of View
+    La View non comunica dati al controller: in startBindings()
+    viene legata la lista osservabile alla lista gestita dal controller.
+end note
+
+deactivate View
+
+activate Controller
+Controller -> Controller : Aggiorna tabella della view: aggiornaTabella()
+Controller -\ Model : Legge le prenotazioni dall'archivio: getElencoPrenotazioniOrdinate()
+activate Model
+Model --> Controller : Restituisce la lista cronologicamente ordinata: List<Prenotazione>
+deactivate Model
+
+Controller -> Controller : Costruisce le righe della tabella: costruisciRighe(List<Prenotazione>)
+Controller -> Controller : Aggiorna le righe della tabella: righe.setAll(prenotazioni)
+activate View
+
+'====================================
+'Possibili deviazioni:
+'====================================
+alt La lista delle prenotazioni non è vuota
+    View -> View : Associa alle prenotazioni il colore adatto: impostaColoriRighe()
+    View -->> Segretario : Mostra all'utente l'elenco aggiornato delle prenotazioni
+    deactivate View
+    deactivate Controller
+
+else La lista delle prenotazioni è vuota
+    deactivate View
+    create Dialog
+    Controller -\ Dialog : Invia la richiesta di visualizzazione di un messaggio informativo: mostraInfo(msg)
+    activate Dialog
+    Dialog -->> Segretario : Mostra all'utente il messaggio informativo
+    Segretario ->> Dialog : Chiude il messaggio
+    Dialog --> Controller : Finestra chiusa
+    destroy Dialog
+    deactivate Controller
+end
+@enduml

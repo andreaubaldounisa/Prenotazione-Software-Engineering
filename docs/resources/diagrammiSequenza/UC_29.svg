@@ -1,0 +1,432 @@
+<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="1356px" preserveAspectRatio="none" style="width:1967px;height:1356px;" version="1.1" viewBox="0 0 1967 1356" width="1967px" zoomAndPan="magnify">
+    <defs>
+        <filter height="300%" id="f1bdlr9hmcpcio" width="300%" x="-1" y="-1">
+            <feGaussianBlur result="blurOut" stdDeviation="2.0"/>
+            <feColorMatrix in="blurOut" result="blurOut2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0"/>
+            <feOffset dx="4.0" dy="4.0" in="blurOut2" result="blurOut3"/>
+            <feBlend in="SourceGraphic" in2="blurOut3" mode="normal"/>
+        </filter>
+    </defs>
+    <g>
+        <text fill="#000000" font-family="sans-serif" font-size="18" lengthAdjust="spacing" textLength="533" x="715.75" y="30.6855">UniSpace - Gestione delle prenotazioni: UC-29, Cerca prenotazioni</text>
+        <text fill="#000000" font-family="sans-serif" font-size="18" lengthAdjust="spacing" textLength="838" x="565.75" y="53.3262">Precondizioni: L'utente è autenticato (UC-01) e l'archivio delle prenotazioni è caricato in memoria (DF-17).</text>
+        <rect fill="#FFFFFF" filter="url(#f1bdlr9hmcpcio)" height="91.0547" style="stroke:#A80036;stroke-width:1.0;" width="10" x="507.5" y="318.3516"/>
+        <rect fill="#FFFFFF" filter="url(#f1bdlr9hmcpcio)" height="70.7031" style="stroke:#A80036;stroke-width:1.0;" width="10" x="507.5" y="439.7578"/>
+        <rect fill="#FFFFFF" filter="url(#f1bdlr9hmcpcio)" height="35.3516" style="stroke:#A80036;stroke-width:1.0;" width="10" x="507.5" y="1023.6406"/>
+        <rect fill="#FFFFFF" filter="url(#f1bdlr9hmcpcio)" height="110.3125" style="stroke:#A80036;stroke-width:1.0;" width="10" x="925.5" y="688.2188"/>
+        <rect fill="#FFFFFF" filter="url(#f1bdlr9hmcpcio)" height="110.3125" style="stroke:#A80036;stroke-width:1.0;" width="10" x="925.5" y="1115.1797"/>
+        <rect fill="#FFFFFF" filter="url(#f1bdlr9hmcpcio)" height="389.125" style="stroke:#A80036;stroke-width:1.0;" width="10" x="1417" y="409.4063"/>
+        <rect fill="#FFFFFF" filter="url(#f1bdlr9hmcpcio)" height="397.6094" style="stroke:#A80036;stroke-width:1.0;" width="10" x="1417" y="842.8828"/>
+        <rect fill="#FFFFFF" filter="url(#f1bdlr9hmcpcio)" height="30.3516" style="stroke:#A80036;stroke-width:1.0;" width="10" x="1886" y="842.8828"/>
+        <rect fill="#FFFFFF" filter="url(#f1bdlr9hmcpcio)" height="244.7188" style="stroke:#000000;stroke-width:2.0;" width="1813" x="78" y="568.8125"/>
+        <rect fill="#FFFFFF" filter="url(#f1bdlr9hmcpcio)" height="169.0156" style="stroke:#000000;stroke-width:2.0;" width="1419.5" x="88" y="637.5156"/>
+        <rect fill="#FFFFFF" filter="url(#f1bdlr9hmcpcio)" height="258.5547" style="stroke:#000000;stroke-width:2.0;" width="1419.5" x="88" y="974.9375"/>
+        <rect fill="#FFFFFF" height="166.5" style="stroke:none;stroke-width:1.0;" width="1419.5" x="88" y="1066.9922"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="217" x2="217" y1="148.8906" y2="1250.4922"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="512.5" x2="512.5" y1="148.8906" y2="1250.4922"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="930" x2="930" y1="1122.6328" y2="1250.4922"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="1421.5" x2="1421.5" y1="148.8906" y2="1250.4922"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="1890.5" x2="1890.5" y1="148.8906" y2="1250.4922"/>
+        <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="233" x="98" y="145.8145">Segretario/Segretario amministratore</text>
+        <ellipse cx="217.5" cy="74.2813" fill="#FEFECE" filter="url(#f1bdlr9hmcpcio)" rx="8" ry="8" style="stroke:#A80036;stroke-width:2.0;"/>
+        <path d="M217.5,82.2813 L217.5,109.2813 M204.5,90.2813 L230.5,90.2813 M217.5,109.2813 L204.5,124.2813 M217.5,109.2813 L230.5,124.2813 " fill="none" filter="url(#f1bdlr9hmcpcio)" style="stroke:#A80036;stroke-width:2.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="233" x="98" y="1264.0254">Segretario/Segretario amministratore</text>
+        <ellipse cx="217.5" cy="1277.1016" fill="#FEFECE" filter="url(#f1bdlr9hmcpcio)" rx="8" ry="8" style="stroke:#A80036;stroke-width:2.0;"/>
+        <path d="M217.5,1285.1016 L217.5,1312.1016 M204.5,1293.1016 L230.5,1293.1016 M217.5,1312.1016 L204.5,1327.1016 M217.5,1312.1016 L230.5,1327.1016 " fill="none" filter="url(#f1bdlr9hmcpcio)" style="stroke:#A80036;stroke-width:2.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="112" x="453.5" y="145.8145">PrenotazioneView</text>
+        <path d="M492,103.2813 L492,127.2813 M492,115.2813 L509,115.2813 " fill="none" filter="url(#f1bdlr9hmcpcio)" style="stroke:#A80036;stroke-width:2.0;"/>
+        <ellipse cx="521" cy="115.2813" fill="#FEFECE" filter="url(#f1bdlr9hmcpcio)" rx="12" ry="12" style="stroke:#A80036;stroke-width:2.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="112" x="453.5" y="1264.0254">PrenotazioneView</text>
+        <path d="M492,1271.1016 L492,1295.1016 M492,1283.1016 L509,1283.1016 " fill="none" filter="url(#f1bdlr9hmcpcio)" style="stroke:#A80036;stroke-width:2.0;"/>
+        <ellipse cx="521" cy="1283.1016" fill="#FEFECE" filter="url(#f1bdlr9hmcpcio)" rx="12" ry="12" style="stroke:#A80036;stroke-width:2.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="40" x="907.5" y="1264.0254">Dialog</text>
+        <path d="M910,1271.1016 L910,1295.1016 M910,1283.1016 L927,1283.1016 " fill="none" filter="url(#f1bdlr9hmcpcio)" style="stroke:#A80036;stroke-width:2.0;"/>
+        <ellipse cx="939" cy="1283.1016" fill="#FEFECE" filter="url(#f1bdlr9hmcpcio)" rx="12" ry="12" style="stroke:#A80036;stroke-width:2.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="145" x="1346.5" y="145.8145">PrenotazioneController</text>
+        <ellipse cx="1422" cy="115.2813" fill="#FEFECE" filter="url(#f1bdlr9hmcpcio)" rx="12" ry="12" style="stroke:#A80036;stroke-width:2.0;"/>
+        <polygon fill="#A80036" points="1418,103.2813,1424,98.2813,1422,103.2813,1424,108.2813,1418,103.2813" style="stroke:#A80036;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="145" x="1346.5" y="1264.0254">PrenotazioneController</text>
+        <ellipse cx="1422" cy="1283.1016" fill="#FEFECE" filter="url(#f1bdlr9hmcpcio)" rx="12" ry="12" style="stroke:#A80036;stroke-width:2.0;"/>
+        <polygon fill="#A80036" points="1418,1271.1016,1424,1266.1016,1422,1271.1016,1424,1276.1016,1418,1271.1016" style="stroke:#A80036;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="131" x="1822.5" y="145.8145">RegistroPrenotazioni</text>
+        <ellipse cx="1891" cy="115.2813" fill="#FEFECE" filter="url(#f1bdlr9hmcpcio)" rx="12" ry="12" style="stroke:#A80036;stroke-width:2.0;"/>
+        <line style="stroke:#A80036;stroke-width:2.0;" x1="1879" x2="1903" y1="129.2813" y2="129.2813"/>
+        <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="131" x="1822.5" y="1264.0254">RegistroPrenotazioni</text>
+        <ellipse cx="1891" cy="1283.1016" fill="#FEFECE" filter="url(#f1bdlr9hmcpcio)" rx="12" ry="12" style="stroke:#A80036;stroke-width:2.0;"/>
+        <line style="stroke:#A80036;stroke-width:2.0;" x1="1879" x2="1903" y1="1297.1016" y2="1297.1016"/>
+        <rect fill="#FFFFFF" filter="url(#f1bdlr9hmcpcio)" height="91.0547" style="stroke:#A80036;stroke-width:1.0;" width="10" x="507.5" y="318.3516"/>
+        <rect fill="#FFFFFF" filter="url(#f1bdlr9hmcpcio)" height="70.7031" style="stroke:#A80036;stroke-width:1.0;" width="10" x="507.5" y="439.7578"/>
+        <rect fill="#FFFFFF" filter="url(#f1bdlr9hmcpcio)" height="35.3516" style="stroke:#A80036;stroke-width:1.0;" width="10" x="507.5" y="1023.6406"/>
+        <rect fill="#FFFFFF" filter="url(#f1bdlr9hmcpcio)" height="110.3125" style="stroke:#A80036;stroke-width:1.0;" width="10" x="925.5" y="688.2188"/>
+        <rect fill="#FFFFFF" filter="url(#f1bdlr9hmcpcio)" height="110.3125" style="stroke:#A80036;stroke-width:1.0;" width="10" x="925.5" y="1115.1797"/>
+        <rect fill="#FFFFFF" filter="url(#f1bdlr9hmcpcio)" height="389.125" style="stroke:#A80036;stroke-width:1.0;" width="10" x="1417" y="409.4063"/>
+        <rect fill="#FFFFFF" filter="url(#f1bdlr9hmcpcio)" height="397.6094" style="stroke:#A80036;stroke-width:1.0;" width="10" x="1417" y="842.8828"/>
+        <rect fill="#FFFFFF" filter="url(#f1bdlr9hmcpcio)" height="30.3516" style="stroke:#A80036;stroke-width:1.0;" width="10" x="1886" y="842.8828"/>
+        <path d="M5,163.8906 L5,238.8906 L209,238.8906 L209,173.8906 L199,163.8906 L5,163.8906 " fill="#FBFB77" filter="url(#f1bdlr9hmcpcio)" style="stroke:#A80036;stroke-width:1.0;"/>
+        <path d="M199,163.8906 L199,173.8906 L209,173.8906 L199,163.8906 " fill="#FBFB77" style="stroke:#A80036;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="183" x="11" y="182.3857">-&gt;&gt; : richiesta/azione asincrona</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="130" x="11" y="198.7373">-\  : chiamata sincrona</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="134" x="11" y="215.0889">-&gt; :  chiamata generica</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="122" x="11" y="231.4404">--&gt; : risposta / ritorno</text>
+        <rect fill="#FFFFFF" filter="url(#f1bdlr9hmcpcio)" height="42.7031" style="stroke:#000000;stroke-width:2.0;" width="1863.5" x="95" y="248.2969"/>
+        <polygon fill="#EEEEEE" points="95,248.2969,157,248.2969,157,256.2969,147,266.2969,95,266.2969,95,248.2969" style="stroke:#000000;stroke-width:2.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="17" x="108" y="263.792">ref</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="178" x="939.75" y="283.792">UC-18: Visualizza prenotazioni</text>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="505.5" x2="495.5" y1="318.3516" y2="314.3516"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="505.5" x2="495.5" y1="318.3516" y2="322.3516"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="217.5" x2="506.5" y1="318.3516" y2="318.3516"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="7" x="278" y="313.4951">1</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="158" x="289" y="313.4951">Scelta del criterio di ricerca</text>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="505.5" x2="495.5" y1="348.7031" y2="344.7031"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="505.5" x2="495.5" y1="348.7031" y2="352.7031"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="217.5" x2="506.5" y1="348.7031" y2="348.7031"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="7" x="229.5" y="343.8467">2</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="255" x="240.5" y="343.8467">Valorizzazione / scelta del valore da cercare</text>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="505.5" x2="495.5" y1="379.0547" y2="375.0547"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="505.5" x2="495.5" y1="379.0547" y2="383.0547"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="217.5" x2="506.5" y1="379.0547" y2="379.0547"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="7" x="305.5" y="374.1982">3</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="103" x="316.5" y="374.1982">Avvio della ricerca</text>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="1415" x2="1405" y1="409.4063" y2="405.4063"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="1415" x2="1405" y1="409.4063" y2="413.4063"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="512.5" x2="1416" y1="409.4063" y2="409.4063"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="7" x="823.75" y="404.5498">4</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="271" x="834.75" y="404.5498">Esegue l'handler associato al pulsante btCerca</text>
+        <polygon fill="#A80036" points="528.5,435.7578,518.5,439.7578,528.5,439.7578" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="517.5" x2="1416" y1="439.7578" y2="439.7578"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="7" x="824.25" y="434.9014">5</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="275" x="835.25" y="434.9014">Legge il criterio ed il valore inserito get*Property</text>
+        <path d="M1054,452.7578 L1054,478.7578 L1408,478.7578 L1408,462.7578 L1398,452.7578 L1054,452.7578 " fill="#FBFB77" filter="url(#f1bdlr9hmcpcio)" style="stroke:#A80036;stroke-width:1.0;"/>
+        <path d="M1398,452.7578 L1398,462.7578 L1408,462.7578 L1398,452.7578 " fill="#FBFB77" style="stroke:#A80036;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="333" x="1060" y="471.2529">Si precisa che la lettura dei valori avviene tramite Property</text>
+        <polygon fill="#A80036" points="1405,506.4609,1415,510.4609,1405,514.4609,1409,510.4609" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="512.5" x2="1411" y1="510.4609" y2="510.4609"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="7" x="886.25" y="505.6045">6</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="146" x="897.25" y="505.6045">Restituisce i dati richiesti</text>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="1427" x2="1469" y1="540.8125" y2="540.8125"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="1469" x2="1469" y1="540.8125" y2="553.8125"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="1428" x2="1469" y1="553.8125" y2="553.8125"/>
+        <polygon fill="#A80036" points="1438,549.8125,1428,553.8125,1438,557.8125,1434,553.8125" style="stroke:#A80036;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="7" x="1434" y="535.9561">7</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="93" x="1445" y="535.9561">costruisciFiltro()</text>
+        <path d="M78,568.8125 L143,568.8125 L143,576.8125 L133,586.8125 L78,586.8125 L78,568.8125 " fill="#EEEEEE" style="stroke:#000000;stroke-width:1.0;"/>
+        <rect fill="none" height="244.7188" style="stroke:#000000;stroke-width:2.0;" width="1813" x="78" y="568.8125"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="20" x="93" y="583.3076">opt</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" font-weight="bold" lengthAdjust="spacing" textLength="232" x="158" y="582.2314">[Criterio == Fascia oraria || Criterio == Data]</text>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="1427" x2="1469" y1="609.5156" y2="609.5156"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="1469" x2="1469" y1="609.5156" y2="622.5156"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="1428" x2="1469" y1="622.5156" y2="622.5156"/>
+        <polygon fill="#A80036" points="1438,618.5156,1428,622.5156,1438,622.5156" style="stroke:#A80036;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="7" x="1434" y="604.6592">8</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="434" x="1445" y="604.6592">Verifica della validità del formato dell'input (internamente a costruisciFiltro())</text>
+        <path d="M88,637.5156 L169,637.5156 L169,645.5156 L159,655.5156 L88,655.5156 L88,637.5156 " fill="#EEEEEE" style="stroke:#000000;stroke-width:1.0;"/>
+        <rect fill="none" height="169.0156" style="stroke:#000000;stroke-width:2.0;" width="1419.5" x="88" y="637.5156"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="36" x="103" y="652.0107">break</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" font-weight="bold" lengthAdjust="spacing" textLength="95" x="184" y="650.9346">[Input non valido]</text>
+        <polygon fill="#A80036" points="966,674.2188,956,678.2188,966,678.2188" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="955" x2="1416" y1="678.2188" y2="678.2188"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="7" x="970" y="673.3623">9</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="421" x="981" y="673.3623">Richiede la visualizzazione di un messaggio di errore: mostraErrore(msg)</text>
+        <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="40" x="907.5" y="702.4004">Dialog</text>
+        <path d="M910,659.8672 L910,683.8672 M910,671.8672 L927,671.8672 " fill="none" filter="url(#f1bdlr9hmcpcio)" style="stroke:#A80036;stroke-width:2.0;"/>
+        <ellipse cx="939" cy="671.8672" fill="#FEFECE" filter="url(#f1bdlr9hmcpcio)" rx="12" ry="12" style="stroke:#A80036;stroke-width:2.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="217.5" x2="227.5" y1="737.8281" y2="733.8281"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="217.5" x2="227.5" y1="737.8281" y2="741.8281"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="217.5" x2="924.5" y1="737.8281" y2="737.8281"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="14" x="441" y="732.9717">10</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="243" x="459" y="732.9717">Mostra il messaggio di errore al segretario</text>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="923.5" x2="913.5" y1="768.1797" y2="764.1797"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="923.5" x2="913.5" y1="768.1797" y2="772.1797"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="217.5" x2="924.5" y1="768.1797" y2="768.1797"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="14" x="512.5" y="763.3232">11</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="100" x="530.5" y="763.3232">Chiude la finestra</text>
+        <polygon fill="#A80036" points="1410,794.5313,1420,798.5313,1410,802.5313,1414,798.5313" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="930.5" x2="1416" y1="798.5313" y2="798.5313"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="14" x="1098.25" y="793.6748">12</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="138" x="1116.25" y="793.6748">Avviso di finestra chiusa</text>
+        <line style="stroke:#A80036;stroke-width:2.0;" x1="921.5" x2="939.5" y1="789.5313" y2="807.5313"/>
+        <line style="stroke:#A80036;stroke-width:2.0;" x1="921.5" x2="939.5" y1="807.5313" y2="789.5313"/>
+        <polygon fill="#A80036" points="1874,838.8828,1884,842.8828,1874,842.8828" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="1427" x2="1885" y1="842.8828" y2="842.8828"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="14" x="1442" y="838.0264">13</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="411" x="1460" y="838.0264">Ricerca delle prenotazioni che soddisfano il criterio in input: cerca(filtro)</text>
+        <polygon fill="#A80036" points="1438,869.2344,1428,873.2344,1438,877.2344,1434,873.2344" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="1432" x2="1890" y1="873.2344" y2="873.2344"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="14" x="1572.5" y="868.3779">14</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="155" x="1590.5" y="868.3779">List&lt;Prenotazione&gt; trovate</text>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="1427" x2="1469" y1="903.5859" y2="903.5859"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="1469" x2="1469" y1="903.5859" y2="916.5859"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="1428" x2="1469" y1="916.5859" y2="916.5859"/>
+        <polygon fill="#A80036" points="1438,912.5859,1428,916.5859,1438,920.5859,1434,916.5859" style="stroke:#A80036;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="14" x="1434" y="898.7295">15</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="275" x="1452" y="898.7295">Crea le righe della tabella: costruisciRighe(lista)</text>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="1427" x2="1469" y1="946.9375" y2="946.9375"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="1469" x2="1469" y1="946.9375" y2="959.9375"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="1428" x2="1469" y1="959.9375" y2="959.9375"/>
+        <polygon fill="#A80036" points="1438,955.9375,1428,959.9375,1438,963.9375,1434,959.9375" style="stroke:#A80036;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="14" x="1434" y="942.0811">16</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="417" x="1452" y="942.0811">Aggiorna la lista osservabile legata alla tabella: righe.setAll(prenotazioni)</text>
+        <path d="M88,974.9375 L149,974.9375 L149,982.9375 L139,992.9375 L88,992.9375 L88,974.9375 " fill="#EEEEEE" style="stroke:#000000;stroke-width:1.0;"/>
+        <rect fill="none" height="258.5547" style="stroke:#000000;stroke-width:2.0;" width="1419.5" x="88" y="974.9375"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="16" x="103" y="989.4326">alt</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" font-weight="bold" lengthAdjust="spacing" textLength="92" x="164" y="988.3564">[Lista non vuota]</text>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="512.5" x2="559.5" y1="1010.6406" y2="1010.6406"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="559.5" x2="559.5" y1="1010.6406" y2="1023.6406"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="518.5" x2="559.5" y1="1023.6406" y2="1023.6406"/>
+        <polygon fill="#A80036" points="528.5,1019.6406,518.5,1023.6406,528.5,1027.6406,524.5,1023.6406" style="stroke:#A80036;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="14" x="524.5" y="1005.7842">17</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="386" x="542.5" y="1005.7842">Imposta alle voci della tabella il colore adatto: impostaColoriRighe()</text>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="217.5" x2="227.5" y1="1058.9922" y2="1054.9922"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="217.5" x2="227.5" y1="1058.9922" y2="1062.9922"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="217.5" x2="511.5" y1="1058.9922" y2="1058.9922"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="14" x="280.5" y="1054.1357">18</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="151" x="298.5" y="1054.1357">Mostra la tabella all'utente</text>
+        <line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="88" x2="1507.5" y1="1067.9922" y2="1067.9922"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" font-weight="bold" lengthAdjust="spacing" textLength="68" x="93" y="1079.4111">[Lista vuota]</text>
+        <polygon fill="#A80036" points="966,1101.1797,956,1105.1797,966,1105.1797" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="955" x2="1416" y1="1105.1797" y2="1105.1797"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="14" x="967" y="1100.3232">19</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="420" x="985" y="1100.3232">Richiede la visualizzazione di un messaggio informativo: mostraInfo(msg)</text>
+        <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="40" x="907.5" y="1129.3613">Dialog</text>
+        <path d="M910,1086.8281 L910,1110.8281 M910,1098.8281 L927,1098.8281 " fill="none" filter="url(#f1bdlr9hmcpcio)" style="stroke:#A80036;stroke-width:2.0;"/>
+        <ellipse cx="939" cy="1098.8281" fill="#FEFECE" filter="url(#f1bdlr9hmcpcio)" rx="12" ry="12" style="stroke:#A80036;stroke-width:2.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="217.5" x2="227.5" y1="1164.7891" y2="1160.7891"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="217.5" x2="227.5" y1="1164.7891" y2="1168.7891"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="217.5" x2="924.5" y1="1164.7891" y2="1164.7891"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="14" x="434" y="1159.9326">20</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="257" x="452" y="1159.9326">Mostra il messaggio informativo al segretario</text>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="923.5" x2="913.5" y1="1195.1406" y2="1191.1406"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="923.5" x2="913.5" y1="1195.1406" y2="1199.1406"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="217.5" x2="924.5" y1="1195.1406" y2="1195.1406"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="14" x="512.5" y="1190.2842">21</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="100" x="530.5" y="1190.2842">Chiude la finestra</text>
+        <polygon fill="#A80036" points="1405,1221.4922,1415,1225.4922,1405,1229.4922,1409,1225.4922" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="930.5" x2="1411" y1="1225.4922" y2="1225.4922"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="14" x="1095.75" y="1220.6357">22</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="138" x="1113.75" y="1220.6357">Avviso di finestra chiusa</text>
+        <line style="stroke:#A80036;stroke-width:2.0;" x1="921.5" x2="939.5" y1="1216.4922" y2="1234.4922"/>
+        <line style="stroke:#A80036;stroke-width:2.0;" x1="921.5" x2="939.5" y1="1234.4922" y2="1216.4922"/>
+        <text fill="#888888" font-family="sans-serif" font-size="10" lengthAdjust="spacing" textLength="160" x="0" y="1348.4824">Andrea Ubaldo Buscetto, cfr. SRS</text>
+        <!--MD5=[22768df9f073f317656f1bee49075985]
+@startuml
+title UniSpace - Gestione delle prenotazioni: UC-29, Cerca prenotazioni\n Precondizioni: L'utente è autenticato (UC-01) e l'archivio delle prenotazioni è caricato in memoria (DF-17).
+left footer Andrea Ubaldo Buscetto, cfr. SRS
+
+'Informazioni di visualizzazione e configurazione
+skinparam shadowing true
+skinparam sequenceMessageAlign center
+autonumber
+
+'=====================================
+'Attori del caso d'uso:
+'=====================================
+actor "Segretario/Segretario amministratore" as Segretario
+boundary "PrenotazioneView" as View
+boundary "Dialog" as Dialog
+control "PrenotazioneController" as Controller
+entity "RegistroPrenotazioni" as Model.Registro
+
+note left of Segretario
+    ->> : richiesta/azione asincrona
+    -\  : chiamata sincrona
+    -> :  chiamata generica
+    - -> : risposta / ritorno
+end note
+
+'===========================================================================
+'1. L'utente accede alla schermata di riepilogo delle prenotazioni (UC-18)
+'===========================================================================
+ref over Segretario, View, Dialog, Controller, Model.Registro
+    UC-18: Visualizza prenotazioni
+end ref 
+
+'===========================================================================
+'1.a. l'utente sceglie un criterio di ricerca tra aula prenotata, 
+'docente richiedente, tipo di attività, data di inizio prenotazione e
+'fascia oraria (IF-3.8).
+'===========================================================================
+Segretario ->> View : Scelta del criterio di ricerca 
+activate View
+
+'===========================================================================
+'2. L'utente inserisce o seleziona il valore da cercare.
+'===========================================================================
+Segretario ->> View : Valorizzazione / scelta del valore da cercare
+
+'===========================================================================
+'3. L'utente avvia la ricerca.
+'===========================================================================
+Segretario ->> View : Avvio della ricerca
+View ->> Controller : Esegue l'handler associato al pulsante btCerca
+deactivate View
+activate Controller
+
+Controller -\ View : Legge il criterio ed il valore inserito get*Property
+activate View
+
+note left Controller
+    Si precisa che la lettura dei valori avviene tramite Property
+end note
+
+View - -> Controller : Restituisce i dati richiesti
+deactivate View
+
+Controller -> Controller : costruisciFiltro()
+'===========================================================================
+'4. Se il criterio di ricerca riguarda la data o la fascia oraria,
+'deve esserne verificata la conformità rispetto ai vincoli di DF-19
+'===========================================================================
+opt Criterio == Fascia oraria || Criterio == Data
+    Controller -\ Controller: Verifica della validità del formato dell'input (internamente a costruisciFiltro())
+    break Input non valido
+        create Dialog
+        Controller -\ Dialog : Richiede la visualizzazione di un messaggio di errore: mostraErrore(msg)
+        activate Dialog
+        Dialog - ->> Segretario : Mostra il messaggio di errore al segretario
+        Segretario ->> Dialog : Chiude la finestra
+        Dialog - -> Controller : Avviso di finestra chiusa
+        deactivate Dialog
+        destroy Dialog
+        deactivate Controller
+    end opt
+end opt
+
+'===========================================================================
+'5.Il sistema confronta il valore inserito con le prenotazioni presenti in 
+'archivio (DF-17) e seleziona quelle corrispondenti al criterio indicato
+'===========================================================================
+Controller -\ Model.Registro : Ricerca delle prenotazioni che soddisfano il criterio in input: cerca(filtro)
+activate Controller
+activate Model.Registro
+Model.Registro - -> Controller : List<Prenotazione> trovate
+deactivate Model.Registro
+
+Controller -> Controller : Crea le righe della tabella: costruisciRighe(lista)
+Controller -> Controller : Aggiorna la lista osservabile legata alla tabella: righe.setAll(prenotazioni)
+
+'===========================================================================
+'6. Se la lista è vuota / non vuota
+'===========================================================================
+alt Lista non vuota
+    '===========================================================================
+    '6. Il sistema mostra, in sola lettura, l'elenco delle prenotazioni, che
+    'soddisfano il criterio di input, trovate
+    '===========================================================================
+    View -> View : Imposta alle voci della tabella il colore adatto: impostaColoriRighe()
+    activate View
+    View ->> Segretario : Mostra la tabella all'utente
+    deactivate View
+else Lista vuota
+    '==============================================================================
+    'Il sistema mostra un messaggio che attesta l'esito nullo della ricerca (UI-2).
+    '==============================================================================
+    create Dialog
+    Controller -\ Dialog : Richiede la visualizzazione di un messaggio informativo: mostraInfo(msg)
+    activate Dialog
+    Dialog - ->> Segretario : Mostra il messaggio informativo al segretario
+    Segretario ->> Dialog : Chiude la finestra
+    Dialog - -> Controller : Avviso di finestra chiusa
+    deactivate Dialog
+    destroy Dialog
+end alt
+deactivate Controller
+@enduml
+
+@startuml
+title UniSpace - Gestione delle prenotazioni: UC-29, Cerca prenotazioni\n Precondizioni: L'utente è autenticato (UC-01) e l'archivio delle prenotazioni è caricato in memoria (DF-17).
+left footer Andrea Ubaldo Buscetto, cfr. SRS
+
+skinparam shadowing true
+skinparam sequenceMessageAlign center
+autonumber
+
+actor "Segretario/Segretario amministratore" as Segretario
+boundary "PrenotazioneView" as View
+boundary "Dialog" as Dialog
+control "PrenotazioneController" as Controller
+entity "RegistroPrenotazioni" as Model.Registro
+
+note left of Segretario
+    ->> : richiesta/azione asincrona
+    -\  : chiamata sincrona
+    -> :  chiamata generica
+    - -> : risposta / ritorno
+end note
+
+ref over Segretario, View, Dialog, Controller, Model.Registro
+    UC-18: Visualizza prenotazioni
+end ref 
+
+Segretario ->> View : Scelta del criterio di ricerca 
+activate View
+
+Segretario ->> View : Valorizzazione / scelta del valore da cercare
+
+Segretario ->> View : Avvio della ricerca
+View ->> Controller : Esegue l'handler associato al pulsante btCerca
+deactivate View
+activate Controller
+
+Controller -\ View : Legge il criterio ed il valore inserito get*Property
+activate View
+
+note left Controller
+    Si precisa che la lettura dei valori avviene tramite Property
+end note
+
+View - -> Controller : Restituisce i dati richiesti
+deactivate View
+
+Controller -> Controller : costruisciFiltro()
+opt Criterio == Fascia oraria || Criterio == Data
+    Controller -\ Controller: Verifica della validità del formato dell'input (internamente a costruisciFiltro())
+    break Input non valido
+        create Dialog
+        Controller -\ Dialog : Richiede la visualizzazione di un messaggio di errore: mostraErrore(msg)
+        activate Dialog
+        Dialog - ->> Segretario : Mostra il messaggio di errore al segretario
+        Segretario ->> Dialog : Chiude la finestra
+        Dialog - -> Controller : Avviso di finestra chiusa
+        deactivate Dialog
+        destroy Dialog
+        deactivate Controller
+    end opt
+end opt
+
+Controller -\ Model.Registro : Ricerca delle prenotazioni che soddisfano il criterio in input: cerca(filtro)
+activate Controller
+activate Model.Registro
+Model.Registro - -> Controller : List<Prenotazione> trovate
+deactivate Model.Registro
+
+Controller -> Controller : Crea le righe della tabella: costruisciRighe(lista)
+Controller -> Controller : Aggiorna la lista osservabile legata alla tabella: righe.setAll(prenotazioni)
+
+alt Lista non vuota
+    View -> View : Imposta alle voci della tabella il colore adatto: impostaColoriRighe()
+    activate View
+    View ->> Segretario : Mostra la tabella all'utente
+    deactivate View
+else Lista vuota
+    create Dialog
+    Controller -\ Dialog : Richiede la visualizzazione di un messaggio informativo: mostraInfo(msg)
+    activate Dialog
+    Dialog - ->> Segretario : Mostra il messaggio informativo al segretario
+    Segretario ->> Dialog : Chiude la finestra
+    Dialog - -> Controller : Avviso di finestra chiusa
+    deactivate Dialog
+    destroy Dialog
+end alt
+deactivate Controller
+@enduml
+
+PlantUML version 1.2021.3(Mon Mar 22 17:53:19 CET 2021)
+(GPL source distribution)
+Java Runtime: Java(TM) SE Runtime Environment
+JVM: Java HotSpot(TM) 64-Bit Server VM
+Default Encoding: Cp1252
+Language: it
+Country: IT
+-->
+    </g>
+</svg>

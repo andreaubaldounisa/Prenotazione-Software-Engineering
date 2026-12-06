@@ -1,0 +1,83 @@
+@startuml
+
+' Stile e impostazioni generali
+skinparam classFontSize 13
+
+!include prenotazione.puml
+
+remove PrenotazioneRicorrente
+remove PrenotazioneSingola
+remove FasciaOraria
+remove TipoAttivita
+remove StatoPrenotazione
+
+package "Filtri"
+{
+    'Interfaccia per le ricerche
+    interface Filtrabile
+    {
+        'Verifica se la prenotazione verifica il criterio
+        + checkFilter(p : Prenotazione) : boolean
+    }
+
+    class FiltroAula
+    {
+        'Costruttore:
+        + FiltroAula(aula: Aula)
+
+        'Override: true se l'aula.isEqual(aula)
+        + checkFilter(p : Prenotazione ) : boolean 
+    }
+
+    class FiltroDocente
+    {
+        'Costruttore:
+        + FiltroDocente(docente : Docente)
+
+        'Override:
+        + checkFilter(p : Prenotazione ) : boolean
+    }
+
+    class FiltroTipoAttivita
+    {
+        'Costruttore:
+        + FiltroTipoAttivita(tipoAttivita : TipoAttivita)
+
+        'Override:
+        + checkFilter(p : Prenotazione) : boolean
+    }
+
+    class FiltroFasciaOraria
+    {
+        'Costruttore:
+        + FiltroFasciaOraria(fasciaOraria : FasciaOraria )
+
+        'Override:
+        + checkFilter(p : Prenotazione) : boolean 
+    }
+
+    class FiltroDataInizio
+    {
+        'Costruttore:
+        + FiltroDataInizio(dataInizio : LocalDate)
+
+        'Override:
+        + checkFilter(p : Prenotazione) : boolean 
+    }
+}
+
+'================================
+'Relazioni:
+'================================
+Filtrabile <|.. FiltroAula : implementa
+Filtrabile <|.. FiltroDocente : implementa
+Filtrabile <|.. FiltroTipoAttivita: implementa
+Filtrabile <|.. FiltroFasciaOraria : implementa
+Filtrabile <|.. FiltroDataInizio: implementa
+
+Filtrabile ..> Prenotazione
+FiltroAula --> Aula
+FiltroDocente --> Docente
+FiltroTipoAttivita --> TipoAttivita
+FiltroFasciaOraria --> FasciaOraria
+@enduml
