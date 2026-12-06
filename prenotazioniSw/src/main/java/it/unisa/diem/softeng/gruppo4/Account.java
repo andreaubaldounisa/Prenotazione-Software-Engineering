@@ -16,8 +16,12 @@ public class Account {
     // ==================================================================
 
     /** @brief Ordine per nome utente che ignora maiuscole e minuscole (A-2); usato nell'elenco degli account (UC-25). */
-    public static final Comparator<Account> PER_NOME_UTENTE =
-            Comparator.comparing(Account::getNomeUtente, String.CASE_INSENSITIVE_ORDER);
+    public static final Comparator<Account> PER_NOME_UTENTE = new Comparator<Account>() {
+    @Override
+    public int compare(Account a1, Account a2) {
+        return a1.getNomeUtente().compareToIgnoreCase(a2.getNomeUtente());
+    }
+};
 
     // ==================================================================
     // ATTRIBUTI
