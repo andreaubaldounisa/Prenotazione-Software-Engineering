@@ -1,46 +1,98 @@
 @startuml
 title UniSpace - Controller: scene Account e Configurazione
-skinparam classAttributeIconSize 0
+
+skinparam backgroundColor #FEFEFE
 skinparam shadowing false
-skinparam linetype polyline
-skinparam nodesep 60
-skinparam ranksep 70
-hide empty members
 
-class AccountController {
-  +AccountController(view: AccountView, model: GestoreAccount)
-  -bindings(): void
-  -setBehaviours(): void
-  -onEsci(): void
-  -onRimuoviAccount(): void
-  -onRipristinaPassword(): void
+'==================================================================
+'ELEMENTI ESTERNI AL DIAGRAMMA CORRENTE
+'==================================================================
+package "Esterno"
+{
+    'View (diagramma delle View)
+    class AccountView <<view>>
+    class ConfigurazioneView <<view>>
+
+    'Model (diagramma del Model)
+    class GestoreAccount <<model>>
+    class GestoreConfigurazione <<model>>
+    class Account <<model>>
+
+    'Utilità condivise
+    class Dialoghi <<utility>>
+    class Formati <<utility>>
+
+    'Eccezioni gestite dai Controller
+    class ValidazioneException <<exception>>
+    class AccessoNegatoException <<exception>>
+    class ArchivioException <<exception>>
 }
 
-class ConfigurazioneController {
-  +ConfigurazioneController(view: ConfigurazioneView, model: GestoreConfigurazione)
-  -bindings(): void
-  -setBehaviours(): void
-  -onAggiungiFestivita(): void
-  -onRimuoviFestivita(): void
-  -onSalvaPeriodo(): void
-  -onSalvaDominio(): void
+'==================================================================
+'CONTROLLER: «IL MIO ACCOUNT»
+'==================================================================
+class AccountController
+{
+    'Attributi d'istanza (view e model sono rappresentati dalle associazioni)
+    'Azione fornita da Main, che gestisce le transizioni tra le scene
+    - apriRegistrazione : Runnable
+
+    'Costruttore:
+    + AccountController(view : AccountView, model : GestoreAccount, apriRegistrazione : Runnable)
+
+    'Mostra i dati: etichette, visibilità del pannello amministratore, tabella ordinata
+    - bindings() : void
+    'Azioni dei pulsanti e condizioni di disabilitazione
+    - setBehaviours() : void
+
+    'Azioni:
+    - onEsci() : void
+    - onNuovoAccount() : void
+    - onRimuoviAccount() : void
+    - onRipristinaPassword() : void
 }
 
-class AccountView <<view>>
+'==================================================================
+'CONTROLLER: «CONFIGURAZIONE»
+'==================================================================
+class ConfigurazioneController
+{
+    'Costruttore:
+    + ConfigurazioneController(view : ConfigurazioneView, model : GestoreConfigurazione)
 
-class ConfigurazioneView <<view>>
+    'Precarica i campi con i valori salvati
+    - bindings() : void
+    'Azioni dei pulsanti e condizioni di disabilitazione
+    - setBehaviours() : void
 
-class Dialoghi <<utility>>
+    'Azioni:
+    - aggiornaEtichette() : void
+    - onAggiungiFestivita() : void
+    - onRimuoviFestivita() : void
+    - onSalvaPeriodo() : void
+    - onSalvaDominio() : void
+}
 
-class GestoreAccount <<model>>
-
-class GestoreConfigurazione <<model>>
-
+'==================================================================
+'RELAZIONI:
+'==================================================================
+'Associazioni con View e Model
 AccountController "1" --> "1" AccountView : view
 AccountController "1" --> "1" GestoreAccount : model
-AccountController ..> Dialoghi : <<use>>
 ConfigurazioneController "1" --> "1" ConfigurazioneView : view
 ConfigurazioneController "1" --> "1" GestoreConfigurazione : model
-ConfigurazioneController ..> Dialoghi : <<use>>
+
+'Dipendenze
+AccountController ..> Account : <<usa>>
+AccountController ..> Dialoghi : <<usa>>
+ConfigurazioneController ..> Dialoghi : <<usa>>
+ConfigurazioneController ..> Formati : <<usa>>
+
+'Eccezioni gestite (messaggio mostrato con Dialoghi.mostraErrore)
+AccountController ..> ValidazioneException : gestisce
+AccountController ..> AccessoNegatoException : gestisce
+AccountController ..> ArchivioException : gestisce
+ConfigurazioneController ..> ValidazioneException : gestisce
+ConfigurazioneController ..> ArchivioException : gestisce
 
 @enduml

@@ -1,21 +1,27 @@
 package it.unisa.diem.softeng.gruppo4;
 
-import java.io.IOException;
-import java.util.List;
-
 /**
- * @brief Salvataggio e caricamento di account e configurazione.
+ * @brief Salvataggio e caricamento persistente di un insieme di dati (DF-17).
  *
- * Il Model non sa dove stanno i dati (file, database...): lo decide la classe che implementa l'interfaccia.
- * Ogni metodo lancia IOException se l'accesso ai dati non riesce (NFC-16, NFC-17).
+ * INTERFACCIA CONDIVISA: definita nel diagramma delle prenotazioni (package «Persistenza»).
+ * Ogni area ha la propria implementazione su file: ArchivioPrenotazioniFile,
+ * ArchivioAccountFile, ArchivioConfigurazioneFile, ...
+ * Il Model non sa dove stanno i dati: dipende solo da questa interfaccia.
+ *
+ * @param <T> tipo dei dati salvati (es. List<Account>, Configurazione)
  */
-public interface Archivio {
+public interface Archivio<T> {
 
-    List<Account> caricaAccount() throws IOException;
+    /**
+     * @brief Sovrascrive i dati salvati.
+     * @param dati dati da salvare
+     * @throws ArchivioException se la scrittura fallisce; il file resta nella versione precedente (NFC-17)
+     */
+    void salva(T dati);
 
-    void salvaAccount(List<Account> account) throws IOException;
-
-    Configurazione caricaConfigurazione() throws IOException;
-
-    void salvaConfigurazione(Configurazione configurazione) throws IOException;
+    /**
+     * @return i dati salvati
+     * @throws ArchivioException se il file è illeggibile o non conforme al formato atteso (NFC-19)
+     */
+    T carica();
 }

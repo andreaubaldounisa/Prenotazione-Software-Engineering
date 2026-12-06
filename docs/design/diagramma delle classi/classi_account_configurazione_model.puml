@@ -1,117 +1,290 @@
 @startuml
 title UniSpace - Model: Account e Configurazione
-skinparam classAttributeIconSize 0
+
+skinparam backgroundColor #FEFEFE
 skinparam shadowing false
+
+' Stile e impostazioni generali: linee spezzate a segmenti e più spazio per le etichette
 skinparam linetype polyline
 skinparam nodesep 60
 skinparam ranksep 70
-hide empty members
 
-enum Ruolo {
-  SEGRETARIO
-  SEGRETARIO_AMMINISTRATORE
-  --
-  -etichetta: String
-  --
-  -Ruolo(etichetta: String)
-  +toString(): String
+'==================================================================
+'ACCOUNT: DATI, ACCESSO E PRIVILEGI (IF-0.1 .. IF-0.6)
+'==================================================================
+package "Gestione account"
+{
+    'Gestisce accesso, registrazione, rimozione e ripristino; controlla i privilegi anche nella logica (NFC-24)
+    class GestoreAccount
+    {
+        'Regole sulla password (DF-18.1)
+        - {static} LUNGHEZZA_MINIMA_PASSWORD : int
+        - {static} CIFRE_MINIME_PASSWORD : int
+        - {static} SPECIALI_MINIMI_PASSWORD : int
+        - {static} CARATTERI_SPECIALI_AMMESSI : String
+
+        'Costruttore:
+        + GestoreAccount(elencoIniziale : List<Account>, archivio : Archivio<List<Account>>)
+
+        'Stato:
+        + isPrimoAvvio() : boolean
+        + getAccountCorrente() : Account
+        'Osservata da Main per passare dal login alla home e viceversa
+        + accountCorrenteProperty() : ReadOnlyObjectProperty<Account>
+        + isAmministratoreAutenticato() : boolean
+        + getElencoAccount() : ObservableList<Account>
+
+        'Operazioni (salvano prima di restituire il controllo, NFC-16; nessun effetto parziale, NFC-17)
+        + accedi(nomeUtente : String, password : String) : Account
+        + esci() : void
+        + registra(nomeUtente : String, password : String, conferma : String) : Account
+        + rimuovi(account : Account) : void
+        + ripristinaPassword(account : Account, nuovaPassword : String) : void
+
+        'Metodi di utilità:
+        + {static} isPasswordValida(password : String) : boolean
+        'Ricerca per nome utente secondo A-2
+        - cerca(nomeUtente : String) : Account
+    }
+
+    'Hash delle password: PBKDF2WithHmacSHA256, 10.000 iterazioni, sale di 16 byte da SecureRandom (NFC-22)
+    class HashPassword <<utility>>
+    {
+        - {static} ALGORITMO : String
+        - {static} ITERAZIONI : int
+        - {static} BYTE_SALE : int
+        - {static} BIT_CHIAVE : int
+        --
+        - HashPassword()
+        + {static} generaSale() : String
+        + {static} calcolaHash(password : String, sale : String) : String
+        'Confronto con MessageDigest.isEqual
+        + {static} verifica(password : String, sale : String, hashAtteso : String) : boolean
+    }
+
+    'Account di un segretario (DF-18): solo sale e hash, mai la password in chiaro (NFC-22)
+    class Account
+    {
+        'Ordine per nome utente senza maiuscole/minuscole (A-2), usato nella tabella degli account
+        + {static} PER_NOME_UTENTE : Comparator<Account>
+
+        'Attributi d'istanza (il ruolo è rappresentato dall'associazione con Ruolo)
+        - nomeUtente : String
+        - sale : String
+        - hashPassword : String
+
+        'Costruttore:
+        + Account(nomeUtente : String, ruolo : Ruolo, sale : String, hashPassword : String)
+
+        'Getter:
+        + getNomeUtente() : String
+        + getRuolo() : Ruolo
+        + getSale() : String
+        + getHashPassword() : String
+
+        'Setter visibile solo nel package: lo usa GestoreAccount nel ripristino della password (UC-27)
+        ~ impostaCredenziali(sale : String, hashPassword : String) : void
+
+        'Altri metodi:
+        + isAmministratore() : boolean
+        + toString() : String
+    }
+
+    'Ruolo dell'account (DF-18.1); toString() restituisce il testo mostrato nell'interfaccia
+    enum Ruolo
+    {
+        SEGRETARIO
+        SEGRETARIO_AMMINISTRATORE
+        --
+        - etichetta : String
+        --
+        - Ruolo(etichetta : String)
+        + toString() : String
+    }
 }
 
-class Account {
-  -nomeUtente: String
-  -sale: String
-  -hashPassword: String
-  --
-  +Account(nomeUtente: String, ruolo: Ruolo, sale: String, hashPassword: String)
-  +getNomeUtente(): String
-  +getRuolo(): Ruolo
-  +getSale(): String
-  +getHashPassword(): String
-  +impostaCredenziali(sale: String, hashPassword: String): void
-  +isAmministratore(): boolean
-  +toString(): String
+'==================================================================
+'PERSISTENZA (DF-17, NFC-14, NFC-17, NFC-20, NFC-21)
+'Archivio<T> è condiviso con il diagramma delle prenotazioni
+'==================================================================
+package "Persistenza"
+{
+    'Interfaccia condivisa: ogni area ha la propria implementazione su file
+    interface Archivio<T> <<condivisa>>
+    {
+        + {abstract} salva(dati : T) : void
+        + {abstract} carica() : T
+    }
+
+    'Implementazione su file per gli account
+    class ArchivioAccountFile
+    {
+        - fileArchivio : File
+
+        + ArchivioAccountFile(fileArchivio : File)
+
+        'Input/Output:
+        + salva(dati : List<Account>) : void
+        + carica() : List<Account>
+    }
+
+    'Implementazione su file per la configurazione
+    class ArchivioConfigurazioneFile
+    {
+        - fileArchivio : File
+
+        + ArchivioConfigurazioneFile(fileArchivio : File)
+
+        'Input/Output:
+        + salva(dati : Configurazione) : void
+        + carica() : Configurazione
+    }
 }
 
-class GestoreAccount {
-  {static} -LUNGHEZZA_MINIMA_PASSWORD: int
-  {static} -CIFRE_MINIME_PASSWORD: int
-  {static} -CARATTERI_SPECIALI_AMMESSI: String
-  --
-  +GestoreAccount(elencoIniziale: List<Account>, archivio: Archivio)
-  +isPrimoAvvio(): boolean
-  +getAccountCorrente(): Account
-  +accountCorrenteProperty(): ReadOnlyObjectProperty<Account>
-  +isAmministratoreAutenticato(): boolean
-  +getElencoAccount(): ObservableList<Account>
-  +accedi(nomeUtente: String, password: String): Account
-  +esci(): void
-  +registra(nomeUtente: String, password: String, conferma: String): Account
-  +rimuovi(account: Account): void
-  +ripristinaPassword(account: Account, nuovaPassword: String): void
-  {static} +isPasswordValida(password: String): boolean
+'==================================================================
+'CONFIGURAZIONE: PERIODO, FESTIVITÀ E DOMINIO E-MAIL (IF-4.1, IF-4.2)
+'==================================================================
+package "Gestione configurazione"
+{
+    'Valida e salva la configurazione (UC-24, UC-30)
+    class GestoreConfigurazione
+    {
+        'Costruttore:
+        + GestoreConfigurazione(configurazione : Configurazione, archivio : Archivio<Configurazione>, controlloPrenotazioni : ControlloCompatibilitaPeriodo)
+
+        'Getter:
+        + getConfigurazione() : Configurazione
+
+        'Operazioni (salvano prima di restituire il controllo, NFC-16; nessun effetto parziale, NFC-17)
+        + salvaPeriodo(inizio : LocalDate, fine : LocalDate, festivita : Collection<LocalDate>) : void
+        + salvaDominioEmail(dominio : String) : void
+    }
+
+    'Con cui la configurazione chiede alle prenotazioni se il nuovo periodo è accettabile (IF-4.1 b)
+    interface ControlloCompatibilitaPeriodo
+    {
+        + {abstract} isCompatibile(inizio : LocalDate, fine : LocalDate, festivita : Collection<LocalDate>) : boolean
+    }
+
+    'Dati di configurazione (DF-16, DF-5) e controlli usati dalle altre parti
+    class Configurazione
+    {
+        'Attributi d'istanza (null finché non impostati, primo avvio)
+        - inizioPeriodo : LocalDate
+        - finePeriodo : LocalDate
+        - festivita : ObservableList<LocalDate>
+        - dominioEmail : String
+
+        'Costruttore:
+        + Configurazione()
+
+        'Getter:
+        + getInizioPeriodo() : LocalDate
+        + getFinePeriodo() : LocalDate
+        + getFestivita() : ObservableList<LocalDate>
+        + getDominioEmail() : String
+        + isPeriodoImpostato() : boolean
+
+        'Setter visibili solo nel package: li usano GestoreConfigurazione e ArchivioConfigurazioneFile
+        ~ impostaPeriodo(inizio : LocalDate, fine : LocalDate, nuoveFestivita : Collection<LocalDate>) : void
+        ~ impostaDominioEmail(dominio : String) : void
+
+        'Controlli usati dalle prenotazioni (DF-15.2) e dai docenti (DF-5)
+        + isNelPeriodo(data : LocalDate) : boolean
+        + isFestivo(data : LocalDate) : boolean
+        + isGiornoPrenotabile(data : LocalDate) : boolean
+        + isEmailIstituzionale(email : String) : boolean
+        + {static} isDominioValido(dominio : String) : boolean
+
+        + toString() : String
+    }
 }
 
-class HashPassword <<utility>> {
-  {static} -ALGORITMO: String
-  {static} -ITERAZIONI: int
-  {static} -BYTE_SALE: int
-  --
-  -HashPassword()
-  {static} +generaSale(): String
-  {static} +calcolaHash(password: String, sale: String): String
-  {static} +verifica(password: String, sale: String, hashAtteso: String): boolean
+'==================================================================
+'PRENOTAZIONI: CLASSI ESTERNE, LE COMPLETANO GLI ALTRI MEMBRI DEL GRUPPO
+'==================================================================
+package "Prenotazioni (esterno)"
+{
+    'Deve implementare ControlloCompatibilitaPeriodo (IF-4.1 b)
+    class RegistroPrenotazioni <<condivisa>>
+
+    'Usa Configurazione.isGiornoPrenotabile() (DF-15.2)
+    class ValidatorePrenotazione <<condivisa>>
 }
 
-class Configurazione {
-  -inizioPeriodo: LocalDate
-  -finePeriodo: LocalDate
-  -festivita: ObservableList<LocalDate>
-  -dominioEmail: String
-  --
-  +Configurazione()
-  +getInizioPeriodo(): LocalDate
-  +getFinePeriodo(): LocalDate
-  +getFestivita(): ObservableList<LocalDate>
-  +getDominioEmail(): String
-  +impostaPeriodo(inizio: LocalDate, fine: LocalDate, nuoveFestivita: Collection<LocalDate>): void
-  +impostaDominioEmail(dominio: String): void
-  +isNelPeriodo(data: LocalDate): boolean
-  +isFestivo(data: LocalDate): boolean
-  +isGiornoPrenotabile(data: LocalDate): boolean
-  +isEmailIstituzionale(email: String): boolean
-  {static} +isDominioValido(dominio: String): boolean
+'==================================================================
+'ECCEZIONI
+'==================================================================
+package "Eccezioni"
+{
+    'Dati dell'account non validi (DF-18.1, DF-18.2, DF-18.3, UI-8)
+    class AccountNonValidoException <<exception>>
+    {
+        + AccountNonValidoException()
+        + AccountNonValidoException(msg : String)
+    }
+
+    'Dati di configurazione non validi (DF-4, DF-16.1, IF-4.1 b)
+    class ConfigurazioneNonValidaException <<exception>>
+    {
+        + ConfigurazioneNonValidaException()
+        + ConfigurazioneNonValidaException(msg : String)
+    }
+
+    'Credenziali errate (UC-01 3a) o privilegi insufficienti (NFC-24)
+    class AccessoNegatoException <<exception>>
+    {
+        + AccessoNegatoException()
+        + AccessoNegatoException(msg : String)
+    }
+
+    'Errore di lettura/scrittura dei file, condivisa: qui si aggiunge il costruttore con la causa (da riportare nel diagramma delle prenotazioni)
+    class ArchivioException <<exception>>
+    {
+        + ArchivioException()
+        + ArchivioException(msg : String)
+        + ArchivioException(msg : String, causa : Throwable)
+    }
+
+    'Eccezione base condivisa per i dati non validi (diagramma delle prenotazioni)
+    class ValidazioneException <<condivisa>>
+
+    'Classe della libreria standard di Java
+    class RuntimeException
 }
 
-class GestoreConfigurazione {
-  +GestoreConfigurazione(configurazione: Configurazione, archivio: Archivio, controlloPrenotazioni: ControlloCompatibilitaPeriodo)
-  +getConfigurazione(): Configurazione
-  +salvaPeriodo(inizio: LocalDate, fine: LocalDate, festivita: Collection<LocalDate>): void
-  +salvaDominioEmail(dominio: String): void
-}
-
-interface ControlloCompatibilitaPeriodo {
-  +isCompatibile(inizio: LocalDate, fine: LocalDate, festivita: Collection<LocalDate>): boolean
-}
-
-class GestorePrenotazioni <<altro membro>>
-
-interface Archivio {
-  +caricaAccount(): List<Account>
-  +salvaAccount(account: List<Account>): void
-  +caricaConfigurazione(): Configurazione
-  +salvaConfigurazione(configurazione: Configurazione): void
-}
-
+'==================================================================
+'RELAZIONI
+'(scritte in modo che la classe da cui parte la freccia stia sopra: il diagramma si legge dall'alto in basso)
+'==================================================================
+'Account
 GestoreAccount "1" --> "*" Account : elencoAccount
 GestoreAccount "1" --> "0..1" Account : accountCorrente
-GestoreAccount "1" --> "1" Archivio : archivio
-GestoreAccount ..> HashPassword : <<use>>
-Account "1" --> "1" Ruolo : ruolo
+Account "*" --> "1" Ruolo : ruolo
+GestoreAccount ..> HashPassword : <<usa>>
+
+'Configurazione
 GestoreConfigurazione "1" --> "1" Configurazione : configurazione
-GestoreConfigurazione "1" --> "1" Archivio : archivio
 GestoreConfigurazione "1" --> "1" ControlloCompatibilitaPeriodo : controlloPrenotazioni
-GestorePrenotazioni ..|> ControlloCompatibilitaPeriodo
-Archivio ..> Account : <<use>>
-Archivio ..> Configurazione : <<use>>
+ControlloCompatibilitaPeriodo <|.. RegistroPrenotazioni
+Configurazione <.. ValidatorePrenotazione : dipende da
+
+'Persistenza
+GestoreAccount "1" --> "1" Archivio : archivio
+GestoreConfigurazione "1" --> "1" Archivio : archivio
+Archivio <|.. ArchivioAccountFile
+Archivio <|.. ArchivioConfigurazioneFile
+ArchivioAccountFile ..> ArchivioException : solleva
+ArchivioConfigurazioneFile ..> ArchivioException : solleva
+
+'Eccezioni sollevate dai gestori
+GestoreAccount ..> AccountNonValidoException : può sollevare
+GestoreAccount ..> AccessoNegatoException : può sollevare
+GestoreConfigurazione ..> ConfigurazioneNonValidaException : può sollevare
+
+'Gerarchia delle eccezioni
+AccountNonValidoException --|> ValidazioneException
+ConfigurazioneNonValidaException --|> ValidazioneException
+AccessoNegatoException --|> RuntimeException
 
 @enduml

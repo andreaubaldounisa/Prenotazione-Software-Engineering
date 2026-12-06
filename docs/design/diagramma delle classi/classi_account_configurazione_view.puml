@@ -1,86 +1,179 @@
 @startuml
 title UniSpace - View: scene Account e Configurazione
-skinparam classAttributeIconSize 0
+
+skinparam backgroundColor #FEFEFE
 skinparam shadowing false
-skinparam linetype polyline
-skinparam nodesep 60
-skinparam ranksep 70
-hide empty members
 
-class AccountView {
-  -root: BorderPane
-  -lblNomeUtente: Label
-  -lblRuolo: Label
-  -btnEsci: Button
-  -boxAmministrazione: VBox
-  -tvAccount: TableView<Account>
-  -colNomeUtente: TableColumn<Account, String>
-  -colRuolo: TableColumn<Account, Ruolo>
-  -pfNuovaPassword: PasswordField
-  -btnRipristinaPassword: Button
-  -btnRimuoviAccount: Button
-  --
-  +AccountView()
-  -layout(): void
-  -configuraColonne(): void
-  +getRoot(): Parent
-  +nomeUtenteProperty(): StringProperty
-  +ruoloProperty(): StringProperty
-  +mostraSezioneAmministrazione(visibile: boolean): void
-  +setAccount(account: List<Account>): void
-  +getAccountSelezionato(): Account
-  +getNuovaPassword(): String
-  +pulisciNuovaPassword(): void
-  +setOnEsci(gestore: EventHandler<ActionEvent>): void
-  +setOnRipristinaPassword(gestore: EventHandler<ActionEvent>): void
-  +setOnRimuoviAccount(gestore: EventHandler<ActionEvent>): void
+'==================================================================
+'ELEMENTI ESTERNI AL DIAGRAMMA CORRENTE
+'==================================================================
+package "Esterno"
+{
+    'Classi del Model (diagramma del Model)
+    class Account <<model>>
+    enum Ruolo <<model>>
 }
 
-class ConfigurazioneView {
-  -root: BorderPane
-  -lblPeriodoAttuale: Label
-  -dpInizio: DatePicker
-  -dpFine: DatePicker
-  -dpFestivita: DatePicker
-  -lvFestivita: ListView<LocalDate>
-  -btnAggiungiFestivita: Button
-  -btnRimuoviFestivita: Button
-  -btnSalvaPeriodo: Button
-  -lblDominioAttuale: Label
-  -tfDominio: TextField
-  -btnSalvaDominio: Button
-  --
-  +ConfigurazioneView()
-  -layout(): void
-  +getRoot(): Parent
-  +periodoAttualeProperty(): StringProperty
-  +dominioAttualeProperty(): StringProperty
-  +setPeriodo(inizio: LocalDate, fine: LocalDate): void
-  +getDataInizio(): LocalDate
-  +getDataFine(): LocalDate
-  +setFestivita(festivita: Collection<LocalDate>): void
-  +getFestivita(): List<LocalDate>
-  +getFestivitaDaAggiungere(): LocalDate
-  +getFestivitaSelezionata(): LocalDate
-  +setDominio(dominio: String): void
-  +getDominio(): String
-  +setOnAggiungiFestivita(gestore: EventHandler<ActionEvent>): void
-  +setOnRimuoviFestivita(gestore: EventHandler<ActionEvent>): void
-  +setOnSalvaPeriodo(gestore: EventHandler<ActionEvent>): void
-  +setOnSalvaDominio(gestore: EventHandler<ActionEvent>): void
+'==================================================================
+'VIEW: «IL MIO ACCOUNT» (UI-9; UC-02, UC-25, UC-26, UC-27, UC-28)
+'==================================================================
+class AccountView
+{
+    'Attributi d'istanza private: contenitori principali
+    - root : BorderPane
+    - boxUtente : VBox
+    - boxAmministrazione : VBox
+
+    'Dati dell'utente connesso
+    - lbTitoloView : Label
+    - lbNomeUtente : Label
+    - lbRuolo : Label
+    - btEsci : Button
+
+    'Pannello dell'amministratore: elenco degli account
+    - lbElencoAccount : Label
+    - tabella : TableView<Account>
+    - tcNomeUtente : TableColumn<Account, String>
+    - tcRuolo : TableColumn<Account, Ruolo>
+    - btNuovoAccount : Button
+
+    'Pannello dell'amministratore: ripristino e rimozione
+    - lbRipristino : Label
+    - pfNuovaPassword : PasswordField
+    - btRipristinaPassword : Button
+    - btRimuoviAccount : Button
+
+    'Metodi:
+    + AccountView()
+    'Indica a ogni colonna quale dato mostrare (mai password né hash)
+    - configuraColonne() : void
+    - layout() : void
+    + getRoot() : Parent
+
+    'Getter delle Property
+    + getLbNomeUtenteTextProperty() : StringProperty
+    + getLbRuoloTextProperty() : StringProperty
+    + getPfNuovaPasswordTextProperty() : StringProperty
+
+    'Gestione della tabella
+    + setAccount(account : ObservableList<Account>) : void
+    + getAccountSelezionato() : Account
+    + getTabellaSelectedItemProperty() : ReadOnlyObjectProperty<Account>
+
+    'Setter dei comportamenti dei pulsanti
+    + btEsciSetOnAction(e : EventHandler<ActionEvent>) : void
+    + btNuovoAccountSetOnAction(e : EventHandler<ActionEvent>) : void
+    + btRipristinaPasswordSetOnAction(e : EventHandler<ActionEvent>) : void
+    + btRimuoviAccountSetOnAction(e : EventHandler<ActionEvent>) : void
+    + btRipristinaPasswordSetDisableProperty(booleanObservable : ObservableValue<Boolean>) : void
+    + btRimuoviAccountSetDisableProperty(booleanObservable : ObservableValue<Boolean>) : void
+    'Visibile solo all'amministratore (NFC-24); nascosto non occupa spazio
+    + boxAmministrazioneSetVisibleProperty(booleanObservable : ObservableValue<Boolean>) : void
+
+    'Altro:
+    + pulisciNuovaPassword() : void
 }
 
-class Dialoghi <<utility>> {
-  -Dialoghi()
-  +{static} mostraInfo(messaggio: String): void
-  +{static} mostraErrore(messaggio: String): void
-  +{static} chiediConferma(messaggio: String): boolean
+'==================================================================
+'VIEW: «CONFIGURAZIONE» (UI-6; UC-24, UC-30; date in formato DF-19)
+'==================================================================
+class ConfigurazioneView
+{
+    'Attributi d'istanza private: contenitori principali
+    - root : BorderPane
+    - centralVBox : VBox
+
+    'Periodo e festività
+    - lbTitoloPeriodo : Label
+    - lbPeriodoAttuale : Label
+    - lbInizio : Label
+    - dpInizio : DatePicker
+    - lbFine : Label
+    - dpFine : DatePicker
+    - lbFestivita : Label
+    - dpFestivita : DatePicker
+    - btAggiungiFestivita : Button
+    - lvFestivita : ListView<LocalDate>
+    - btRimuoviFestivita : Button
+    - btSalvaPeriodo : Button
+
+    'Dominio e-mail
+    - lbTitoloDominio : Label
+    - lbDominioAttuale : Label
+    - tfDominio : TextField
+    - btSalvaDominio : Button
+
+    'Metodi:
+    + ConfigurazioneView()
+    'Formato gg-mm-aaaa per i selettori e per l'elenco delle festività
+    - configuraFormatoDate() : void
+    - layout() : void
+    + getRoot() : Parent
+
+    'Getter delle Property
+    + getLbPeriodoAttualeTextProperty() : StringProperty
+    + getLbDominioAttualeTextProperty() : StringProperty
+    + getDpInizioValueProperty() : ObjectProperty<LocalDate>
+    + getDpFineValueProperty() : ObjectProperty<LocalDate>
+    + getDpFestivitaValueProperty() : ObjectProperty<LocalDate>
+    + getTfDominioTextProperty() : StringProperty
+
+    'Gestione dell'elenco delle festività
+    + setFestivita(festivita : Collection<LocalDate>) : void
+    + getFestivita() : List<LocalDate>
+    + getFestivitaSelezionata() : LocalDate
+    + getLvFestivitaSelectedItemProperty() : ReadOnlyObjectProperty<LocalDate>
+
+    'Precompilazione dei campi
+    + setPeriodo(inizio : LocalDate, fine : LocalDate) : void
+    + setDominio(dominio : String) : void
+
+    'Setter dei comportamenti dei pulsanti
+    + btAggiungiFestivitaSetOnAction(e : EventHandler<ActionEvent>) : void
+    + btRimuoviFestivitaSetOnAction(e : EventHandler<ActionEvent>) : void
+    + btSalvaPeriodoSetOnAction(e : EventHandler<ActionEvent>) : void
+    + btSalvaDominioSetOnAction(e : EventHandler<ActionEvent>) : void
+    + btAggiungiFestivitaSetDisableProperty(booleanObservable : ObservableValue<Boolean>) : void
+    + btRimuoviFestivitaSetDisableProperty(booleanObservable : ObservableValue<Boolean>) : void
+    + btSalvaPeriodoSetDisableProperty(booleanObservable : ObservableValue<Boolean>) : void
+    + btSalvaDominioSetDisableProperty(booleanObservable : ObservableValue<Boolean>) : void
 }
 
-class Account <<model>>
-enum Ruolo
+'==================================================================
+'UTILITÀ CONDIVISE DA TUTTE LE SCENE
+'==================================================================
+package "Utilità condivise"
+{
+    'Finestre di esito e di conferma, con titoli e pulsanti in italiano (UI-2, UI-10, NFC-5)
+    class Dialoghi <<utility>>
+    {
+        - {static} OK : ButtonType
+        - {static} CONFERMA : ButtonType
+        - {static} ANNULLA : ButtonType
+        --
+        - Dialoghi()
+        + {static} mostraInfo(messaggio : String) : void
+        + {static} mostraErrore(messaggio : String) : void
+        + {static} chiediConferma(messaggio : String) : boolean
+        - {static} crea(tipo : AlertType, titolo : String, messaggio : String, pulsanti : ButtonType...) : Alert
+    }
 
-AccountView ..> Account : <<use>>
-AccountView ..> Ruolo : <<use>>
+    'Formato gg-mm-aaaa delle date (DF-19); usabile anche da RigaPrenotazione e dalle scene delle prenotazioni
+    class Formati <<utility>>
+    {
+        + {static} DATA : DateTimeFormatter
+        --
+        - Formati()
+        + {static} formatta(data : LocalDate) : String
+        + {static} convertitoreData() : StringConverter<LocalDate>
+    }
+}
+
+'==================================================================
+'RELAZIONI:
+'==================================================================
+AccountView ..> Account : <<usa>>
+AccountView ..> Ruolo : <<usa>>
+ConfigurazioneView ..> Formati : <<usa>>
 
 @enduml
