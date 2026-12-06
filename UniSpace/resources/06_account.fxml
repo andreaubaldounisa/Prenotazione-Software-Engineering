@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="580.0" minWidth="940.0" prefHeight="650.0" prefWidth="1040.0" style="-fx-background-color: #f8fafc;" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1">
+   <!-- SIDEBAR SINISTRA -->
+   <left>
+      <VBox prefWidth="240.0" spacing="12.0" style="-fx-background-color: white; -fx-border-color: #e2e8f0; -fx-border-width: 0 1 0 0;" BorderPane.alignment="CENTER">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <ImageView fitHeight="36.0" fitWidth="36.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@logo.jpg" />
+                     </image>
+                  </ImageView>
+                  <VBox>
+                     <children>
+                        <Label text="UniSpace" textFill="#0f172a">
+                           <font><Font name="System Bold" size="18.0" /></font>
+                        </Label>
+                        <Label text="Dipartimento Universitario" textFill="#64748b">
+                           <font><Font size="10.5" /></font>
+                        </Label>
+                     </children>
+                  </VBox>
+               </children>
+               <padding><Insets bottom="8.0" top="4.0" /></padding>
+            </HBox>
+            
+            <Separator prefWidth="200.0" />
+            
+            <VBox spacing="4.0">
+               <children>
+                  <Button alignment="BASELINE_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: transparent; -fx-text-fill: #475569; -fx-padding: 8 12; -fx-cursor: hand;" text="⌂  Home">
+                     <font><Font size="13.5" /></font>
+                  </Button>
+               </children>
+            </VBox>
+            
+            <Label text="PRENOTAZIONI" textFill="#94a3b8">
+               <font><Font name="System Bold" size="10.5" /></font>
+               <VBox.margin><Insets top="6.0" /></VBox.margin>
+            </Label>
+            <VBox spacing="4.0">
+               <children>
+                  <Button alignment="BASELINE_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: transparent; -fx-text-fill: #475569; -fx-padding: 8 12; -fx-cursor: hand;" text="🔍  Disponibilità aule">
+                     <font><Font size="13.5" /></font>
+                  </Button>
+                  <Button alignment="BASELINE_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: transparent; -fx-text-fill: #475569; -fx-padding: 8 12; -fx-cursor: hand;" text="📅  Prenotazioni">
+                     <font><Font size="13.5" /></font>
+                  </Button>
+                  <Button alignment="BASELINE_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: transparent; -fx-text-fill: #475569; -fx-padding: 8 12; -fx-cursor: hand;" text="⊕  Nuova prenotazione">
+                     <font><Font size="13.5" /></font>
+                  </Button>
+               </children>
+            </VBox>
+            
+            <Label text="ANAGRAFICHE" textFill="#94a3b8">
+               <font><Font name="System Bold" size="10.5" /></font>
+               <VBox.margin><Insets top="6.0" /></VBox.margin>
+            </Label>
+            <VBox spacing="4.0">
+               <children>
+                  <Button alignment="BASELINE_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: transparent; -fx-text-fill: #475569; -fx-padding: 8 12; -fx-cursor: hand;" text="🏛  Aule">
+                     <font><Font size="13.5" /></font>
+                  </Button>
+                  <Button alignment="BASELINE_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: transparent; -fx-text-fill: #475569; -fx-padding: 8 12; -fx-cursor: hand;" text="👤  Docenti">
+                     <font><Font size="13.5" /></font>
+                  </Button>
+               </children>
+            </VBox>
+            
+            <Region VBox.vgrow="ALWAYS" />
+            
+            <HBox alignment="CENTER_LEFT" spacing="6.0" style="-fx-background-color: #f1f5f9; -fx-padding: 8 12; -fx-background-radius: 8;">
+               <children>
+                  <Label text="✓" textFill="#16a34a"><font><Font name="System Bold" size="11.0" /></font></Label>
+                  <Label text="Sistema attivo (Dati locali)" textFill="#475569"><font><Font size="11.5" /></font></Label>
+               </children>
+            </HBox>
+         </children>
+         <padding><Insets bottom="18.0" left="16.0" right="16.0" top="18.0" /></padding>
+      </VBox>
+   </left>
+
+   <!-- CONTENUTO CENTRALE: Profilo Semplice ed Essenziale -->
+   <center>
+      <VBox spacing="20.0" BorderPane.alignment="CENTER">
+         <children>
+            <Label text="Il mio account" textFill="#0f172a">
+               <font><Font name="System Bold" size="26.0" /></font>
+            </Label>
+            
+            <!-- Banner Profilo Utente -->
+            <HBox alignment="CENTER_LEFT" spacing="18.0" style="-fx-background-color: white; -fx-background-radius: 14; -fx-border-color: #e2e8f0; -fx-border-radius: 14; -fx-padding: 20;">
+               <children>
+                  <StackPane>
+                     <children>
+                        <Circle fill="#0f2c59" radius="30.0" />
+                        <Label text="OP" textFill="WHITE">
+                           <font><Font name="System Bold" size="18.0" /></font>
+                        </Label>
+                     </children>
+                  </StackPane>
+                  <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <Label text="Operatore Segreteria" textFill="#0f172a">
+                                 <font><Font name="System Bold" size="19.0" /></font>
+                              </Label>
+                              <Label style="-fx-background-color: #eff6ff; -fx-text-fill: #0284c7; -fx-padding: 3 10; -fx-background-radius: 12;" text="Sessione locale attiva">
+                                 <font><Font name="System Bold" size="11.0" /></font>
+                              </Label>
+                           </children>
+                        </HBox>
+                        <Label text="segreteria.didattica@unisa.it · DIEM" textFill="#64748b">
+                           <font><Font size="13.0" /></font>
+                        </Label>
+                     </children>
+                  </VBox>
+                  <Button mnemonicParsing="false" style="-fx-background-color: #fee2e2; -fx-text-fill: #dc2626; -fx-border-color: #fca5a5; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 8 16; -fx-font-weight: bold; -fx-cursor: hand;" text="➔] Disconnetti" />
+               </children>
+            </HBox>
+            
+            <!-- Card Dettagli Account (Semplice consultazione in sola lettura) -->
+            <VBox spacing="16.0" style="-fx-background-color: white; -fx-background-radius: 14; -fx-border-color: #e2e8f0; -fx-border-radius: 14; -fx-padding: 22;">
+               <children>
+                  <Label text="Informazioni account" textFill="#0f172a">
+                     <font><Font name="System Bold" size="16.0" /></font>
+                  </Label>
+                  
+                  <HBox spacing="16.0">
+                     <children>
+                        <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label text="Nome Operatore" textFill="#475569"><font><Font size="12.5" /></font></Label>
+                              <TextField editable="false" prefHeight="38.0" text="Operatore Segreteria" style="-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-padding: 0 12;" />
+                           </children>
+                        </VBox>
+                        <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label text="Ruolo applicativo" textFill="#475569"><font><Font size="12.5" /></font></Label>
+                              <TextField editable="false" prefHeight="38.0" text="Operatore di dipartimento" style="-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-padding: 0 12;" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  
+                  <VBox spacing="6.0">
+                     <children>
+                        <Label text="E-mail istituzionale di contatto" textFill="#475569"><font><Font size="12.5" /></font></Label>
+                        <TextField editable="false" prefHeight="38.0" text="segreteria.didattica@unisa.it" style="-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-padding: 0 12;" />
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+         </children>
+         <padding><Insets bottom="30.0" left="28.0" right="28.0" top="24.0" /></padding>
+      </VBox>
+   </center>
+</BorderPane>
