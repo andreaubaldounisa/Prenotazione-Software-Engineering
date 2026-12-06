@@ -1,0 +1,27 @@
+@startuml
+title UniSpace - MVC della parte Account e Configurazione
+
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam defaultTextAlignment center
+skinparam nodesep 140
+skinparam ranksep 110
+skinparam ArrowColor #000000
+skinparam ArrowThickness 1.3
+skinparam rectangle {
+    BackgroundColor #FFE0F0
+    BorderColor #000000
+    BorderThickness 2
+    RoundCorner 18
+}
+
+rectangle "**Controller**\nAccountController\nConfigurazioneController" as C
+rectangle "**View**\nAccountView\nConfigurazioneView" as V
+rectangle "**Model**\nGestoreAccount, Account, Ruolo\nGestoreConfigurazione, Configurazione\n(persistenza dietro Archivio<T>)" as M
+
+C -down-> V : collega azioni e binding
+C -down-> M : invoca le operazioni
+V -right-> M : mostra i dati\n(Account, Ruolo)
+V .up.> C : eventi dei pulsanti\n(EventHandler)
+M .left.> V : notifica i cambiamenti\n(proprietà osservabili)
+@enduml
