@@ -1,0 +1,53 @@
+@startuml
+title UC-28 – Esci dal sistema (logout)
+
+skin rose
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 8
+skinparam ParticipantPadding 12
+hide footbox
+
+'==================================================================
+'PARTECIPANTI
+'==================================================================
+actor "Segretario" as S
+
+box "View" #FFF0F5
+    boundary "__:AccountView__" as V
+    boundary "Dialoghi" as D
+end box
+
+box "Controller" #FFFDE7
+    control "__:AccountController__" as C
+end box
+
+box "Model" #FFF8E1
+    entity "__:GestoreAccount__" as G
+end box
+
+control "__:Main__" as M
+
+'==================================================================
+'SCENARIO
+'==================================================================
+S -> V : preme «Esci»
+V -> C ++ : onEsci()
+C -> G ++ : esci()
+G -> G ++ : accountCorrente.set(null)
+
+'Main osserva accountCorrenteProperty() e gestisce il cambio di scena
+G -> M ++ : notifica il cambiamento di accountCorrenteProperty()
+M -> M ++ : mostra la scena di accesso (UI-7)
+deactivate M
+return
+deactivate G
+return
+
+'Messaggio di avvenuta disconnessione (UC-28 passo 4, UI-2)
+C -> D ++ : mostraInfo("Disconnessione avvenuta")
+return
+deactivate C
+
+@enduml

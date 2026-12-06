@@ -1,0 +1,100 @@
+@startuml
+title UC-30 – Configura dominio e-mail istituzionale
+
+skin rose
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 8
+skinparam ParticipantPadding 12
+hide footbox
+
+'==================================================================
+'PARTECIPANTI
+'==================================================================
+actor "Segretario" as S
+
+box "View" #FFF0F5
+    boundary "__:ConfigurazioneView__" as V
+    boundary "Dialoghi" as D
+end box
+
+box "Controller" #FFFDE7
+    control "__:ConfigurazioneController__" as C
+end box
+
+box "Model" #FFF8E1
+    entity "__:GestoreConfigurazione__" as G
+    entity "Configurazione" as CL
+    entity "__candidata : Configurazione__" as K
+    entity "__configurazione : Configurazione__" as CONF
+end box
+
+box "Persistenza" #F8EEF2
+    database "__archivio : Archivio<Configurazione>__" as AR
+end box
+
+'==================================================================
+'SCENARIO
+'==================================================================
+S -> V : digita il nuovo dominio e preme «Salva dominio»
+V -> C ++ : onSalvaDominio()
+C -> V ++ : getTfDominioTextProperty().get()
+return dominio
+C -> G ++ : salvaDominioEmail(dominio)
+
+'Validazione secondo la parte dopo la @ di DF-4 (metodo statico)
+G -> CL ++ : isDominioValido(dominio)
+return valido
+
+alt #DCEBFA dominio non valido (5a)
+    G -[#E65100]-> C -- : ConfigurazioneNonValidaException
+    C -> D ++ : mostraErrore(e.getMessage())
+    return
+else #E2F4DF dominio valido
+    activate G
+
+    'Si salva prima una copia: la configurazione in uso cambia solo se il salvataggio riesce (NFC-16, NFC-17)
+    create K
+    G -> K ++ : <<create>> Configurazione()
+    return
+    G -> CONF ++ : isPeriodoImpostato()
+    return impostato
+    opt #E2F4DF impostato
+        G -> CONF ++ : getInizioPeriodo(), getFinePeriodo(), getFestivita()
+        return inizio, fine, festivita
+        G -> K ++ : impostaPeriodo(inizio, fine, festivita)
+        return
+    end
+    G -> K ++ : impostaDominioEmail(dominio)
+    return
+    G -> AR ++ : salva(candidata)
+
+    alt #E2F4DF salvataggio riuscito
+        AR --> G --
+        G -> CONF ++ : impostaDominioEmail(dominio)
+        return
+        G --> C --
+
+        'Aggiorna l'etichetta del dominio salvato
+        C -> C ++ : aggiornaEtichette()
+        C -> CONF ++ : getDominioEmail()
+        return dominio salvato (minuscolo)
+        C -> V ++ : getLbDominioAttualeTextProperty().set(dominio salvato)
+        return
+        deactivate C
+        C -> D ++ : mostraInfo("Dominio salvato")
+        return
+    else #DCEBFA ArchivioException (6a)
+        activate G
+        activate AR
+        AR -[#E65100]-> G -- : ArchivioException
+        G -[#E65100]-> C -- : ArchivioException (dominio invariato)
+        C -> D ++ : mostraErrore(e.getMessage())
+        return
+    end
+    destroy K
+end
+deactivate C
+
+@enduml

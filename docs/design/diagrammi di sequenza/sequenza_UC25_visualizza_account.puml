@@ -1,0 +1,97 @@
+@startuml
+title UC-25 – Visualizza account (apertura della scena «Il mio account»)
+
+skin rose
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 8
+skinparam ParticipantPadding 12
+hide footbox
+
+'==================================================================
+'PARTECIPANTI
+'==================================================================
+actor "Segretario\nAmministratore" as A
+control "__:Main__" as M
+
+box "View" #FFF0F5
+    boundary "__:AccountView__" as V
+end box
+
+box "Controller" #FFFDE7
+    control "__:AccountController__" as C
+end box
+
+box "Model" #FFF8E1
+    entity "__:GestoreAccount__" as G
+    collections "__ordinati : SortedList<Account>__" as SL
+end box
+
+'==================================================================
+'SCENARIO
+'==================================================================
+A -> M : sceglie «Il mio account» dalla barra laterale
+activate M
+
+'Main crea la scena e il suo controller
+create V
+M -> V ++ : <<create>> AccountView()
+V -> V ++ : configuraColonne()
+deactivate V
+V -> V ++ : layout()
+deactivate V
+return
+
+create C
+M -> C ++ : <<create>> AccountController(vista, gestoreAccount, apriRegistrazione)
+
+'bindings(): dati dell'utente connesso e pannello dell'amministratore
+C -> C ++ : bindings()
+C -> G ++ : accountCorrenteProperty()
+return proprietà dell'account connesso
+C -> V ++ : getLbNomeUtenteTextProperty().bind(nomeUtente)
+return
+C -> V ++ : getLbRuoloTextProperty().bind(ruolo)
+return
+C -> G ++ : isAmministratoreAutenticato()
+return true
+C -> V ++ : boxAmministrazioneSetVisibleProperty(amministratore)
+return
+
+'Elenco degli account, ordinato per nome utente
+C -> G ++ : getElencoAccount()
+return elenco (non modificabile)
+create SL
+C -> SL ++ : <<create>> SortedList(elenco, Account.PER_NOME_UTENTE)
+return
+C -> V ++ : setAccount(ordinati)
+return
+deactivate C
+
+'setBehaviours(): azioni dei pulsanti e condizioni di disabilitazione
+C -> C ++ : setBehaviours()
+C -> V ++ : btEsciSetOnAction(e -> onEsci())
+deactivate V
+C -> V ++ : btNuovoAccountSetOnAction(e -> onNuovoAccount())
+deactivate V
+C -> V ++ : btRimuoviAccountSetOnAction(e -> onRimuoviAccount())
+deactivate V
+C -> V ++ : btRipristinaPasswordSetOnAction(e -> onRipristinaPassword())
+deactivate V
+C -> V ++ : btRimuoviAccountSetDisableProperty(nessuna selezione o amministratore selezionato)
+deactivate V
+C -> V ++ : btRipristinaPasswordSetDisableProperty(come sopra o password vuota)
+deactivate V
+deactivate C
+return
+
+'Main mostra la scena
+M -> V ++ : getRoot()
+return root
+M -> M ++ : mostra root nella finestra
+deactivate M
+V --> A : nomi utente e ruoli degli account (mai password né hash)
+deactivate M
+
+@enduml

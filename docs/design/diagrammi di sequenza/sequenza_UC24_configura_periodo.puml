@@ -1,0 +1,128 @@
+@startuml
+title UC-24 – Configura periodo delle attività accademiche
+
+skin rose
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 8
+skinparam ParticipantPadding 12
+hide footbox
+
+'==================================================================
+'PARTECIPANTI
+'==================================================================
+actor "Segretario" as S
+
+box "View" #FFF0F5
+    boundary "__:ConfigurazioneView__" as V
+    boundary "Dialoghi" as D
+end box
+
+box "Controller" #FFFDE7
+    control "__:ConfigurazioneController__" as C
+    participant "Formati" as F
+end box
+
+box "Model" #FFF8E1
+    entity "__:GestoreConfigurazione__" as G
+    entity "__controlloPrenotazioni : ControlloCompatibilitaPeriodo__" as CP
+    entity "__candidata : Configurazione__" as K
+    entity "__configurazione : Configurazione__" as CONF
+end box
+
+box "Persistenza" #F8EEF2
+    database "__archivio : Archivio<Configurazione>__" as AR
+end box
+
+'==================================================================
+'COMPOSIZIONE DELL'ELENCO DELLE FESTIVITÀ
+'==================================================================
+loop #FFF0F5 per ogni festività da aggiungere
+    S -> V : sceglie una data e preme «Aggiungi festività»
+    V -> C ++ : onAggiungiFestivita()
+    C -> V ++ : getDpFestivitaValueProperty().get()
+    return data
+    C -> V ++ : getFestivita()
+    return lista (copia)
+    C -> C ++ : aggiunge data se assente e ordina la lista
+    deactivate C
+    C -> V ++ : setFestivita(lista)
+    return
+    C -> V ++ : getDpFestivitaValueProperty().set(null)
+    return
+    deactivate C
+end
+
+'==================================================================
+'SALVATAGGIO DEL PERIODO
+'==================================================================
+S -> V : imposta inizio e fine e preme «Salva periodo»
+V -> C ++ : onSalvaPeriodo()
+C -> V ++ : getDpInizioValueProperty().get()
+return inizio
+C -> V ++ : getDpFineValueProperty().get()
+return fine
+C -> V ++ : getFestivita()
+return festivita
+C -> G ++ : salvaPeriodo(inizio, fine, festivita)
+
+'Validazione: date (DF-16.1) e prenotazioni non passate (IF-4.1 b)
+G -> G ++ : fine.isAfter(inizio)
+deactivate G
+opt #E2F4DF fine successiva a inizio
+    G -> CP ++ : isCompatibile(inizio, fine, festivita)
+    return compatibile
+end
+
+alt #DCEBFA fine non successiva a inizio (4a) oppure prenotazioni non compatibili (4b)
+    G -[#E65100]-> C -- : ConfigurazioneNonValidaException
+    C -> D ++ : mostraErrore(e.getMessage())
+    return
+else #E2F4DF dati validi
+    activate G
+
+    'Si salva prima una copia: la configurazione in uso cambia solo se il salvataggio riesce (NFC-16, NFC-17)
+    create K
+    G -> K ++ : <<create>> Configurazione()
+    return
+    G -> K ++ : impostaPeriodo(inizio, fine, festivita)
+    return
+    G -> CONF ++ : getDominioEmail()
+    return dominio
+    opt #E2F4DF dominio != null
+        G -> K ++ : impostaDominioEmail(dominio)
+        return
+    end
+    G -> AR ++ : salva(candidata)
+
+    alt #E2F4DF salvataggio riuscito
+        AR --> G --
+        G -> CONF ++ : impostaPeriodo(inizio, fine, festivita)
+        return
+        G --> C --
+
+        'Aggiorna l'etichetta del periodo salvato (date in formato DF-19)
+        C -> C ++ : aggiornaEtichette()
+        C -> CONF ++ : getInizioPeriodo(), getFinePeriodo()
+        return inizio, fine
+        C -> F ++ : formatta(inizio), formatta(fine)
+        return testo del periodo
+        C -> V ++ : getLbPeriodoAttualeTextProperty().set(testo)
+        return
+        deactivate C
+        C -> D ++ : mostraInfo("Periodo salvato")
+        return
+    else #DCEBFA ArchivioException (salvataggio non riuscito, NFC-17)
+        activate G
+        activate AR
+        AR -[#E65100]-> G -- : ArchivioException
+        G -[#E65100]-> C -- : ArchivioException (configurazione invariata)
+        C -> D ++ : mostraErrore(e.getMessage())
+        return
+    end
+    destroy K
+end
+deactivate C
+
+@enduml
