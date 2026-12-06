@@ -1,0 +1,123 @@
+@startuml
+title UniSpace - Gestione delle prenotazioni: UC-29, Cerca prenotazioni\n Precondizioni: L'utente è autenticato (UC-01) e l'archivio delle prenotazioni è caricato in memoria (DF-17).
+left footer Andrea Ubaldo Buscetto, cfr. SRS
+
+'Informazioni di visualizzazione e configurazione
+skinparam shadowing true
+skinparam sequenceMessageAlign center
+autonumber
+
+'=====================================
+'Attori del caso d'uso:
+'=====================================
+actor "Segretario/Segretario amministratore" as Segretario
+boundary "PrenotazioneView" as View
+boundary "Dialog" as Dialog
+control "PrenotazioneController" as Controller
+entity "RegistroPrenotazioni" as Model.Registro
+
+note left of Segretario
+    ->> : richiesta/azione asincrona
+    -\  : chiamata sincrona
+    -> :  chiamata generica
+    --> : risposta / ritorno
+end note
+
+'===========================================================================
+'1. L'utente accede alla schermata di riepilogo delle prenotazioni (UC-18)
+'===========================================================================
+ref over Segretario, View, Dialog, Controller, Model.Registro
+    UC-18: Visualizza prenotazioni
+end ref 
+
+'===========================================================================
+'1.a. l'utente sceglie un criterio di ricerca tra aula prenotata, 
+'docente richiedente, tipo di attività, data di inizio prenotazione e
+'fascia oraria (IF-3.8).
+'===========================================================================
+Segretario ->> View : Scelta del criterio di ricerca 
+activate View
+
+'===========================================================================
+'2. L'utente inserisce o seleziona il valore da cercare.
+'===========================================================================
+Segretario ->> View : Valorizzazione / scelta del valore da cercare
+
+'===========================================================================
+'3. L'utente avvia la ricerca.
+'===========================================================================
+Segretario ->> View : Avvio della ricerca
+View ->> Controller : Esegue l'handler associato al pulsante btCerca
+deactivate View
+activate Controller
+
+Controller -\ View : Legge il criterio ed il valore inserito get*Property
+activate View
+
+note left Controller
+    Si precisa che la lettura dei valori avviene tramite Property
+end note
+
+View --> Controller : Restituisce i dati richiesti
+deactivate View
+
+Controller -> Controller : costruisciFiltro()
+'===========================================================================
+'4. Se il criterio di ricerca riguarda la data o la fascia oraria,
+'deve esserne verificata la conformità rispetto ai vincoli di DF-19
+'===========================================================================
+opt Criterio == Fascia oraria || Criterio == Data
+    Controller -\ Controller: Verifica della validità del formato dell'input (internamente a costruisciFiltro())
+    break Input non valido
+        create Dialog
+        Controller -\ Dialog : Richiede la visualizzazione di un messaggio di errore: mostraErrore(msg)
+        activate Dialog
+        Dialog -->> Segretario : Mostra il messaggio di errore al segretario
+        Segretario ->> Dialog : Chiude la finestra
+        Dialog --> Controller : Avviso di finestra chiusa
+        deactivate Dialog
+        destroy Dialog
+        deactivate Controller
+    end opt
+end opt
+
+'===========================================================================
+'5.Il sistema confronta il valore inserito con le prenotazioni presenti in 
+'archivio (DF-17) e seleziona quelle corrispondenti al criterio indicato
+'===========================================================================
+Controller -\ Model.Registro : Ricerca delle prenotazioni che soddisfano il criterio in input: cerca(filtro)
+activate Controller
+activate Model.Registro
+Model.Registro --> Controller : List<Prenotazione> trovate
+deactivate Model.Registro
+
+Controller -> Controller : Crea le righe della tabella: costruisciRighe(lista)
+Controller -> Controller : Aggiorna la lista osservabile legata alla tabella: righe.setAll(prenotazioni)
+
+'===========================================================================
+'6. Se la lista è vuota / non vuota
+'===========================================================================
+alt Lista non vuota
+    '===========================================================================
+    '6. Il sistema mostra, in sola lettura, l'elenco delle prenotazioni, che
+    'soddisfano il criterio di input, trovate
+    '===========================================================================
+    View -> View : Imposta alle voci della tabella il colore adatto: impostaColoriRighe()
+    activate View
+    View ->> Segretario : Mostra la tabella all'utente
+    deactivate View
+else Lista vuota
+    '==============================================================================
+    'Il sistema mostra un messaggio che attesta l'esito nullo della ricerca (UI-2).
+    '==============================================================================
+    create Dialog
+    Controller -\ Dialog : Richiede la visualizzazione di un messaggio informativo: mostraInfo(msg)
+    activate Dialog
+    Dialog -->> Segretario : Mostra il messaggio informativo al segretario
+    Segretario ->> Dialog : Chiude la finestra
+    Dialog --> Controller : Avviso di finestra chiusa
+    deactivate Dialog
+    destroy Dialog
+end alt
+deactivate Controller
+@enduml

@@ -1,0 +1,158 @@
+@startuml
+title UniSpace - Gestione delle prenotazioni: UC-21, Cancella prenotazione \nPrecondizioni: L'utente è autenticato (UC-01), l'archivio delle prenotazioni è caricato in memoria (DF-17) e la prenotazione da cancellare è registrata e non è passata.
+left footer Andrea Ubaldo Buscetto, cfr. SRS
+
+'Informazioni di visualizzazione e configurazione
+skinparam shadowing true
+skinparam sequenceMessageAlign center
+autonumber
+
+'=====================================
+'Attori del caso d'uso:
+'=====================================
+actor "Segretario/Segretario amministratore" as Segretario
+boundary "Dialog" as Dialog
+boundary "PrenotazioneView" as PrenotazioneView
+control "Prenotazione controller" as PrenotazioneController
+entity "Prenotazione" as Model.Prenotazione
+entity "Registro prenotazioni" as Model.Registro
+entity "Archivio prenotazione" as Model.Archivio
+actor "Mail Server" as MailServer
+
+note left of Segretario
+    ->> : richiesta/azione asincrona
+    -\  : chiamata sincrona
+    -> :  chiamata generica
+    --> : risposta / ritorno
+end note
+
+'===========================================================================
+'1. L'utente seleziona una prenotazione dall'elenco (UC-18), dall'elenco filtrato (UC-19)
+'o dai risultati di una ricerca (UC-29) e sceglie il comando di cancellazione (UI-5)
+'===========================================================================
+Segretario ->> PrenotazioneView : Seleziona una prenotazione dalla tabella
+
+alt 1a. Serie ricorrente: l'utente sceglie di eliminare tutte le occorrenze future (o in corso)
+    Segretario ->> PrenotazioneView : Clicca il pulsante btRimuoviPrenotazione
+    ref over Segretario, PrenotazioneView, PrenotazioneController, Model.Registro
+        UC-22: Cancella occorrenze future (o in corso) della serie
+    end ref
+    '1a.3 Se la cancellazione va a buon fine, il flusso prosegue dal passo 7
+    ref over PrenotazioneController, MailServer
+        Il sistema esegue UC-23: Notifica docente via e-mail
+    end ref
+
+else Cancellazione della prenotazione singola o dell'occorrenza selezionata
+    alt Prenotazione singola
+        Segretario ->> PrenotazioneView : Clicca il pulsante btRimuoviPrenotazione
+        PrenotazioneView ->> PrenotazioneController : Esegue l'handler di btRimuoviPrenotazioneSetOnAction(): onRimuoviPrenotazione()
+    else Occorrenza di una serie ricorrente
+        Segretario ->> PrenotazioneView : Clicca il pulsante btRimuoviOccorrenza
+        PrenotazioneView ->> PrenotazioneController : Esegue l'handler di btRimuoviOccorrenzaSetOnAction(): onRimuoviOccorrenza()
+    end alt
+    PrenotazioneController -\ PrenotazioneView : Acquisisce la riga selezionata: getPrenotazioneSelezionata()
+    PrenotazioneView --> PrenotazioneController : Return prenotazione selezionata (riga)
+    deactivate PrenotazioneView
+
+    '===========================================================================
+    '2. Il sistema verifica che la prenotazione non sia passata rispetto
+    'alla data e all'ora correnti della postazione (NFC-4)
+    '===========================================================================
+    PrenotazioneController -\ Model.Registro : Verifica che l'occorrenza non sia passata: getStato(data, clock)
+    activate Model.Prenotazione
+    Model.Prenotazione --> PrenotazioneController : Return esito della verifica
+    deactivate Model.Prenotazione
+
+    break Prenotazione già passata
+        create Dialog
+        PrenotazioneController -\ Dialog : Richiede la visualizzazione di un messaggio di errore: mostraErrore(msg)
+        activate Dialog
+        Dialog -->> Segretario : Mostra il messaggio di errore al segretario
+        Segretario ->> Dialog : Chiude la finestra
+        Dialog --> PrenotazioneController : Avviso di finestra chiusa
+        deactivate Dialog
+        destroy Dialog
+    end break
+
+    '===========================================================================
+    '3. Il sistema mostra una finestra che riepiloga la prenotazione da cancellare
+    'e chiede conferma (UI-10, NFC-7)
+    '4. L'utente conferma
+    '===========================================================================
+    create Dialog
+    PrenotazioneController -\ Dialog: Richiede la visualizzazione del riepilogo e della richiesta di conferma: chiediConferma(msg)
+    activate Dialog
+    Dialog -->> Segretario : Mostra il riepilogo della prenotazione da cancellare
+
+    break L'utente sceglie <<Annulla>>
+        Segretario ->> Dialog: Clicca il pulsante di annullamento
+        Dialog --> PrenotazioneController : Return false
+    end break
+
+    Segretario ->> Dialog : Clicca il pulsante di conferma
+    Dialog --> PrenotazioneController : Return true
+    deactivate Dialog
+    destroy Dialog
+
+    '===========================================================================
+    '5. Il sistema rimuove dall'archivio la prenotazione selezionata (per una serie ricorrente,
+    'solo l'occorrenza indicata) e salva su file (NFC-16)
+    '===========================================================================
+    alt Prenotazione singola
+        PrenotazioneController -\ Model.Registro : Richiede la rimozione: rimuoviPrenotazioneSingola(prenotazione)
+    else Occorrenza di una serie ricorrente
+        PrenotazioneController -\ Model.Registro : Richiede la rimozione: rimuoviPrenotazioneOccorrenza(prenotazione, data)
+    end alt
+    activate Model.Registro
+
+    Model.Registro -\ Model.Registro : Prepara il registro aggiornato senza la prenotazione (o con la sola occorrenza indicata esclusa)
+    Model.Registro -\ Model.Archivio : Salva la cancellazione su file: salva(Set<Prenotazione>)
+    activate Model.Archivio
+
+    alt Salvataggio riuscito
+        Model.Archivio --> Model.Registro : Esito positivo salvataggio
+        Model.Registro -> Model.Registro : Sostituisce i dati in memoria con quelli aggiornati
+
+        '=================================================
+        '6. Il sistema mostra un messaggio di conferma
+        '=================================================
+        Model.Registro --> PrenotazioneController : Prenotazione cancellata
+        create Dialog
+        PrenotazioneController -\ Dialog : Richiede la visualizzazione di un messaggio informativo: mostraInfo(msg)
+        activate Dialog
+        Dialog -->> Segretario : Mostra il messaggio informativo al segretario
+        Segretario ->> Dialog : Chiude la finestra
+        Dialog --> PrenotazioneController : Avviso di finestra chiusa
+        deactivate Dialog
+        destroy Dialog
+
+        PrenotazioneController -> PrenotazioneController : Aggiorna la tabella: aggiornaTabella()
+
+        '=================================================
+        '7. Il sistema notifica il docente via e-mail
+        '=================================================
+        ref over PrenotazioneController, MailServer
+            Il sistema esegue UC-23: Notifica docente via e-mail
+        end ref
+
+    else Salvataggio non riuscito (ArchivioException)
+        Model.Archivio -\ Model.Archivio : Annulla la scrittura: ripristina il file precedente
+        break
+            Model.Archivio --> Model.Registro : Solleva ArchivioException
+            Model.Registro --> PrenotazioneController : Propaga l'eccezione
+            create Dialog
+            PrenotazioneController -\ Dialog : Richiede la visualizzazione di un messaggio di errore: mostraErrore(msg)
+            activate Dialog
+            Dialog -->> Segretario : Mostra il messaggio di errore al segretario
+            Segretario ->> Dialog : Chiude la finestra
+            Dialog --> PrenotazioneController : Avviso di finestra chiusa
+            deactivate Dialog
+            destroy Dialog
+        end break
+    end alt
+    deactivate Model.Archivio
+    deactivate Model.Registro
+    deactivate PrenotazioneController
+end alt
+
+@enduml

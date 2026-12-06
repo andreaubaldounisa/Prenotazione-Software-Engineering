@@ -1,0 +1,197 @@
+@startuml
+title UniSpace - Gestione delle prenotazioni: UC-15, Inserisci prenotazione\n Precondizioni: L'utente è autenticato (UC-01), l'archivio delle aule, dei docenti, delle prenotazioni e delle configurazioni è caricato in memoria (DF-17) e l'aula e il docente da associare sono registrati nel sistema.
+left footer Andrea Ubaldo Buscetto, cfr. SRS
+
+'Informazioni di visualizzazione e configurazione
+skinparam shadowing true
+skinparam sequenceMessageAlign center
+autonumber
+
+'=====================================
+'Attori del caso d'uso:
+'=====================================
+actor "Segretario/Segretario amministratore" as Segretario
+boundary "Dialog" as Dialog
+boundary "PrenotazioneView" as PrenotazioneView
+control "Prenotazione controller" as PrenotazioneController
+boundary "FormPrenotazioneView" as FormView
+control "Form prenotazione controller" as FormController
+entity "Registro prenotazioni" as Model.Registro
+entity "Validatore prenotazione" as Model.Validatore
+entity "Archivio prenotazione" as Model.Archivio
+actor "Mail Server" as MailServer
+
+note left of Segretario
+    ->> : richiesta/azione asincrona
+    -\  : chiamata sincrona
+    -> :  chiamata generica
+    --> : risposta / ritorno
+end note
+'===========================================================================
+'1. L'utente seleziona il comando <<+ Nuova prenotazione>> e il sistema
+'mostra il modulo di inserimento (UI-1).
+'===========================================================================
+Segretario ->> PrenotazioneView : Clicca il pulsante <<Nuova prenotazione>>
+activate PrenotazioneView
+PrenotazioneView ->> PrenotazioneController : Esegue l'handler associato al pulsante btNuovaPrenotazione
+deactivate PrenotazioneView
+activate PrenotazioneController
+
+create FormView
+PrenotazioneController -\ FormView : Crea la schermata di inserimento della prenotazione
+activate FormView
+create FormController
+PrenotazioneController -\ FormController : Crea il controller per la schermata di inserimento prenotazioni
+activate FormController
+FormController -\ FormView : Imposta i valori possibili per le comboBox (cbAula, cbDocente)
+deactivate FormController
+FormView -->> Segretario : Mostra la schermata di inserimento delle prenotazioni
+deactivate PrenotazioneController
+
+destroy PrenotazioneController
+destroy PrenotazioneView
+
+'=================================================================================
+'2. L'utente sceglie l'aula, il docente e il tipo di attività dagli elenchi 
+'proposti(DF-15.1) e inserisce la denominazione dell'attività, la data,
+'la fascia oraria(ora di inizio e ora di fine) e specifica l'eventuale ricorrenza
+'della prenotazione
+'=================================================================================
+Segretario ->> FormView : Compila i campi richiesti (aula, docente, data, ...)
+deactivate FormView
+
+opt Prenotazione ricorrente
+    Segretario ->> FormView : Compila anche il campo per la data di termine dell'attività
+    ref over Segretario, FormView, FormController
+        UC-16: Definisci ricorrenza settimanale 
+    end ref
+end opt
+'===========================================================================
+'3. L'utente richiede il salvataggio della prenotazione
+'===========================================================================
+Segretario ->> FormView : Clicca il pulsante btSalva
+activate FormView
+FormView ->> FormController : Esegue l'handler specificato da: btSalvaSetOnAction()
+activate FormController
+FormController -\ FormView : Legge i dati inseriti dall'utente: get*Property()
+FormView --> FormController : Restituisce i dati inseriti
+deactivate FormView
+
+'Una prenotazione con dati nel formato errato non può essere creata; una prenotazione formalmente corretta ma con dati sbagliati viene creata
+'ed intercettata nel validatore
+FormController -\ FormController : Crea un'istanza della prenotazione: costruisciPrenotazione() e verifica il formato di data e ora
+
+break Formato di data o di fascia oraria non valido (DF-19)
+    create Dialog
+    FormController -\ Dialog : Richiede la visualizzazione di un messaggio di errore: mostraErrore(msg)
+    activate Dialog
+    Dialog -->> Segretario : Mostra il messaggio di errore al segretario
+    Segretario ->> Dialog : Chiude la finestra
+    Dialog --> FormController : Avviso di finestra chiusa
+    deactivate Dialog
+    'deactivate FormController
+    destroy Dialog
+end break 
+
+'=================================================================================================
+'4,5,6. Il sistema verifica la correttezza sostanziale dei dati inseriti (DF-15, DF-15.2, DF-15.3)
+'Il sistema esegue UC-17 Verifica sovrapposizioni per l'aula e per il docente.
+'Il sistema registra la prenotazione e salva su file (NFC-16).
+'=================================================================================================
+FormController -\ Model.Registro : Richiede l'inserimento della prenotazione nel registro: aggiungiPrenotazione(prenotazione)
+activate Model.Registro
+Model.Registro -\ Model.Validatore : Verifica la correttezza sostanziale dei dati: valida(prenotazione)
+activate Model.Validatore
+Model.Validatore --> Model.Registro : Esito validazione
+deactivate Model.Validatore
+
+alt Dati non validi (ValidazioneException / PrenotazionePassataException)
+    break
+        Model.Registro --> FormController : Solleva l'eccezione
+        'activate FormController
+        'deactivate Model.Registro
+        create Dialog
+        FormController -\ Dialog : Richiede la visualizzazione di un messaggio di errore: mostraErrore(msg)
+        activate Dialog
+        Dialog -->> Segretario : Mostra il messaggio di errore al segretario
+        Segretario ->> Dialog : Chiude la finestra
+        Dialog --> FormController : Avviso di finestra chiusa
+        deactivate Dialog
+        destroy Dialog
+    end break
+
+else Dati validi
+    ref over Model.Registro
+        UC-17: Controllo delle sovrapposizioni
+    end ref
+
+    alt Sovrapposizione rilevata
+        break
+            Model.Registro --> FormController : Solleva l'eccezione
+            'activate FormController
+            'deactivate Model.Registro
+
+            create Dialog
+            FormController -\ Dialog : Richiede la visualizzazione di un messaggio di errore: mostraErrore(msg)
+            activate Dialog
+            Dialog -->> Segretario : Mostra il messaggio di errore al segretario
+            Segretario ->> Dialog : Chiude la finestra
+            Dialog --> FormController : Avviso di finestra chiusa
+            deactivate Dialog
+            destroy Dialog
+        end break
+    else Nessuna sovrapposizione
+        Model.Registro -> Model.Registro : Prepara il registro aggiornato con la nuova prenotazione
+        'activate Model.Registro
+        Model.Registro -\ Model.Archivio : Salva l'aggiunta della prenotazione su file: salva(Set<Prenotazione>)
+        activate Model.Archivio
+
+        alt Salvataggio riuscito
+            Model.Archivio --> Model.Registro : Esito positivo salvataggio
+            Model.Registro -> Model.Registro : Sostituisce i dati in memoria con quelli aggiornati
+           
+             '=================================================
+            '7. Il sistema mostra un messaggio di conferma
+            '=================================================
+            Model.Registro --> FormController : Prenotazione registrata
+    
+            FormController -\ PrenotazioneController : onSalvato.run()
+            activate PrenotazioneController
+            PrenotazioneController -> PrenotazioneController : Aggiorna la tabella: aggiornaTabella()
+            deactivate PrenotazioneController
+
+            create Dialog
+            FormController -\ Dialog : Richiede la visualizzazione di un messaggio informativo: mostraInfo(msg)
+            activate Dialog
+            Dialog -->> Segretario : Mostra il messaggio informativo al segretario
+            Segretario ->> Dialog : Chiude la finestra
+            Dialog --> FormController : Avviso di finestra chiusa
+            deactivate Dialog
+            destroy Dialog
+             
+            ref over FormController, MailServer
+                Il sistema esegue UC-23: Notifica docente via e-mail
+            end ref
+
+        else Salvataggio non riuscito (ArchivioException)
+            
+            break
+                Model.Archivio --> Model.Registro : Solleva ArchivioException
+                Model.Registro --> FormController : Propaga l'eccezione
+
+                create Dialog
+                FormController -\ Dialog : Richiede la visualizzazione di un messaggio di errore: mostraErrore(msg)
+                activate Dialog
+                Dialog -->> Segretario : Mostra il messaggio di errore al segretario
+                Segretario ->> Dialog : Chiude la finestra
+                Dialog --> FormController : Avviso di finestra chiusa
+                deactivate Dialog
+                destroy Dialog
+            end break
+        end alt
+        deactivate Model.Archivio
+    end alt
+end alt
+deactivate Model.Registro
+deactivate FormController
+@enduml
