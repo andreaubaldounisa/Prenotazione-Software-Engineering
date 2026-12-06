@@ -1,0 +1,46 @@
+@startuml
+title IF-1.3 – Rimuovi Aula
+
+skin rose
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam responseMessageBelowArrow true
+hide footbox
+
+actor "Segretario" as S
+participant ":AulaView" as V
+participant ":AulaController" as C
+participant ":ArchivioAule" as A
+participant ":ArchivioPrenotazioni" as P
+participant "Dialoghi" as D
+
+S -> V : seleziona aula e clicca elimina
+V -> C ++ : rimuoviAula(codice)
+C -> D ++ : chiediConferma("Eliminare l'aula?")
+return confermato
+
+opt #FFF8E1 confermato
+    C -> A ++ : rimuoviAula(codice)
+    A -> P ++ : haPrenotazioniAttiveOFuture(codice)
+    return esito
+
+    alt #E2F4DF nessuna prenotazione attiva o futura
+        A -> P ++ : rimuoviPrenotazioniPassate(codice)
+        return
+        A -> A ++ : salvaSuFile()
+        deactivate A
+        A --> C -- : ok
+        C -> V ++ : aggiornaVista()
+        return
+        C -> D ++ : mostraInfo("Aula rimossa")
+        return
+    else #DCEBFA IntegritaArchivioException (DF-12) / SalvataggioFallitoException
+        activate A
+        A -[#E65100]-> C -- : eccezione
+        C -> D ++ : mostraErrore(e.getMessage())
+        return
+    end
+end
+
+deactivate C
+@enduml
