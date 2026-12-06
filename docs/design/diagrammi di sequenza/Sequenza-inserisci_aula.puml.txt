@@ -1,0 +1,25 @@
+@startuml
+title Sequenza – Inserisci Aula (IF-1.1)
+
+actor Segretario
+participant AulaView
+participant AulaController
+participant ArchivioAule
+participant Dialoghi
+
+Segretario -> AulaView : inserisce dati aula e conferma
+AulaView -> AulaController : aggiungiAula(codice, nome, edificio, piano, capienza)
+AulaController -> ArchivioAule : aggiungiAula(aula)
+activate ArchivioAule
+ArchivioAule -> ArchivioAule : validaDatiAula(aula)
+alt dati validi e codice univoco
+  ArchivioAule -> ArchivioAule : salvaSuFile()
+  ArchivioAule --> AulaController : ok
+  AulaController --> AulaView : aggiornaVista()
+  AulaController -> Dialoghi : mostraInfo("Aula aggiunta")
+else ValidazioneException / SalvataggioFallitoException
+  ArchivioAule --> AulaController : lancia eccezione
+  AulaController -> Dialoghi : mostraErrore(messaggio)
+end
+deactivate ArchivioAule
+@enduml
