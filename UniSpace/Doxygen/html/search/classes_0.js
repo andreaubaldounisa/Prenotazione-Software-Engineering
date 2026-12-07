@@ -1,0 +1,25 @@
+var searchData=
+[
+  ['accessonegatoexception_0',['AccessoNegatoException',['../classit_1_1unisa_1_1diem_1_1softeng_1_1_accesso_negato_exception.html',1,'it::unisa::diem::softeng']]],
+  ['account_1',['Account',['../classit_1_1unisa_1_1diem_1_1softeng_1_1_account.html',1,'it::unisa::diem::softeng']]],
+  ['accountcontroller_2',['AccountController',['../classit_1_1unisa_1_1diem_1_1softeng_1_1_account_controller.html',1,'it::unisa::diem::softeng']]],
+  ['accountnonvalidoexception_3',['AccountNonValidoException',['../classit_1_1unisa_1_1diem_1_1softeng_1_1_account_non_valido_exception.html',1,'it::unisa::diem::softeng']]],
+  ['accountview_4',['AccountView',['../classit_1_1unisa_1_1diem_1_1softeng_1_1_account_view.html',1,'it::unisa::diem::softeng']]],
+  ['app_5',['App',['../classit_1_1unisa_1_1diem_1_1softeng_1_1_app.html',1,'it::unisa::diem::softeng']]],
+  ['archivio_6',['Archivio',['../interfaceit_1_1unisa_1_1diem_1_1softeng_1_1_archivio.html',1,'it.unisa.diem.softeng.Archivio&lt; T &gt;'],['../interfaceit_1_1unisa_1_1diem_1_1softeng_1_1_persistenza_1_1_archivio.html',1,'it.unisa.diem.softeng.Persistenza.Archivio&lt; T &gt;']]],
+  ['archivio_3c_20configurazione_20_3e_7',['Archivio&lt; Configurazione &gt;',['../interfaceit_1_1unisa_1_1diem_1_1softeng_1_1_archivio.html',1,'it::unisa::diem::softeng']]],
+  ['archivio_3c_20it_3a_3aunisa_3a_3adiem_3a_3asofteng_3a_3aconfigurazione_20_3e_8',['Archivio&lt; it::unisa::diem::softeng::Configurazione &gt;',['../interfaceit_1_1unisa_1_1diem_1_1softeng_1_1_archivio.html',1,'it::unisa::diem::softeng']]],
+  ['archivio_3c_20list_3c_20account_20_3e_20_3e_9',['Archivio&lt; List&lt; Account &gt; &gt;',['../interfaceit_1_1unisa_1_1diem_1_1softeng_1_1_archivio.html',1,'it::unisa::diem::softeng']]],
+  ['archivio_3c_20list_3c_20it_3a_3aunisa_3a_3adiem_3a_3asofteng_3a_3aaccount_20_3e_20_3e_10',['Archivio&lt; List&lt; it::unisa::diem::softeng::Account &gt; &gt;',['../interfaceit_1_1unisa_1_1diem_1_1softeng_1_1_archivio.html',1,'it::unisa::diem::softeng']]],
+  ['archivio_3c_20set_3c_20prenotazione_20_3e_20_3e_11',['Archivio&lt; Set&lt; Prenotazione &gt; &gt;',['../interfaceit_1_1unisa_1_1diem_1_1softeng_1_1_persistenza_1_1_archivio.html',1,'it::unisa::diem::softeng::Persistenza']]],
+  ['archivioaccountfile_12',['ArchivioAccountFile',['../classit_1_1unisa_1_1diem_1_1softeng_1_1_archivio_account_file.html',1,'it::unisa::diem::softeng']]],
+  ['archivioaule_13',['ArchivioAule',['../classit_1_1unisa_1_1diem_1_1softeng_1_1_archivio_aule.html',1,'it.unisa.diem.softeng.ArchivioAule'],['../classit_1_1unisa_1_1diem_1_1softeng_1_1_esterno_1_1_archivio_aule.html',1,'it.unisa.diem.softeng.Esterno.ArchivioAule']]],
+  ['archivioconfigurazionefile_14',['ArchivioConfigurazioneFile',['../classit_1_1unisa_1_1diem_1_1softeng_1_1_archivio_configurazione_file.html',1,'it::unisa::diem::softeng']]],
+  ['archiviodocenti_15',['ArchivioDocenti',['../classit_1_1unisa_1_1diem_1_1softeng_1_1_archivio_docenti.html',1,'it.unisa.diem.softeng.ArchivioDocenti'],['../classit_1_1unisa_1_1diem_1_1softeng_1_1_esterno_1_1_archivio_docenti.html',1,'it.unisa.diem.softeng.Esterno.ArchivioDocenti']]],
+  ['archivioexception_16',['ArchivioException',['../classit_1_1unisa_1_1diem_1_1softeng_1_1_archivio_exception.html',1,'it.unisa.diem.softeng.ArchivioException'],['../classit_1_1unisa_1_1diem_1_1softeng_1_1_eccezioni_1_1_archivio_exception.html',1,'it.unisa.diem.softeng.Eccezioni.ArchivioException']]],
+  ['archivioprenotazionifile_17',['ArchivioPrenotazioniFile',['../classit_1_1unisa_1_1diem_1_1softeng_1_1_persistenza_1_1_archivio_prenotazioni_file.html',1,'it::unisa::diem::softeng::Persistenza']]],
+  ['aula_18',['Aula',['../classit_1_1unisa_1_1diem_1_1softeng_1_1_aula.html',1,'it.unisa.diem.softeng.Aula'],['../classit_1_1unisa_1_1diem_1_1softeng_1_1_esterno_1_1_aula.html',1,'it.unisa.diem.softeng.Esterno.Aula']]],
+  ['aulacontroller_19',['AulaController',['../classit_1_1unisa_1_1diem_1_1softeng_1_1_aula_controller.html',1,'it::unisa::diem::softeng']]],
+  ['aulanonvalidaexception_20',['AulaNonValidaException',['../classit_1_1unisa_1_1diem_1_1softeng_1_1_eccezioni_1_1_aula_non_valida_exception.html',1,'it::unisa::diem::softeng::Eccezioni']]],
+  ['aulaview_21',['AulaView',['../classit_1_1unisa_1_1diem_1_1softeng_1_1_aula_view.html',1,'it::unisa::diem::softeng']]]
+];

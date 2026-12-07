@@ -1,0 +1,68 @@
+\doxysection{it.\+unisa.\+diem.\+softeng.\+Notifica.\+Notificatore Interface Reference}
+\label{interfaceit_1_1unisa_1_1diem_1_1softeng_1_1_notifica_1_1_notificatore}\index{it.unisa.diem.softeng.Notifica.Notificatore@{it.unisa.diem.softeng.Notifica.Notificatore}}
+
+
+Interfaccia funzionale per l\textquotesingle{}invio al docente di una ricevuta relativa a una prenotazione (cfr. 3.\+9, IS-\/1 e NFC-\/25).  
+
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \textbf{ invia\+Ricevuta} (Prenotazione p, String msg)  throws Notifica\+Exception
+\begin{DoxyCompactList}\small\item\em Invia un messaggio accompagnato dai dati della prenotazione al docente. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Interfaccia funzionale per l\textquotesingle{}invio al docente di una ricevuta relativa a una prenotazione (cfr. 3.\+9, IS-\/1 e NFC-\/25). 
+
+\begin{DoxySeeAlso}{See also}
+IF-\/3.\+9 
+
+IS-\/1 
+
+NFC-\/25 
+\end{DoxySeeAlso}
+\begin{DoxyAuthor}{Author}
+Andrea Ubaldo Buscetto 
+\end{DoxyAuthor}
+
+
+\label{interfaceit_1_1unisa_1_1diem_1_1softeng_1_1_notifica_1_1_notificatore_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\index{it.unisa.diem.softeng.Notifica.Notificatore@{it.unisa.diem.softeng.Notifica.Notificatore}!inviaRicevuta@{inviaRicevuta}}
+\index{inviaRicevuta@{inviaRicevuta}!it.unisa.diem.softeng.Notifica.Notificatore@{it.unisa.diem.softeng.Notifica.Notificatore}}
+\doxysubsubsection{inviaRicevuta()}
+{\footnotesize\ttfamily \label{interfaceit_1_1unisa_1_1diem_1_1softeng_1_1_notifica_1_1_notificatore_ac34b0635a2e8fe03bcf0e619d0480cc3} 
+void it.\+unisa.\+diem.\+softeng.\+Notifica.\+Notificatore.\+invia\+Ricevuta (\begin{DoxyParamCaption}\item[{Prenotazione}]{p}{, }\item[{String}]{msg}{}\end{DoxyParamCaption}) throws Notifica\+Exception}
+
+
+
+Invia un messaggio accompagnato dai dati della prenotazione al docente. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{in}}  & {\em p} & Prenotazione oggetto della ricevuta. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em msg} & Messaggio da includere nella notifica. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+p != null \&\& msg != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+In caso di successo la ricevuta è affidata al sistema di recapito per il docente; in caso di errore o timeout solleva Notifica\+Exception senza alterare le prenotazioni salvate (IF-\/3.\+9, IS-\/1, NFC-\/25). 
+\end{DoxyPostcond}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em Notifica\+Exception} & In caso di errore durante l\textquotesingle{}invio della ricevuta. \\
+\hline
+\end{DoxyExceptions}
+
+
+Implemented in \textbf{ it.\+unisa.\+diem.\+softeng.\+Notifica.\+Notifica\+Email} \doxyref{}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_notifica_1_1_notifica_email_aba5923461fbec428f22cc4c59efc26d9}.
+
+
+
+The documentation for this interface was generated from the following file:\begin{DoxyCompactItemize}
+\item 
+Notifica/Notificatore.\+java\end{DoxyCompactItemize}

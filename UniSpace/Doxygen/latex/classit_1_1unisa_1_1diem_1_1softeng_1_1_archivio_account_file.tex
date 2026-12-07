@@ -1,0 +1,98 @@
+\doxysection{it.\+unisa.\+diem.\+softeng.\+Archivio\+Account\+File Class Reference}
+\label{classit_1_1unisa_1_1diem_1_1softeng_1_1_archivio_account_file}\index{it.unisa.diem.softeng.ArchivioAccountFile@{it.unisa.diem.softeng.ArchivioAccountFile}}
+
+
+Salva e carica gli account su un file locale (DF-\/17, DF-\/18).  
+
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\textbf{ Archivio\+Account\+File} (File file\+Archivio)
+\item 
+void \textbf{ salva} (List$<$ \textbf{ Account} $>$ dati)
+\begin{DoxyCompactList}\small\item\em Sovrascrive il file con l\textquotesingle{}elenco completo degli account. \end{DoxyCompactList}\item 
+List$<$ \textbf{ Account} $>$ \textbf{ carica} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \textbf{ it.\+unisa.\+diem.\+softeng.\+Archivio$<$ List$<$ Account $>$ $>$}}
+\begin{DoxyCompactItemize}
+\item 
+void \textbf{ salva} (T dati)
+\begin{DoxyCompactList}\small\item\em Sovrascrive i dati salvati. \end{DoxyCompactList}\item 
+T \textbf{ carica} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Salva e carica gli account su un file locale (DF-\/17, DF-\/18). 
+
+Regole comuni a tutti i file dell\textquotesingle{}archivio:
+\begin{DoxyItemize}
+\item il file è nella cartella Uni\+Space della home dell\textquotesingle{}utente (NFC-\/14);
+\item lettura e scrittura in UTF-\/8 (NFC-\/21);
+\item la scrittura avviene su un file temporaneo che sostituisce l\textquotesingle{}originale solo se completata, così un errore non lascia file scritti a metà (NFC-\/17);
+\item prima di sovrascrivere si conserva la versione precedente con estensione .bak (NFC-\/20);
+\item si memorizzano solo nome utente, ruolo, sale e hash, mai la password in chiaro (NFC-\/22).
+\end{DoxyItemize}
+
+Il controllo «tutti i file presenti o tutti assenti» (NFC-\/18, NFC-\/19) spetta a chi avvia l\textquotesingle{}applicazione (Main), che vede tutti i file dell\textquotesingle{}archivio. 
+
+\label{classit_1_1unisa_1_1diem_1_1softeng_1_1_archivio_account_file_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\index{it.unisa.diem.softeng.ArchivioAccountFile@{it.unisa.diem.softeng.ArchivioAccountFile}!ArchivioAccountFile@{ArchivioAccountFile}}
+\index{ArchivioAccountFile@{ArchivioAccountFile}!it.unisa.diem.softeng.ArchivioAccountFile@{it.unisa.diem.softeng.ArchivioAccountFile}}
+\doxysubsubsection{ArchivioAccountFile()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_archivio_account_file_a998c42eaec10e312a7aadcd3b9d70e21} 
+it.\+unisa.\+diem.\+softeng.\+Archivio\+Account\+File.\+Archivio\+Account\+File (\begin{DoxyParamCaption}\item[{File}]{file\+Archivio}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em file\+Archivio} & file degli account \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+file\+Archivio non null 
+\end{DoxyPrecond}
+
+
+\label{classit_1_1unisa_1_1diem_1_1softeng_1_1_archivio_account_file_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\index{it.unisa.diem.softeng.ArchivioAccountFile@{it.unisa.diem.softeng.ArchivioAccountFile}!carica@{carica}}
+\index{carica@{carica}!it.unisa.diem.softeng.ArchivioAccountFile@{it.unisa.diem.softeng.ArchivioAccountFile}}
+\doxysubsubsection{carica()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_archivio_account_file_afb10e3b7d32e3e3eadb2279762be6167} 
+List$<$ \textbf{ Account} $>$ it.\+unisa.\+diem.\+softeng.\+Archivio\+Account\+File.\+carica (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Returns}
+gli account salvati; lista vuota se il file non esiste (primo avvio, NFC-\/18) 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em \doxyref{Archivio\+Exception}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_archivio_exception}} & se il file è illeggibile o non conforme (NFC-\/19) \\
+\hline
+\end{DoxyExceptions}
+\index{it.unisa.diem.softeng.ArchivioAccountFile@{it.unisa.diem.softeng.ArchivioAccountFile}!salva@{salva}}
+\index{salva@{salva}!it.unisa.diem.softeng.ArchivioAccountFile@{it.unisa.diem.softeng.ArchivioAccountFile}}
+\doxysubsubsection{salva()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_archivio_account_file_a9159ebbbe4ccc50ba8bb34b9b0284066} 
+void it.\+unisa.\+diem.\+softeng.\+Archivio\+Account\+File.\+salva (\begin{DoxyParamCaption}\item[{List$<$ \textbf{ Account} $>$}]{dati}{}\end{DoxyParamCaption})}
+
+
+
+Sovrascrive il file con l\textquotesingle{}elenco completo degli account. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em dati} & elenco degli account \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em \doxyref{Archivio\+Exception}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_archivio_exception}} & se la scrittura fallisce; il file resta nella versione precedente (NFC-\/17) \\
+\hline
+\end{DoxyExceptions}
+
+
+The documentation for this class was generated from the following file:\begin{DoxyCompactItemize}
+\item 
+Archivio\+Account\+File.\+java\end{DoxyCompactItemize}
