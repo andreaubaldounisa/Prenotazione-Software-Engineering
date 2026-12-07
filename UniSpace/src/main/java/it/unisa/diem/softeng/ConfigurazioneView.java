@@ -1,0 +1,264 @@
+package  it.unisa.diem.softeng;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import javafx.beans.property.ObjectProperty;
+import javafx.beans.property.ReadOnlyObjectProperty;
+import javafx.beans.property.StringProperty;
+import javafx.beans.value.ObservableValue;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
+import javafx.scene.Parent;
+import javafx.scene.control.Button;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListCell;
+import javafx.scene.control.ListView;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.VBox;
+
+/**
+ * @brief Scena «Configurazione»: periodo accademico, festività e dominio e-mail (UI-6).
+ *
+ * Contiene solo controlli grafici; li collega ConfigurazioneController.
+ * Le etichette «attuale» mostrano i valori salvati, i campi sotto quelli in modifica.
+ * Tutte le date sono mostrate e digitate nel formato gg-mm-aaaa (DF-19).
+ * Non espone i controlli: offre i getter delle loro Property e i setter dei comportamenti dei pulsanti.
+ */
+public class ConfigurazioneView {
+
+    // ==================================================================
+    // ATTRIBUTI: CONTENITORI PRINCIPALI
+    // ==================================================================
+
+    private final BorderPane root;
+    private final VBox centralVBox;
+
+    // ==================================================================
+    // ATTRIBUTI: PERIODO E FESTIVITÀ (UC-24)
+    // ==================================================================
+
+    private final Label lbTitoloPeriodo;
+    private final Label lbPeriodoAttuale;
+
+    // date del periodo
+    private final Label lbInizio;
+    private final DatePicker dpInizio;
+    private final Label lbFine;
+    private final DatePicker dpFine;
+
+    // festività
+    private final Label lbFestivita;
+    private final DatePicker dpFestivita;
+    private final Button btAggiungiFestivita;
+    private final ListView<LocalDate> lvFestivita;
+    private final Button btRimuoviFestivita;
+
+    private final Button btSalvaPeriodo;
+
+    // ==================================================================
+    // ATTRIBUTI: DOMINIO E-MAIL (UC-30)
+    // ==================================================================
+
+    private final Label lbTitoloDominio;
+    private final Label lbDominioAttuale;
+    private final TextField tfDominio;
+    private final Button btSalvaDominio;
+
+    // ==================================================================
+    // COSTRUTTORE: ISTANZIAZIONE E INIZIALIZZAZIONE
+    // ==================================================================
+
+    /** @brief Istanzia i controlli, imposta il formato delle date e li dispone nella scena. */
+    public ConfigurazioneView() {
+        // contenitori
+        root = new BorderPane();
+        centralVBox = new VBox(8);
+
+        // periodo e festività
+        lbTitoloPeriodo = new Label("Periodo delle attività accademiche");
+        lbPeriodoAttuale = new Label();
+        lbInizio = new Label("Inizio");
+        dpInizio = new DatePicker();
+        lbFine = new Label("Fine");
+        dpFine = new DatePicker();
+        lbFestivita = new Label("Festività");
+        dpFestivita = new DatePicker();
+        btAggiungiFestivita = new Button("Aggiungi festività");
+        lvFestivita = new ListView<>();
+        btRimuoviFestivita = new Button("Rimuovi festività");
+        btSalvaPeriodo = new Button("Salva periodo");
+
+        // dominio e-mail
+        lbTitoloDominio = new Label("Dominio e-mail istituzionale");
+        lbDominioAttuale = new Label();
+        tfDominio = new TextField();
+        tfDominio.setPromptText("es. unisa.it");
+        btSalvaDominio = new Button("Salva dominio");
+
+        configuraFormatoDate();
+        layout();
+    }
+
+    // applica il formato gg-mm-aaaa ai selettori e all'elenco delle festività (DF-19)
+    private void configuraFormatoDate() {
+        for (DatePicker dp : new DatePicker[] {dpInizio, dpFine, dpFestivita}) {
+            dp.setConverter(Formati.convertitoreData());
+            dp.setPromptText("gg-mm-aaaa");
+        }
+        lvFestivita.setCellFactory(lista -> new ListCell<LocalDate>() {
+            @Override
+            protected void updateItem(LocalDate data, boolean vuota) {
+                super.updateItem(data, vuota);
+                setText(vuota || data == null ? null : Formati.formatta(data));
+            }
+        });
+        lvFestivita.setPlaceholder(new Label("Nessuna festività"));
+    }
+
+    // dispone i controlli nella scena
+    private void layout() {
+        centralVBox.getChildren().addAll(
+                lbTitoloPeriodo, lbPeriodoAttuale,
+                lbInizio, dpInizio, lbFine, dpFine,
+                lbFestivita, dpFestivita, btAggiungiFestivita, lvFestivita, btRimuoviFestivita,
+                btSalvaPeriodo,
+                lbTitoloDominio, lbDominioAttuale, tfDominio, btSalvaDominio);
+        root.setCenter(centralVBox);
+    }
+
+    /** @return il nodo radice, da inserire nella finestra (Main) */
+    public Parent getRoot() {
+        return root;
+    }
+
+    // ==================================================================
+    // GETTER DELLE PROPERTY
+    // ==================================================================
+
+    /** @return il testo dell'etichetta con il periodo salvato */
+    public StringProperty getLbPeriodoAttualeTextProperty() {
+        return lbPeriodoAttuale.textProperty();
+    }
+
+    /** @return il testo dell'etichetta con il dominio salvato */
+    public StringProperty getLbDominioAttualeTextProperty() {
+        return lbDominioAttuale.textProperty();
+    }
+
+    /** @return la data di inizio scelta (null se assente o non valida) */
+    public ObjectProperty<LocalDate> getDpInizioValueProperty() {
+        return dpInizio.valueProperty();
+    }
+
+    /** @return la data di fine scelta (null se assente o non valida) */
+    public ObjectProperty<LocalDate> getDpFineValueProperty() {
+        return dpFine.valueProperty();
+    }
+
+    /** @return la festività da aggiungere (null se assente o non valida) */
+    public ObjectProperty<LocalDate> getDpFestivitaValueProperty() {
+        return dpFestivita.valueProperty();
+    }
+
+    /** @return il testo del nuovo dominio */
+    public StringProperty getTfDominioTextProperty() {
+        return tfDominio.textProperty();
+    }
+
+    // ==================================================================
+    // GESTIONE DELL'ELENCO DELLE FESTIVITÀ
+    // ==================================================================
+
+    /**
+     * @brief Mostra l'elenco delle festività.
+     * @param festivita date da mostrare
+     */
+    public void setFestivita(Collection<LocalDate> festivita) {
+        lvFestivita.getItems().setAll(festivita);
+    }
+
+    /** @return una copia delle festività mostrate (quelle in modifica) */
+    public List<LocalDate> getFestivita() {
+        return new ArrayList<>(lvFestivita.getItems());
+    }
+
+    /** @return la festività selezionata nell'elenco, oppure null */
+    public LocalDate getFestivitaSelezionata() {
+        return lvFestivita.getSelectionModel().getSelectedItem();
+    }
+
+    /** @return la proprietà della festività selezionata, per abilitare «Rimuovi festività» */
+    public ReadOnlyObjectProperty<LocalDate> getLvFestivitaSelectedItemProperty() {
+        return lvFestivita.getSelectionModel().selectedItemProperty();
+    }
+
+    // ==================================================================
+    // PRECOMPILAZIONE DEI CAMPI
+    // ==================================================================
+
+    /**
+     * @brief Mostra le date del periodo nei due selettori.
+     * @param inizio data di inizio, anche null
+     * @param fine data di fine, anche null
+     */
+    public void setPeriodo(LocalDate inizio, LocalDate fine) {
+        dpInizio.setValue(inizio);
+        dpFine.setValue(fine);
+    }
+
+    /**
+     * @brief Mostra il dominio e-mail nel campo di testo.
+     * @param dominio dominio da mostrare, anche null
+     */
+    public void setDominio(String dominio) {
+        tfDominio.setText(dominio);
+    }
+
+    // ==================================================================
+    // SETTER DEI COMPORTAMENTI DEI PULSANTI
+    // ==================================================================
+
+    /** @param e azione del pulsante «Aggiungi festività» */
+    public void btAggiungiFestivitaSetOnAction(EventHandler<ActionEvent> e) {
+        btAggiungiFestivita.setOnAction(e);
+    }
+
+    /** @param e azione del pulsante «Rimuovi festività» */
+    public void btRimuoviFestivitaSetOnAction(EventHandler<ActionEvent> e) {
+        btRimuoviFestivita.setOnAction(e);
+    }
+
+    /** @param e azione del pulsante «Salva periodo» (UC-24) */
+    public void btSalvaPeriodoSetOnAction(EventHandler<ActionEvent> e) {
+        btSalvaPeriodo.setOnAction(e);
+    }
+
+    /** @param e azione del pulsante «Salva dominio» (UC-30) */
+    public void btSalvaDominioSetOnAction(EventHandler<ActionEvent> e) {
+        btSalvaDominio.setOnAction(e);
+    }
+
+    /** @param booleanObservable condizione che disabilita «Aggiungi festività» */
+    public void btAggiungiFestivitaSetDisableProperty(ObservableValue<Boolean> booleanObservable) {
+        btAggiungiFestivita.disableProperty().bind(booleanObservable);
+    }
+
+    /** @param booleanObservable condizione che disabilita «Rimuovi festività» */
+    public void btRimuoviFestivitaSetDisableProperty(ObservableValue<Boolean> booleanObservable) {
+        btRimuoviFestivita.disableProperty().bind(booleanObservable);
+    }
+
+    /** @param booleanObservable condizione che disabilita «Salva periodo» */
+    public void btSalvaPeriodoSetDisableProperty(ObservableValue<Boolean> booleanObservable) {
+        btSalvaPeriodo.disableProperty().bind(booleanObservable);
+    }
+
+    /** @param booleanObservable condizione che disabilita «Salva dominio» */
+    public void btSalvaDominioSetDisableProperty(ObservableValue<Boolean> booleanObservable) {
+        btSalvaDominio.disableProperty().bind(booleanObservable);
+    }
+}
