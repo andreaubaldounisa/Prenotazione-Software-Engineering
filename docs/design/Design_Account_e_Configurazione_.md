@@ -16,7 +16,7 @@ Il documento commenta i diagrammi che guideranno lo sviluppo: tre diagrammi dell
 
 Adottiamo il pattern Model-View-Controller perché separa tre componenti che mutano per ragioni diverse: il dominio con le sue regole (Model), l'interfaccia utente (View) e il coordinamento tra le due (Controller). La persistenza è di competenza del Model, ma resta astratta grazie all'interfaccia `Archivio<T>`.
 
-![MVC della parte](diagramma%20delle%20classi/mvc_account_configurazione.svg)
+![MVC della parte](../resources/diagrammiClassi/mvc_account_configurazione.svg)
 
 Nel diagramma 1.1 le frecce continue indicano che un elemento conosce l'altro e ne invoca i metodi. Le frecce tratteggiate indicano invece una notifica, in cui chi la invia non conosce chi la riceve (nei diagrammi delle classi, al contrario, il tratteggio indica una dipendenza «usa»).
 
@@ -36,7 +36,7 @@ I diagrammi delle classi seguono la stessa suddivisione, con un diagramma per ci
 
 ## Il Model: account e accessi
 
-![Model](diagramma%20delle%20classi/classi_account_configurazione_model.svg)
+![Model](../resources/diagrammiClassi/classi_account_configurazione_model.svg)
 
 ### Account, Ruolo e HashPassword
 
@@ -102,7 +102,7 @@ Preferiamo le eccezioni ai valori di ritorno booleani perché conservano il moti
 
 ## View e Controller
 
-![View](diagramma%20delle%20classi/classi_account_configurazione_view.svg)
+![View](../resources/diagrammiClassi/classi_account_configurazione_view.svg)
 
 ### Le View
 
@@ -114,7 +114,7 @@ I dati complessi vengono modificati su copie locali: le festività sono elaborat
 
 ### I Controller
 
-![Controller](diagramma%20delle%20classi/classi_account_configurazione_controller.svg)
+![Controller](../resources/diagrammiClassi/classi_account_configurazione_controller.svg)
 
 I Controller svolgono il ruolo di mediatori: leggono l'input dalla View, invocano i gestori e traducono i risultati in messaggi per l'utente, lasciando le regole di dominio al Model. In questo modo riducono al minimo il codice non collaudabile con JUnit (NFC-33). L'unica manipolazione di dati si trova in `onAggiungiFestivita()`, che evita i duplicati e ordina la lista di lavoro della View; il Model provvede poi a normalizzarla nuovamente in `impostaPeriodo()`. La **coesione è comunicazionale**: ogni Controller serve una sola schermata, ma raggruppa più azioni che operano sugli stessi dati. I metodi `bindings()` e `setBehaviours()` separano i flussi di dati dalla gestione degli eventi. Le dipendenze uscenti sono numerose (View, gestori, `Dialoghi`, eccezioni), ma l'accoppiamento resta per dati e avviene sempre attraverso le interfacce pubbliche.
 
@@ -128,7 +128,7 @@ Alcune scelte permettono di disaccoppiare i Controller da `Main`. `AccountContro
 
 ## Le sequenze: verificare che il progetto regga
 
-![UC-24](diagrammi%20di%20sequenza/sequenza_UC24_configura_periodo.svg) ![UC-25](diagrammi%20di%20sequenza/sequenza_UC25_visualizza_account.svg) ![UC-26](diagrammi%20di%20sequenza/sequenza_UC26_rimuovi_account.svg) ![UC-27](diagrammi%20di%20sequenza/sequenza_UC27_ripristina_password.svg) ![UC-28](diagrammi%20di%20sequenza/sequenza_UC28_logout.svg) ![UC-30](diagrammi%20di%20sequenza/sequenza_UC30_configura_dominio.svg)
+![UC-24](../resources/diagrammiSequenza/sequenza_UC24_configura_periodo.svg) ![UC-25](../resources/diagrammiSequenza/sequenza_UC25_visualizza_account.svg) ![UC-26](../resources/diagrammiSequenza/sequenza_UC26_rimuovi_account.svg) ![UC-27](../resources/diagrammiSequenza/sequenza_UC27_ripristina_password.svg) ![UC-28](../resources/diagrammiSequenza/sequenza_UC28_logout.svg) ![UC-30](../resources/diagrammiSequenza/sequenza_UC30_configura_dominio.svg)
 
 I diagrammi di sequenza verificano che la struttura delle classi sia in grado di realizzare i casi d'uso. I messaggi corrispondono ai metodi presenti nei diagrammi delle classi, con le sole eccezioni dei messaggi di `Main` (assente dai diagrammi), dei metodi della libreria standard e di JavaFX (`SortedList`, `ArrayList`, `fine.isAfter()`, `onChanged`) e della notifica di variazione di `accountCorrenteProperty()` (UC-28). I flussi normali, alternativi (errore) ed eccezionali sono rappresentati rispettivamente in verde, blu e arancione. UC-01 e UC-02 (`accedi()`, `registra()`) sono trattati nella documentazione relativa ad accesso e registrazione. Per brevità, UC-26 e UC-27 non mostrano il ramo `AccessoNegatoException` né il caso dell'account amministratore (`AccountNonValidoException`), che il Controller gestisce comunque.
 
