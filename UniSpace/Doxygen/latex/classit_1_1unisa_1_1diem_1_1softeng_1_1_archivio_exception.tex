@@ -1,0 +1,63 @@
+\doxysection{it.\+unisa.\+diem.\+softeng.\+Archivio\+Exception Class Reference}
+\label{classit_1_1unisa_1_1diem_1_1softeng_1_1_archivio_exception}\index{it.unisa.diem.softeng.ArchivioException@{it.unisa.diem.softeng.ArchivioException}}
+
+
+Errore di lettura o di scrittura dei file dell\textquotesingle{}archivio (DF-\/17, NFC-\/17, NFC-\/19).  
+
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\label{classit_1_1unisa_1_1diem_1_1softeng_1_1_archivio_exception_a4fc2127e93a918f29b424d03ccd4aa48} 
+{\bfseries Archivio\+Exception} ()
+\begin{DoxyCompactList}\small\item\em Crea l\textquotesingle{}eccezione senza messaggio. \end{DoxyCompactList}\item 
+\textbf{ Archivio\+Exception} (String msg)
+\begin{DoxyCompactList}\small\item\em Crea l\textquotesingle{}eccezione con un messaggio per l\textquotesingle{}utente. \end{DoxyCompactList}\item 
+\textbf{ Archivio\+Exception} (String msg, Throwable causa)
+\begin{DoxyCompactList}\small\item\em Crea l\textquotesingle{}eccezione conservando l\textquotesingle{}errore di I/\+O che l\textquotesingle{}ha causata. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Errore di lettura o di scrittura dei file dell\textquotesingle{}archivio (DF-\/17, NFC-\/17, NFC-\/19). 
+
+CLASSE CONDIVISA: definita nel diagramma delle prenotazioni (package «\+Eccezioni»); qui si aggiunge il costruttore con la causa, per conservare l\textquotesingle{}errore di I/\+O originale. Il messaggio è adatto all\textquotesingle{}utente (NFC-\/6); i dettagli tecnici restano nella causa. Chi riceve questa eccezione durante un salvataggio riporta i dati in memoria allo stato precedente all\textquotesingle{}operazione (NFC-\/17). 
+
+\label{classit_1_1unisa_1_1diem_1_1softeng_1_1_archivio_exception_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\index{it.unisa.diem.softeng.ArchivioException@{it.unisa.diem.softeng.ArchivioException}!ArchivioException@{ArchivioException}}
+\index{ArchivioException@{ArchivioException}!it.unisa.diem.softeng.ArchivioException@{it.unisa.diem.softeng.ArchivioException}}
+\doxysubsubsection{ArchivioException()\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_archivio_exception_ad817dfd5425de0110fe9535d8647794b} 
+it.\+unisa.\+diem.\+softeng.\+Archivio\+Exception.\+Archivio\+Exception (\begin{DoxyParamCaption}\item[{String}]{msg}{}\end{DoxyParamCaption})}
+
+
+
+Crea l\textquotesingle{}eccezione con un messaggio per l\textquotesingle{}utente. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em msg} & descrizione dell\textquotesingle{}errore, in italiano \\
+\hline
+\end{DoxyParams}
+\index{it.unisa.diem.softeng.ArchivioException@{it.unisa.diem.softeng.ArchivioException}!ArchivioException@{ArchivioException}}
+\index{ArchivioException@{ArchivioException}!it.unisa.diem.softeng.ArchivioException@{it.unisa.diem.softeng.ArchivioException}}
+\doxysubsubsection{ArchivioException()\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_archivio_exception_a413527a801b48704b5505771fa7a51a7} 
+it.\+unisa.\+diem.\+softeng.\+Archivio\+Exception.\+Archivio\+Exception (\begin{DoxyParamCaption}\item[{String}]{msg}{, }\item[{Throwable}]{causa}{}\end{DoxyParamCaption})}
+
+
+
+Crea l\textquotesingle{}eccezione conservando l\textquotesingle{}errore di I/\+O che l\textquotesingle{}ha causata. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em msg} & descrizione dell\textquotesingle{}errore, in italiano \\
+\hline
+{\em causa} & eccezione originale (es. IOException) \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following file:\begin{DoxyCompactItemize}
+\item 
+Archivio\+Exception.\+java\end{DoxyCompactItemize}

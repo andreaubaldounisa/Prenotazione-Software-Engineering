@@ -1,0 +1,290 @@
+\doxysection{it.\+unisa.\+diem.\+softeng.\+Prenotazione.\+Prenotazione\+Ricorrente Class Reference}
+\label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione_ricorrente}\index{it.unisa.diem.softeng.Prenotazione.PrenotazioneRicorrente@{it.unisa.diem.softeng.Prenotazione.PrenotazioneRicorrente}}
+
+
+Specializzazione di \doxyref{Prenotazione}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione}: rappresenta una serie di prenotazioni con cadenza settimanale. Ha occorrenze dalla data\+Inizio fino alla data\+Termine inclusa; sono gestite le date\+Escluse e l\textquotesingle{}identificativo di serie id\+Serie per il versionamento delle modifiche (cfr. Glossario, DF-\/15.\+2, IF-\/3.\+2 -\/ IF-\/3.\+4).  
+
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\textbf{ Prenotazione\+Ricorrente} (\textbf{ Aula} aula, \textbf{ Docente} docente, \textbf{ Tipo\+Attivita} tipo\+Attivita, String denominazione\+Attivita, \textbf{ Fascia\+Oraria} fascia\+Oraria, Local\+Date data\+Inizio, Local\+Date data\+Termine)
+\begin{DoxyCompactList}\small\item\em Costruttore per una nuova serie ricorrente (genera un nuovo id\+Serie). \end{DoxyCompactList}\item 
+\textbf{ Prenotazione\+Ricorrente} (\textbf{ Aula} aula, \textbf{ Docente} docente, \textbf{ Tipo\+Attivita} tipo\+Attivita, String denominazione\+Attivita, \textbf{ Fascia\+Oraria} fascia\+Oraria, Local\+Date data\+Inizio, Local\+Date data\+Termine, UUID id\+Serie)
+\begin{DoxyCompactList}\small\item\em Costruttore per creare una nuova versione di una serie mantenendo l\textquotesingle{}identità logica (id\+Serie). \end{DoxyCompactList}\item 
+Local\+Date \textbf{ get\+Data\+Termine} ()
+\begin{DoxyCompactList}\small\item\em Getter della data di termine della serie. \end{DoxyCompactList}\item 
+Set$<$ Local\+Date $>$ \textbf{ get\+Date\+Escluse} ()
+\begin{DoxyCompactList}\small\item\em Getter dell\textquotesingle{}insieme delle date escluse dalla serie. \end{DoxyCompactList}\item 
+UUID \textbf{ get\+Id\+Serie} ()
+\begin{DoxyCompactList}\small\item\em Getter dell\textquotesingle{}identificativo di serie. \end{DoxyCompactList}\item 
+void \textbf{ add\+Data\+Esclusa} (Local\+Date data\+Esclusa)
+\begin{DoxyCompactList}\small\item\em Aggiunge una data all\textquotesingle{}insieme delle occorrenze escluse dalla serie. \end{DoxyCompactList}\item 
+boolean \textbf{ is\+Ricorrente} ()
+\begin{DoxyCompactList}\small\item\em Indica se la prenotazione è ricorrente. \end{DoxyCompactList}\item 
+Sorted\+Set$<$ Local\+Date $>$ \textbf{ get\+Date\+Occorrenze} ()
+\begin{DoxyCompactList}\small\item\em Restituisce l\textquotesingle{}insieme (cronologicamente ordinato) delle date attive delle occorrenze. Comprende le date settimanali da data\+Inizio a data\+Termine inclusa, escludendo quelle in date\+Escluse. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \textbf{ it.\+unisa.\+diem.\+softeng.\+Prenotazione.\+Prenotazione}}
+\begin{DoxyCompactItemize}
+\item 
+\textbf{ Prenotazione} (\textbf{ Aula} aula, \textbf{ Docente} docente, \textbf{ Tipo\+Attivita} tipo\+Attivita, String denominazione\+Attivita, \textbf{ Fascia\+Oraria} fascia\+Oraria, Local\+Date data\+Inizio)
+\begin{DoxyCompactList}\small\item\em Costruttore con parametri per inizializzare gli attributi comuni di una prenotazione. \end{DoxyCompactList}\item 
+\textbf{ Aula} \textbf{ get\+Aula} ()
+\begin{DoxyCompactList}\small\item\em Getter dell\textquotesingle{}aula associata alla prenotazione. \end{DoxyCompactList}\item 
+\textbf{ Docente} \textbf{ get\+Docente} ()
+\begin{DoxyCompactList}\small\item\em Getter del docente associato alla prenotazione. \end{DoxyCompactList}\item 
+\textbf{ Tipo\+Attivita} \textbf{ get\+Tipo\+Attivita} ()
+\begin{DoxyCompactList}\small\item\em Getter del tipo di attività che verrà svolta. \end{DoxyCompactList}\item 
+String \textbf{ get\+Denominazione\+Attivita} ()
+\begin{DoxyCompactList}\small\item\em Getter della denominazione dell\textquotesingle{}attività. \end{DoxyCompactList}\item 
+\textbf{ Fascia\+Oraria} \textbf{ get\+Fascia\+Oraria} ()
+\begin{DoxyCompactList}\small\item\em Getter della fascia oraria. \end{DoxyCompactList}\item 
+Local\+Date \textbf{ get\+Data\+Inizio} ()
+\begin{DoxyCompactList}\small\item\em Getter della data di inizio prenotazione. \end{DoxyCompactList}\item 
+UUID \textbf{ get\+Id} ()
+\begin{DoxyCompactList}\small\item\em Getter dell\textquotesingle{}id associato alla prenotazione. \end{DoxyCompactList}\item 
+\textbf{ Stato\+Prenotazione} \textbf{ get\+Stato} (Clock clock)
+\begin{DoxyCompactList}\small\item\em Determina lo stato della prenotazione intesa nel suo complesso. Per una prenotazione singola tale valore coincide con quello restituito dal metodo sovraccarico; per una prenotazione ricorrente differisce in quanto legato all\textquotesingle{}intera serie. \end{DoxyCompactList}\item 
+\textbf{ Stato\+Prenotazione} \textbf{ get\+Stato} (Local\+Date data, Clock clock)
+\begin{DoxyCompactList}\small\item\em Determina lo stato della prenotazione o di una singola occorrenza. Per una prenotazione singola coincide con lo stato complessivo; per una prenotazione ricorrente è relativo alla sola occorrenza nella data indicata. \end{DoxyCompactList}\item 
+boolean \textbf{ si\+Sovrappone} (\textbf{ Prenotazione} other\+Prenotazione)
+\begin{DoxyCompactList}\small\item\em Verifica se la prenotazione corrente si sovrappone temporalmente (data e ora) con un\textquotesingle{}altra. \end{DoxyCompactList}\item 
+boolean \textbf{ equals} (Object obj)
+\begin{DoxyCompactList}\small\item\em Verifica se la prenotazione corrente è uguale, secondo l\textquotesingle{}id, con l\textquotesingle{}oggetto passato in input. \end{DoxyCompactList}\item 
+int \textbf{ hash\+Code} ()
+\begin{DoxyCompactList}\small\item\em Restituisce l\textquotesingle{}hash code della prenotazione corrente basato sull\textquotesingle{}id. \end{DoxyCompactList}\item 
+String \textbf{ to\+String} ()
+\begin{DoxyCompactList}\small\item\em Produce una rappresentazione testuale della prenotazione. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Specializzazione di \doxyref{Prenotazione}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione}: rappresenta una serie di prenotazioni con cadenza settimanale. Ha occorrenze dalla data\+Inizio fino alla data\+Termine inclusa; sono gestite le date\+Escluse e l\textquotesingle{}identificativo di serie id\+Serie per il versionamento delle modifiche (cfr. Glossario, DF-\/15.\+2, IF-\/3.\+2 -\/ IF-\/3.\+4). 
+
+\begin{DoxyInvariant}{Invariant}
+id\+Serie != null \&\& data\+Termine != null \&\& date\+Escluse != null \&\& !data\+Termine.is\+Before(get\+Data\+Inizio()) 
+\end{DoxyInvariant}
+\begin{DoxySeeAlso}{See also}
+DF-\/13 
+
+DF-\/14 
+
+DF-\/15.\+2 
+
+IF-\/3.\+2 
+
+IF-\/3.\+3 
+
+IF-\/3.\+4 
+
+IF-\/3.\+5 
+
+A-\/6 
+\end{DoxySeeAlso}
+\begin{DoxyAuthor}{Author}
+Andrea Ubaldo Buscetto 
+\end{DoxyAuthor}
+
+
+\label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione_ricorrente_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\index{it.unisa.diem.softeng.Prenotazione.PrenotazioneRicorrente@{it.unisa.diem.softeng.Prenotazione.PrenotazioneRicorrente}!PrenotazioneRicorrente@{PrenotazioneRicorrente}}
+\index{PrenotazioneRicorrente@{PrenotazioneRicorrente}!it.unisa.diem.softeng.Prenotazione.PrenotazioneRicorrente@{it.unisa.diem.softeng.Prenotazione.PrenotazioneRicorrente}}
+\doxysubsubsection{PrenotazioneRicorrente()\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione_ricorrente_a1cd20f8acebf055e000a6aa75aec98d3} 
+it.\+unisa.\+diem.\+softeng.\+Prenotazione.\+Prenotazione\+Ricorrente.\+Prenotazione\+Ricorrente (\begin{DoxyParamCaption}\item[{\textbf{ Aula}}]{aula}{, }\item[{\textbf{ Docente}}]{docente}{, }\item[{\textbf{ Tipo\+Attivita}}]{tipo\+Attivita}{, }\item[{String}]{denominazione\+Attivita}{, }\item[{\textbf{ Fascia\+Oraria}}]{fascia\+Oraria}{, }\item[{Local\+Date}]{data\+Inizio}{, }\item[{Local\+Date}]{data\+Termine}{}\end{DoxyParamCaption})}
+
+
+
+Costruttore per una nuova serie ricorrente (genera un nuovo id\+Serie). 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{in}}  & {\em aula} & \doxyref{Aula}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_aula} assegnata alla serie. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em docente} & \doxyref{Docente}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_docente} responsabile della serie. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em tipo\+Attivita} & Tipologia di attività svolta. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em denominazione\+Attivita} & Dettagli aggiuntivi sull\textquotesingle{}attività. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em fascia\+Oraria} & Fascia oraria settimanale. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em data\+Inizio} & Data della prima occorrenza. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em data\+Termine} & Data limite superiore (inclusa) della serie. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+Valgono le precondizioni di \doxyref{Prenotazione}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione} e data\+Termine != null \&\& data\+Termine.\+is\+After(data\+Inizio) (DF-\/14, DF-\/15.\+2). 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+È creata una nuova serie ricorrente con nuovo id e nuovo id\+Serie univoci e insieme date\+Escluse vuoto. 
+\end{DoxyPostcond}
+\index{it.unisa.diem.softeng.Prenotazione.PrenotazioneRicorrente@{it.unisa.diem.softeng.Prenotazione.PrenotazioneRicorrente}!PrenotazioneRicorrente@{PrenotazioneRicorrente}}
+\index{PrenotazioneRicorrente@{PrenotazioneRicorrente}!it.unisa.diem.softeng.Prenotazione.PrenotazioneRicorrente@{it.unisa.diem.softeng.Prenotazione.PrenotazioneRicorrente}}
+\doxysubsubsection{PrenotazioneRicorrente()\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione_ricorrente_af09e2b6bc7db9b0ff29cec779091de8d} 
+it.\+unisa.\+diem.\+softeng.\+Prenotazione.\+Prenotazione\+Ricorrente.\+Prenotazione\+Ricorrente (\begin{DoxyParamCaption}\item[{\textbf{ Aula}}]{aula}{, }\item[{\textbf{ Docente}}]{docente}{, }\item[{\textbf{ Tipo\+Attivita}}]{tipo\+Attivita}{, }\item[{String}]{denominazione\+Attivita}{, }\item[{\textbf{ Fascia\+Oraria}}]{fascia\+Oraria}{, }\item[{Local\+Date}]{data\+Inizio}{, }\item[{Local\+Date}]{data\+Termine}{, }\item[{UUID}]{id\+Serie}{}\end{DoxyParamCaption})}
+
+
+
+Costruttore per creare una nuova versione di una serie mantenendo l\textquotesingle{}identità logica (id\+Serie). 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{in}}  & {\em aula} & \doxyref{Aula}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_aula} assegnata alla serie. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em docente} & \doxyref{Docente}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_docente} responsabile della serie. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em tipo\+Attivita} & Tipologia di attività svolta. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em denominazione\+Attivita} & Dettagli aggiuntivi sull\textquotesingle{}attività. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em fascia\+Oraria} & Fascia oraria settimanale. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em data\+Inizio} & Data di riferimento della cadenza settimanale. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em data\+Termine} & Data di termine della versione. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em id\+Serie} & Identificativo logico comune alle versioni della stessa serie. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+Valgono le precondizioni di \doxyref{Prenotazione}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione} e data\+Termine != null \&\& id\+Serie != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+È creata una nuova versione con proprio id univoco, id\+Serie assegnato e insieme date\+Escluse inizializzato. 
+\end{DoxyPostcond}
+
+
+\label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione_ricorrente_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\index{it.unisa.diem.softeng.Prenotazione.PrenotazioneRicorrente@{it.unisa.diem.softeng.Prenotazione.PrenotazioneRicorrente}!addDataEsclusa@{addDataEsclusa}}
+\index{addDataEsclusa@{addDataEsclusa}!it.unisa.diem.softeng.Prenotazione.PrenotazioneRicorrente@{it.unisa.diem.softeng.Prenotazione.PrenotazioneRicorrente}}
+\doxysubsubsection{addDataEsclusa()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione_ricorrente_a24c882e1cd3238eb8e1c78969fadae39} 
+void it.\+unisa.\+diem.\+softeng.\+Prenotazione.\+Prenotazione\+Ricorrente.\+add\+Data\+Esclusa (\begin{DoxyParamCaption}\item[{Local\+Date}]{data\+Esclusa}{}\end{DoxyParamCaption})}
+
+
+
+Aggiunge una data all\textquotesingle{}insieme delle occorrenze escluse dalla serie. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{in}}  & {\em data\+Esclusa} & Data dell\textquotesingle{}occorrenza da escludere. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+data\+Esclusa != null \&\& \doxyref{get\+Date\+Escluse()}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione_ricorrente_a352ffeb1eaeb1c23c75b955cd1f15507} != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+data\+Esclusa è presente in date\+Escluse. 
+\end{DoxyPostcond}
+\index{it.unisa.diem.softeng.Prenotazione.PrenotazioneRicorrente@{it.unisa.diem.softeng.Prenotazione.PrenotazioneRicorrente}!getDataTermine@{getDataTermine}}
+\index{getDataTermine@{getDataTermine}!it.unisa.diem.softeng.Prenotazione.PrenotazioneRicorrente@{it.unisa.diem.softeng.Prenotazione.PrenotazioneRicorrente}}
+\doxysubsubsection{getDataTermine()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione_ricorrente_ad6e933e6b778ab2503fe26ea8dc98e3d} 
+Local\+Date it.\+unisa.\+diem.\+softeng.\+Prenotazione.\+Prenotazione\+Ricorrente.\+get\+Data\+Termine (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter della data di termine della serie. 
+
+\begin{DoxyPrecond}{Precondition}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Lo stato dell\textquotesingle{}oggetto non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Returns}
+Data limite superiore (inclusa) della serie. 
+\end{DoxyReturn}
+\index{it.unisa.diem.softeng.Prenotazione.PrenotazioneRicorrente@{it.unisa.diem.softeng.Prenotazione.PrenotazioneRicorrente}!getDateEscluse@{getDateEscluse}}
+\index{getDateEscluse@{getDateEscluse}!it.unisa.diem.softeng.Prenotazione.PrenotazioneRicorrente@{it.unisa.diem.softeng.Prenotazione.PrenotazioneRicorrente}}
+\doxysubsubsection{getDateEscluse()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione_ricorrente_a352ffeb1eaeb1c23c75b955cd1f15507} 
+Set$<$ Local\+Date $>$ it.\+unisa.\+diem.\+softeng.\+Prenotazione.\+Prenotazione\+Ricorrente.\+get\+Date\+Escluse (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter dell\textquotesingle{}insieme delle date escluse dalla serie. 
+
+\begin{DoxyPrecond}{Precondition}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Lo stato dell\textquotesingle{}oggetto non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Returns}
+Insieme (non necessariamente ordinato) delle date cancellate/\+escluse. 
+\end{DoxyReturn}
+\index{it.unisa.diem.softeng.Prenotazione.PrenotazioneRicorrente@{it.unisa.diem.softeng.Prenotazione.PrenotazioneRicorrente}!getDateOccorrenze@{getDateOccorrenze}}
+\index{getDateOccorrenze@{getDateOccorrenze}!it.unisa.diem.softeng.Prenotazione.PrenotazioneRicorrente@{it.unisa.diem.softeng.Prenotazione.PrenotazioneRicorrente}}
+\doxysubsubsection{getDateOccorrenze()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione_ricorrente_ab5cd7b9373cdae4ef3a0171c7c353b81} 
+Sorted\+Set$<$ Local\+Date $>$ it.\+unisa.\+diem.\+softeng.\+Prenotazione.\+Prenotazione\+Ricorrente.\+get\+Date\+Occorrenze (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Restituisce l\textquotesingle{}insieme (cronologicamente ordinato) delle date attive delle occorrenze. Comprende le date settimanali da data\+Inizio a data\+Termine inclusa, escludendo quelle in date\+Escluse. 
+
+\begin{DoxyPrecond}{Precondition}
+\doxyref{get\+Data\+Inizio()}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione_a2750f695faf9dcdee55cd89455f6e514} != null \&\& data\+Termine != null \&\& date\+Escluse != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Lo stato dell\textquotesingle{}oggetto non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Returns}
+Set ordinato delle date attive della serie: data\+\_\+i = data\+Inizio + 7$\ast$k $<$= data\+Termine : !date\+Escluse.contains(d) 
+\end{DoxyReturn}
+
+
+Reimplemented from \textbf{ it.\+unisa.\+diem.\+softeng.\+Prenotazione.\+Prenotazione} \doxyref{}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione_a04ca2f605f1fa00eaf6a4900e87bc967}.
+
+\index{it.unisa.diem.softeng.Prenotazione.PrenotazioneRicorrente@{it.unisa.diem.softeng.Prenotazione.PrenotazioneRicorrente}!getIdSerie@{getIdSerie}}
+\index{getIdSerie@{getIdSerie}!it.unisa.diem.softeng.Prenotazione.PrenotazioneRicorrente@{it.unisa.diem.softeng.Prenotazione.PrenotazioneRicorrente}}
+\doxysubsubsection{getIdSerie()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione_ricorrente_aa3fc9c69c68e4293f83ada6e09f04114} 
+UUID it.\+unisa.\+diem.\+softeng.\+Prenotazione.\+Prenotazione\+Ricorrente.\+get\+Id\+Serie (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter dell\textquotesingle{}identificativo di serie. 
+
+\begin{DoxyPrecond}{Precondition}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Lo stato dell\textquotesingle{}oggetto non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Returns}
+Identificativo di serie condiviso tra le versioni della serie. 
+\end{DoxyReturn}
+\index{it.unisa.diem.softeng.Prenotazione.PrenotazioneRicorrente@{it.unisa.diem.softeng.Prenotazione.PrenotazioneRicorrente}!isRicorrente@{isRicorrente}}
+\index{isRicorrente@{isRicorrente}!it.unisa.diem.softeng.Prenotazione.PrenotazioneRicorrente@{it.unisa.diem.softeng.Prenotazione.PrenotazioneRicorrente}}
+\doxysubsubsection{isRicorrente()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione_ricorrente_adda2751563a2eb3079faac7f935668b4} 
+boolean it.\+unisa.\+diem.\+softeng.\+Prenotazione.\+Prenotazione\+Ricorrente.\+is\+Ricorrente (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Indica se la prenotazione è ricorrente. 
+
+\begin{DoxyPrecond}{Precondition}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Lo stato dell\textquotesingle{}oggetto non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Returns}
+true. 
+\end{DoxyReturn}
+
+
+Reimplemented from \textbf{ it.\+unisa.\+diem.\+softeng.\+Prenotazione.\+Prenotazione} \doxyref{}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione_a35e7c26abd3330bd90b449cc6199c085}.
+
+
+
+The documentation for this class was generated from the following file:\begin{DoxyCompactItemize}
+\item 
+Prenotazione/Prenotazione\+Ricorrente.\+java\end{DoxyCompactItemize}

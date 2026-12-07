@@ -1,0 +1,94 @@
+\doxysection{it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtro\+Aula Class Reference}
+\label{classit_1_1unisa_1_1diem_1_1softeng_1_1_filtri_1_1_filtro_aula}\index{it.unisa.diem.softeng.Filtri.FiltroAula@{it.unisa.diem.softeng.Filtri.FiltroAula}}
+
+
+Implementa un criterio di ricerca basato sull\textquotesingle{}aula associata alla prenotazione (cfr. IF-\/3.\+7 e IF-\/3.\+8).  
+
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\textbf{ Filtro\+Aula} (\textbf{ Aula} aula)
+\begin{DoxyCompactList}\small\item\em Costruttore con parametro per inizializzare il filtro sull\textquotesingle{}aula. \end{DoxyCompactList}\item 
+boolean \textbf{ check\+Filter} (Prenotazione p)
+\begin{DoxyCompactList}\small\item\em Verifica se l\textquotesingle{}aula della prenotazione coincide (secondo equals()) con quella del filtro. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implementa un criterio di ricerca basato sull\textquotesingle{}aula associata alla prenotazione (cfr. IF-\/3.\+7 e IF-\/3.\+8). 
+
+\begin{DoxyInvariant}{Invariant}
+aula != null 
+\end{DoxyInvariant}
+\begin{DoxySeeAlso}{See also}
+\doxyref{Filtrabile}{p.}{interfaceit_1_1unisa_1_1diem_1_1softeng_1_1_filtri_1_1_filtrabile} 
+
+IF-\/3.\+7 
+
+IF-\/3.\+8 
+\end{DoxySeeAlso}
+\begin{DoxyAuthor}{Author}
+Andrea Ubaldo Buscetto 
+\end{DoxyAuthor}
+
+
+\label{classit_1_1unisa_1_1diem_1_1softeng_1_1_filtri_1_1_filtro_aula_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\index{it.unisa.diem.softeng.Filtri.FiltroAula@{it.unisa.diem.softeng.Filtri.FiltroAula}!FiltroAula@{FiltroAula}}
+\index{FiltroAula@{FiltroAula}!it.unisa.diem.softeng.Filtri.FiltroAula@{it.unisa.diem.softeng.Filtri.FiltroAula}}
+\doxysubsubsection{FiltroAula()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_filtri_1_1_filtro_aula_a70043d1762ee664864218aa7400cef6a} 
+it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtro\+Aula.\+Filtro\+Aula (\begin{DoxyParamCaption}\item[{\textbf{ Aula}}]{aula}{}\end{DoxyParamCaption})}
+
+
+
+Costruttore con parametro per inizializzare il filtro sull\textquotesingle{}aula. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{in}}  & {\em aula} & \doxyref{Aula}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_aula} rispetto alla quale filtrare le prenotazioni. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+aula != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+viene creata un\textquotesingle{}istanza della classe e viene inizializzata con l\textquotesingle{}aula indicata. 
+\end{DoxyPostcond}
+
+
+\label{classit_1_1unisa_1_1diem_1_1softeng_1_1_filtri_1_1_filtro_aula_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\index{it.unisa.diem.softeng.Filtri.FiltroAula@{it.unisa.diem.softeng.Filtri.FiltroAula}!checkFilter@{checkFilter}}
+\index{checkFilter@{checkFilter}!it.unisa.diem.softeng.Filtri.FiltroAula@{it.unisa.diem.softeng.Filtri.FiltroAula}}
+\doxysubsubsection{checkFilter()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_filtri_1_1_filtro_aula_ad0c3b520b3f7003e3be403623feab099} 
+boolean it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtro\+Aula.\+check\+Filter (\begin{DoxyParamCaption}\item[{Prenotazione}]{p}{}\end{DoxyParamCaption})}
+
+
+
+Verifica se l\textquotesingle{}aula della prenotazione coincide (secondo equals()) con quella del filtro. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{in}}  & {\em p} & Prenotazione da valutare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+p != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Lo stato dell\textquotesingle{}oggetto passato in input non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Returns}
+true se p.\+get\+Aula.\+equals(this.\+aula) == true; false altrimenti. 
+\end{DoxyReturn}
+
+
+Implements \textbf{ it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtrabile} \doxyref{}{p.}{interfaceit_1_1unisa_1_1diem_1_1softeng_1_1_filtri_1_1_filtrabile_a4146962cab8db3e008e5260de6a8a3f6}.
+
+
+
+The documentation for this class was generated from the following file:\begin{DoxyCompactItemize}
+\item 
+Filtri/Filtro\+Aula.\+java\end{DoxyCompactItemize}

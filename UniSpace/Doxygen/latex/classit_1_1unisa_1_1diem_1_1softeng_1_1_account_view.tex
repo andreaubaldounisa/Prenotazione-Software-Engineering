@@ -1,0 +1,208 @@
+\doxysection{it.\+unisa.\+diem.\+softeng.\+Account\+View Class Reference}
+\label{classit_1_1unisa_1_1diem_1_1softeng_1_1_account_view}\index{it.unisa.diem.softeng.AccountView@{it.unisa.diem.softeng.AccountView}}
+
+
+Scena «\+Il mio account»: dati dell\textquotesingle{}utente e, solo per l\textquotesingle{}amministratore, gestione degli account (UI-\/9).  
+
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\label{classit_1_1unisa_1_1diem_1_1softeng_1_1_account_view_ae1877845e9819d9ea62e5fe6701f0367} 
+{\bfseries Account\+View} ()
+\begin{DoxyCompactList}\small\item\em Istanzia i controlli, configura le colonne e li dispone nella scena. \end{DoxyCompactList}\item 
+Parent \textbf{ get\+Root} ()
+\item 
+String\+Property \textbf{ get\+Lb\+Nome\+Utente\+Text\+Property} ()
+\item 
+String\+Property \textbf{ get\+Lb\+Ruolo\+Text\+Property} ()
+\item 
+String\+Property \textbf{ get\+Pf\+Nuova\+Password\+Text\+Property} ()
+\item 
+void \textbf{ set\+Account} (Observable\+List$<$ \textbf{ Account} $>$ account)
+\begin{DoxyCompactList}\small\item\em Mostra gli account nella tabella. \end{DoxyCompactList}\item 
+\textbf{ Account} \textbf{ get\+Account\+Selezionato} ()
+\item 
+Read\+Only\+Object\+Property$<$ \textbf{ Account} $>$ \textbf{ get\+Tabella\+Selected\+Item\+Property} ()
+\item 
+void \textbf{ bt\+Esci\+Set\+On\+Action} (Event\+Handler$<$ Action\+Event $>$ e)
+\item 
+void \textbf{ bt\+Nuovo\+Account\+Set\+On\+Action} (Event\+Handler$<$ Action\+Event $>$ e)
+\item 
+void \textbf{ bt\+Ripristina\+Password\+Set\+On\+Action} (Event\+Handler$<$ Action\+Event $>$ e)
+\item 
+void \textbf{ bt\+Rimuovi\+Account\+Set\+On\+Action} (Event\+Handler$<$ Action\+Event $>$ e)
+\item 
+void \textbf{ bt\+Ripristina\+Password\+Set\+Disable\+Property} (Observable\+Value$<$ Boolean $>$ boolean\+Observable)
+\item 
+void \textbf{ bt\+Rimuovi\+Account\+Set\+Disable\+Property} (Observable\+Value$<$ Boolean $>$ boolean\+Observable)
+\item 
+void \textbf{ box\+Amministrazione\+Set\+Visible\+Property} (Observable\+Value$<$ Boolean $>$ boolean\+Observable)
+\begin{DoxyCompactList}\small\item\em Mostra il pannello dell\textquotesingle{}amministratore solo quando la condizione è vera (NFC-\/24). \end{DoxyCompactList}\item 
+\label{classit_1_1unisa_1_1diem_1_1softeng_1_1_account_view_a67c4578c0151c5e2dcfaa07f73c64951} 
+void {\bfseries pulisci\+Nuova\+Password} ()
+\begin{DoxyCompactList}\small\item\em Svuota il campo della nuova password dopo il ripristino. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Scena «\+Il mio account»: dati dell\textquotesingle{}utente e, solo per l\textquotesingle{}amministratore, gestione degli account (UI-\/9). 
+
+Contiene solo controlli grafici; li collega \doxyref{Account\+Controller}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_account_controller}. Non espone i controlli: offre i getter delle loro Property e i setter dei comportamenti dei pulsanti, così il Controller non dipende dal tipo dei controlli usati. 
+
+\label{classit_1_1unisa_1_1diem_1_1softeng_1_1_account_view_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\index{it.unisa.diem.softeng.AccountView@{it.unisa.diem.softeng.AccountView}!boxAmministrazioneSetVisibleProperty@{boxAmministrazioneSetVisibleProperty}}
+\index{boxAmministrazioneSetVisibleProperty@{boxAmministrazioneSetVisibleProperty}!it.unisa.diem.softeng.AccountView@{it.unisa.diem.softeng.AccountView}}
+\doxysubsubsection{boxAmministrazioneSetVisibleProperty()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_account_view_a597895835f687567b3886b4d91fd2d5b} 
+void it.\+unisa.\+diem.\+softeng.\+Account\+View.\+box\+Amministrazione\+Set\+Visible\+Property (\begin{DoxyParamCaption}\item[{Observable\+Value$<$ Boolean $>$}]{boolean\+Observable}{}\end{DoxyParamCaption})}
+
+
+
+Mostra il pannello dell\textquotesingle{}amministratore solo quando la condizione è vera (NFC-\/24). 
+
+Quando è nascosto il pannello non occupa spazio nella scena. 
+\begin{DoxyParams}{Parameters}
+{\em boolean\+Observable} & condizione di visibilità \\
+\hline
+\end{DoxyParams}
+\index{it.unisa.diem.softeng.AccountView@{it.unisa.diem.softeng.AccountView}!btEsciSetOnAction@{btEsciSetOnAction}}
+\index{btEsciSetOnAction@{btEsciSetOnAction}!it.unisa.diem.softeng.AccountView@{it.unisa.diem.softeng.AccountView}}
+\doxysubsubsection{btEsciSetOnAction()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_account_view_aa4e2805e72ef3715944cfd6e35f98374} 
+void it.\+unisa.\+diem.\+softeng.\+Account\+View.\+bt\+Esci\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em e} & azione del pulsante «\+Esci» (UC-\/28) \\
+\hline
+\end{DoxyParams}
+\index{it.unisa.diem.softeng.AccountView@{it.unisa.diem.softeng.AccountView}!btNuovoAccountSetOnAction@{btNuovoAccountSetOnAction}}
+\index{btNuovoAccountSetOnAction@{btNuovoAccountSetOnAction}!it.unisa.diem.softeng.AccountView@{it.unisa.diem.softeng.AccountView}}
+\doxysubsubsection{btNuovoAccountSetOnAction()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_account_view_a3691dfcaf13dd3c60ce1c287c384929e} 
+void it.\+unisa.\+diem.\+softeng.\+Account\+View.\+bt\+Nuovo\+Account\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em e} & azione del pulsante «\+Nuovo account» (UC-\/02) \\
+\hline
+\end{DoxyParams}
+\index{it.unisa.diem.softeng.AccountView@{it.unisa.diem.softeng.AccountView}!btRimuoviAccountSetDisableProperty@{btRimuoviAccountSetDisableProperty}}
+\index{btRimuoviAccountSetDisableProperty@{btRimuoviAccountSetDisableProperty}!it.unisa.diem.softeng.AccountView@{it.unisa.diem.softeng.AccountView}}
+\doxysubsubsection{btRimuoviAccountSetDisableProperty()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_account_view_aa74ee1b7002bb2cfc88e5a793e136462} 
+void it.\+unisa.\+diem.\+softeng.\+Account\+View.\+bt\+Rimuovi\+Account\+Set\+Disable\+Property (\begin{DoxyParamCaption}\item[{Observable\+Value$<$ Boolean $>$}]{boolean\+Observable}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em boolean\+Observable} & condizione che disabilita «\+Rimuovi account» \\
+\hline
+\end{DoxyParams}
+\index{it.unisa.diem.softeng.AccountView@{it.unisa.diem.softeng.AccountView}!btRimuoviAccountSetOnAction@{btRimuoviAccountSetOnAction}}
+\index{btRimuoviAccountSetOnAction@{btRimuoviAccountSetOnAction}!it.unisa.diem.softeng.AccountView@{it.unisa.diem.softeng.AccountView}}
+\doxysubsubsection{btRimuoviAccountSetOnAction()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_account_view_a7177ccf739ce012f31d1ef67b5de14b2} 
+void it.\+unisa.\+diem.\+softeng.\+Account\+View.\+bt\+Rimuovi\+Account\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em e} & azione del pulsante «\+Rimuovi account» (UC-\/26) \\
+\hline
+\end{DoxyParams}
+\index{it.unisa.diem.softeng.AccountView@{it.unisa.diem.softeng.AccountView}!btRipristinaPasswordSetDisableProperty@{btRipristinaPasswordSetDisableProperty}}
+\index{btRipristinaPasswordSetDisableProperty@{btRipristinaPasswordSetDisableProperty}!it.unisa.diem.softeng.AccountView@{it.unisa.diem.softeng.AccountView}}
+\doxysubsubsection{btRipristinaPasswordSetDisableProperty()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_account_view_ac34ab1cd90f61212619f13dcf7ed8b46} 
+void it.\+unisa.\+diem.\+softeng.\+Account\+View.\+bt\+Ripristina\+Password\+Set\+Disable\+Property (\begin{DoxyParamCaption}\item[{Observable\+Value$<$ Boolean $>$}]{boolean\+Observable}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em boolean\+Observable} & condizione che disabilita «\+Ripristina password» \\
+\hline
+\end{DoxyParams}
+\index{it.unisa.diem.softeng.AccountView@{it.unisa.diem.softeng.AccountView}!btRipristinaPasswordSetOnAction@{btRipristinaPasswordSetOnAction}}
+\index{btRipristinaPasswordSetOnAction@{btRipristinaPasswordSetOnAction}!it.unisa.diem.softeng.AccountView@{it.unisa.diem.softeng.AccountView}}
+\doxysubsubsection{btRipristinaPasswordSetOnAction()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_account_view_add964f84b37903ed28458c7d7a321c67} 
+void it.\+unisa.\+diem.\+softeng.\+Account\+View.\+bt\+Ripristina\+Password\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em e} & azione del pulsante «\+Ripristina password» (UC-\/27) \\
+\hline
+\end{DoxyParams}
+\index{it.unisa.diem.softeng.AccountView@{it.unisa.diem.softeng.AccountView}!getAccountSelezionato@{getAccountSelezionato}}
+\index{getAccountSelezionato@{getAccountSelezionato}!it.unisa.diem.softeng.AccountView@{it.unisa.diem.softeng.AccountView}}
+\doxysubsubsection{getAccountSelezionato()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_account_view_abe345a8307abcc6e36b50fd702a3449c} 
+\textbf{ Account} it.\+unisa.\+diem.\+softeng.\+Account\+View.\+get\+Account\+Selezionato (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Returns}
+l\textquotesingle{}account selezionato nella tabella, oppure null 
+\end{DoxyReturn}
+\index{it.unisa.diem.softeng.AccountView@{it.unisa.diem.softeng.AccountView}!getLbNomeUtenteTextProperty@{getLbNomeUtenteTextProperty}}
+\index{getLbNomeUtenteTextProperty@{getLbNomeUtenteTextProperty}!it.unisa.diem.softeng.AccountView@{it.unisa.diem.softeng.AccountView}}
+\doxysubsubsection{getLbNomeUtenteTextProperty()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_account_view_a0c7bbcedbba0b4bf743d17b95fce0671} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Account\+View.\+get\+Lb\+Nome\+Utente\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Returns}
+il testo dell\textquotesingle{}etichetta con il nome dell\textquotesingle{}utente connesso 
+\end{DoxyReturn}
+\index{it.unisa.diem.softeng.AccountView@{it.unisa.diem.softeng.AccountView}!getLbRuoloTextProperty@{getLbRuoloTextProperty}}
+\index{getLbRuoloTextProperty@{getLbRuoloTextProperty}!it.unisa.diem.softeng.AccountView@{it.unisa.diem.softeng.AccountView}}
+\doxysubsubsection{getLbRuoloTextProperty()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_account_view_a02ccc1d86a8049ec3bb6e15fe8f0eb18} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Account\+View.\+get\+Lb\+Ruolo\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Returns}
+il testo dell\textquotesingle{}etichetta con il ruolo dell\textquotesingle{}utente connesso 
+\end{DoxyReturn}
+\index{it.unisa.diem.softeng.AccountView@{it.unisa.diem.softeng.AccountView}!getPfNuovaPasswordTextProperty@{getPfNuovaPasswordTextProperty}}
+\index{getPfNuovaPasswordTextProperty@{getPfNuovaPasswordTextProperty}!it.unisa.diem.softeng.AccountView@{it.unisa.diem.softeng.AccountView}}
+\doxysubsubsection{getPfNuovaPasswordTextProperty()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_account_view_ab69e11f0b924432b90bdbe8f2c52110f} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Account\+View.\+get\+Pf\+Nuova\+Password\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Returns}
+il testo, mascherato a schermo, della nuova password (UC-\/27, NFC-\/23) 
+\end{DoxyReturn}
+\index{it.unisa.diem.softeng.AccountView@{it.unisa.diem.softeng.AccountView}!getRoot@{getRoot}}
+\index{getRoot@{getRoot}!it.unisa.diem.softeng.AccountView@{it.unisa.diem.softeng.AccountView}}
+\doxysubsubsection{getRoot()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_account_view_aa1d600cbc49d9c35ac8ae5fc5a4f098a} 
+Parent it.\+unisa.\+diem.\+softeng.\+Account\+View.\+get\+Root (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Returns}
+il nodo radice, da inserire nella finestra (Main) 
+\end{DoxyReturn}
+\index{it.unisa.diem.softeng.AccountView@{it.unisa.diem.softeng.AccountView}!getTabellaSelectedItemProperty@{getTabellaSelectedItemProperty}}
+\index{getTabellaSelectedItemProperty@{getTabellaSelectedItemProperty}!it.unisa.diem.softeng.AccountView@{it.unisa.diem.softeng.AccountView}}
+\doxysubsubsection{getTabellaSelectedItemProperty()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_account_view_abb95075c609ee1071dbbda59f8be69ea} 
+Read\+Only\+Object\+Property$<$ \textbf{ Account} $>$ it.\+unisa.\+diem.\+softeng.\+Account\+View.\+get\+Tabella\+Selected\+Item\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Returns}
+la proprietà dell\textquotesingle{}account selezionato, per abilitare o disabilitare i pulsanti 
+\end{DoxyReturn}
+\index{it.unisa.diem.softeng.AccountView@{it.unisa.diem.softeng.AccountView}!setAccount@{setAccount}}
+\index{setAccount@{setAccount}!it.unisa.diem.softeng.AccountView@{it.unisa.diem.softeng.AccountView}}
+\doxysubsubsection{setAccount()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_account_view_a47d1cec31787a0cb7d1b297da9418deb} 
+void it.\+unisa.\+diem.\+softeng.\+Account\+View.\+set\+Account (\begin{DoxyParamCaption}\item[{Observable\+List$<$ \textbf{ Account} $>$}]{account}{}\end{DoxyParamCaption})}
+
+
+
+Mostra gli account nella tabella. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em account} & elenco da mostrare, già ordinato (es. Sorted\+List con \doxyref{Account.\+PER\+\_\+\+NOME\+\_\+\+UTENTE}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_account_ae149e1074683f6e3c6c9c81935f048b8}) \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following file:\begin{DoxyCompactItemize}
+\item 
+Account\+View.\+java\end{DoxyCompactItemize}

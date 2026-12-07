@@ -1,0 +1,589 @@
+\doxysection{it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View Class Reference}
+\label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_view_1_1_prenotazione_view}\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+
+
+classe che rappresenta la view per la gestione delle prenotazioni (visualizzazione, inserimento, modifica , cancellazione e ricerca) Usa la classe innestata Riga\+Prenotazione per rappresentare le singole righe della tabella delle prenotazioni.  
+
+
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class {\bfseries Riga\+Prenotazione}
+\begin{DoxyCompactList}\small\item\em Classe innestata che rappresenta una voce nella Table\+View. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\textbf{ Prenotazione\+View} ()
+\begin{DoxyCompactList}\small\item\em Costruttore che inizializza e organizza tutti i componenti grafici della vista. \end{DoxyCompactList}\item 
+Parent \textbf{ get\+Root} ()
+\begin{DoxyCompactList}\small\item\em Getter del nodo radice della scena. La restituzione avviene come Parent per nascondere all\textquotesingle{}esterno l\textquotesingle{}implementazione della view e, dunque, per favorirne la manutenibilità. \end{DoxyCompactList}\item 
+Object\+Property$<$ Local\+Date $>$ \textbf{ get\+Date\+Picker\+Value\+Property} ()
+\begin{DoxyCompactList}\small\item\em Getter della property relativa alla data selezionata nel filtro di ricerca. \end{DoxyCompactList}\item 
+String\+Property \textbf{ get\+Tf\+Start\+Hour\+Text\+Property} ()
+\begin{DoxyCompactList}\small\item\em Getter della property relativa all\textquotesingle{}ora di inizio attività inserita nel filtro. \end{DoxyCompactList}\item 
+String\+Property \textbf{ get\+Tf\+End\+Hour\+Text\+Property} ()
+\begin{DoxyCompactList}\small\item\em Getter della property relativa all\textquotesingle{}ora di fine attività inserita nel filtro. \end{DoxyCompactList}\item 
+String\+Property \textbf{ get\+Tf\+Codice\+Aula\+Text\+Property} ()
+\begin{DoxyCompactList}\small\item\em Getter della property relativa al codice aula inserito nel filtro. \end{DoxyCompactList}\item 
+String\+Property \textbf{ get\+Tf\+Email\+Docente\+Text\+Property} ()
+\begin{DoxyCompactList}\small\item\em Getter della property relativa all\textquotesingle{}email del docente inserito nel filtro. \end{DoxyCompactList}\item 
+Object\+Property$<$ \textbf{ Tipo\+Attivita} $>$ \textbf{ get\+Cb\+Tipo\+Attivita\+Value\+Property} ()
+\begin{DoxyCompactList}\small\item\em Getter della property relativa alla tipologia di attività selezionata nel filtro. \end{DoxyCompactList}\item 
+void \textbf{ set\+Prenotazioni} (Observable\+List$<$ Riga\+Prenotazione $>$ prenotazioni)
+\begin{DoxyCompactList}\small\item\em Popola la tabella con le righe delle prenotazioni riportate in input. \end{DoxyCompactList}\item 
+Riga\+Prenotazione \textbf{ get\+Prenotazione\+Selezionata} ()
+\begin{DoxyCompactList}\small\item\em Restituisce la riga attualmente selezionata nella tabella delle prenotazioni. \end{DoxyCompactList}\item 
+Read\+Only\+Object\+Property$<$ Riga\+Prenotazione $>$ \textbf{ tabella\+Selected\+Item\+Property} ()
+\begin{DoxyCompactList}\small\item\em Getter della property in sola lettura relativa alla riga selezionata nella tabella. \end{DoxyCompactList}\item 
+void \textbf{ bt\+Nuova\+Prenotazione\+Set\+On\+Action} (Event\+Handler$<$ Action\+Event $>$ e)
+\begin{DoxyCompactList}\small\item\em Associa un handler all\textquotesingle{}evento di click sul pulsante Nuova \doxyref{Prenotazione}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione}. \end{DoxyCompactList}\item 
+void \textbf{ bt\+Cerca\+Set\+On\+Action} (Event\+Handler$<$ Action\+Event $>$ e)
+\begin{DoxyCompactList}\small\item\em Associa un handler all\textquotesingle{}evento di click sul pulsante Cerca. \end{DoxyCompactList}\item 
+void \textbf{ bt\+Reset\+Set\+On\+Action} (Event\+Handler$<$ Action\+Event $>$ e)
+\begin{DoxyCompactList}\small\item\em Associa un handler all\textquotesingle{}evento di click sul pulsante Reset dei filtri. \end{DoxyCompactList}\item 
+void \textbf{ bt\+Modifica\+Prenotazione\+Set\+On\+Action} (Event\+Handler$<$ Action\+Event $>$ e)
+\begin{DoxyCompactList}\small\item\em Associa un handler all\textquotesingle{}evento di click sul pulsante Modifica \doxyref{Prenotazione}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione}. \end{DoxyCompactList}\item 
+void \textbf{ bt\+Rimuovi\+Prenotazione\+Set\+On\+Action} (Event\+Handler$<$ Action\+Event $>$ e)
+\begin{DoxyCompactList}\small\item\em Associa un handler all\textquotesingle{}evento di click sul pulsante Rimuovi \doxyref{Prenotazione}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione}. \end{DoxyCompactList}\item 
+void \textbf{ bt\+Rimuovi\+Occorrenza\+Set\+On\+Action} (Event\+Handler$<$ Action\+Event $>$ e)
+\begin{DoxyCompactList}\small\item\em Associa un handler all\textquotesingle{}evento di click sul pulsante Rimuovi Occorrenza. \end{DoxyCompactList}\item 
+void \textbf{ bt\+Modifica\+Prenotazione\+Set\+Disable\+Property} (Observable\+Value$<$ Boolean $>$ boolean\+Observable)
+\begin{DoxyCompactList}\small\item\em Collega la proprietà di disabilitazione del pulsante Modifica \doxyref{Prenotazione}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione} a un valore osservabile. \end{DoxyCompactList}\item 
+void \textbf{ bt\+Rimuovi\+Prenotazione\+Set\+Disable\+Property} (Observable\+Value$<$ Boolean $>$ boolean\+Observable)
+\begin{DoxyCompactList}\small\item\em Collega la proprietà di disabilitazione del pulsante Rimuovi \doxyref{Prenotazione}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione} a un valore osservabile. \end{DoxyCompactList}\item 
+void \textbf{ bt\+Rimuovi\+Occorrenza\+Set\+Disable\+Property} (Observable\+Value$<$ Boolean $>$ boolean\+Observable)
+\begin{DoxyCompactList}\small\item\em Collega la proprietà di disabilitazione del pulsante Rimuovi Occorrenza a un valore osservabile. \end{DoxyCompactList}\item 
+void \textbf{ bt\+Dash\+Board\+View\+Set\+On\+Action} (Event\+Handler$<$ Action\+Event $>$ e)
+\begin{DoxyCompactList}\small\item\em Associa un handler all\textquotesingle{}evento di click sul pulsante bt\+Dashboard\+View. \end{DoxyCompactList}\item 
+void \textbf{ bt\+Prenotazioni\+View\+Set\+On\+Action} (Event\+Handler$<$ Action\+Event $>$ e)
+\begin{DoxyCompactList}\small\item\em Associa un handler all\textquotesingle{}evento di click sul pulsante bt\+Prenotazioni\+View. \end{DoxyCompactList}\item 
+void \textbf{ bt\+Aule\+View\+Set\+On\+Action} (Event\+Handler$<$ Action\+Event $>$ e)
+\begin{DoxyCompactList}\small\item\em Associa un handler all\textquotesingle{}evento di click sul pulsante bt\+Aule\+View. \end{DoxyCompactList}\item 
+void \textbf{ bt\+Docenti\+View\+Set\+On\+Action} (Event\+Handler$<$ Action\+Event $>$ e)
+\begin{DoxyCompactList}\small\item\em Associa un handler all\textquotesingle{}evento di click sul pulsante bt\+Docenti\+View. \end{DoxyCompactList}\item 
+void \textbf{ reset\+Filtri} ()
+\begin{DoxyCompactList}\small\item\em Ripristina tutti i campi di filtro ai valori di default. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+classe che rappresenta la view per la gestione delle prenotazioni (visualizzazione, inserimento, modifica , cancellazione e ricerca) Usa la classe innestata Riga\+Prenotazione per rappresentare le singole righe della tabella delle prenotazioni. 
+
+\begin{DoxyInvariant}{Invariant}
+root != null \&\& tabella != null 
+\end{DoxyInvariant}
+\begin{DoxySeeAlso}{See also}
+DF-\/19 
+\end{DoxySeeAlso}
+\begin{DoxyAuthor}{Author}
+Andrea Ubaldo Buscetto 
+\end{DoxyAuthor}
+
+
+\label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_view_1_1_prenotazione_view_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!PrenotazioneView@{PrenotazioneView}}
+\index{PrenotazioneView@{PrenotazioneView}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{PrenotazioneView()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_view_1_1_prenotazione_view_ae8e67ecff0e9b8f74f2d7481aac7b521} 
+it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+Prenotazione\+View (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Costruttore che inizializza e organizza tutti i componenti grafici della vista. 
+
+\begin{DoxyPrecond}{Precondition}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Viene creata un\textquotesingle{}istanza della vista. La vista è organizzata correttamente. 
+\end{DoxyPostcond}
+
+
+\label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_view_1_1_prenotazione_view_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!btAuleViewSetOnAction@{btAuleViewSetOnAction}}
+\index{btAuleViewSetOnAction@{btAuleViewSetOnAction}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{btAuleViewSetOnAction()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_view_1_1_prenotazione_view_a4d9248dea310f589a590212dccdb3fff} 
+void it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+bt\+Aule\+View\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+
+
+Associa un handler all\textquotesingle{}evento di click sul pulsante bt\+Aule\+View. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{in}}  & {\em e} & Handler dell\textquotesingle{}evento Action\+Event. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+e != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Il comportamento specificato viene associato al pulsante bt\+Aule\+View. 
+\end{DoxyPostcond}
+\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!btCercaSetOnAction@{btCercaSetOnAction}}
+\index{btCercaSetOnAction@{btCercaSetOnAction}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{btCercaSetOnAction()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_view_1_1_prenotazione_view_a9d7c97fd2f355b1aba749c3d546d3715} 
+void it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+bt\+Cerca\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+
+
+Associa un handler all\textquotesingle{}evento di click sul pulsante Cerca. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{in}}  & {\em e} & Handler dell\textquotesingle{}evento Action\+Event. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+e != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Il comportamento specificato viene associato al pulsante bt\+Cerca. 
+\end{DoxyPostcond}
+\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!btDashBoardViewSetOnAction@{btDashBoardViewSetOnAction}}
+\index{btDashBoardViewSetOnAction@{btDashBoardViewSetOnAction}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{btDashBoardViewSetOnAction()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_view_1_1_prenotazione_view_a3e2b9a229e655d6b1bcfe274d1ab8148} 
+void it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+bt\+Dash\+Board\+View\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+
+
+Associa un handler all\textquotesingle{}evento di click sul pulsante bt\+Dashboard\+View. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{in}}  & {\em e} & Handler dell\textquotesingle{}evento Action\+Event. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+e != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Il comportamento specificato viene associato al pulsante bt\+Dash\+Board\+View. 
+\end{DoxyPostcond}
+\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!btDocentiViewSetOnAction@{btDocentiViewSetOnAction}}
+\index{btDocentiViewSetOnAction@{btDocentiViewSetOnAction}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{btDocentiViewSetOnAction()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_view_1_1_prenotazione_view_a817a6ad9cf50cbf51c9b1261961c514c} 
+void it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+bt\+Docenti\+View\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+
+
+Associa un handler all\textquotesingle{}evento di click sul pulsante bt\+Docenti\+View. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{in}}  & {\em e} & Handler dell\textquotesingle{}evento Action\+Event. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+e != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Il comportamento specificato viene associato al pulsante bt\+Docenti\+View. 
+\end{DoxyPostcond}
+\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!btModificaPrenotazioneSetDisableProperty@{btModificaPrenotazioneSetDisableProperty}}
+\index{btModificaPrenotazioneSetDisableProperty@{btModificaPrenotazioneSetDisableProperty}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{btModificaPrenotazioneSetDisableProperty()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_view_1_1_prenotazione_view_aaef9cb99192918d8bb89cb8c6c4f906b} 
+void it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+bt\+Modifica\+Prenotazione\+Set\+Disable\+Property (\begin{DoxyParamCaption}\item[{Observable\+Value$<$ Boolean $>$}]{boolean\+Observable}{}\end{DoxyParamCaption})}
+
+
+
+Collega la proprietà di disabilitazione del pulsante Modifica \doxyref{Prenotazione}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione} a un valore osservabile. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{in}}  & {\em boolean\+Observable} & Valore booleano osservabile che controlla l\textquotesingle{}abilitazione del pulsante. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+boolean\+Observable != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+La disable\+Property di bt\+Modifica\+Prenotazione è vincolata a boolean\+Observable. 
+\end{DoxyPostcond}
+\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!btModificaPrenotazioneSetOnAction@{btModificaPrenotazioneSetOnAction}}
+\index{btModificaPrenotazioneSetOnAction@{btModificaPrenotazioneSetOnAction}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{btModificaPrenotazioneSetOnAction()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_view_1_1_prenotazione_view_a0d95448bb2093f5c011095f8c5ea7ba3} 
+void it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+bt\+Modifica\+Prenotazione\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+
+
+Associa un handler all\textquotesingle{}evento di click sul pulsante Modifica \doxyref{Prenotazione}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione}. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{in}}  & {\em e} & Handler dell\textquotesingle{}evento Action\+Event. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+e != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Il comportamento specificato viene associato al pulsante bt\+Modifica\+Prenotazione. 
+\end{DoxyPostcond}
+\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!btNuovaPrenotazioneSetOnAction@{btNuovaPrenotazioneSetOnAction}}
+\index{btNuovaPrenotazioneSetOnAction@{btNuovaPrenotazioneSetOnAction}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{btNuovaPrenotazioneSetOnAction()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_view_1_1_prenotazione_view_af4c9bcda7c01206b700eb4772d8e97ba} 
+void it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+bt\+Nuova\+Prenotazione\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+
+
+Associa un handler all\textquotesingle{}evento di click sul pulsante Nuova \doxyref{Prenotazione}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione}. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{in}}  & {\em e} & Handler dell\textquotesingle{}evento Action\+Event. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+e != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Il comportamento specificato viene associato al pulsante bt\+Nuova\+Prenotazione. 
+\end{DoxyPostcond}
+\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!btPrenotazioniViewSetOnAction@{btPrenotazioniViewSetOnAction}}
+\index{btPrenotazioniViewSetOnAction@{btPrenotazioniViewSetOnAction}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{btPrenotazioniViewSetOnAction()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_view_1_1_prenotazione_view_a8df8dcc679bd1b15c97acad75e2ee8fd} 
+void it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+bt\+Prenotazioni\+View\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+
+
+Associa un handler all\textquotesingle{}evento di click sul pulsante bt\+Prenotazioni\+View. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{in}}  & {\em e} & Handler dell\textquotesingle{}evento Action\+Event. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+e != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Il comportamento specificato viene associato al pulsante bt\+Prenotazioni\+View. 
+\end{DoxyPostcond}
+\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!btResetSetOnAction@{btResetSetOnAction}}
+\index{btResetSetOnAction@{btResetSetOnAction}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{btResetSetOnAction()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_view_1_1_prenotazione_view_ae0c73608c068e06e56510b902d43c64b} 
+void it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+bt\+Reset\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+
+
+Associa un handler all\textquotesingle{}evento di click sul pulsante Reset dei filtri. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{in}}  & {\em e} & Handler dell\textquotesingle{}evento Action\+Event. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+e != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Il comportamento specificato viene associato al pulsante bt\+Reset. 
+\end{DoxyPostcond}
+\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!btRimuoviOccorrenzaSetDisableProperty@{btRimuoviOccorrenzaSetDisableProperty}}
+\index{btRimuoviOccorrenzaSetDisableProperty@{btRimuoviOccorrenzaSetDisableProperty}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{btRimuoviOccorrenzaSetDisableProperty()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_view_1_1_prenotazione_view_a014d0571431bd198b47d884ab7d70cc6} 
+void it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+bt\+Rimuovi\+Occorrenza\+Set\+Disable\+Property (\begin{DoxyParamCaption}\item[{Observable\+Value$<$ Boolean $>$}]{boolean\+Observable}{}\end{DoxyParamCaption})}
+
+
+
+Collega la proprietà di disabilitazione del pulsante Rimuovi Occorrenza a un valore osservabile. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{in}}  & {\em boolean\+Observable} & Valore booleano osservabile che controlla l\textquotesingle{}abilitazione del pulsante. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+boolean\+Observable != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+La disable\+Property di bt\+Rimuovi\+Occorrenza è vincolata a boolean\+Observable. 
+\end{DoxyPostcond}
+\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!btRimuoviOccorrenzaSetOnAction@{btRimuoviOccorrenzaSetOnAction}}
+\index{btRimuoviOccorrenzaSetOnAction@{btRimuoviOccorrenzaSetOnAction}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{btRimuoviOccorrenzaSetOnAction()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_view_1_1_prenotazione_view_a6619c70a4d5fd278ea76ba7a8b50407f} 
+void it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+bt\+Rimuovi\+Occorrenza\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+
+
+Associa un handler all\textquotesingle{}evento di click sul pulsante Rimuovi Occorrenza. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{in}}  & {\em e} & Handler dell\textquotesingle{}evento Action\+Event. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+e != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Il comportamento specificato viene associato al pulsante bt\+Rimuovi\+Occorrenza. 
+\end{DoxyPostcond}
+\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!btRimuoviPrenotazioneSetDisableProperty@{btRimuoviPrenotazioneSetDisableProperty}}
+\index{btRimuoviPrenotazioneSetDisableProperty@{btRimuoviPrenotazioneSetDisableProperty}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{btRimuoviPrenotazioneSetDisableProperty()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_view_1_1_prenotazione_view_a1b313ecee6796d8969a9d958221e2f3c} 
+void it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+bt\+Rimuovi\+Prenotazione\+Set\+Disable\+Property (\begin{DoxyParamCaption}\item[{Observable\+Value$<$ Boolean $>$}]{boolean\+Observable}{}\end{DoxyParamCaption})}
+
+
+
+Collega la proprietà di disabilitazione del pulsante Rimuovi \doxyref{Prenotazione}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione} a un valore osservabile. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{in}}  & {\em boolean\+Observable} & Valore booleano osservabile che controlla l\textquotesingle{}abilitazione del pulsante. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+boolean\+Observable != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+La disable\+Property di bt\+Rimuovi\+Prenotazione è vincolata a boolean\+Observable. 
+\end{DoxyPostcond}
+\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!btRimuoviPrenotazioneSetOnAction@{btRimuoviPrenotazioneSetOnAction}}
+\index{btRimuoviPrenotazioneSetOnAction@{btRimuoviPrenotazioneSetOnAction}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{btRimuoviPrenotazioneSetOnAction()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_view_1_1_prenotazione_view_a0d1ad7f7d53f1cb532c84b37d56be156} 
+void it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+bt\+Rimuovi\+Prenotazione\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+
+
+Associa un handler all\textquotesingle{}evento di click sul pulsante Rimuovi \doxyref{Prenotazione}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione}. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{in}}  & {\em e} & Handler dell\textquotesingle{}evento Action\+Event. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+e != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Il comportamento specificato viene associato al pulsante bt\+Rimuovi\+Prenotazione. 
+\end{DoxyPostcond}
+\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!getCbTipoAttivitaValueProperty@{getCbTipoAttivitaValueProperty}}
+\index{getCbTipoAttivitaValueProperty@{getCbTipoAttivitaValueProperty}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{getCbTipoAttivitaValueProperty()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_view_1_1_prenotazione_view_ade4f21c12d4ba0db4478edb1c4d9917a} 
+Object\+Property$<$ \textbf{ Tipo\+Attivita} $>$ it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+get\+Cb\+Tipo\+Attivita\+Value\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter della property relativa alla tipologia di attività selezionata nel filtro. 
+
+\begin{DoxyPrecond}{Precondition}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Lo stato della vista non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Returns}
+Tipo di attività scelta nella combo\+Box. 
+\end{DoxyReturn}
+\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!getDatePickerValueProperty@{getDatePickerValueProperty}}
+\index{getDatePickerValueProperty@{getDatePickerValueProperty}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{getDatePickerValueProperty()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_view_1_1_prenotazione_view_aa554a5199076310cb944c2b5f3d8f509} 
+Object\+Property$<$ Local\+Date $>$ it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+get\+Date\+Picker\+Value\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter della property relativa alla data selezionata nel filtro di ricerca. 
+
+\begin{DoxyPrecond}{Precondition}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Lo stato della vista non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Returns}
+Data selezionata dall\textquotesingle{}utente. 
+\end{DoxyReturn}
+\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!getPrenotazioneSelezionata@{getPrenotazioneSelezionata}}
+\index{getPrenotazioneSelezionata@{getPrenotazioneSelezionata}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{getPrenotazioneSelezionata()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_view_1_1_prenotazione_view_a07a633ad6ee8df6145a14adb572e59d9} 
+Riga\+Prenotazione it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+get\+Prenotazione\+Selezionata (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Restituisce la riga attualmente selezionata nella tabella delle prenotazioni. 
+
+\begin{DoxyPrecond}{Precondition}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Lo stato della vista non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Returns}
+Riga\+Prenotazione selezionata, oppure null se nessuna riga è selezionata. 
+\end{DoxyReturn}
+\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!getRoot@{getRoot}}
+\index{getRoot@{getRoot}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{getRoot()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_view_1_1_prenotazione_view_a844a44d7344370cced900341e3e0060e} 
+Parent it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+get\+Root (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter del nodo radice della scena. La restituzione avviene come Parent per nascondere all\textquotesingle{}esterno l\textquotesingle{}implementazione della view e, dunque, per favorirne la manutenibilità. 
+
+\begin{DoxyPrecond}{Precondition}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Lo stato della vista non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Returns}
+Nodo radice Parent (Border\+Pane) della vista. 
+\end{DoxyReturn}
+\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!getTfCodiceAulaTextProperty@{getTfCodiceAulaTextProperty}}
+\index{getTfCodiceAulaTextProperty@{getTfCodiceAulaTextProperty}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{getTfCodiceAulaTextProperty()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_view_1_1_prenotazione_view_a5b08a6d136461366e8535af415126ff4} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+get\+Tf\+Codice\+Aula\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter della property relativa al codice aula inserito nel filtro. 
+
+\begin{DoxyPrecond}{Precondition}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Lo stato della vista non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Returns}
+String\+Property associata al campo tf\+Codice\+Aula. 
+\end{DoxyReturn}
+\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!getTfEmailDocenteTextProperty@{getTfEmailDocenteTextProperty}}
+\index{getTfEmailDocenteTextProperty@{getTfEmailDocenteTextProperty}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{getTfEmailDocenteTextProperty()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_view_1_1_prenotazione_view_a6bd313dfd843e69788e9cb38cece9c5e} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+get\+Tf\+Email\+Docente\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter della property relativa all\textquotesingle{}email del docente inserito nel filtro. 
+
+\begin{DoxyPrecond}{Precondition}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Lo stato della vista non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Returns}
+String\+Property associata al campo tf\+Email\+Docente. 
+\end{DoxyReturn}
+\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!getTfEndHourTextProperty@{getTfEndHourTextProperty}}
+\index{getTfEndHourTextProperty@{getTfEndHourTextProperty}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{getTfEndHourTextProperty()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_view_1_1_prenotazione_view_ad40121f01065d9c0c6c391f146e0d623} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+get\+Tf\+End\+Hour\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter della property relativa all\textquotesingle{}ora di fine attività inserita nel filtro. 
+
+\begin{DoxyPrecond}{Precondition}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Lo stato della vista non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Returns}
+String\+Property associata al campo tf\+End\+Hour. 
+\end{DoxyReturn}
+\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!getTfStartHourTextProperty@{getTfStartHourTextProperty}}
+\index{getTfStartHourTextProperty@{getTfStartHourTextProperty}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{getTfStartHourTextProperty()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_view_1_1_prenotazione_view_a033de9e7346761104a8b18f1c320f1d9} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+get\+Tf\+Start\+Hour\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter della property relativa all\textquotesingle{}ora di inizio attività inserita nel filtro. 
+
+\begin{DoxyPrecond}{Precondition}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Lo stato della vista non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Returns}
+String\+Property associata al campo tf\+Start\+Hour. 
+\end{DoxyReturn}
+\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!resetFiltri@{resetFiltri}}
+\index{resetFiltri@{resetFiltri}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{resetFiltri()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_view_1_1_prenotazione_view_a1336145845741719d33f275f4d6087c7} 
+void it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+reset\+Filtri (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Ripristina tutti i campi di filtro ai valori di default. 
+
+\begin{DoxyPrecond}{Precondition}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Tutti i controlli di ricerca e filtro saranno impostati ai valori di default. 
+\end{DoxyPostcond}
+\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!setPrenotazioni@{setPrenotazioni}}
+\index{setPrenotazioni@{setPrenotazioni}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{setPrenotazioni()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_view_1_1_prenotazione_view_ad4d81971939575ac3271d1f3de297ab7} 
+void it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+set\+Prenotazioni (\begin{DoxyParamCaption}\item[{Observable\+List$<$ Riga\+Prenotazione $>$}]{prenotazioni}{}\end{DoxyParamCaption})}
+
+
+
+Popola la tabella con le righe delle prenotazioni riportate in input. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{in}}  & {\em prenotazioni} & Lista osservabile di righe da mostrare nella Table\+View. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+prenotazioni != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+La tabella viene aggiornata (il sistema è reattivo) con gli elementi forniti. 
+\end{DoxyPostcond}
+\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!tabellaSelectedItemProperty@{tabellaSelectedItemProperty}}
+\index{tabellaSelectedItemProperty@{tabellaSelectedItemProperty}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{tabellaSelectedItemProperty()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_view_1_1_prenotazione_view_a4c367badf4c83c44b7adf818def55c2b} 
+Read\+Only\+Object\+Property$<$ Riga\+Prenotazione $>$ it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+tabella\+Selected\+Item\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter della property in sola lettura relativa alla riga selezionata nella tabella. 
+
+\begin{DoxyPrecond}{Precondition}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Lo stato della vista non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Returns}
+Property della riga selezionata della tabella. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following file:\begin{DoxyCompactItemize}
+\item 
+Prenotazione\+View/Prenotazione\+View.\+java\end{DoxyCompactItemize}

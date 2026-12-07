@@ -1,0 +1,17 @@
+var searchData=
+[
+  ['inviaricevuta_0',['inviaRicevuta',['../classit_1_1unisa_1_1diem_1_1softeng_1_1_notifica_1_1_notifica_email.html#aba5923461fbec428f22cc4c59efc26d9',1,'it.unisa.diem.softeng.Notifica.NotificaEmail.inviaRicevuta()'],['../interfaceit_1_1unisa_1_1diem_1_1softeng_1_1_notifica_1_1_notificatore.html#ac34b0635a2e8fe03bcf0e619d0480cc3',1,'it.unisa.diem.softeng.Notifica.Notificatore.inviaRicevuta()']]],
+  ['isamministratore_1',['isAmministratore',['../classit_1_1unisa_1_1diem_1_1softeng_1_1_account.html#aa47be82276067b7b638e8d9a2b21eb8f',1,'it::unisa::diem::softeng::Account']]],
+  ['isamministratoreautenticato_2',['isAmministratoreAutenticato',['../classit_1_1unisa_1_1diem_1_1softeng_1_1_gestore_account.html#a4e7735f32dbaafbf3011a59a883ac7a7',1,'it::unisa::diem::softeng::GestoreAccount']]],
+  ['iscompatibile_3',['isCompatibile',['../interfaceit_1_1unisa_1_1diem_1_1softeng_1_1_controllo_compatibilita_periodo.html#a05949fe0e7476f62ac43b120d37dd257',1,'it::unisa::diem::softeng::ControlloCompatibilitaPeriodo']]],
+  ['iscompleta_4',['isCompleta',['../classit_1_1unisa_1_1diem_1_1softeng_1_1_notifica_1_1_configurazione_mail.html#acf25f1a85fe6d4fccbadede8cead6eee',1,'it::unisa::diem::softeng::Notifica::ConfigurazioneMail']]],
+  ['isdominiovalido_5',['isDominioValido',['../classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione.html#a2bb55057a4640f3849d180eff3a1b502',1,'it::unisa::diem::softeng::Configurazione']]],
+  ['isemailistituzionale_6',['isEmailIstituzionale',['../classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione.html#aec9746056ecb33af5989ac3fedd17300',1,'it::unisa::diem::softeng::Configurazione']]],
+  ['isfestivo_7',['isFestivo',['../classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione.html#a23631973eaaeb2dfcf68ccfe84f05c89',1,'it::unisa::diem::softeng::Configurazione']]],
+  ['isgiornoprenotabile_8',['isGiornoPrenotabile',['../classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione.html#afa81ce91196665b7a9a3af4212232407',1,'it::unisa::diem::softeng::Configurazione']]],
+  ['isnelperiodo_9',['isNelPeriodo',['../classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione.html#a628a1d44ba8ba350451889e151f80ffc',1,'it::unisa::diem::softeng::Configurazione']]],
+  ['ispasswordvalida_10',['isPasswordValida',['../classit_1_1unisa_1_1diem_1_1softeng_1_1_gestore_account.html#a643ea54b13766f08342e19043cba67c1',1,'it::unisa::diem::softeng::GestoreAccount']]],
+  ['isperiodoimpostato_11',['isPeriodoImpostato',['../classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione.html#aa6cb0a621b85d20f779f9f8d9ce28d0b',1,'it::unisa::diem::softeng::Configurazione']]],
+  ['isprimoavvio_12',['isPrimoAvvio',['../classit_1_1unisa_1_1diem_1_1softeng_1_1_gestore_account.html#a5285d9122ec254f42f95a295c549ecc0',1,'it::unisa::diem::softeng::GestoreAccount']]],
+  ['isricorrente_13',['isRicorrente',['../classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione.html#a35e7c26abd3330bd90b449cc6199c085',1,'it.unisa.diem.softeng.Prenotazione.Prenotazione.isRicorrente()'],['../classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione_ricorrente.html#adda2751563a2eb3079faac7f935668b4',1,'it.unisa.diem.softeng.Prenotazione.PrenotazioneRicorrente.isRicorrente()'],['../classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione_singola.html#a7fe92079c0644e1b97c8af726f3cbfb8',1,'it.unisa.diem.softeng.Prenotazione.PrenotazioneSingola.isRicorrente()']]]
+];
