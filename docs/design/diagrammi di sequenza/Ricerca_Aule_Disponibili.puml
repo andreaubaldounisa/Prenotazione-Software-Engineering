@@ -1,0 +1,39 @@
+@startuml
+title IF-1.6 – Visualizza Aule Disponibili
+
+skin rose
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam responseMessageBelowArrow true
+hide footbox
+
+actor "Segretario" as S
+participant ":AulaView" as V
+participant ":AulaController" as C
+participant ":ArchivioAule" as A
+participant ":ArchivioPrenotazioni" as P
+participant "Dialoghi" as D
+
+S -> V : inserisce data, fascia oraria e conferma
+V -> C ++ : caricaAuleDisponibili(data, oraInizio, oraFine)
+
+alt #E2F4DF fascia oraria valida
+    C -> A ++ : getAuleDisponibili(data, oraInizio, oraFine)
+    A -> P ++ : getCodiciAuleOccupate(data, oraInizio, oraFine)
+    return codiciOccupati
+    A --> C -- : auleDisponibili
+
+    alt #E2F4DF almeno un'aula disponibile
+        C -> V ++ : mostraAule(auleDisponibili)
+        return
+    else #FFF8E1 nessuna aula disponibile
+        C -> V ++ : mostraMessaggio("Nessuna aula disponibile")
+        return
+    end
+else #DCEBFA fascia oraria non valida
+    C -> D ++ : mostraErrore("Intervallo orario non valido")
+    return
+end
+
+deactivate C
+@enduml
