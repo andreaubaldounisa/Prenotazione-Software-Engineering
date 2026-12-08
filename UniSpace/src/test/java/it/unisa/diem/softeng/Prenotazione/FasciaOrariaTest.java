@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- *
+ * @brief Test della classe FasciaOraria
  * @author Andrea Ubaldo Buscetto
  */
 public class FasciaOrariaTest
@@ -34,16 +34,7 @@ public class FasciaOrariaTest
     {
         System.out.println("Test di FasciaOraria: ora di inizio nulla");
         
-        try
-        {
-            FasciaOraria f = new FasciaOraria(null,LocalTime.of(13,25));
-        }
-        catch(IllegalArgumentException ex)
-        {
-            assertTrue(true);
-            return;
-        }
-        fail();
+        assertThrows(IllegalArgumentException.class, () -> new FasciaOraria(null,LocalTime.of(13,25)));
     }
     
     /**
@@ -55,16 +46,7 @@ public class FasciaOrariaTest
     {
         System.out.println("Test di FasciaOraria: ora di fine nulla");
         
-        try
-        {
-            FasciaOraria f = new FasciaOraria(LocalTime.of(13,25),null);
-        }
-        catch(IllegalArgumentException ex)
-        {
-            assertTrue(true);
-            return;
-        }
-        fail();
+        assertThrows(IllegalArgumentException.class, () ->  new FasciaOraria(LocalTime.of(13,25),null));
     }
    
     /**
@@ -76,16 +58,7 @@ public class FasciaOrariaTest
     {
         System.out.println("Test di FasciaOraria: entrambe le ore nulle");
         
-        try
-        {
-            FasciaOraria f = new FasciaOraria(null,null);
-        }
-        catch(IllegalArgumentException ex)
-        {
-            assertTrue(true);
-            return;
-        }
-        fail();
+        assertThrows(IllegalArgumentException.class, () -> new FasciaOraria(null,null));
     }
     
     /**
@@ -97,16 +70,7 @@ public class FasciaOrariaTest
     {
         System.out.println("Test di FasciaOraria: ora fine < ora inizio");
         
-        try
-        {
-            FasciaOraria f = new FasciaOraria(LocalTime.of(13,25),LocalTime.of(10,22));
-        }
-        catch(IllegalArgumentException ex)
-        {
-            assertTrue(true);
-            return;
-        }
-        fail();
+        assertThrows(IllegalArgumentException.class, () -> new FasciaOraria(LocalTime.of(13,25),LocalTime.of(10,22)));
     }
     
     
