@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="689px" preserveAspectRatio="none" style="width:999px;height:689px;background:#FEFEFE;" version="1.1" viewBox="0 0 999 689" width="999px" zoomAndPan="magnify">
+    <defs/>
+    <g>
+        <text fill="#000000" font-family="sans-serif" font-size="18" lengthAdjust="spacing" textLength="514" x="244" y="30.6855">UC-11 - Visualizza Lista Docenti (Ordinata per cognome o nome)</text>
+        <rect fill="#FFFFFF" height="32.3516" style="stroke:#A80036;stroke-width:1.0;" width="10" x="379" y="283.0078"/>
+        <rect fill="#FFFFFF" height="28" style="stroke:#A80036;stroke-width:1.0;" width="10" x="379" y="518.1172"/>
+        <rect fill="#FFFFFF" height="32.3516" style="stroke:#A80036;stroke-width:1.0;" width="10" x="379" y="580.9531"/>
+        <rect fill="#FFFFFF" height="487.7031" style="stroke:#A80036;stroke-width:1.0;" width="10" x="596" y="184.9531"/>
+        <rect fill="#FFFFFF" height="85.3516" style="stroke:#A80036;stroke-width:1.0;" width="10" x="601" y="376.0625"/>
+        <rect fill="#FFFFFF" height="28" style="stroke:#A80036;stroke-width:1.0;" width="10" x="606" y="414.4141"/>
+        <rect fill="#FFFFFF" height="12" style="stroke:#A80036;stroke-width:1.0;" width="10" x="844" y="215.3047"/>
+        <rect fill="#FFFFFF" height="12" style="stroke:#A80036;stroke-width:1.0;" width="10" x="944.5" y="643.6563"/>
+        <rect fill="#E2F4DF" height="405" style="stroke:#000000;stroke-width:2.0;" width="982" x="10" y="260.6563"/>
+        <rect fill="#DCEBFA" height="104.5391" style="stroke:none;stroke-width:1.0;" width="982" x="10" y="561.1172"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="56" x2="56" y1="122.25" y2="682.6563"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="384" x2="384" y1="122.25" y2="682.6563"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="600.5" x2="600.5" y1="122.25" y2="682.6563"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="849" x2="849" y1="122.25" y2="682.6563"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="949" x2="949" y1="122.25" y2="682.6563"/>
+        <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="66" x="20" y="119.1738">Segretario</text>
+        <ellipse cx="56" cy="51.6406" fill="#FEFECE" rx="8" ry="8" style="stroke:#A80036;stroke-width:2.0;"/>
+        <path d="M56,59.6406 L56,86.6406 M43,67.6406 L69,67.6406 M56,86.6406 L43,101.6406 M56,86.6406 L69,101.6406 " fill="none" style="stroke:#A80036;stroke-width:2.0;"/>
+        <rect fill="#FEFECE" height="31.6094" style="stroke:#A80036;stroke-width:1.5;" width="100" x="334" y="89.6406"/>
+        <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="86" x="341" y="111.1738">:DocenteView</text>
+        <rect fill="#FEFECE" height="31.6094" style="stroke:#A80036;stroke-width:1.5;" width="133" x="534.5" y="89.6406"/>
+        <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="119" x="541.5" y="111.1738">:DocenteController</text>
+        <rect fill="#FEFECE" height="31.6094" style="stroke:#A80036;stroke-width:1.5;" width="116" x="791" y="89.6406"/>
+        <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="102" x="798" y="111.1738">:ArchivioDocenti</text>
+        <rect fill="#FEFECE" height="31.6094" style="stroke:#A80036;stroke-width:1.5;" width="65" x="917" y="89.6406"/>
+        <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="51" x="924" y="111.1738">Dialoghi</text>
+        <rect fill="#FFFFFF" height="32.3516" style="stroke:#A80036;stroke-width:1.0;" width="10" x="379" y="283.0078"/>
+        <rect fill="#FFFFFF" height="28" style="stroke:#A80036;stroke-width:1.0;" width="10" x="379" y="518.1172"/>
+        <rect fill="#FFFFFF" height="32.3516" style="stroke:#A80036;stroke-width:1.0;" width="10" x="379" y="580.9531"/>
+        <rect fill="#FFFFFF" height="487.7031" style="stroke:#A80036;stroke-width:1.0;" width="10" x="596" y="184.9531"/>
+        <rect fill="#FFFFFF" height="85.3516" style="stroke:#A80036;stroke-width:1.0;" width="10" x="601" y="376.0625"/>
+        <rect fill="#FFFFFF" height="28" style="stroke:#A80036;stroke-width:1.0;" width="10" x="606" y="414.4141"/>
+        <rect fill="#FFFFFF" height="12" style="stroke:#A80036;stroke-width:1.0;" width="10" x="844" y="215.3047"/>
+        <rect fill="#FFFFFF" height="12" style="stroke:#A80036;stroke-width:1.0;" width="10" x="944.5" y="643.6563"/>
+        <polygon fill="#A80036" points="372,150.6016,382,154.6016,372,158.6016,376,154.6016" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="56" x2="378" y1="154.6016" y2="154.6016"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="118" x="63" y="149.7451">apre archivio docenti</text>
+        <polygon fill="#A80036" points="584,180.9531,594,184.9531,584,188.9531,588,184.9531" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="384" x2="590" y1="184.9531" y2="184.9531"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="136" x="391" y="180.0967">visualizzaListaDocenti()</text>
+        <polygon fill="#A80036" points="832,211.3047,842,215.3047,832,219.3047,836,215.3047" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="606" x2="838" y1="215.3047" y2="215.3047"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="70" x="613" y="210.4482">getDocenti()</text>
+        <polygon fill="#A80036" points="617,223.3047,607,227.3047,617,231.3047,613,227.3047" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="611" x2="848" y1="227.3047" y2="227.3047"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="68" x="623" y="241.7998">listaDocenti</text>
+        <path d="M10,260.6563 L71,260.6563 L71,268.6563 L61,278.6563 L10,278.6563 L10,260.6563 " fill="#EEEEEE" style="stroke:#000000;stroke-width:1.0;"/>
+        <rect fill="none" height="405" style="stroke:#000000;stroke-width:2.0;" width="982" x="10" y="260.6563"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="16" x="25" y="275.1514">alt</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" font-weight="bold" lengthAdjust="spacing" textLength="129" x="86" y="274.0752">[listaDocenti non vuota]</text>
+        <polygon fill="#A80036" points="400,279.0078,390,283.0078,400,287.0078,396,283.0078" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="394" x2="595" y1="283.0078" y2="283.0078"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="188" x="406" y="297.5029">mostraListaDocenti(listaDocenti)</text>
+        <polygon fill="#A80036" points="584,311.3594,594,315.3594,584,319.3594,588,315.3594" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="384" x2="590" y1="315.3594" y2="315.3594"/>
+        <polygon fill="#A80036" points="372,341.7109,382,345.7109,372,349.7109,376,345.7109" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="56" x2="378" y1="345.7109" y2="345.7109"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="304" x="63" y="340.8545">seleziona criterio ordinamento (COGNOME / NOME)</text>
+        <polygon fill="#A80036" points="589,372.0625,599,376.0625,589,380.0625,593,376.0625" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="384" x2="595" y1="376.0625" y2="376.0625"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="126" x="391" y="371.2061">ordinaDocenti(criterio)</text>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="616" x2="658" y1="406.4141" y2="406.4141"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="658" x2="658" y1="406.4141" y2="419.4141"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="617" x2="658" y1="419.4141" y2="419.4141"/>
+        <polygon fill="#A80036" points="627,415.4141,617,419.4141,627,423.4141,623,419.4141" style="stroke:#A80036;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="219" x="623" y="401.5576">ordinaPerCriterio(listaDocenti, criterio)</text>
+        <polygon fill="#A80036" points="395,457.4141,385,461.4141,395,465.4141,391,461.4141" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="389" x2="595" y1="461.4141" y2="461.4141"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="73" x="401" y="475.9092">listaOrdinata</text>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="389" x2="431" y1="510.1172" y2="510.1172"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="431" x2="431" y1="510.1172" y2="523.1172"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="390" x2="431" y1="523.1172" y2="523.1172"/>
+        <polygon fill="#A80036" points="400,519.1172,390,523.1172,400,527.1172,396,523.1172" style="stroke:#A80036;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="158" x="396" y="505.2607">aggiornaLista(listaOrdinata)</text>
+        <line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="10" x2="992" y1="562.1172" y2="562.1172"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" font-weight="bold" lengthAdjust="spacing" textLength="105" x="15" y="573.5361">[listaDocenti vuota]</text>
+        <polygon fill="#A80036" points="400,576.9531,390,580.9531,400,584.9531,396,580.9531" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="394" x2="595" y1="580.9531" y2="580.9531"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="110" x="406" y="595.4482">mostraListaVuota()</text>
+        <polygon fill="#A80036" points="584,609.3047,594,613.3047,584,617.3047,588,613.3047" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="384" x2="590" y1="613.3047" y2="613.3047"/>
+        <polygon fill="#A80036" points="932.5,639.6563,942.5,643.6563,932.5,647.6563,936.5,643.6563" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="606" x2="938.5" y1="643.6563" y2="643.6563"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="287" x="613" y="638.7998">mostraInfo("Nessun docente presente in archivio")</text>
+        <polygon fill="#A80036" points="617,651.6563,607,655.6563,617,659.6563,613,655.6563" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="611" x2="948.5" y1="655.6563" y2="655.6563"/>
+        <!--MD5=[e4f011c758ed37c04fde3268d1fa5b93]
+@startuml
+
+title UC-11 - Visualizza Lista Docenti (Ordinata per cognome o nome)
+
+skin rose
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam responseMessageBelowArrow true
+hide footbox
+
+actor "Segretario" as S
+participant ":DocenteView" as V
+participant ":DocenteController" as C
+participant ":ArchivioDocenti" as A
+participant "Dialoghi" as D
+
+S -> V : apre archivio docenti
+V -> C ++ : visualizzaListaDocenti()
+C -> A ++ : getDocenti()
+return listaDocenti
+
+alt #E2F4DF listaDocenti non vuota
+    C -> V ++ : mostraListaDocenti(listaDocenti)
+    return
+    S -> V : seleziona criterio ordinamento (COGNOME / NOME)
+    V -> C ++ : ordinaDocenti(criterio)
+    C -> C ++ : ordinaPerCriterio(listaDocenti, criterio)
+    deactivate C
+    C - -> V - - : listaOrdinata
+    V -> V ++ : aggiornaLista(listaOrdinata)
+    deactivate V
+else #DCEBFA listaDocenti vuota
+    C -> V ++ : mostraListaVuota()
+    return
+    C -> D ++ : mostraInfo("Nessun docente presente in archivio")
+    return
+end
+
+deactivate C
+
+@enduml
+
+PlantUML version 1.2021.3(Mon Mar 22 17:53:19 CET 2021)
+(GPL source distribution)
+Java Runtime: Java(TM) SE Runtime Environment
+JVM: Java HotSpot(TM) 64-Bit Server VM
+Default Encoding: Cp1252
+Language: it
+Country: IT
+-->
+    </g>
+</svg>

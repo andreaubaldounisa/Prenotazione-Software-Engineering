@@ -1,0 +1,41 @@
+@startuml
+
+title UC-11 – Visualizza Lista Docenti (Ordinata per cognome o nome)
+
+skin rose
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam responseMessageBelowArrow true
+hide footbox
+
+actor "Segretario" as S
+participant ":DocenteView" as V
+participant ":DocenteController" as C
+participant ":ArchivioDocenti" as A
+participant "Dialoghi" as D
+
+S -> V : apre archivio docenti
+V -> C ++ : visualizzaListaDocenti()
+C -> A ++ : getDocenti()
+return listaDocenti
+
+alt #E2F4DF listaDocenti non vuota
+    C -> V ++ : mostraListaDocenti(listaDocenti)
+    return
+    S -> V : seleziona criterio ordinamento (COGNOME / NOME)
+    V -> C ++ : ordinaDocenti(criterio)
+    C -> C ++ : ordinaPerCriterio(listaDocenti, criterio)
+    deactivate C
+    C --> V -- : listaOrdinata
+    V -> V ++ : aggiornaLista(listaOrdinata)
+    deactivate V
+else #DCEBFA listaDocenti vuota
+    C -> V ++ : mostraListaVuota()
+    return
+    C -> D ++ : mostraInfo("Nessun docente presente in archivio")
+    return
+end
+
+deactivate C
+
+@enduml
