@@ -1,6 +1,7 @@
 package it.unisa.diem.softeng.Prenotazione;
 
-import Esterno.*;
+import it.unisa.diem.softeng.Esterno.Aula;
+import it.unisa.diem.softeng.Esterno.Docente;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.util.SortedSet;
@@ -43,10 +44,21 @@ public abstract class Prenotazione
      * @param[in] dataInizio Data nella quale verrà svolta la prenotazione; per le serie ricorrenti indica la data della prima occorrenza.
      * @pre aula != null && docente != null && tipoAttivita != null && denominazioneAttivita != null && !denominazioneAttivita.trim().isEmpty() && fasciaOraria != null && dataInizio != null (rif. DF-13, DF-14).
      * @post Viene creata un'istanza della classa inizializzata con i parametri forniti e con un id univoco e non nullo.
+     * @throws IllegalArgumentException In caso di argomenti non valorizzati correttamente
      */
-    public Prenotazione(Aula aula, Docente docente, TipoAttivita tipoAttivita, String denominazioneAttivita, FasciaOraria fasciaOraria, LocalDate dataInizio)
+    public Prenotazione(Aula aula, Docente docente, TipoAttivita tipoAttivita, String denominazioneAttivita, FasciaOraria fasciaOraria, LocalDate dataInizio) throws IllegalArgumentException //E' una scelta di stile specificare la throws per le unchecked exception
     {
+        //Verifica dei parametri: (trim su una stringa elimina gli spazi)
+        if(aula == null || docente == null || tipoAttivita == null || denominazioneAttivita == null || denominazioneAttivita.trim().isEmpty() || fasciaOraria == null || dataInizio == null) throw new IllegalArgumentException("Tutti gli argomenti forniti devono essere valorizzati != null!");
         
+        this.aula = aula;
+        this.docente = docente;
+        this.tipoAttivita = tipoAttivita;
+        this.denominazioneAttivita = denominazioneAttivita;
+        this.fasciaOraria = fasciaOraria;
+        this.dataInizio = dataInizio;
+        
+        this.id = UUID.randomUUID();
     }
 
     /*
@@ -62,7 +74,7 @@ public abstract class Prenotazione
      */
     public Aula getAula()
     {
-        
+        return this.aula;
     }
 
     /**
@@ -73,7 +85,7 @@ public abstract class Prenotazione
      */
     public Docente getDocente()
     {
-        
+        return this.docente;
     }
 
     /**
@@ -84,7 +96,7 @@ public abstract class Prenotazione
      */
     public TipoAttivita getTipoAttivita()
     {
-        
+        return this.tipoAttivita;
     }
 
     /**
@@ -95,7 +107,7 @@ public abstract class Prenotazione
      */
     public String getDenominazioneAttivita()
     {
-        
+        return this.denominazioneAttivita;
     }
 
     /**
@@ -106,7 +118,7 @@ public abstract class Prenotazione
      */
     public FasciaOraria getFasciaOraria()
     {
-        
+        return this.fasciaOraria;
     }
 
     /**
@@ -117,7 +129,7 @@ public abstract class Prenotazione
      */
     public LocalDate getDataInizio()
     {
-        
+        return this.dataInizio;
     }
 
     /**
@@ -128,7 +140,7 @@ public abstract class Prenotazione
      */
     public UUID getId()
     {
-        
+        return this.id;
     }
 
     /*
@@ -163,43 +175,23 @@ public abstract class Prenotazione
      * @post Lo stato dell'oggetto non viene modificato.
      * @return Stato complessivo della prenotazione.
      */
-    public StatoPrenotazione getStato(Clock clock)
-    {
-        
-    }
-
-    /**
-     * @brief Determina lo stato della prenotazione o di una singola occorrenza.
-     * Per una prenotazione singola coincide con lo stato complessivo;
-     * per una prenotazione ricorrente è relativo alla sola occorrenza nella data indicata.
-     * @param[in] data Data dell'occorrenza da valutare.
-     * @param[in] clock Orologio di riferimento per la valutazione temporale (NFC-04).
-     * @pre data != null && clock != null.
-     * @post Lo stato dell'oggetto non viene modificato.
-     * @return Stato della prenotazione o dell'occorrenza.
-     */
-    public StatoPrenotazione getStato(LocalDate data, Clock clock)
-    {
-        
-    }
-
+    public abstract StatoPrenotazione getStato(Clock clock);
+    
     /**
      * @brief Verifica se la prenotazione corrente si sovrappone temporalmente (data e ora) con un'altra.
      * @param[in] otherPrenotazione Prenotazione con la quale verificare la sovrapposizione.
-     * @pre otherPrenotazione != null && this.getFasciaOraria() != null && otherPrenotazione.getFasciaOraria() != null.
+     * @pre otherPrenotazione != null.
      * @post Lo stato dell'oggetto non viene modificato.
      * @return true se esiste almeno una data in comune tra le occorrenze delle due prenotazioni con fasce orarie sovrapposte (NFC-2, NFC-3); false altrimenti.
      */
-    public boolean siSovrappone(Prenotazione otherPrenotazione)
-    {
-        
-    }
+    public abstract boolean siSovrappone(Prenotazione otherPrenotazione);
 
     /*
     ===========================================
     Metodi di confronto:
     ===========================================
     */
+    
     /**
      * @brief Verifica se la prenotazione corrente è uguale, secondo l'id, con l'oggetto passato in input.
      * @param[in] obj Oggetto da confrontare.
@@ -210,7 +202,12 @@ public abstract class Prenotazione
     @Override
     public boolean equals(Object obj)
     {
+        if(obj == null) return false; //Nullità
+        if(this == obj) return true; //Riflessività
+        if(this.getClass() != obj.getClass()) return false; //Simmetria
         
+        Prenotazione p = (Prenotazione) obj;
+        return this.getId().equals(p.getId());
     }
 
     /**
@@ -222,7 +219,10 @@ public abstract class Prenotazione
     @Override
     public int hashCode()
     {
+        int hash = 17; ///Per migliorare l'uniforme distribuzione dei codici hash è consigliato avere come base un numero primo
+        hash = 31 * hash + this.getId().hashCode(); ///Stesse considerazioni espresse sopra con l'aggiunta che il 31, essendo 2^5 - 1 è efficientemente risolvibile dai calcolatori
         
+        return hash;
     }
 
     /*
@@ -230,6 +230,7 @@ public abstract class Prenotazione
     toString:
     ===========================================
     */
+    
     /**
      * @brief Produce una rappresentazione testuale della prenotazione.
      * @pre Nessuna.
@@ -239,6 +240,16 @@ public abstract class Prenotazione
     @Override
     public String toString()
     {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Prenotazione: ").append("\n");
+        sb.append("Id: ").append(this.getId().toString()).append("\n");
+        sb.append("Aula: ").append(this.getAula().toString()).append("\n");
+        sb.append("Docente: ").append(this.getDocente().toString()).append("\n");
+        sb.append("Tipo attività: ").append(this.getTipoAttivita().toString()).append("\n");
+        sb.append("Denominazione attività: ").append(this.getDenominazioneAttivita()).append("\n");
+        sb.append("Fascia oraria: ").append(this.getFasciaOraria().toString()).append("\n");
+        sb.append("Data inizio: ").append(this.getDataInizio().toString()).append("\n");
         
+        return sb.toString();
     }
 }
