@@ -17,11 +17,11 @@ public class Account {
 
     /** @brief Ordine per nome utente che ignora maiuscole e minuscole (A-2); usato nell'elenco degli account (UC-25). */
     public static final Comparator<Account> PER_NOME_UTENTE = new Comparator<Account>() {
-    @Override
-    public int compare(Account a1, Account a2) {
-        return a1.getNomeUtente().compareToIgnoreCase(a2.getNomeUtente());
-    }
-};
+        @Override
+        public int compare(Account a1, Account a2) {
+            return a1.getNomeUtente().compareToIgnoreCase(a2.getNomeUtente());
+        }
+    };
 
     // ==================================================================
     // ATTRIBUTI
@@ -46,8 +46,13 @@ public class Account {
      * @param sale sale in Base64
      * @param hashPassword hash della password in Base64
      * @pre nomeUtente non vuoto; ruolo, sale e hashPassword non null
+     * @throws IllegalArgumentException se una precondizione è violata
      */
     public Account(String nomeUtente, Ruolo ruolo, String sale, String hashPassword) {
+        if (nomeUtente == null || nomeUtente.trim().isEmpty() || ruolo == null) {
+            throw new IllegalArgumentException("Nome utente e ruolo sono obbligatori");
+        }
+        verificaCredenziali(sale, hashPassword);
         this.nomeUtente = nomeUtente;
         this.ruolo = ruolo;
         this.sale = sale;
@@ -88,9 +93,12 @@ public class Account {
      * Visibile solo nel package: la chiama GestoreAccount dopo aver validato la password.
      * @param sale nuovo sale in Base64
      * @param hashPassword nuovo hash in Base64
+     * @pre sale e hashPassword non null e non vuoti
      * @post getSale() == sale e getHashPassword() == hashPassword
+     * @throws IllegalArgumentException se una precondizione è violata
      */
     void impostaCredenziali(String sale, String hashPassword) {
+        verificaCredenziali(sale, hashPassword);
         this.sale = sale;
         this.hashPassword = hashPassword;
     }
@@ -108,5 +116,12 @@ public class Account {
     @Override
     public String toString() {
         return nomeUtente;
+    }
+
+    // precondizione comune a costruttore e impostaCredenziali()
+    private static void verificaCredenziali(String sale, String hashPassword) {
+        if (sale == null || sale.isEmpty() || hashPassword == null || hashPassword.isEmpty()) {
+            throw new IllegalArgumentException("Sale e hash sono obbligatori");
+        }
     }
 }
