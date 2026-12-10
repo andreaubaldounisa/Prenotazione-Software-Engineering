@@ -1,5 +1,8 @@
 package  it.unisa.diem.softeng;
 
+import java.util.Locale;
+import java.util.Objects;
+
 /**
  * @class Docente
  * @brief Rappresenta un docente del dipartimento associabile alle prenotazioni (DF-1).
@@ -58,7 +61,7 @@ public class Docente {
      * @param nome Nuovo nome del docente.
      */
     public void setNome(String nome) {
-        throw new UnsupportedOperationException("Da implementare");
+        this.nome = nome;
     }
 
     /**
@@ -66,7 +69,7 @@ public class Docente {
      * @param cognome Nuovo cognome del docente.
      */
     public void setCognome(String cognome) {
-        throw new UnsupportedOperationException("Da implementare");
+        this.cognome = cognome;
     }
 
     /**
@@ -74,7 +77,7 @@ public class Docente {
      * @param email Nuova e-mail istituzionale del docente.
      */
     public void setEmail(String email) {
-        throw new UnsupportedOperationException("Da implementare");
+        this.email = email;
     }
 
     /**
@@ -84,7 +87,16 @@ public class Docente {
      */
     @Override
     public boolean equals(Object o) {
-        throw new UnsupportedOperationException("Da implementare");
+        if (this == o) {
+            return true;
+        }
+        if (o == null || this.getClass() != o.getClass()) {
+            return false;
+        }
+        Docente d = (Docente) o;
+        String e1 = this.email == null ? null : this.email.trim().toLowerCase(Locale.ROOT);
+        String e2 = d.email == null ? null : d.email.trim().toLowerCase(Locale.ROOT);
+        return Objects.equals(e1, e2);
     }
 
     /**
@@ -93,6 +105,7 @@ public class Docente {
      */
     @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("Da implementare");
+        String normalized = this.email == null ? null : this.email.trim().toLowerCase(Locale.ROOT);
+        return Objects.hashCode(normalized);
     }
 }

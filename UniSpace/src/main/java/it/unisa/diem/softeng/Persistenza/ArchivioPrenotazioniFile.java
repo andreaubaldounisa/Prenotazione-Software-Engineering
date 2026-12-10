@@ -2,6 +2,8 @@ package it.unisa.diem.softeng.Persistenza;
 
 import it.unisa.diem.softeng.Eccezioni.*;
 import it.unisa.diem.softeng.Prenotazione.*;
+import it.unisa.diem.softeng.ArchivioAule;
+import it.unisa.diem.softeng.ArchivioDocenti;
 import java.io.File;
 import java.util.Set;
 
