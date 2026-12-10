@@ -18,17 +18,19 @@ public class FiltroAula implements Filtrabile
      * @brief Attributi d'istanza.
      * Sono private in accordo con il principio di information-hiding.
      */
-    private Aula aula;
+    private final Aula aula;
 
     /**
      * @brief Costruttore con parametro per inizializzare il filtro sull'aula.
      * @param[in] aula Aula rispetto alla quale filtrare le prenotazioni.
      * @pre aula != null.
      * @post viene creata un'istanza della classe e viene inizializzata con l'aula indicata.
+     * @throws IllegalArgumentException Se l'argomento in input non verifica le precondizioni.
      */
     public FiltroAula(Aula aula)
     {
-        
+        if(aula == null) throw new IllegalArgumentException("L'argomento in input deve essere != null!");
+        this.aula = aula;
     }
 
     /**
@@ -37,10 +39,12 @@ public class FiltroAula implements Filtrabile
      * @pre p != null.
      * @post Lo stato dell'oggetto passato in input non viene modificato.
      * @return true se p.getAula.equals(this.aula) == true; false altrimenti.
+     * @throws IllegalArgumentException Se la prenotazione non verifica le precondizioni.
      */
     @Override
     public boolean checkFilter(Prenotazione p)
     {
-        
+        if(p == null) throw new IllegalArgumentException("La prenotazione in input deve essere != null!");
+        return p.getAula().equals(this.aula);
     }
 }
