@@ -15,6 +15,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.control.*;
+import it.unisa.diem.softeng.Esterno.*;
 
 /**
  *
@@ -511,10 +512,11 @@ public class DocenteView extends BorderPane {
 
         btnElimina.setOnAction(e -> {
             if (controller != null) {
-                String emailDaRimuovere = vecchiaEmailSelezionata != null
-                        ? vecchiaEmailSelezionata
-                        : txtEmail.getText();
-                controller.rimuoviDocente(emailDaRimuovere);
+                Docente selezionato = tableDocenti.getSelectionModel().getSelectedItem();
+                if (selezionato == null) {
+                    selezionato = new Docente(txtNome.getText(), txtCognome.getText(), txtEmail.getText());
+                }
+                controller.rimuoviDocente(selezionato);
             }
         });
     }
