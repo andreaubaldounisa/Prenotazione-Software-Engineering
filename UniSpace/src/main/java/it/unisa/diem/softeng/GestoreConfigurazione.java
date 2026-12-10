@@ -1,6 +1,10 @@
-package  it.unisa.diem.softeng;
+package it.unisa.diem.softeng;
 
+import it.unisa.diem.softeng.Eccezioni.ArchivioException;
+import it.unisa.diem.softeng.Eccezioni.ConfigurazioneNonValidaException;
+import it.unisa.diem.softeng.Persistenza.Archivio;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.Collection;
 
 /**
@@ -33,9 +37,13 @@ public class GestoreConfigurazione {
      * @param archivio archivio su cui salvare le modifiche
      * @param controlloPrenotazioni controllo fornito da RegistroPrenotazioni (IF-4.1 b)
      * @pre nessun parametro null
+     * @throws IllegalArgumentException se una precondizione è violata
      */
     public GestoreConfigurazione(Configurazione configurazione, Archivio<Configurazione> archivio,
             ControlloCompatibilitaPeriodo controlloPrenotazioni) {
+        if (configurazione == null || archivio == null || controlloPrenotazioni == null) {
+            throw new IllegalArgumentException("Configurazione, archivio e controllo sono obbligatori");
+        }
         this.configurazione = configurazione;
         this.archivio = archivio;
         this.controlloPrenotazioni = controlloPrenotazioni;
@@ -58,15 +66,38 @@ public class GestoreConfigurazione {
      * @brief Valida il periodo, controlla le prenotazioni non passate (IF-4.1 b) e salva.
      * @param inizio primo giorno del periodo
      * @param fine ultimo giorno del periodo
-     * @param festivita date festive
+     * @param festivita date festive; null equivale a nessuna festività
      * @throws ConfigurazioneNonValidaException se una data manca, se fine non è successiva a inizio
      *         (DF-16.1) o se una prenotazione futura o in corso cadrebbe fuori dal periodo o in una
      *         festività (UC-24 4b)
      * @throws ArchivioException se il salvataggio fallisce; la configurazione resta invariata (NFC-17)
      * @post la configurazione ha il nuovo periodo e le nuove festività, salvati su file
      */
-    public void salvaPeriodo(LocalDate inizio, LocalDate fine, Collection<LocalDate> festivita) {
-        throw new UnsupportedOperationException("Da implementare");
+    public void salvaPeriodo(LocalDate inizio, LocalDate fine, Collection<LocalDate> festivita) throws ArchivioException {
+        if (inizio == null || fine == null) {
+            throw new ConfigurazioneNonValidaException("Inserire la data di inizio e la data di fine del periodo");
+        }
+        if (!fine.isAfter(inizio)) {
+            throw new ConfigurazioneNonValidaException("La data di fine deve essere successiva alla data di inizio");
+        }
+        Collection<LocalDate> nuoveFestivita = festivita == null ? new ArrayList<LocalDate>() : festivita;
+        if (nuoveFestivita.contains(null)) {
+            throw new ConfigurazioneNonValidaException("Una festività non ha la data");
+        }
+        // il controllo più costoso, che scorre le prenotazioni, viene dopo quelli sulle date (UC-24)
+        if (!controlloPrenotazioni.isCompatibile(inizio, fine, nuoveFestivita)) {
+            throw new ConfigurazioneNonValidaException(
+                    "Esistono prenotazioni future o in corso che cadrebbero fuori dal periodo o in una festività");
+        }
+
+        // si salva una candidata: la configurazione in uso cambia solo se il salvataggio riesce (NFC-17)
+        Configurazione candidata = new Configurazione();
+        candidata.impostaPeriodo(inizio, fine, nuoveFestivita);
+        if (configurazione.getDominioEmail() != null) {
+            candidata.impostaDominioEmail(configurazione.getDominioEmail());
+        }
+        archivio.salva(candidata);
+        configurazione.impostaPeriodo(inizio, fine, nuoveFestivita);
     }
 
     /**
@@ -77,7 +108,19 @@ public class GestoreConfigurazione {
      * @throws ArchivioException se il salvataggio fallisce; il dominio resta invariato (NFC-17)
      * @post la configurazione ha il nuovo dominio, salvato su file
      */
-    public void salvaDominioEmail(String dominio) {
-        throw new UnsupportedOperationException("Da implementare");
+    public void salvaDominioEmail(String dominio) throws ArchivioException {
+        if (!Configurazione.isDominioValido(dominio)) {
+            throw new ConfigurazioneNonValidaException("Il dominio non è valido (esempio: unisa.it)");
+        }
+
+        // candidata con il periodo attuale e il nuovo dominio (UC-30, NFC-17)
+        Configurazione candidata = new Configurazione();
+        if (configurazione.isPeriodoImpostato()) {
+            candidata.impostaPeriodo(configurazione.getInizioPeriodo(), configurazione.getFinePeriodo(),
+                    configurazione.getFestivita());
+        }
+        candidata.impostaDominioEmail(dominio);
+        archivio.salva(candidata);
+        configurazione.impostaDominioEmail(dominio);
     }
 }
