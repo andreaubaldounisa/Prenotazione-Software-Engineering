@@ -1,7 +1,7 @@
 package it.unisa.diem.softeng.Persistenza;
 
 import it.unisa.diem.softeng.Eccezioni.SovrapposizioneException;
-import it.unisa.diem.softeng.Prenotazione.PrenotazioneRicorrente;
+import Prenotazione.PrenotazioneRicorrente;
 import it.unisa.diem.softeng.Eccezioni.*;
 import it.unisa.diem.softeng.Esterno.*;
 import it.unisa.diem.softeng.Filtri.*;
@@ -216,7 +216,7 @@ public class RegistroPrenotazioni
      */
     public boolean haPrenotazioniAttivePerDocente(Docente docente)
     {
-        return true;
+        
     }
 
     /**
