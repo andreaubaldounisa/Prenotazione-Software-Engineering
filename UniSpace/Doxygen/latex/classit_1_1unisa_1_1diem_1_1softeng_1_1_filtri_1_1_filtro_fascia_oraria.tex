@@ -1,0 +1,90 @@
+\doxysection{it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtro\+Fascia\+Oraria Class Reference}
+\label{classit_1_1unisa_1_1diem_1_1softeng_1_1_filtri_1_1_filtro_fascia_oraria}\index{it.unisa.diem.softeng.Filtri.FiltroFasciaOraria@{it.unisa.diem.softeng.Filtri.FiltroFasciaOraria}}
+
+
+Implementa un criterio di ricerca basato sulla fascia oraria associata alla prenotazione (cfr. IF-\/3.\+8).  
+
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\textbf{ Filtro\+Fascia\+Oraria} (\textbf{ Fascia\+Oraria} fascia\+Oraria)
+\begin{DoxyCompactList}\small\item\em Costruttore con parametro per inizializzare il filtro sulla fascia oraria. \end{DoxyCompactList}\item 
+boolean \textbf{ check\+Filter} (Prenotazione p)
+\begin{DoxyCompactList}\small\item\em Verifica se la fascia oraria della prenotazione corrisponde (secondo equals()) a quella del filtro. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implementa un criterio di ricerca basato sulla fascia oraria associata alla prenotazione (cfr. IF-\/3.\+8). 
+
+\begin{DoxyInvariant}{Invariant}
+fascia\+Oraria != null 
+\end{DoxyInvariant}
+\begin{DoxySeeAlso}{See also}
+IF-\/3.\+8 
+\end{DoxySeeAlso}
+\begin{DoxyAuthor}{Author}
+Andrea Ubaldo Buscetto 
+\end{DoxyAuthor}
+
+
+\label{classit_1_1unisa_1_1diem_1_1softeng_1_1_filtri_1_1_filtro_fascia_oraria_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\index{it.unisa.diem.softeng.Filtri.FiltroFasciaOraria@{it.unisa.diem.softeng.Filtri.FiltroFasciaOraria}!FiltroFasciaOraria@{FiltroFasciaOraria}}
+\index{FiltroFasciaOraria@{FiltroFasciaOraria}!it.unisa.diem.softeng.Filtri.FiltroFasciaOraria@{it.unisa.diem.softeng.Filtri.FiltroFasciaOraria}}
+\doxysubsubsection{FiltroFasciaOraria()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_filtri_1_1_filtro_fascia_oraria_a8d6c551f2429b8b30fc048eef1fdf438} 
+it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtro\+Fascia\+Oraria.\+Filtro\+Fascia\+Oraria (\begin{DoxyParamCaption}\item[{\textbf{ Fascia\+Oraria}}]{fascia\+Oraria}{}\end{DoxyParamCaption})}
+
+
+
+Costruttore con parametro per inizializzare il filtro sulla fascia oraria. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{in}}  & {\em fascia\+Oraria} & Fascia oraria rispetto alla quale filtrare le prenotazioni. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+fascia\+Oraria != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Viene creata ed inizializzata un\textquotesingle{}istanza della classe. L\textquotesingle{}attributo viene valorizzato con la fascia oraria indicata in input. 
+\end{DoxyPostcond}
+
+
+\label{classit_1_1unisa_1_1diem_1_1softeng_1_1_filtri_1_1_filtro_fascia_oraria_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\index{it.unisa.diem.softeng.Filtri.FiltroFasciaOraria@{it.unisa.diem.softeng.Filtri.FiltroFasciaOraria}!checkFilter@{checkFilter}}
+\index{checkFilter@{checkFilter}!it.unisa.diem.softeng.Filtri.FiltroFasciaOraria@{it.unisa.diem.softeng.Filtri.FiltroFasciaOraria}}
+\doxysubsubsection{checkFilter()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_filtri_1_1_filtro_fascia_oraria_a584d41abdd75277befbc03dfc19d9e25} 
+boolean it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtro\+Fascia\+Oraria.\+check\+Filter (\begin{DoxyParamCaption}\item[{Prenotazione}]{p}{}\end{DoxyParamCaption})}
+
+
+
+Verifica se la fascia oraria della prenotazione corrisponde (secondo equals()) a quella del filtro. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{in}}  & {\em p} & Prenotazione da valutare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+p != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Lo stato dell\textquotesingle{}oggetto passato in input come parametro non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Returns}
+true se p.\+get\+Fascia\+Oraria().equals(this.\+fascia\+Oraria) == true; false altrimenti. 
+\end{DoxyReturn}
+
+
+Implements \textbf{ it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtrabile} \doxyref{}{p.}{interfaceit_1_1unisa_1_1diem_1_1softeng_1_1_filtri_1_1_filtrabile_a4146962cab8db3e008e5260de6a8a3f6}.
+
+
+
+The documentation for this class was generated from the following file:\begin{DoxyCompactItemize}
+\item 
+Filtri/Filtro\+Fascia\+Oraria.\+java\end{DoxyCompactItemize}

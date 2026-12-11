@@ -1,0 +1,40 @@
+@startuml
+
+title UC-08 – Inserisci Docente
+
+skin rose
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam responseMessageBelowArrow true
+hide footbox
+
+actor "Segretario" as S
+participant ":DocenteView" as V
+participant ":DocenteController" as C
+participant ":ArchivioDocenti" as A
+participant "Dialoghi" as D
+
+S -> V : inserisce dati docente e conferma
+V -> C ++ : aggiungiDocente(nome, cognome, email)
+C -> A ++ : aggiungiDocente(docente)
+A -> A ++ : validaDatiDocente(nuoviDati)
+deactivate A
+
+alt #E2F4DF dati validi ed email univoca
+    A -> A ++ : salva()
+    deactivate A
+    A --> C -- : (salvataggio riuscito)
+    C -> V ++ : aggiornaView()
+    return
+    C -> D ++ : mostraInfo("Docente aggiunto")
+    return
+else #DCEBFA DocenteNonValidoException / SalvataggioFallitoException
+    activate A
+    A -[#E65100]-> C -- : eccezione
+    C -> D ++ : mostraErrore(e.getMessage())
+    return
+end
+
+deactivate C
+
+@enduml

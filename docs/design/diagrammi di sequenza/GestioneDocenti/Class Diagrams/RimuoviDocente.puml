@@ -1,0 +1,48 @@
+@startuml
+
+title UC-10 – Rimuovi Docente
+
+skin rose
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam responseMessageBelowArrow true
+hide footbox
+
+actor "Segretario" as S
+participant ":DocenteView" as V
+participant ":DocenteController" as C
+participant ":ArchivioDocenti" as A
+participant ":ArchivioPrenotazioni" as P
+participant "Dialoghi" as D
+
+S -> V : seleziona docente e clicca elimina
+V -> C ++ : rimuoviDocente(email)
+C -> D ++ : chiediConferma("Eliminare il docente?")
+return confermato
+
+opt #FFF8E1 confermato
+    C -> A ++ : rimuoviDocente(email)
+    A -> P ++ : haPrenotazioniAttiveOFuture(email)
+    return esito
+
+    alt #E2F4DF nessuna prenotazione attiva o futura
+        A -> P ++ : rimuoviPrenotazioniPassate(email)
+        return
+        A -> A ++ : salva()
+        deactivate A
+        A --> C -- : salvataggio andato a buon fine
+        C -> V ++ : aggiornaView()
+        return
+        C -> D ++ : mostraInfo("Docente rimosso")
+        return
+    else #DCEBFA IntegritaDocenteException (DF-12) / SalvataggioFallitoException
+        activate A
+        A -[#E65100]-> C -- : eccezione
+        C -> D ++ : mostraErrore(e.getMessage())
+        return
+    end
+end
+
+deactivate C
+
+@enduml

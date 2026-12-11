@@ -16,17 +16,19 @@ public class FiltroDocente implements Filtrabile
      * @brief Attributi d'istanza.
      * Sono private in accordo con il principio di information-hiding.
      */
-    private Docente docente;
+    private final Docente docente;
 
     /**
      * @brief Costruttore con parametro per inizializzare il filtro sul docente.
      * @param[in] docente Docente rispetto al quale filtrare le prenotazioni.
      * @pre docente != null.
      * @post Viene creata ed inizializzata un'istanza della classe. L'inizializzazione valorizza l'attributo docente con quanto passato in input.
+     * @throws IllegalArgumentException Se l'argomento in input non verifica le precondizioni.
      */
     public FiltroDocente(Docente docente)
     {
-        
+        if(docente == null) throw new IllegalArgumentException("L'argomento in input deve essere != null!");
+        this.docente = docente;
     }
 
     /**
@@ -35,10 +37,12 @@ public class FiltroDocente implements Filtrabile
      * @pre p != null.
      * @post Lo stato dell'oggetto passato in input come parametro non viene modificato.
      * @return true se p.getDocente().equals(this.docente) == true; false altrimenti.
+     * @throws IllegalArgumentException Se la prenotazione non verifica le precondizioni.
      */
     @Override
     public boolean checkFilter(Prenotazione p)
     {
-        
+        if(p == null) throw new IllegalArgumentException("La prenotazione in input deve essere != null!");
+        return p.getDocente().equals(this.docente);
     }
 }

@@ -3,7 +3,10 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package it.unisa.diem.softeng.Esterno;
+package  it.unisa.diem.softeng.Esterno;
+
+
+import java.io.Serializable;
 
 
 import java.io.Serializable;

@@ -1,0 +1,34 @@
+@startuml
+
+title UC-12 – Cerca Docente (per cognome o email)
+
+skin rose
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam responseMessageBelowArrow true
+hide footbox
+
+actor "Segretario" as S
+participant ":DocenteView" as V
+participant ":DocenteController" as C
+participant ":ArchivioDocenti" as A
+participant "Dialoghi" as D
+
+S -> V : inserisce criterio (COGNOME / EMAIL) e avvia ricerca
+V -> C ++ : cercaDocenti(criterio)
+C -> A ++ : filtraDocenti(criterio)
+return risultatiRicerca
+
+alt #E2F4DF esistono docenti corrispondenti al criterio
+    C -> V ++ : mostraDocentiFiltrati(risultatiRicerca)
+    return
+else #DCEBFA non esistono docenti corrispondenti al criterio
+    C [#E65100]-> V ++ : eccezione
+    return
+    C -> D ++ : mostraErrore(e.getMessage())
+    return
+end
+
+deactivate C
+
+@enduml

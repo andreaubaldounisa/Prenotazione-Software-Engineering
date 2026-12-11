@@ -1,0 +1,109 @@
+\doxysection{it.\+unisa.\+diem.\+softeng.\+Controller.\+Form\+Prenotazione\+Controller Class Reference}
+\label{classit_1_1unisa_1_1diem_1_1softeng_1_1_controller_1_1_form_prenotazione_controller}\index{it.unisa.diem.softeng.Controller.FormPrenotazioneController@{it.unisa.diem.softeng.Controller.FormPrenotazioneController}}
+
+
+Controller della vista per l\textquotesingle{}inserimento e la modifica di una prenotazione. Gestisce il popolamento dei campi, i binding di validazione UI, la creazione/\+modifica delle prenotazioni sul \doxyref{Registro\+Prenotazioni}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_persistenza_1_1_registro_prenotazioni} e l\textquotesingle{}invio della ricevuta (cfr. IF-\/3.\+1 -\/ IF-\/3.\+3, UI-\/1, UI-\/4, DF-\/14).  
+
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\textbf{ Form\+Prenotazione\+Controller} (\textbf{ Form\+Prenotazione\+View} view, \textbf{ Registro\+Prenotazioni} model, \textbf{ Archivio\+Aule} aule, \textbf{ Archivio\+Docenti} docenti, \textbf{ Notificatore} notificatore, Runnable on\+Salvato)
+\begin{DoxyCompactList}\small\item\em Costruttore con parametri. \end{DoxyCompactList}\item 
+void \textbf{ avvia\+Modifica} (Riga\+Prenotazione riga)
+\begin{DoxyCompactList}\small\item\em Precompila i campi del form (UI-\/4, IF-\/3.\+3). Blocca la tipologia della prenotazione (singola/\+ricorrente) e, per una serie già iniziata, impedisce la modifica della data di inizio. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Controller della vista per l\textquotesingle{}inserimento e la modifica di una prenotazione. Gestisce il popolamento dei campi, i binding di validazione UI, la creazione/\+modifica delle prenotazioni sul \doxyref{Registro\+Prenotazioni}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_persistenza_1_1_registro_prenotazioni} e l\textquotesingle{}invio della ricevuta (cfr. IF-\/3.\+1 -\/ IF-\/3.\+3, UI-\/1, UI-\/4, DF-\/14). 
+
+\begin{DoxyInvariant}{Invariant}
+view != null \&\& model != null \&\& aule != null \&\& docenti != null \&\& notificatore != null \&\& on\+Salvato != null 
+\end{DoxyInvariant}
+\begin{DoxySeeAlso}{See also}
+IF-\/3.\+1 
+
+IF-\/3.\+2 
+
+IF-\/3.\+3 
+
+IF-\/3.\+9 
+
+DF-\/14 
+
+NFC-\/25 
+
+NFC-\/26 
+
+UI-\/1 
+
+UI-\/4 
+\end{DoxySeeAlso}
+\begin{DoxyAuthor}{Author}
+Andrea Ubaldo Buscetto 
+\end{DoxyAuthor}
+
+
+\label{classit_1_1unisa_1_1diem_1_1softeng_1_1_controller_1_1_form_prenotazione_controller_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\index{it.unisa.diem.softeng.Controller.FormPrenotazioneController@{it.unisa.diem.softeng.Controller.FormPrenotazioneController}!FormPrenotazioneController@{FormPrenotazioneController}}
+\index{FormPrenotazioneController@{FormPrenotazioneController}!it.unisa.diem.softeng.Controller.FormPrenotazioneController@{it.unisa.diem.softeng.Controller.FormPrenotazioneController}}
+\doxysubsubsection{FormPrenotazioneController()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_controller_1_1_form_prenotazione_controller_a7eb3e8f33b2f10be8639ed7639e49e67} 
+it.\+unisa.\+diem.\+softeng.\+Controller.\+Form\+Prenotazione\+Controller.\+Form\+Prenotazione\+Controller (\begin{DoxyParamCaption}\item[{\textbf{ Form\+Prenotazione\+View}}]{view}{, }\item[{\textbf{ Registro\+Prenotazioni}}]{model}{, }\item[{\textbf{ Archivio\+Aule}}]{aule}{, }\item[{\textbf{ Archivio\+Docenti}}]{docenti}{, }\item[{\textbf{ Notificatore}}]{notificatore}{, }\item[{Runnable}]{on\+Salvato}{}\end{DoxyParamCaption})}
+
+
+
+Costruttore con parametri. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{in}}  & {\em view} & Vista di \doxyref{Form\+Prenotazione\+View}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_view_1_1_form_prenotazione_view}. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em model} & \doxyref{Archivio}{p.}{interfaceit_1_1unisa_1_1diem_1_1softeng_1_1_archivio} delle prenotazioni. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em aule} & \doxyref{Archivio}{p.}{interfaceit_1_1unisa_1_1diem_1_1softeng_1_1_archivio} delle aule. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em docenti} & \doxyref{Archivio}{p.}{interfaceit_1_1unisa_1_1diem_1_1softeng_1_1_archivio} dei docenti. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em notificatore} & Per l\textquotesingle{}invio delle ricevute. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em on\+Salvato} & Thread eseguito al momento del salvataggio di una operazione. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+view != null \&\& model != null \&\& aule != null \&\& docenti != null \&\& notificatore != null \&\& on\+Salvato != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+L\textquotesingle{}istanza è inizializzata, i campi sono popolati e i binding sono attivi. 
+\end{DoxyPostcond}
+
+
+\label{classit_1_1unisa_1_1diem_1_1softeng_1_1_controller_1_1_form_prenotazione_controller_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\index{it.unisa.diem.softeng.Controller.FormPrenotazioneController@{it.unisa.diem.softeng.Controller.FormPrenotazioneController}!avviaModifica@{avviaModifica}}
+\index{avviaModifica@{avviaModifica}!it.unisa.diem.softeng.Controller.FormPrenotazioneController@{it.unisa.diem.softeng.Controller.FormPrenotazioneController}}
+\doxysubsubsection{avviaModifica()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_controller_1_1_form_prenotazione_controller_a770ea19d7fd625aa9decdebca7d687d4} 
+void it.\+unisa.\+diem.\+softeng.\+Controller.\+Form\+Prenotazione\+Controller.\+avvia\+Modifica (\begin{DoxyParamCaption}\item[{Riga\+Prenotazione}]{riga}{}\end{DoxyParamCaption})}
+
+
+
+Precompila i campi del form (UI-\/4, IF-\/3.\+3). Blocca la tipologia della prenotazione (singola/\+ricorrente) e, per una serie già iniziata, impedisce la modifica della data di inizio. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{in}}  & {\em riga} & Riga della tabella corrispondente alla prenotazione da modificare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+riga != null \&\& riga.\+get\+Prenotazione() != null \&\& view != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+da\+Modificare è valorizzato, i campi del form sono precompilati e i campi non modificabili sono bloccati. 
+\end{DoxyPostcond}
+
+
+The documentation for this class was generated from the following file:\begin{DoxyCompactItemize}
+\item 
+Controller/Form\+Prenotazione\+Controller.\+java\end{DoxyCompactItemize}
