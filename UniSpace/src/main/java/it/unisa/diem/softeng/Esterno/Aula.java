@@ -8,6 +8,10 @@ package  it.unisa.diem.softeng.Esterno;
 
 import java.io.Serializable;
 
+
+import java.io.Serializable;
+import java.util.Objects;
+
 /**
  * @class Aula
  * @brief Rappresenta uno spazio didattico del dipartimento universitario (DF-7).
@@ -37,9 +41,9 @@ public class Aula implements Serializable {
      * @param capienza Capienza massima dell'aula.
      */
     public Aula(String codice, String nome, String edificio, int piano, int capienza) {
-        this.codice = codice;
-        this.nome = nome;
-        this.edificio = edificio;
+        this.codice = codice != null ? codice.trim() : null;
+        this.nome = nome != null ? nome.trim() : null;
+        this.edificio = edificio != null ? edificio.trim() : null;
         this.piano = piano;
         this.capienza = capienza;
     }
@@ -57,7 +61,7 @@ public class Aula implements Serializable {
      * @param codice Nuovo codice identificativo.
      */
     public void setCodice(String codice) {
-        this.codice = codice;
+        this.codice = codice != null ? codice.trim() : null;
     }
 
     /**
@@ -73,7 +77,7 @@ public class Aula implements Serializable {
      * @param nome Nuovo nome dell'aula.
      */
     public void setNome(String nome) {
-        this.nome = nome;
+        this.nome = nome != null ? nome.trim() : null;
     }
 
     /**
@@ -89,7 +93,7 @@ public class Aula implements Serializable {
      * @param edificio Nuovo edificio.
      */
     public void setEdificio(String edificio) {
-        this.edificio = edificio;
+        this.edificio = edificio != null ? edificio.trim() : null;
     }
 
     /**
@@ -132,7 +136,17 @@ public class Aula implements Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        return false;
+                if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof Aula)) {
+            return false;
+        }
+        Aula other = (Aula) obj;
+        if (this.codice == null || other.codice == null) {
+            return false;
+        }
+        return this.codice.trim().equalsIgnoreCase(other.codice.trim());
     }
 
     /**
@@ -141,7 +155,7 @@ public class Aula implements Serializable {
      */
     @Override
     public int hashCode() {
-        return 0;
+        return codice == null ? 0 : Objects.hash(codice.trim().toLowerCase());
     }
 
     /**
@@ -150,6 +164,6 @@ public class Aula implements Serializable {
      */
     @Override
     public String toString() {
-        return null;
+         return codice + " - " + nome + " (Edificio " + edificio + ", Piano " + piano + ", " + capienza + " posti)";
     }
 }
