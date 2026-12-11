@@ -1,0 +1,106 @@
+\doxysection{it.\+unisa.\+diem.\+softeng.\+Validazione.\+Validatore\+Prenotazione Class Reference}
+\label{classit_1_1unisa_1_1diem_1_1softeng_1_1_validazione_1_1_validatore_prenotazione}\index{it.unisa.diem.softeng.Validazione.ValidatorePrenotazione@{it.unisa.diem.softeng.Validazione.ValidatorePrenotazione}}
+
+
+Responsabile della validazione dei dati relativi alle prenotazioni. Verifica dati obbligatori, tipo di attività, date di inizio/\+termine, periodo accademico, festività, giorni lavorativi e fascia oraria (cfr. DF-\/14, DF-\/15, DF-\/15.\+1 -\/ DF-\/15.\+3, DF-\/16, DF-\/19, A-\/6).  
+
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\textbf{ Validatore\+Prenotazione} (\textbf{ Configurazione} configurazione, Clock clock)
+\begin{DoxyCompactList}\small\item\em Costruttore con parametri per inizializzare il validatore. \end{DoxyCompactList}\item 
+void \textbf{ valida} (Prenotazione p)  throws \textbf{ Prenotazione\+Non\+Valida\+Exception}     
+\begin{DoxyCompactList}\small\item\em Verifica che la prenotazione rispetti le condizioni previste dall\textquotesingle{}SRS e dalla configurazione. Per le serie ricorrenti valuta le occorrenze settimanali secondo A-\/6 (le sovrapposizioni sono invece gestite da Registro\+Prenotazioni). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \textbf{ it.\+unisa.\+diem.\+softeng.\+Validazione.\+Validatore$<$ Prenotazione $>$}}
+\begin{DoxyCompactItemize}
+\item 
+void \textbf{ valida} (T elemento)  throws \textbf{ Validazione\+Exception}
+\begin{DoxyCompactList}\small\item\em Esegue la validazione dell\textquotesingle{}elemento passato in input. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Responsabile della validazione dei dati relativi alle prenotazioni. Verifica dati obbligatori, tipo di attività, date di inizio/\+termine, periodo accademico, festività, giorni lavorativi e fascia oraria (cfr. DF-\/14, DF-\/15, DF-\/15.\+1 -\/ DF-\/15.\+3, DF-\/16, DF-\/19, A-\/6). 
+
+\begin{DoxySeeAlso}{See also}
+DF-\/14 
+
+DF-\/15 
+
+DF-\/15.\+1 
+
+DF-\/15.\+2 
+
+DF-\/15.\+3 
+
+DF-\/16 
+
+DF-\/19 
+
+A-\/6 
+\end{DoxySeeAlso}
+\begin{DoxyAuthor}{Author}
+Andrea Ubaldo Buscetto 
+\end{DoxyAuthor}
+
+
+\label{classit_1_1unisa_1_1diem_1_1softeng_1_1_validazione_1_1_validatore_prenotazione_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\index{it.unisa.diem.softeng.Validazione.ValidatorePrenotazione@{it.unisa.diem.softeng.Validazione.ValidatorePrenotazione}!ValidatorePrenotazione@{ValidatorePrenotazione}}
+\index{ValidatorePrenotazione@{ValidatorePrenotazione}!it.unisa.diem.softeng.Validazione.ValidatorePrenotazione@{it.unisa.diem.softeng.Validazione.ValidatorePrenotazione}}
+\doxysubsubsection{ValidatorePrenotazione()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_validazione_1_1_validatore_prenotazione_a97d4fa264e3603c1e0413ff9131fa87a} 
+it.\+unisa.\+diem.\+softeng.\+Validazione.\+Validatore\+Prenotazione.\+Validatore\+Prenotazione (\begin{DoxyParamCaption}\item[{\textbf{ Configurazione}}]{configurazione}{, }\item[{Clock}]{clock}{}\end{DoxyParamCaption})}
+
+
+
+Costruttore con parametri per inizializzare il validatore. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{in}}  & {\em configurazione} & \doxyref{Configurazione}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione} contenente periodo accademico, festività e regole. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em clock} & Orologio di riferimento per i controlli temporali. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+configurazione != null \&\& clock != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Viene creata e inizializzata un\textquotesingle{}istanza della classe. L\textquotesingle{}istanza è valorizzata con configurazione e clock forniti. 
+\end{DoxyPostcond}
+
+
+\label{classit_1_1unisa_1_1diem_1_1softeng_1_1_validazione_1_1_validatore_prenotazione_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\index{it.unisa.diem.softeng.Validazione.ValidatorePrenotazione@{it.unisa.diem.softeng.Validazione.ValidatorePrenotazione}!valida@{valida}}
+\index{valida@{valida}!it.unisa.diem.softeng.Validazione.ValidatorePrenotazione@{it.unisa.diem.softeng.Validazione.ValidatorePrenotazione}}
+\doxysubsubsection{valida()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_validazione_1_1_validatore_prenotazione_a60b51d39923e32f857c4ab14a70e0fad} 
+void it.\+unisa.\+diem.\+softeng.\+Validazione.\+Validatore\+Prenotazione.\+valida (\begin{DoxyParamCaption}\item[{Prenotazione}]{p}{}\end{DoxyParamCaption}) throws \textbf{ Prenotazione\+Non\+Valida\+Exception}}
+
+
+
+Verifica che la prenotazione rispetti le condizioni previste dall\textquotesingle{}SRS e dalla configurazione. Per le serie ricorrenti valuta le occorrenze settimanali secondo A-\/6 (le sovrapposizioni sono invece gestite da Registro\+Prenotazioni). 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{in}}  & {\em p} & Prenotazione da validare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+p != null \&\& this.\+configurazione != null \&\& this.\+clock != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Se p soddisfa DF-\/14, DF-\/15.\+1, DF-\/15.\+2, DF-\/15.\+3 e le regole del periodo accademico/\+festività/\+giorni lavorativi (Lunedì-\/\+Sabato) rispetto a clock (NFC-\/4), termina senza eccezioni; altrimenti solleva \doxyref{Prenotazione\+Non\+Valida\+Exception}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_eccezioni_1_1_prenotazione_non_valida_exception}. 
+\end{DoxyPostcond}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em \doxyref{Prenotazione\+Non\+Valida\+Exception}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_eccezioni_1_1_prenotazione_non_valida_exception}} & Se la prenotazione non è valida. \\
+\hline
+\end{DoxyExceptions}
+
+
+The documentation for this class was generated from the following file:\begin{DoxyCompactItemize}
+\item 
+Validazione/Validatore\+Prenotazione.\+java\end{DoxyCompactItemize}

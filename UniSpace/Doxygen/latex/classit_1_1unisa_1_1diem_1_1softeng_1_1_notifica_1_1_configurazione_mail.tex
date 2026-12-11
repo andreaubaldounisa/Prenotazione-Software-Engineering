@@ -1,0 +1,161 @@
+\doxysection{it.\+unisa.\+diem.\+softeng.\+Notifica.\+Configurazione\+Mail Class Reference}
+\label{classit_1_1unisa_1_1diem_1_1softeng_1_1_notifica_1_1_configurazione_mail}\index{it.unisa.diem.softeng.Notifica.ConfigurazioneMail@{it.unisa.diem.softeng.Notifica.ConfigurazioneMail}}
+
+
+Contiene i parametri di configurazione per l\textquotesingle{}uso di un mail server (NFC-\/25, NFC-\/28).  
+
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\textbf{ Configurazione\+Mail} (File file\+Configurazione)
+\begin{DoxyCompactList}\small\item\em Costruttore che legge i parametri del mail server dal file specificato. \end{DoxyCompactList}\item 
+String \textbf{ get\+Host} ()
+\begin{DoxyCompactList}\small\item\em Getter dell\textquotesingle{}host del mail server. \end{DoxyCompactList}\item 
+int \textbf{ get\+Porta} ()
+\begin{DoxyCompactList}\small\item\em Getter della porta del mail server. \end{DoxyCompactList}\item 
+String \textbf{ get\+Mittente} ()
+\begin{DoxyCompactList}\small\item\em Getter dell\textquotesingle{}indirizzo e-\/mail del mittente. \end{DoxyCompactList}\item 
+String \textbf{ get\+Utente} ()
+\begin{DoxyCompactList}\small\item\em Getter del nome utente per l\textquotesingle{}autenticazione. \end{DoxyCompactList}\item 
+boolean \textbf{ is\+Completa} ()
+\begin{DoxyCompactList}\small\item\em Verifica che i dati per instaurare la connessione siano tutti presenti. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Contiene i parametri di configurazione per l\textquotesingle{}uso di un mail server (NFC-\/25, NFC-\/28). 
+
+\begin{DoxyInvariant}{Invariant}
+porta $>$= 0 
+\end{DoxyInvariant}
+\begin{DoxySeeAlso}{See also}
+NFC-\/25 
+
+NFC-\/28 
+\end{DoxySeeAlso}
+\begin{DoxyAuthor}{Author}
+Andrea Ubaldo Buscetto 
+\end{DoxyAuthor}
+
+
+\label{classit_1_1unisa_1_1diem_1_1softeng_1_1_notifica_1_1_configurazione_mail_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\index{it.unisa.diem.softeng.Notifica.ConfigurazioneMail@{it.unisa.diem.softeng.Notifica.ConfigurazioneMail}!ConfigurazioneMail@{ConfigurazioneMail}}
+\index{ConfigurazioneMail@{ConfigurazioneMail}!it.unisa.diem.softeng.Notifica.ConfigurazioneMail@{it.unisa.diem.softeng.Notifica.ConfigurazioneMail}}
+\doxysubsubsection{ConfigurazioneMail()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_notifica_1_1_configurazione_mail_a8b7a6be3ccea6bfe822c4fc9eaa23ec1} 
+it.\+unisa.\+diem.\+softeng.\+Notifica.\+Configurazione\+Mail.\+Configurazione\+Mail (\begin{DoxyParamCaption}\item[{File}]{file\+Configurazione}{}\end{DoxyParamCaption})}
+
+
+
+Costruttore che legge i parametri del mail server dal file specificato. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{in}}  & {\em file\+Configurazione} & File contenente i parametri di configurazione. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Viene creata ed inizializzata un\textquotesingle{}istanza della classe. 
+\end{DoxyPostcond}
+
+
+\label{classit_1_1unisa_1_1diem_1_1softeng_1_1_notifica_1_1_configurazione_mail_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\index{it.unisa.diem.softeng.Notifica.ConfigurazioneMail@{it.unisa.diem.softeng.Notifica.ConfigurazioneMail}!getHost@{getHost}}
+\index{getHost@{getHost}!it.unisa.diem.softeng.Notifica.ConfigurazioneMail@{it.unisa.diem.softeng.Notifica.ConfigurazioneMail}}
+\doxysubsubsection{getHost()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_notifica_1_1_configurazione_mail_a4b83d88a45ac065a83a0c483565885f0} 
+String it.\+unisa.\+diem.\+softeng.\+Notifica.\+Configurazione\+Mail.\+get\+Host (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter dell\textquotesingle{}host del mail server. 
+
+\begin{DoxyPrecond}{Precondition}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Lo stato dell\textquotesingle{}oggetto non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Returns}
+Host del server. 
+\end{DoxyReturn}
+\index{it.unisa.diem.softeng.Notifica.ConfigurazioneMail@{it.unisa.diem.softeng.Notifica.ConfigurazioneMail}!getMittente@{getMittente}}
+\index{getMittente@{getMittente}!it.unisa.diem.softeng.Notifica.ConfigurazioneMail@{it.unisa.diem.softeng.Notifica.ConfigurazioneMail}}
+\doxysubsubsection{getMittente()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_notifica_1_1_configurazione_mail_aaec99a81ce4f892269f4c520ece63e5c} 
+String it.\+unisa.\+diem.\+softeng.\+Notifica.\+Configurazione\+Mail.\+get\+Mittente (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter dell\textquotesingle{}indirizzo e-\/mail del mittente. 
+
+\begin{DoxyPrecond}{Precondition}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Lo stato dell\textquotesingle{}oggetto non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Returns}
+Indirizzo mittente. 
+\end{DoxyReturn}
+\index{it.unisa.diem.softeng.Notifica.ConfigurazioneMail@{it.unisa.diem.softeng.Notifica.ConfigurazioneMail}!getPorta@{getPorta}}
+\index{getPorta@{getPorta}!it.unisa.diem.softeng.Notifica.ConfigurazioneMail@{it.unisa.diem.softeng.Notifica.ConfigurazioneMail}}
+\doxysubsubsection{getPorta()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_notifica_1_1_configurazione_mail_a21923e76bde55df84ae62150831f5406} 
+int it.\+unisa.\+diem.\+softeng.\+Notifica.\+Configurazione\+Mail.\+get\+Porta (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter della porta del mail server. 
+
+\begin{DoxyPrecond}{Precondition}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Lo stato dell\textquotesingle{}oggetto non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Returns}
+Porta del server. 
+\end{DoxyReturn}
+\index{it.unisa.diem.softeng.Notifica.ConfigurazioneMail@{it.unisa.diem.softeng.Notifica.ConfigurazioneMail}!getUtente@{getUtente}}
+\index{getUtente@{getUtente}!it.unisa.diem.softeng.Notifica.ConfigurazioneMail@{it.unisa.diem.softeng.Notifica.ConfigurazioneMail}}
+\doxysubsubsection{getUtente()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_notifica_1_1_configurazione_mail_ad4c1a8d5af78391d9abef15e51f33bf1} 
+String it.\+unisa.\+diem.\+softeng.\+Notifica.\+Configurazione\+Mail.\+get\+Utente (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter del nome utente per l\textquotesingle{}autenticazione. 
+
+\begin{DoxyPrecond}{Precondition}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Lo stato dell\textquotesingle{}oggetto non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Returns}
+Utente del mail server. 
+\end{DoxyReturn}
+\index{it.unisa.diem.softeng.Notifica.ConfigurazioneMail@{it.unisa.diem.softeng.Notifica.ConfigurazioneMail}!isCompleta@{isCompleta}}
+\index{isCompleta@{isCompleta}!it.unisa.diem.softeng.Notifica.ConfigurazioneMail@{it.unisa.diem.softeng.Notifica.ConfigurazioneMail}}
+\doxysubsubsection{isCompleta()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_notifica_1_1_configurazione_mail_acf25f1a85fe6d4fccbadede8cead6eee} 
+boolean it.\+unisa.\+diem.\+softeng.\+Notifica.\+Configurazione\+Mail.\+is\+Completa (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Verifica che i dati per instaurare la connessione siano tutti presenti. 
+
+\begin{DoxyReturn}{Returns}
+true se tutti i dati sono presenti; false altrimenti 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following file:\begin{DoxyCompactItemize}
+\item 
+Notifica/Configurazione\+Mail.\+java\end{DoxyCompactItemize}

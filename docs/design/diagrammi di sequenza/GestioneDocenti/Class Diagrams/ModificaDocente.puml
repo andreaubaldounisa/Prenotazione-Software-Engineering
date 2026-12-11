@@ -1,0 +1,45 @@
+@startuml
+
+title UC-09 – Modifica Docente
+
+skin rose
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam responseMessageBelowArrow true
+hide footbox
+
+actor "Segretario" as S
+participant ":DocenteView" as V
+participant ":DocenteController" as C
+participant ":ArchivioDocenti" as A
+participant ":ArchivioPrenotazioni" as P
+participant "Dialoghi" as D
+
+S -> V : seleziona docente, modifica dati e conferma
+V -> C ++ : modificaDocente(vecchiaEmail, nuoviDati)
+C -> A ++ : modificaDocente(vecchiaEmail, nuoviDati)
+A -> A ++ : validaDatiDocente(nuoviDati)
+deactivate A
+
+alt #E2F4DF dati validi e nuova email non in uso
+    opt #FFF8E1 email modificata (A-4)
+        A -> P ++ : aggiornaEmailDocente(vecchiaEmail, nuovaEmail)
+        return
+    end
+    A -> A ++ : salva()
+    deactivate A
+    A --> C -- : dati salvati correttamente
+    C -> V ++ : aggiornaView()
+    return
+    C -> D ++ : mostraInfo("Docete modificato")
+    return
+else #DCEBFA DocenteNonValidoException / SalvataggioFallitoException
+    activate A
+    A -[#E65100]-> C -- : eccezione
+    C -> D ++ : mostraErrore(e.getMessage())
+    return
+end
+
+deactivate C
+
+@enduml

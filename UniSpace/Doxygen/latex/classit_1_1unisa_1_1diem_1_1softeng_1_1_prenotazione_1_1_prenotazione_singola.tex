@@ -1,0 +1,157 @@
+\doxysection{it.\+unisa.\+diem.\+softeng.\+Prenotazione.\+Prenotazione\+Singola Class Reference}
+\label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione_singola}\index{it.unisa.diem.softeng.Prenotazione.PrenotazioneSingola@{it.unisa.diem.softeng.Prenotazione.PrenotazioneSingola}}
+
+
+Specializzazione di \doxyref{Prenotazione}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione}: rappresenta una prenotazione valida una tantum (IF-\/3.\+1 e DF-\/13).  
+
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\textbf{ Prenotazione\+Singola} (\textbf{ Aula} aula, \textbf{ Docente} docente, \textbf{ Tipo\+Attivita} tipo\+Attivita, String denominazione\+Attivita, \textbf{ Fascia\+Oraria} fascia\+Oraria, Local\+Date data\+Inizio)
+\begin{DoxyCompactList}\small\item\em Costruttore con parametri per una prenotazione singola. \end{DoxyCompactList}\item 
+boolean \textbf{ is\+Ricorrente} ()
+\begin{DoxyCompactList}\small\item\em Indica se la prenotazione è ricorrente. E\textquotesingle{} l\textquotesingle{}override del metodo della superclasse. \end{DoxyCompactList}\item 
+Sorted\+Set$<$ Local\+Date $>$ \textbf{ get\+Date\+Occorrenze} ()
+\begin{DoxyCompactList}\small\item\em Restituisce l\textquotesingle{}insieme ordinato contenente esclusivamente la data di inizio. E\textquotesingle{} l\textquotesingle{}override del metodo della superclasse. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \textbf{ it.\+unisa.\+diem.\+softeng.\+Prenotazione.\+Prenotazione}}
+\begin{DoxyCompactItemize}
+\item 
+\textbf{ Prenotazione} (\textbf{ Aula} aula, \textbf{ Docente} docente, \textbf{ Tipo\+Attivita} tipo\+Attivita, String denominazione\+Attivita, \textbf{ Fascia\+Oraria} fascia\+Oraria, Local\+Date data\+Inizio)
+\begin{DoxyCompactList}\small\item\em Costruttore con parametri per inizializzare gli attributi comuni di una prenotazione. \end{DoxyCompactList}\item 
+\textbf{ Aula} \textbf{ get\+Aula} ()
+\begin{DoxyCompactList}\small\item\em Getter dell\textquotesingle{}aula associata alla prenotazione. \end{DoxyCompactList}\item 
+\textbf{ Docente} \textbf{ get\+Docente} ()
+\begin{DoxyCompactList}\small\item\em Getter del docente associato alla prenotazione. \end{DoxyCompactList}\item 
+\textbf{ Tipo\+Attivita} \textbf{ get\+Tipo\+Attivita} ()
+\begin{DoxyCompactList}\small\item\em Getter del tipo di attività che verrà svolta. \end{DoxyCompactList}\item 
+String \textbf{ get\+Denominazione\+Attivita} ()
+\begin{DoxyCompactList}\small\item\em Getter della denominazione dell\textquotesingle{}attività. \end{DoxyCompactList}\item 
+\textbf{ Fascia\+Oraria} \textbf{ get\+Fascia\+Oraria} ()
+\begin{DoxyCompactList}\small\item\em Getter della fascia oraria. \end{DoxyCompactList}\item 
+Local\+Date \textbf{ get\+Data\+Inizio} ()
+\begin{DoxyCompactList}\small\item\em Getter della data di inizio prenotazione. \end{DoxyCompactList}\item 
+UUID \textbf{ get\+Id} ()
+\begin{DoxyCompactList}\small\item\em Getter dell\textquotesingle{}id associato alla prenotazione. \end{DoxyCompactList}\item 
+\textbf{ Stato\+Prenotazione} \textbf{ get\+Stato} (Clock clock)
+\begin{DoxyCompactList}\small\item\em Determina lo stato della prenotazione intesa nel suo complesso. Per una prenotazione singola tale valore coincide con quello restituito dal metodo sovraccarico; per una prenotazione ricorrente differisce in quanto legato all\textquotesingle{}intera serie. \end{DoxyCompactList}\item 
+\textbf{ Stato\+Prenotazione} \textbf{ get\+Stato} (Local\+Date data, Clock clock)
+\begin{DoxyCompactList}\small\item\em Determina lo stato della prenotazione o di una singola occorrenza. Per una prenotazione singola coincide con lo stato complessivo; per una prenotazione ricorrente è relativo alla sola occorrenza nella data indicata. \end{DoxyCompactList}\item 
+boolean \textbf{ si\+Sovrappone} (\textbf{ Prenotazione} other\+Prenotazione)
+\begin{DoxyCompactList}\small\item\em Verifica se la prenotazione corrente si sovrappone temporalmente (data e ora) con un\textquotesingle{}altra. \end{DoxyCompactList}\item 
+boolean \textbf{ equals} (Object obj)
+\begin{DoxyCompactList}\small\item\em Verifica se la prenotazione corrente è uguale, secondo l\textquotesingle{}id, con l\textquotesingle{}oggetto passato in input. \end{DoxyCompactList}\item 
+int \textbf{ hash\+Code} ()
+\begin{DoxyCompactList}\small\item\em Restituisce l\textquotesingle{}hash code della prenotazione corrente basato sull\textquotesingle{}id. \end{DoxyCompactList}\item 
+String \textbf{ to\+String} ()
+\begin{DoxyCompactList}\small\item\em Produce una rappresentazione testuale della prenotazione. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Specializzazione di \doxyref{Prenotazione}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione}: rappresenta una prenotazione valida una tantum (IF-\/3.\+1 e DF-\/13). 
+
+\begin{DoxyInvariant}{Invariant}
+!is\+Ricorrente() \&\& \doxyref{get\+Date\+Occorrenze()}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione_singola_aa83de507a862e663ad9f0167970112fb}.size() $<$= 1 
+\end{DoxyInvariant}
+\begin{DoxySeeAlso}{See also}
+DF-\/13 
+
+DF-\/14 
+
+IF-\/3.\+1 
+
+IF-\/3.\+4 
+\end{DoxySeeAlso}
+\begin{DoxyAuthor}{Author}
+Andrea Ubaldo Buscetto 
+\end{DoxyAuthor}
+
+
+\label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione_singola_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\index{it.unisa.diem.softeng.Prenotazione.PrenotazioneSingola@{it.unisa.diem.softeng.Prenotazione.PrenotazioneSingola}!PrenotazioneSingola@{PrenotazioneSingola}}
+\index{PrenotazioneSingola@{PrenotazioneSingola}!it.unisa.diem.softeng.Prenotazione.PrenotazioneSingola@{it.unisa.diem.softeng.Prenotazione.PrenotazioneSingola}}
+\doxysubsubsection{PrenotazioneSingola()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione_singola_a3e203a9695de89a00889a4da1f0310af} 
+it.\+unisa.\+diem.\+softeng.\+Prenotazione.\+Prenotazione\+Singola.\+Prenotazione\+Singola (\begin{DoxyParamCaption}\item[{\textbf{ Aula}}]{aula}{, }\item[{\textbf{ Docente}}]{docente}{, }\item[{\textbf{ Tipo\+Attivita}}]{tipo\+Attivita}{, }\item[{String}]{denominazione\+Attivita}{, }\item[{\textbf{ Fascia\+Oraria}}]{fascia\+Oraria}{, }\item[{Local\+Date}]{data\+Inizio}{}\end{DoxyParamCaption})}
+
+
+
+Costruttore con parametri per una prenotazione singola. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{in}}  & {\em aula} & \doxyref{Aula}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_aula} da prenotare. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em docente} & \doxyref{Docente}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_docente} richiedente la prenotazione. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em tipo\+Attivita} & Tipologia di attività svolta. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em denominazione\+Attivita} & Dettagli aggiuntivi sull\textquotesingle{}attività. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em fascia\+Oraria} & Fascia oraria della prenotazione. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em data\+Inizio} & Data di svolgimento della prenotazione. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+Valgono le precondizioni del costruttore di \doxyref{Prenotazione}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione} (DF-\/13, DF-\/14). 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+L\textquotesingle{}istanza di \doxyref{Prenotazione\+Singola}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione_singola} è inizializzata con i dati forniti e un proprio id univoco. 
+\end{DoxyPostcond}
+
+
+\label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione_singola_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\index{it.unisa.diem.softeng.Prenotazione.PrenotazioneSingola@{it.unisa.diem.softeng.Prenotazione.PrenotazioneSingola}!getDateOccorrenze@{getDateOccorrenze}}
+\index{getDateOccorrenze@{getDateOccorrenze}!it.unisa.diem.softeng.Prenotazione.PrenotazioneSingola@{it.unisa.diem.softeng.Prenotazione.PrenotazioneSingola}}
+\doxysubsubsection{getDateOccorrenze()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione_singola_aa83de507a862e663ad9f0167970112fb} 
+Sorted\+Set$<$ Local\+Date $>$ it.\+unisa.\+diem.\+softeng.\+Prenotazione.\+Prenotazione\+Singola.\+get\+Date\+Occorrenze (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Restituisce l\textquotesingle{}insieme ordinato contenente esclusivamente la data di inizio. E\textquotesingle{} l\textquotesingle{}override del metodo della superclasse. 
+
+\begin{DoxyPrecond}{Precondition}
+\doxyref{get\+Data\+Inizio()}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione_a2750f695faf9dcdee55cd89455f6e514} != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Lo stato dell\textquotesingle{}oggetto non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Returns}
+Set ordinato con la sola data\+Inizio. 
+\end{DoxyReturn}
+
+
+Reimplemented from \textbf{ it.\+unisa.\+diem.\+softeng.\+Prenotazione.\+Prenotazione} \doxyref{}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione_a04ca2f605f1fa00eaf6a4900e87bc967}.
+
+\index{it.unisa.diem.softeng.Prenotazione.PrenotazioneSingola@{it.unisa.diem.softeng.Prenotazione.PrenotazioneSingola}!isRicorrente@{isRicorrente}}
+\index{isRicorrente@{isRicorrente}!it.unisa.diem.softeng.Prenotazione.PrenotazioneSingola@{it.unisa.diem.softeng.Prenotazione.PrenotazioneSingola}}
+\doxysubsubsection{isRicorrente()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione_singola_a7fe92079c0644e1b97c8af726f3cbfb8} 
+boolean it.\+unisa.\+diem.\+softeng.\+Prenotazione.\+Prenotazione\+Singola.\+is\+Ricorrente (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Indica se la prenotazione è ricorrente. E\textquotesingle{} l\textquotesingle{}override del metodo della superclasse. 
+
+\begin{DoxyPrecond}{Precondition}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Lo stato dell\textquotesingle{}oggetto non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Returns}
+false. 
+\end{DoxyReturn}
+
+
+Reimplemented from \textbf{ it.\+unisa.\+diem.\+softeng.\+Prenotazione.\+Prenotazione} \doxyref{}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione_a35e7c26abd3330bd90b449cc6199c085}.
+
+
+
+The documentation for this class was generated from the following file:\begin{DoxyCompactItemize}
+\item 
+Prenotazione/Prenotazione\+Singola.\+java\end{DoxyCompactItemize}

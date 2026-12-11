@@ -1,0 +1,44 @@
+\doxysection{it.\+unisa.\+diem.\+softeng.\+Account\+Controller Class Reference}
+\label{classit_1_1unisa_1_1diem_1_1softeng_1_1_account_controller}\index{it.unisa.diem.softeng.AccountController@{it.unisa.diem.softeng.AccountController}}
+
+
+Collega \doxyref{Account\+View}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_account_view} a \doxyref{Gestore\+Account}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_gestore_account}.  
+
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\textbf{ Account\+Controller} (\textbf{ Account\+View} view, \textbf{ Gestore\+Account} model, Runnable apri\+Registrazione)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Collega \doxyref{Account\+View}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_account_view} a \doxyref{Gestore\+Account}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_gestore_account}. 
+
+Non cambia scena: lo fa Main osservando account\+Corrente\+Property(), oppure eseguendo apri\+Registrazione, che Main fornisce al costruttore. Gli errori del Model arrivano come \doxyref{Validazione\+Exception}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_validazione_exception} (\doxyref{Account\+Non\+Valido\+Exception}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_account_non_valido_exception}), \doxyref{Accesso\+Negato\+Exception}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_accesso_negato_exception} o \doxyref{Archivio\+Exception}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_archivio_exception}: il loro messaggio si mostra con \doxyref{Dialoghi.\+mostra\+Errore()}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_dialoghi_a17271950e1a66be4468d1a56c16ae538}; per ogni altra eccezione si mostra un messaggio generico e l\textquotesingle{}applicazione resta in esecuzione (NFC-\/6). 
+
+\label{classit_1_1unisa_1_1diem_1_1softeng_1_1_account_controller_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\index{it.unisa.diem.softeng.AccountController@{it.unisa.diem.softeng.AccountController}!AccountController@{AccountController}}
+\index{AccountController@{AccountController}!it.unisa.diem.softeng.AccountController@{it.unisa.diem.softeng.AccountController}}
+\doxysubsubsection{AccountController()}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1diem_1_1softeng_1_1_account_controller_adb71c2c26b3cc10279b1b6905053018c} 
+it.\+unisa.\+diem.\+softeng.\+Account\+Controller.\+Account\+Controller (\begin{DoxyParamCaption}\item[{\textbf{ Account\+View}}]{view}{, }\item[{\textbf{ Gestore\+Account}}]{model}{, }\item[{Runnable}]{apri\+Registrazione}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em view} & scena da collegare \\
+\hline
+{\em model} & gestore degli account \\
+\hline
+{\em apri\+Registrazione} & azione di Main che mostra la scena di registrazione (UI-\/8) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+nessun parametro null 
+\end{DoxyPrecond}
+
+
+The documentation for this class was generated from the following file:\begin{DoxyCompactItemize}
+\item 
+Account\+Controller.\+java\end{DoxyCompactItemize}

@@ -1,0 +1,95 @@
+\doxysection{it.\+unisa.\+diem.\+softeng.\+Persistenza.\+Archivio$<$ T $>$ Interface Template Reference}
+\label{interfaceit_1_1unisa_1_1diem_1_1softeng_1_1_persistenza_1_1_archivio}\index{it.unisa.diem.softeng.Persistenza.Archivio$<$ T $>$@{it.unisa.diem.softeng.Persistenza.Archivio$<$ T $>$}}
+
+
+Interfaccia generica per le operazioni fondamentali di persistenza (salvataggio e caricamento). Favorisce la riutilizzabilità e l\textquotesingle{}inversione delle dipendenze (cfr. DF-\/17).  
+
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \textbf{ salva} (T dati)  throws \textbf{ Archivio\+Exception}
+\begin{DoxyCompactList}\small\item\em Salva persistentemente i dati ricevuti in input. \end{DoxyCompactList}\item 
+T \textbf{ carica} ()  throws \textbf{ Archivio\+Exception}
+\begin{DoxyCompactList}\small\item\em Carica e restituisce i dati precedentemente salvati. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Interfaccia generica per le operazioni fondamentali di persistenza (salvataggio e caricamento). Favorisce la riutilizzabilità e l\textquotesingle{}inversione delle dipendenze (cfr. DF-\/17). 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{in}}  & {\em T} & Tipo dei dati gestiti dall\textquotesingle{}archivio. \\
+\hline
+\end{DoxyParams}
+\begin{DoxySeeAlso}{See also}
+DF-\/17 
+
+NFC-\/16 
+
+NFC-\/17 
+
+NFC-\/19 
+\end{DoxySeeAlso}
+\begin{DoxyAuthor}{Author}
+Andrea Ubaldo Buscetto 
+\end{DoxyAuthor}
+
+
+\label{interfaceit_1_1unisa_1_1diem_1_1softeng_1_1_persistenza_1_1_archivio_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\index{it.unisa.diem.softeng.Persistenza.Archivio$<$ T $>$@{it.unisa.diem.softeng.Persistenza.Archivio$<$ T $>$}!carica@{carica}}
+\index{carica@{carica}!it.unisa.diem.softeng.Persistenza.Archivio$<$ T $>$@{it.unisa.diem.softeng.Persistenza.Archivio$<$ T $>$}}
+\doxysubsubsection{carica()}
+{\footnotesize\ttfamily \label{interfaceit_1_1unisa_1_1diem_1_1softeng_1_1_persistenza_1_1_archivio_ae21572dbe7ce5aa6cdd70d3e69b3605b} 
+T \textbf{ it.\+unisa.\+diem.\+softeng.\+Persistenza.\+Archivio}$<$ T $>$.carica (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) throws \textbf{ Archivio\+Exception}}
+
+
+
+Carica e restituisce i dati precedentemente salvati. 
+
+\begin{DoxyPrecond}{Precondition}
+L\textquotesingle{}archivio è inizializzato e accessibile. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Restituisce i dati caricati; in caso di errore solleva \doxyref{Archivio\+Exception}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_archivio_exception}. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Returns}
+Dati recuperati dall\textquotesingle{}archivio. 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em \doxyref{Archivio\+Exception}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_archivio_exception}} & In caso di errore durante il caricamento. \\
+\hline
+\end{DoxyExceptions}
+\index{it.unisa.diem.softeng.Persistenza.Archivio$<$ T $>$@{it.unisa.diem.softeng.Persistenza.Archivio$<$ T $>$}!salva@{salva}}
+\index{salva@{salva}!it.unisa.diem.softeng.Persistenza.Archivio$<$ T $>$@{it.unisa.diem.softeng.Persistenza.Archivio$<$ T $>$}}
+\doxysubsubsection{salva()}
+{\footnotesize\ttfamily \label{interfaceit_1_1unisa_1_1diem_1_1softeng_1_1_persistenza_1_1_archivio_abaf8c38f478f51492d75b3aa5711a3fb} 
+void \textbf{ it.\+unisa.\+diem.\+softeng.\+Persistenza.\+Archivio}$<$ T $>$.salva (\begin{DoxyParamCaption}\item[{T}]{dati}{}\end{DoxyParamCaption}) throws \textbf{ Archivio\+Exception}}
+
+
+
+Salva persistentemente i dati ricevuti in input. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{in}}  & {\em dati} & Dati da memorizzare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+dati != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+In caso di successo i dati risultano salvati in modo persistente; in caso di errore l\textquotesingle{}archivio resta invariato e viene sollevata \doxyref{Archivio\+Exception}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_archivio_exception}. 
+\end{DoxyPostcond}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em \doxyref{Archivio\+Exception}{p.}{classit_1_1unisa_1_1diem_1_1softeng_1_1_archivio_exception}} & In caso di errore durante il salvataggio. \\
+\hline
+\end{DoxyExceptions}
+
+
+The documentation for this interface was generated from the following file:\begin{DoxyCompactItemize}
+\item 
+Persistenza/Archivio.\+java\end{DoxyCompactItemize}

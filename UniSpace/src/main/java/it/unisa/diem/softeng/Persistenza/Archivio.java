@@ -5,6 +5,10 @@ import it.unisa.diem.softeng.Eccezioni.*;
 /**
  * @brief Interfaccia generica per le operazioni fondamentali di persistenza (salvataggio e caricamento).
  * Favorisce la riutilizzabilità e l'inversione delle dipendenze (cfr. DF-17).
+ * INTERFACCIA CONDIVISA: definita nel diagramma delle prenotazioni (package «Persistenza»).
+ * Ogni area ha la propria implementazione su file: ArchivioPrenotazioniFile,
+ * ArchivioAccountFile, ArchivioConfigurazioneFile, ...
+ * Il Model non sa dove stanno i dati: dipende solo da questa interfaccia.
  * @param[in] T Tipo dei dati gestiti dall'archivio.
  * @see DF-17
  * @see NFC-16
@@ -28,7 +32,7 @@ public interface Archivio<T>
      * @pre L'archivio è inizializzato e accessibile.
      * @post Restituisce i dati caricati; in caso di errore solleva ArchivioException.
      * @return Dati recuperati dall'archivio.
-     * @throws ArchivioException In caso di errore durante il caricamento.
+     * @throws ArchivioException se il file è illeggibile o non conforme al formato atteso (NFC-19).
      */
     T carica() throws ArchivioException;
 }

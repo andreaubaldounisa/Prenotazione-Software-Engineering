@@ -1,0 +1,25 @@
+var classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione_view =
+[
+    [ "ConfigurazioneView", "classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione_view.html#aaf3dddab333a22a70ef73e9ee043a952", null ],
+    [ "btAggiungiFestivitaSetDisableProperty", "classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione_view.html#a6e4639eeb265630e310afc2587e0a974", null ],
+    [ "btAggiungiFestivitaSetOnAction", "classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione_view.html#a30ced94937bd9d7a4005b494b0cf029f", null ],
+    [ "btRimuoviFestivitaSetDisableProperty", "classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione_view.html#a8f57dffaf9d422b11b0292659d8d50b4", null ],
+    [ "btRimuoviFestivitaSetOnAction", "classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione_view.html#ad68ad51e74e8e763a5e27012eb703359", null ],
+    [ "btSalvaDominioSetDisableProperty", "classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione_view.html#a8a0cf174cd83909395b368c805317adb", null ],
+    [ "btSalvaDominioSetOnAction", "classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione_view.html#ad99bdecab2d54ae1d0b92833847795ec", null ],
+    [ "btSalvaPeriodoSetDisableProperty", "classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione_view.html#a4a789476e01da64cb70e59bc252c8226", null ],
+    [ "btSalvaPeriodoSetOnAction", "classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione_view.html#a7d049a82373950b930cff7f396077bf1", null ],
+    [ "getDpFestivitaValueProperty", "classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione_view.html#a3ff2340dffd9c27f4daa724670204c53", null ],
+    [ "getDpFineValueProperty", "classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione_view.html#a21d3ee4b4c93dc30b0b265d9c1cda210", null ],
+    [ "getDpInizioValueProperty", "classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione_view.html#a48a760880c2e23c77e7a0d06bea02c39", null ],
+    [ "getFestivita", "classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione_view.html#a6c9b5abce5e225e305f59c94548e7122", null ],
+    [ "getFestivitaSelezionata", "classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione_view.html#a6f1c088365b91915560c6644224880bf", null ],
+    [ "getLbDominioAttualeTextProperty", "classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione_view.html#a158428ceb738bc88ef70b88949c7619a", null ],
+    [ "getLbPeriodoAttualeTextProperty", "classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione_view.html#a4c65439cac7b94701a591db0347ef552", null ],
+    [ "getLvFestivitaSelectedItemProperty", "classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione_view.html#a64391ec5bb1b663e6bd302cd2ead3dd1", null ],
+    [ "getRoot", "classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione_view.html#a120e57c59df6de6b349c61be0018c543", null ],
+    [ "getTfDominioTextProperty", "classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione_view.html#afa9e716ea673e48431e55fbc759bc9c9", null ],
+    [ "setDominio", "classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione_view.html#ae2f0c5a074f113156700bdda27f7083a", null ],
+    [ "setFestivita", "classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione_view.html#aa0f12595261f7d0223b06090fee49032", null ],
+    [ "setPeriodo", "classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione_view.html#a250f149499956ae73102f1ecd43d6a60", null ]
+];

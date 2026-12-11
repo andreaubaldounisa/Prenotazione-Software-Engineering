@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="451px" preserveAspectRatio="none" style="width:913px;height:451px;background:#FEFEFE;" version="1.1" viewBox="0 0 913 451" width="913px" zoomAndPan="magnify">
+    <defs/>
+    <g>
+        <text fill="#000000" font-family="sans-serif" font-size="18" lengthAdjust="spacing" textLength="371" x="272.5" y="30.6855">UC-12 - Cerca Docente (per cognome o email)</text>
+        <rect fill="#FFFFFF" height="32.3516" style="stroke:#A80036;stroke-width:1.0;" width="10" x="371" y="283.0078"/>
+        <rect fill="#FFFFFF" height="32.3516" style="stroke:#A80036;stroke-width:1.0;" width="10" x="371" y="343.1953"/>
+        <rect fill="#FFFFFF" height="249.9453" style="stroke:#A80036;stroke-width:1.0;" width="10" x="614" y="184.9531"/>
+        <rect fill="#FFFFFF" height="12" style="stroke:#A80036;stroke-width:1.0;" width="10" x="758" y="215.3047"/>
+        <rect fill="#FFFFFF" height="12" style="stroke:#A80036;stroke-width:1.0;" width="10" x="858.5" y="405.8984"/>
+        <rect fill="#E2F4DF" height="167.2422" style="stroke:#000000;stroke-width:2.0;" width="590" x="316" y="260.6563"/>
+        <rect fill="#DCEBFA" height="104.5391" style="stroke:none;stroke-width:1.0;" width="590" x="316" y="323.3594"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="41" x2="41" y1="122.25" y2="444.8984"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="376" x2="376" y1="122.25" y2="444.8984"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="618.5" x2="618.5" y1="122.25" y2="444.8984"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="763" x2="763" y1="122.25" y2="444.8984"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="863" x2="863" y1="122.25" y2="444.8984"/>
+        <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="66" x="5" y="119.1738">Segretario</text>
+        <ellipse cx="41" cy="51.6406" fill="#FEFECE" rx="8" ry="8" style="stroke:#A80036;stroke-width:2.0;"/>
+        <path d="M41,59.6406 L41,86.6406 M28,67.6406 L54,67.6406 M41,86.6406 L28,101.6406 M41,86.6406 L54,101.6406 " fill="none" style="stroke:#A80036;stroke-width:2.0;"/>
+        <rect fill="#FEFECE" height="31.6094" style="stroke:#A80036;stroke-width:1.5;" width="100" x="326" y="89.6406"/>
+        <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="86" x="333" y="111.1738">:DocenteView</text>
+        <rect fill="#FEFECE" height="31.6094" style="stroke:#A80036;stroke-width:1.5;" width="133" x="552.5" y="89.6406"/>
+        <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="119" x="559.5" y="111.1738">:DocenteController</text>
+        <rect fill="#FEFECE" height="31.6094" style="stroke:#A80036;stroke-width:1.5;" width="116" x="705" y="89.6406"/>
+        <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="102" x="712" y="111.1738">:ArchivioDocenti</text>
+        <rect fill="#FEFECE" height="31.6094" style="stroke:#A80036;stroke-width:1.5;" width="65" x="831" y="89.6406"/>
+        <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="51" x="838" y="111.1738">Dialoghi</text>
+        <rect fill="#FFFFFF" height="32.3516" style="stroke:#A80036;stroke-width:1.0;" width="10" x="371" y="283.0078"/>
+        <rect fill="#FFFFFF" height="32.3516" style="stroke:#A80036;stroke-width:1.0;" width="10" x="371" y="343.1953"/>
+        <rect fill="#FFFFFF" height="249.9453" style="stroke:#A80036;stroke-width:1.0;" width="10" x="614" y="184.9531"/>
+        <rect fill="#FFFFFF" height="12" style="stroke:#A80036;stroke-width:1.0;" width="10" x="758" y="215.3047"/>
+        <rect fill="#FFFFFF" height="12" style="stroke:#A80036;stroke-width:1.0;" width="10" x="858.5" y="405.8984"/>
+        <polygon fill="#A80036" points="364,150.6016,374,154.6016,364,158.6016,368,154.6016" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="41" x2="370" y1="154.6016" y2="154.6016"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="311" x="48" y="149.7451">inserisce criterio (COGNOME / EMAIL) e avvia ricerca</text>
+        <polygon fill="#A80036" points="602,180.9531,612,184.9531,602,188.9531,606,184.9531" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="376" x2="608" y1="184.9531" y2="184.9531"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="123" x="383" y="180.0967">cercaDocenti(criterio)</text>
+        <polygon fill="#A80036" points="746,211.3047,756,215.3047,746,219.3047,750,215.3047" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="624" x2="752" y1="215.3047" y2="215.3047"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="115" x="631" y="210.4482">filtraDocenti(criterio)</text>
+        <polygon fill="#A80036" points="635,223.3047,625,227.3047,635,231.3047,631,227.3047" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="629" x2="762" y1="227.3047" y2="227.3047"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="86" x="641" y="241.7998">risultatiRicerca</text>
+        <path d="M316,260.6563 L377,260.6563 L377,268.6563 L367,278.6563 L316,278.6563 L316,260.6563 " fill="#EEEEEE" style="stroke:#000000;stroke-width:1.0;"/>
+        <rect fill="none" height="167.2422" style="stroke:#000000;stroke-width:2.0;" width="590" x="316" y="260.6563"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="16" x="331" y="275.1514">alt</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" font-weight="bold" lengthAdjust="spacing" textLength="241" x="392" y="274.0752">[esistono docenti corrispondenti al criterio]</text>
+        <polygon fill="#A80036" points="392,279.0078,382,283.0078,392,287.0078,388,283.0078" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="386" x2="613" y1="283.0078" y2="283.0078"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="214" x="398" y="297.5029">mostraDocentiFiltrati(risultatiRicerca)</text>
+        <polygon fill="#A80036" points="602,311.3594,612,315.3594,602,319.3594,606,315.3594" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="376" x2="608" y1="315.3594" y2="315.3594"/>
+        <line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="316" x2="906" y1="324.3594" y2="324.3594"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" font-weight="bold" lengthAdjust="spacing" textLength="265" x="321" y="335.7783">[non esistono docenti corrispondenti al criterio]</text>
+        <polygon fill="#E65100" points="392,339.1953,382,343.1953,392,347.1953,388,343.1953" style="stroke:#E65100;stroke-width:1.0;"/>
+        <line style="stroke:#E65100;stroke-width:1.0;" x1="386" x2="613" y1="343.1953" y2="343.1953"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="59" x="398" y="357.6904">eccezione</text>
+        <polygon fill="#E65100" points="602,371.5469,612,375.5469,602,379.5469,606,375.5469" style="stroke:#E65100;stroke-width:1.0;"/>
+        <line style="stroke:#E65100;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="376" x2="608" y1="375.5469" y2="375.5469"/>
+        <polygon fill="#A80036" points="846.5,401.8984,856.5,405.8984,846.5,409.8984,850.5,405.8984" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="624" x2="852.5" y1="405.8984" y2="405.8984"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="173" x="631" y="401.042">mostraErrore(e.getMessage())</text>
+        <polygon fill="#A80036" points="635,413.8984,625,417.8984,635,421.8984,631,417.8984" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="629" x2="862.5" y1="417.8984" y2="417.8984"/>
+        <!--MD5=[3100370630ed5dee04d7509927d099f0]
+@startuml
+
+title UC-12 - Cerca Docente (per cognome o email)
+
+skin rose
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam responseMessageBelowArrow true
+hide footbox
+
+actor "Segretario" as S
+participant ":DocenteView" as V
+participant ":DocenteController" as C
+participant ":ArchivioDocenti" as A
+participant "Dialoghi" as D
+
+S -> V : inserisce criterio (COGNOME / EMAIL) e avvia ricerca
+V -> C ++ : cercaDocenti(criterio)
+C -> A ++ : filtraDocenti(criterio)
+return risultatiRicerca
+
+alt #E2F4DF esistono docenti corrispondenti al criterio
+    C -> V ++ : mostraDocentiFiltrati(risultatiRicerca)
+    return
+else #DCEBFA non esistono docenti corrispondenti al criterio
+    C [#E65100]-> V ++ : eccezione
+    return
+    C -> D ++ : mostraErrore(e.getMessage())
+    return
+end
+
+deactivate C
+
+@enduml
+
+PlantUML version 1.2021.3(Mon Mar 22 17:53:19 CET 2021)
+(GPL source distribution)
+Java Runtime: Java(TM) SE Runtime Environment
+JVM: Java HotSpot(TM) 64-Bit Server VM
+Default Encoding: Cp1252
+Language: it
+Country: IT
+-->
+    </g>
+</svg>
