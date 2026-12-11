@@ -14,7 +14,6 @@ import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
-import javafx.scene.control.*;
 import it.unisa.diem.softeng.Esterno.*;
 
 /**
@@ -23,7 +22,8 @@ import it.unisa.diem.softeng.Esterno.*;
  */
 public class DocenteView extends BorderPane {
 
-    private static final String UNISPACE_LOGO_URL = "\"C:\\Users\\utente\\Desktop\\G4_Project\\Prenotazione-Software-Engineering\\docs\\requisiti\\img\\logo.jpg\"";
+    private static final String UNISPACE_LOGO_URL =
+        "https://raw.githubusercontent.com/andreaubaldounisa/Prenotazione-Software-Engineering/3bdae6194a040aef6e8c95d6589e9dfb71b7dc14/UniSpace/resources/logo.jpg";
 
     private DocenteController controller;
 
@@ -117,9 +117,7 @@ public class DocenteView extends BorderPane {
     }
 
     private ImageView createUniSpaceLogoView() {
-        if (UNISPACE_LOGO_URL == null
-                || UNISPACE_LOGO_URL.trim().isEmpty()
-                || UNISPACE_LOGO_URL.startsWith("INSERISCI_QUI_")) {
+        if (UNISPACE_LOGO_URL == null || UNISPACE_LOGO_URL.trim().isEmpty()) {
             return null;
         }
         try {
