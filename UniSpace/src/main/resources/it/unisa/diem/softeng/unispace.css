@@ -1,0 +1,251 @@
+/* UniSpace – foglio di stile Account e Configurazione */
+/* ---------- base: font e colore del testo ---------- */
+.pagina {
+    -fx-font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #f7f9fa;
+    -fx-text-background-color: #0f172a;
+}
+
+/* ---------- titoli e testi ---------- */
+.titolo-pagina { -fx-font-size: 26px; -fx-font-weight: bold; }
+.sottotitolo-pagina { -fx-font-size: 13px; -fx-text-fill: #475569; }
+.titolo-scheda { -fx-font-size: 16px; -fx-font-weight: bold; }
+.etichetta-campo { -fx-font-size: 12px; -fx-text-fill: #334155; }
+.nota { -fx-font-size: 12px; -fx-text-fill: #64748b; -fx-wrap-text: true; }
+.nome-account { -fx-font-size: 20px; -fx-font-weight: bold; }
+
+/* ---------- schede (card) ---------- */
+.scheda {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 12;
+    -fx-padding: 18 20 20 20;
+    -fx-spacing: 12;
+}
+
+/* ---------- avatar con iniziali ---------- */
+.avatar {
+    -fx-background-color: #0e2a56;
+    -fx-background-radius: 30;
+    -fx-min-width: 56; -fx-min-height: 56; -fx-pref-width: 56; -fx-pref-height: 56;
+    -fx-max-width: 56; -fx-max-height: 56;
+}
+.avatar-testo { -fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold; }
+.avatar-piccolo {
+    -fx-background-color: #0e2a56;
+    -fx-background-radius: 20;
+    -fx-min-width: 34; -fx-min-height: 34; -fx-pref-width: 34; -fx-pref-height: 34;
+    -fx-max-width: 34; -fx-max-height: 34;
+}
+.avatar-piccolo-testo { -fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold; }
+
+/* ---------- badge e chip ---------- */
+.badge {
+    -fx-background-color: #e0f2fe;
+    -fx-text-fill: #0369a1;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-padding: 3 10 3 10;
+}
+.chip-info {
+    -fx-background-color: #f1f5f9;
+    -fx-text-fill: #334155;
+    -fx-font-size: 12px;
+    -fx-background-radius: 8;
+    -fx-padding: 6 10 6 10;
+}
+
+/* ---------- campi di testo ---------- */
+.pagina .text-field, .pagina .password-field {
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 8;
+    -fx-padding: 8 10 8 10;
+    -fx-prompt-text-fill: #94a3b8;
+}
+.pagina .text-field:focused, .pagina .password-field:focused {
+    -fx-border-color: #1d4ed8;
+    -fx-effect: dropshadow(gaussian, rgba(29,78,216,0.25), 5, 0, 0, 0);
+}
+.pagina .campo-lettura, .pagina .campo-lettura:focused {
+    -fx-background-color: #f1f5f9;
+    -fx-text-fill: #334155;
+    -fx-border-color: #e2e8f0;
+    -fx-effect: dropshadow(gaussian, transparent, 0, 0, 0, 0);
+    -fx-opacity: 1;
+}
+
+/* ---------- selettore di date ---------- */
+.pagina .date-picker {
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 8;
+}
+.pagina .date-picker:focused { -fx-border-color: #1d4ed8; }
+.pagina .date-picker .text-field {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-effect: dropshadow(gaussian, transparent, 0, 0, 0, 0);
+}
+.pagina .date-picker .arrow-button { -fx-background-color: transparent; -fx-background-insets: 0; }
+.pagina .date-picker .arrow-button .arrow { -fx-background-color: #64748b; }
+
+/* ---------- pulsanti ---------- */
+.pulsante-primario, .pulsante-secondario, .pulsante-pericolo {
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 8 18 8 18;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+.pulsante-primario { -fx-background-color: #1d4ed8; -fx-text-fill: white; }
+.pulsante-primario:hover { -fx-background-color: #1e40af; }
+.pulsante-primario:pressed { -fx-background-color: #1e3a8a; }
+.pulsante-secondario {
+    -fx-background-color: white;
+    -fx-border-color: #cbd5e1;
+    -fx-text-fill: #0f172a;
+}
+.pulsante-secondario:hover { -fx-background-color: #f1f5f9; }
+.pulsante-pericolo {
+    -fx-background-color: #fee2e2;
+    -fx-border-color: #fca5a5;
+    -fx-text-fill: #b91c1c;
+}
+.pulsante-pericolo:hover { -fx-background-color: #fecaca; }
+.pulsante-primario:disabled, .pulsante-secondario:disabled, .pulsante-pericolo:disabled { -fx-opacity: 0.45; }
+
+/* ---------- tabelle ---------- */
+.pagina .table-view {
+    -fx-control-inner-background: white;
+    -fx-control-inner-background-alt: white;
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 8;
+    -fx-padding: 0;
+    -fx-table-cell-border-color: transparent;
+}
+.pagina .table-view .column-header-background { -fx-background-color: #f8fafc; -fx-background-radius: 8 8 0 0; }
+.pagina .table-view .column-header, .pagina .table-view .filler {
+    -fx-background-color: transparent;
+    -fx-size: 36;
+    -fx-border-color: transparent transparent #e2e8f0 transparent;
+}
+.pagina .table-view .column-header .label {
+    -fx-text-fill: #475569;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+}
+.pagina .table-row-cell {
+    -fx-background-color: white;
+    -fx-cell-size: 38;
+    -fx-border-color: transparent transparent #f1f5f9 transparent;
+}
+.pagina .table-row-cell:selected { -fx-background-color: #e0f2fe; }
+.pagina .table-row-cell:selected .table-cell { -fx-text-fill: #0f172a; }
+.pagina .table-cell { -fx-padding: 8 12 8 12; -fx-alignment: CENTER_LEFT; -fx-border-color: transparent; }
+
+/* ---------- elenchi ---------- */
+.pagina .list-view {
+    -fx-control-inner-background: white;
+    -fx-control-inner-background-alt: white;
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 8;
+    -fx-padding: 0;
+}
+.pagina .list-cell {
+    -fx-background-color: white;
+    -fx-padding: 8 12 8 12;
+    -fx-border-color: transparent transparent #f1f5f9 transparent;
+}
+.pagina .list-cell:filled:selected { -fx-background-color: #e0f2fe; -fx-text-fill: #0f172a; }
+
+/* ---------- tab ---------- */
+.schede-pagina { -fx-background-color: transparent; }
+.schede-pagina > .tab-header-area { -fx-padding: 0; }
+.schede-pagina > .tab-header-area > .tab-header-background {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent #e2e8f0 transparent;
+}
+.schede-pagina > .tab-header-area > .headers-region > .tab {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-padding: 6 14 8 14;
+}
+.schede-pagina .tab .tab-label { -fx-text-fill: #475569; -fx-font-size: 14px; }
+.schede-pagina .tab:selected .tab-label { -fx-text-fill: #0284c7; -fx-font-weight: bold; }
+.schede-pagina .tab:selected { -fx-border-color: transparent transparent #0284c7 transparent; -fx-border-width: 0 0 2 0; }
+.schede-pagina .tab .focus-indicator { -fx-border-color: transparent; }
+.schede-pagina > .tab-content-area { -fx-background-color: transparent; -fx-padding: 14 0 0 0; }
+
+/* ---------- aree scorrevoli senza bordi ---------- */
+.scorrimento { -fx-background-color: transparent; -fx-background-insets: 0; -fx-padding: 0; }
+.scorrimento > .viewport { -fx-background-color: transparent; }
+
+/* ---------- cornice dell'applicazione (barra laterale) ---------- */
+.sidebar {
+    -fx-background-color: white;
+    -fx-border-color: transparent #e2e8f0 transparent transparent;
+    -fx-padding: 18 14 16 14;
+    -fx-spacing: 2;
+    -fx-min-width: 220; -fx-pref-width: 220; -fx-max-width: 220;
+}
+.sidebar-titolo { -fx-font-size: 18px; -fx-font-weight: bold; }
+.sidebar-sottotitolo { -fx-font-size: 10px; -fx-text-fill: #64748b; }
+.sidebar-sezione { -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #64748b; -fx-padding: 16 10 4 10; }
+.logo-fallback { -fx-background-color: #0e2a56; -fx-background-radius: 9; -fx-min-width: 36; -fx-min-height: 36; -fx-max-width: 36; -fx-max-height: 36; }
+.logo-fallback-testo { -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; }
+.voce-menu {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-text-fill: #1e293b;
+    -fx-font-size: 13px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 9 12 9 12;
+    -fx-max-width: 1000;
+    -fx-cursor: hand;
+}
+.voce-menu:hover { -fx-background-color: #f1f5f9; }
+.voce-menu-attiva, .voce-menu-attiva:hover { -fx-background-color: #e0f2fe; -fx-text-fill: #0369a1; -fx-font-weight: bold; }
+.stato-sistema {
+    -fx-background-color: #f1f5f9;
+    -fx-background-radius: 8;
+    -fx-padding: 8 10 8 10;
+    -fx-font-size: 11px;
+    -fx-text-fill: #475569;
+    -fx-max-width: 1000;
+}
+.scheda-utente {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 10;
+    -fx-padding: 8 10 8 10;
+    -fx-spacing: 10;
+    -fx-cursor: hand;
+}
+.scheda-utente:hover { -fx-background-color: #f8fafc; }
+.utente-nome { -fx-font-size: 12px; -fx-font-weight: bold; }
+.utente-ruolo { -fx-font-size: 11px; -fx-text-fill: #64748b; }
+
+/* ---------- schermata di sessione chiusa ---------- */
+.schermata-chiusa { -fx-background-color: #0a2341; -fx-spacing: 10; }
+.schermata-chiusa-titolo { -fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold; }
+.schermata-chiusa-testo { -fx-text-fill: #94a3b8; -fx-font-size: 13px; }
