@@ -2,7 +2,10 @@ package it.unisa.diem.softeng.PrenotazioneView;
 
 import it.unisa.diem.softeng.Esterno.*;
 import it.unisa.diem.softeng.Prenotazione.*;
+import it.unisa.diem.softeng.Prenotazione.TipoAttivita;
+import it.unisa.diem.softeng.Stile;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Objects;
 import javafx.beans.property.ObjectProperty;
@@ -13,6 +16,8 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
@@ -24,9 +29,11 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 
@@ -38,8 +45,7 @@ import javafx.scene.layout.VBox;
  * @author Andrea Ubaldo Buscetto
  */
 public class PrenotazioneView
-{
-
+{    
     /**
      * @brief Attributi d'istanza: contenitori principali.
      * Sono private in accordo con quanto richiesto dal principio di information-hiding.
@@ -81,7 +87,7 @@ public class PrenotazioneView
      */
     private VBox firstRowVBox;
     private Label lbTitoloView;
-    private Label lvDescrizioneView;
+    private Label lbDescrizioneView;
     private Region spaziatoreFirstRow;
     private Button btNuovaPrenotazione;
 
@@ -99,12 +105,14 @@ public class PrenotazioneView
     private VBox secondRowVBox3;
     private Label lbFiltraAula;
     private TextField tfCodiceAula;
+    private VBox secondRowVBox4;
     private Label lbFiltraDocente;
     private TextField tfEmailDocente;
-    private VBox secondRowVBox4;
+    private VBox secondRowVBox5;
     private Label lbTipoAttivita;
     private ComboBox<TipoAttivita> cbTipoAttivita;
 
+    private Region spaziatoreSecondRow;
     private Button btCerca;
     private Button btReset;
 
@@ -142,9 +150,120 @@ public class PrenotazioneView
      * @pre Nessuna.
      * @post Viene creata un'istanza della vista. La vista è organizzata correttamente.
      */
-    public PrenotazioneView()
-    {
+    public PrenotazioneView() 
+    {                
+        this.root = new BorderPane();
+        this.sidebar =  new VBox();
+        this.sidebar.setPadding(new Insets(14));
+        this.sidebar.setSpacing(8);
+        this.centralPane = new ScrollPane();
+        this.centralPane.setFitToWidth(true); //Fa estendere il contenuto centrale in larghezza
 
+        this.hboxLogo = new HBox();
+        this.hboxLogo.setSpacing(8);
+        this.hboxLogo.setAlignment(Pos.CENTER_LEFT);
+        this.logo = new ImageView();
+        this.logo.setImage(new Image("testdarimuovere/logo.jpg"));
+        this.logo.setPreserveRatio(true);
+        this.logo.setFitHeight(64);
+        this.lbUniSpace = new Label("UniSpace");
+        
+        this.separatore = new Separator();
+        this.lbGestionePrenotazioni = new Label("GESTIONE PRENOTAZIONI");
+        this.lbAnagrafiche = new Label("ANAGRAFICHE");
+        this.btDashBoardView = new Button("Dashboard Home");
+        this.btPrenotazioniView = new Button("Gestione Prenotazioni");
+        this.btAuleView = new Button("Gestione Aule");
+        this.btDocentiView = new Button("Gestione Docenti");
+        this.spaziatoreSideBar = new Region();
+        
+        this.hboxStato = new HBox();
+        this.hboxStato.setAlignment(Pos.CENTER_LEFT);
+        this.lbStato = new Label("Stato: ");
+        
+        this.centralVbox = new VBox();
+        this.centralVbox.setFillWidth(true);
+        this.centralVbox.setPadding(new Insets(18));
+        this.centralVbox.setSpacing(14);
+        this.firstRow = new HBox();
+        this.firstRow.setSpacing(12);
+        this.firstRow.setAlignment(Pos.BOTTOM_LEFT);
+        this.secondRow = new HBox();
+        this.secondRow.setSpacing(10);
+        this.secondRow.setAlignment(Pos.BOTTOM_LEFT);
+        this.tabella = new TableView<>();
+        this.lastRow = new HBox();
+        this.lastRow.setSpacing(10);
+        this.lastRow.setAlignment(Pos.CENTER_LEFT);
+        
+        this.firstRowVBox = new VBox();
+        this.firstRowVBox.setSpacing(4);
+        this.lbTitoloView = new Label("Gestione Prenotazioni");
+        this.lbDescrizioneView = new Label("Visualizza l'elenco ordinato per data e ora, filtra e inserisci nuove prenotazioni");
+        this.spaziatoreFirstRow = new Region();
+        this.btNuovaPrenotazione = new Button("Nuova Prenotazione");
+        this.btNuovaPrenotazione.setMinWidth(Button.USE_PREF_SIZE);
+
+        this.secondRowVBox1 = new VBox();
+        this.secondRowVBox1.setSpacing(4);
+        this.lbDataRicerca = new Label("Data Ricerca");
+        this.datePicker = new DatePicker();
+        this.datePicker.setPrefWidth(135);
+        this.secondRowVBox2 = new VBox();
+        this.secondRowVBox2.setSpacing(4);
+        this.lbFasciaOraria = new Label("Fascia oraria (Dalle-Alle)");
+        this.innerHBox2Row = new HBox();        
+        this.innerHBox2Row.setSpacing(6);
+        this.tfStartHour = new TextField();         
+        this.tfStartHour.setPrefWidth(68);
+        this.tfEndHour = new TextField();        
+        this.tfEndHour.setPrefWidth(68);
+        this.secondRowVBox3 = new VBox();        
+        this.secondRowVBox3.setSpacing(4);
+        this.lbFiltraAula = new Label("Filtra per Aula");
+        this.tfCodiceAula = new TextField();         
+        this.tfCodiceAula.setPrefWidth(110);
+        this.secondRowVBox4 = new VBox();        
+        this.secondRowVBox4.setSpacing(4);
+        this.lbFiltraDocente = new Label("Filtra per Docente");
+        this.tfEmailDocente = new TextField();        
+        this.tfEmailDocente.setPrefWidth(150);
+        this.secondRowVBox5 = new VBox();         
+        this.secondRowVBox5.setSpacing(4);
+        this.lbTipoAttivita = new Label("Tipo Attività");
+        this.cbTipoAttivita = new ComboBox<>();    
+        this.cbTipoAttivita.setItems(FXCollections.observableArrayList(TipoAttivita.values())); //Popola la comboBox
+        this.cbTipoAttivita.setPrefWidth(145);
+        
+        this.spaziatoreSecondRow = new Region();
+        this.btCerca = new Button("Cerca");        
+        this.btCerca.setMinWidth(Button.USE_PREF_SIZE);
+        this.btReset = new Button("Reset");        
+        this.btReset.setMinWidth(Button.USE_PREF_SIZE);
+        
+        this.tcData = new TableColumn<>("Data");
+        this.tcOrario = new TableColumn<>("Orario");
+        this.tcAula = new TableColumn<>("Aula");
+        this.tcDocente = new TableColumn<>("Docente");
+        this.tcTipologiaAttivita = new TableColumn<>("Tipologia attività");
+        this.tcInsegnamentoAScelta = new TableColumn<>("Insegnamento");
+        this.tcRicorrenza = new TableColumn<>("Ricorrenza");
+        
+        this.lbLegendaColori = new Label("Legenda colori:");
+        this.lbLezione = new Label("Lezione");
+        this.lbEsame = new Label("Esame");
+        this.lbSeminario = new Label("Seminario");
+        this.lbAltro = new Label("Altro");
+        this.spaziatoreLastRow = new Region();
+        this.btModificaPrenotazione = new Button("Modifica Prenotazione");        
+        this.btModificaPrenotazione.setMinWidth(Button.USE_PREF_SIZE);
+        this.btRimuoviPrenotazione = new Button("Rimuovi Prenotazione");        
+        this.btRimuoviPrenotazione.setMinWidth(Button.USE_PREF_SIZE);
+        this.btRimuoviOccorrenza = new Button("Rimuovi Occorrenza");        
+        this.btRimuoviOccorrenza.setMinWidth(Button.USE_PREF_SIZE);
+    
+        layout();
+        applicaStili();
     }
 
     /**
@@ -154,9 +273,69 @@ public class PrenotazioneView
      */
     private void layout()
     {
-      
+        HBox.setHgrow(spaziatoreFirstRow, Priority.ALWAYS);
+        HBox.setHgrow(spaziatoreSecondRow, Priority.ALWAYS);
+        HBox.setHgrow(spaziatoreLastRow, Priority.ALWAYS);
+        VBox.setVgrow(spaziatoreSideBar, Priority.ALWAYS);
+
+        root.setLeft(sidebar); //Sinistra
+        root.setCenter(centralPane);
+
+        sidebar.getChildren().addAll(hboxLogo, separatore, lbGestionePrenotazioni, lbAnagrafiche, btDashBoardView, btPrenotazioniView, btAuleView, btDocentiView, spaziatoreSideBar, hboxStato);
+        hboxLogo.getChildren().addAll(logo, lbUniSpace);
+        hboxStato.getChildren().addAll(lbStato);
+        
+        centralPane.setContent(centralVbox);
+        centralVbox.getChildren().addAll(firstRow, secondRow, tabella, lastRow);
+        
+        firstRow.getChildren().addAll(firstRowVBox, spaziatoreFirstRow, btNuovaPrenotazione);
+        firstRowVBox.getChildren().addAll(lbTitoloView, lbDescrizioneView);
+        
+        secondRow.getChildren().addAll(secondRowVBox1,secondRowVBox2,secondRowVBox3,secondRowVBox4, secondRowVBox5, spaziatoreSecondRow, btCerca, btReset);
+        secondRowVBox1.getChildren().addAll(lbDataRicerca, datePicker);
+        secondRowVBox2.getChildren().addAll(lbFasciaOraria, innerHBox2Row);
+        innerHBox2Row.getChildren().addAll(tfStartHour, tfEndHour);
+        secondRowVBox3.getChildren().addAll(lbFiltraAula, tfCodiceAula);
+        secondRowVBox4.getChildren().addAll(lbFiltraDocente, tfEmailDocente);
+        secondRowVBox5.getChildren().addAll(lbTipoAttivita, cbTipoAttivita);
+        
+        tabella.getColumns().setAll(tcData, tcOrario, tcAula, tcDocente, tcTipologiaAttivita, tcInsegnamentoAScelta, tcRicorrenza);
+        
+        lastRow.getChildren().addAll(lbLegendaColori, lbLezione, lbEsame, lbSeminario, lbAltro, spaziatoreLastRow, btModificaPrenotazione, btRimuoviPrenotazione, btRimuoviOccorrenza);
     }
 
+    private void applicaStili()
+    {
+        Stile.applica(this.root);
+        this.root.getStyleClass().addAll("pagina", "prenotazioni-root");
+        this.centralPane.getStyleClass().add("prenotazioni-scroll-pane");
+        this.centralVbox.getStyleClass().add("prenotazioni-content");
+        this.lbTitoloView.getStyleClass().add("prenotazioni-titolo");
+        this.lbDescrizioneView.getStyleClass().add("prenotazioni-sottotitolo");
+        this.secondRow.getStyleClass().add("barra-filtri");
+        this.tabella.getStyleClass().add("tabella-prenotazioni");
+        this.hboxStato.getStyleClass().add("stato-sistema-attivo");
+
+        this.lbDataRicerca.getStyleClass().add("filtro-etichetta");
+        this.lbFasciaOraria.getStyleClass().add("filtro-etichetta");
+        this.lbFiltraAula.getStyleClass().add("filtro-etichetta");
+        this.lbFiltraDocente.getStyleClass().add("filtro-etichetta");
+        this.lbTipoAttivita.getStyleClass().add("filtro-etichetta");
+
+        this.btNuovaPrenotazione.getStyleClass().add("btn-nuova-prenotazione");
+        this.btCerca.getStyleClass().add("btn-cerca");
+        this.btReset.getStyleClass().add("btn-reset");
+        this.btModificaPrenotazione.getStyleClass().add("btn-modifica-azione");
+        this.btRimuoviPrenotazione.getStyleClass().add("btn-elimina-azione");
+        this.btRimuoviOccorrenza.getStyleClass().add("btn-modifica-azione");
+
+        this.lbLegendaColori.getStyleClass().add("legenda-testo");
+        this.lbLezione.getStyleClass().add("legenda-chip-lezione");
+        this.lbEsame.getStyleClass().add("legenda-chip-esame");
+        this.lbSeminario.getStyleClass().add("legenda-chip-seminario");
+        this.lbAltro.getStyleClass().add("legenda-chip-laurea");
+    }
+    
     /**
      * @brief Getter del nodo radice della scena.
      * La restituzione avviene come Parent per nascondere all'esterno l'implementazione della view e, dunque, per favorirne la manutenibilità.
@@ -166,7 +345,7 @@ public class PrenotazioneView
      */
     public Parent getRoot()
     {
-
+        return this.root;
     }
 
     /*
@@ -182,7 +361,7 @@ public class PrenotazioneView
      */
     public ObjectProperty<LocalDate> getDatePickerValueProperty()
     {
-
+        return datePicker.valueProperty();
     }
 
     /**
@@ -193,7 +372,7 @@ public class PrenotazioneView
      */
     public StringProperty getTfStartHourTextProperty()
     {
-
+        return tfStartHour.textProperty();
     }
 
     /**
@@ -204,7 +383,7 @@ public class PrenotazioneView
      */
     public StringProperty getTfEndHourTextProperty()
     {
-
+        return tfEndHour.textProperty();
     }
 
     /**
@@ -215,7 +394,7 @@ public class PrenotazioneView
      */
     public StringProperty getTfCodiceAulaTextProperty()
     {
-
+        return tfCodiceAula.textProperty();
     }
 
     /**
@@ -226,7 +405,7 @@ public class PrenotazioneView
      */
     public StringProperty getTfEmailDocenteTextProperty()
     {
-
+        return tfEmailDocente.textProperty();
     }
 
     /**
@@ -237,9 +416,9 @@ public class PrenotazioneView
      */
     public ObjectProperty<TipoAttivita> getCbTipoAttivitaValueProperty()
     {
-
+        return cbTipoAttivita.valueProperty();
     }
-
+    
     /*
     ===========================================
     Gestione della tabella:
@@ -253,7 +432,7 @@ public class PrenotazioneView
      */
     public void setPrenotazioni(ObservableList<RigaPrenotazione> prenotazioni)
     {
-        
+        this.tabella.setItems(prenotazioni); //Imposta la lista osservabile della tabella
     }
 
     /**
@@ -264,7 +443,7 @@ public class PrenotazioneView
      */
     public RigaPrenotazione getPrenotazioneSelezionata()
     {
-
+        return this.tabella.getSelectionModel().getSelectedItem();
     }
 
     /**
@@ -275,7 +454,7 @@ public class PrenotazioneView
      */
     public ReadOnlyObjectProperty<RigaPrenotazione> tabellaSelectedItemProperty()
     {
-
+        return this.tabella.getSelectionModel().selectedItemProperty();
     }
 
     /*
@@ -291,7 +470,7 @@ public class PrenotazioneView
      */
     public void btNuovaPrenotazioneSetOnAction(EventHandler<ActionEvent> e)
     {
-
+        btNuovaPrenotazione.setOnAction(e);
     }
 
     /**
@@ -302,7 +481,7 @@ public class PrenotazioneView
      */
     public void btCercaSetOnAction(EventHandler<ActionEvent> e)
     {
-
+        btCerca.setOnAction(e);
     }
 
     /**
@@ -313,7 +492,7 @@ public class PrenotazioneView
      */
     public void btResetSetOnAction(EventHandler<ActionEvent> e)
     {
-
+        btReset.setOnAction(e);
     }
 
     /**
@@ -324,7 +503,7 @@ public class PrenotazioneView
      */
     public void btModificaPrenotazioneSetOnAction(EventHandler<ActionEvent> e)
     {
-
+        btModificaPrenotazione.setOnAction(e);
     }
 
     /**
@@ -335,7 +514,7 @@ public class PrenotazioneView
      */
     public void btRimuoviPrenotazioneSetOnAction(EventHandler<ActionEvent> e)
     {
-
+        btRimuoviPrenotazione.setOnAction(e);
     }
 
     /**
@@ -346,7 +525,7 @@ public class PrenotazioneView
      */
     public void btRimuoviOccorrenzaSetOnAction(EventHandler<ActionEvent> e)
     {
-
+        btRimuoviOccorrenza.setOnAction(e);
     }
 
     /**
@@ -357,7 +536,7 @@ public class PrenotazioneView
      */
     public void btModificaPrenotazioneSetDisableProperty(ObservableValue<Boolean> booleanObservable)
     {
-
+        btModificaPrenotazione.disableProperty().bind(booleanObservable);
     }
 
     /**
@@ -368,7 +547,7 @@ public class PrenotazioneView
      */
     public void btRimuoviPrenotazioneSetDisableProperty(ObservableValue<Boolean> booleanObservable)
     {
-
+        btRimuoviPrenotazione.disableProperty().bind(booleanObservable);
     }
 
     /**
@@ -379,7 +558,7 @@ public class PrenotazioneView
      */
     public void btRimuoviOccorrenzaSetDisableProperty(ObservableValue<Boolean> booleanObservable)
     {
-
+        btRimuoviOccorrenza.disableProperty().bind(booleanObservable);
     }
 
     /*
@@ -395,7 +574,7 @@ public class PrenotazioneView
      */
     public void btDashBoardViewSetOnAction(EventHandler<ActionEvent> e)
     {
-
+        btDashBoardView.setOnAction(e);
     }
 
     /**
@@ -406,7 +585,7 @@ public class PrenotazioneView
      */
     public void btPrenotazioniViewSetOnAction(EventHandler<ActionEvent> e)
     {
-
+        btPrenotazioniView.setOnAction(e);
     }
 
     /**
@@ -417,7 +596,7 @@ public class PrenotazioneView
      */
     public void btAuleViewSetOnAction(EventHandler<ActionEvent> e)
     {
-
+        btAuleView.setOnAction(e);
     }
 
     /**
@@ -428,7 +607,7 @@ public class PrenotazioneView
      */
     public void btDocentiViewSetOnAction(EventHandler<ActionEvent> e)
     {
-
+        btDocentiView.setOnAction(e);
     }
 
     /*
@@ -445,17 +624,6 @@ public class PrenotazioneView
     {
         
     }
-
-    /**
-     * @brief Ripristina tutti i campi di filtro ai valori di default.
-     * @pre Nessuna.
-     * @post Tutti i controlli di ricerca e filtro saranno impostati ai valori di default.
-     */
-    public void resetFiltri()
-    {
-        
-    }
-    
     
     /**
      * @brief Classe innestata che rappresenta una voce nella TableView
@@ -477,10 +645,14 @@ public class PrenotazioneView
          * @param[in] dataOccorrenza  Identifica l'occorrenza della prenotazione da inserire nella tabella
          * @pre prenotazione != null && dataOccorrenza != null
          * @post Viene creata ed inizializzata un'istanza della classe. La valorizzazione degli attributi segue i parametri forniti in input.
+         * @throws IllegalArgumentException Viene sollevata se le precondizioni non sono verificate.
+         * 
          */
         public RigaPrenotazione(Prenotazione prenotazione, LocalDate dataOccorrenza)
         {
-         
+            if(prenotazione == null || dataOccorrenza == null) throw new IllegalArgumentException("La prenotazione e la data devono essere valorizzati!");
+            this.prenotazione = prenotazione;
+            this.dataOccorrenza = dataOccorrenza;
         }
 
         /*
@@ -496,7 +668,7 @@ public class PrenotazioneView
          */
         public Prenotazione getPrenotazione()
         {
-
+            return this.prenotazione;
         }
 
         /**
@@ -507,7 +679,7 @@ public class PrenotazioneView
          */
         public LocalDate getDataOccorrenza()
         {
-
+            return this.dataOccorrenza;
         }
 
         /*
@@ -523,7 +695,7 @@ public class PrenotazioneView
          */
         public String getData()
         {
-
+            return this.dataOccorrenza.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
         }
 
         /**
@@ -534,7 +706,7 @@ public class PrenotazioneView
          */
         public String getOrario()
         {
-
+            return this.prenotazione.getFasciaOraria().toString();
         }
 
         /**
@@ -545,7 +717,7 @@ public class PrenotazioneView
          */
         public String getAula()
         {
-
+            return this.prenotazione.getAula().getCodice();
         }
 
         /**
@@ -556,7 +728,7 @@ public class PrenotazioneView
          */
         public String getDocente()
         {
-
+            return this.prenotazione.getDocente().getEmail();
         }
 
         /**
@@ -567,7 +739,7 @@ public class PrenotazioneView
          */
         public String getTipologia()
         {
-
+            return this.prenotazione.getTipoAttivita().toString();
         }
 
         /**
@@ -578,7 +750,7 @@ public class PrenotazioneView
          */
         public String getDenominazione()
         {
-
+            return this.prenotazione.getDenominazioneAttivita();
         }
 
         /**
@@ -587,9 +759,10 @@ public class PrenotazioneView
          * @post Lo stato dell'oggetto non viene modificato.
          * @return Descrizione testuale della ricorrenza (es. "Ricorrente" o "Singola").
          */
-        public String getRicorrenza()
+        public String getRicorrenza() //Lo si potrebbe sostituire con una checkbox?(!)
         {
-
+            if(this.prenotazione.isRicorrente()) return "Ricorrente";
+            else return "Singola";  
         }
     }
 }
