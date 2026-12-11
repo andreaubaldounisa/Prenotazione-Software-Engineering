@@ -17,6 +17,7 @@ participant "Dialoghi" as D
 S -> V : inserisce dati docente e conferma
 V -> C ++ : aggiungiDocente(nome, cognome, email)
 C -> A ++ : aggiungiDocente(docente)
+A -> A ++ : validaDatiDocente(nuoviDati)
 deactivate A
 
 alt #E2F4DF dati validi ed email univoca

@@ -1,10 +1,17 @@
-package  it.unisa.diem.softeng;
+package it.unisa.diem.softeng;
 
+import it.unisa.diem.softeng.Eccezioni.AccessoNegatoException;
+import it.unisa.diem.softeng.Eccezioni.AccountNonValidoException;
+import it.unisa.diem.softeng.Eccezioni.ArchivioException;
+import it.unisa.diem.softeng.Persistenza.Archivio;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import javafx.beans.property.ReadOnlyObjectProperty;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 
 /**
  * @brief Gestisce gli account, l'accesso e i privilegi (IF-0.1 .. IF-0.6).
@@ -30,12 +37,17 @@ public class GestoreAccount {
     private static final int SPECIALI_MINIMI_PASSWORD = 1;
     private static final String CARATTERI_SPECIALI_AMMESSI = "!\"^?/&\\$%£()[]{}";
 
+    // messaggio generico per l'accesso fallito: non dice quale dato è errato (UC-01 3a)
+    private static final String CREDENZIALI_ERRATE = "Nome utente o password errati";
+
     // ==================================================================
     // ATTRIBUTI
     // ==================================================================
 
     // tutti gli account registrati (DF-18)
     private final ObservableList<Account> elencoAccount;
+    // vista dell'elenco per la tabella: contiene gli account solo se è connesso l'amministratore (NFC-24)
+    private final FilteredList<Account> elencoVisibile;
     // persistenza degli account (DF-17)
     private final Archivio<List<Account>> archivio;
     // account autenticato, null se nessuno (osservato da Main per cambiare scena)
@@ -50,9 +62,14 @@ public class GestoreAccount {
      * @param elencoIniziale account caricati (vuoto al primo avvio, NFC-18)
      * @param archivio archivio su cui salvare le modifiche
      * @pre elencoIniziale e archivio non null
+     * @throws IllegalArgumentException se una precondizione è violata
      */
     public GestoreAccount(List<Account> elencoIniziale, Archivio<List<Account>> archivio) {
+        if (elencoIniziale == null || archivio == null) {
+            throw new IllegalArgumentException("Elenco iniziale e archivio sono obbligatori");
+        }
         this.elencoAccount = FXCollections.observableArrayList(elencoIniziale);
+        this.elencoVisibile = new FilteredList<>(elencoAccount, account -> false);
         this.archivio = archivio;
     }
 
@@ -81,9 +98,16 @@ public class GestoreAccount {
         return corrente != null && corrente.isAmministratore();
     }
 
-    /** @return l'elenco degli account, non modificabile dall'esterno (UC-25) */
+    /**
+     * @brief Elenco degli account per la tabella (UC-25).
+     *
+     * La lista è sempre la stessa e si aggiorna da sola: il Controller la collega una volta
+     * sola in bindings(). Contiene gli account solo mentre è connesso l'amministratore,
+     * quindi la funzione riservata resta protetta anche se invocata direttamente (NFC-24).
+     * @return l'elenco degli account, non modificabile dall'esterno; vuoto se non è connesso l'amministratore
+     */
     public ObservableList<Account> getElencoAccount() {
-        return FXCollections.unmodifiableObservableList(elencoAccount);
+        return FXCollections.unmodifiableObservableList(elencoVisibile);
     }
 
     // ==================================================================
@@ -101,7 +125,12 @@ public class GestoreAccount {
      *       altrimenti l'account corrente non cambia
      */
     public Account accedi(String nomeUtente, String password) {
-        throw new UnsupportedOperationException("Da implementare");
+        Account account = cerca(nomeUtente);
+        if (account == null || !HashPassword.verifica(password, account.getSale(), account.getHashPassword())) {
+            throw new AccessoNegatoException(CREDENZIALI_ERRATE);
+        }
+        impostaAccountCorrente(account);
+        return account;
     }
 
     /**
@@ -109,7 +138,7 @@ public class GestoreAccount {
      * @post getAccountCorrente() == null
      */
     public void esci() {
-        accountCorrente.set(null);
+        impostaAccountCorrente(null);
     }
 
     // ==================================================================
@@ -131,8 +160,41 @@ public class GestoreAccount {
      * @throws ArchivioException se il salvataggio fallisce; l'elenco resta invariato (NFC-17)
      * @post l'account è nell'elenco e salvato; ruolo SEGRETARIO_AMMINISTRATORE se era il primo, altrimenti SEGRETARIO
      */
-    public Account registra(String nomeUtente, String password, String conferma) {
-        throw new UnsupportedOperationException("Da implementare");
+    public Account registra(String nomeUtente, String password, String conferma) throws ArchivioException {
+        boolean primoAvvio = isPrimoAvvio();
+        if (!primoAvvio && !isAmministratoreAutenticato()) {
+            throw new AccessoNegatoException("Solo il Segretario Amministratore può creare nuovi account");
+        }
+        if (nomeUtente == null || nomeUtente.trim().isEmpty()) {
+            throw new AccountNonValidoException("Il nome utente non può essere vuoto");
+        }
+        String nome = nomeUtente.trim();
+        // un a capo romperebbe il file degli account, che ha un dato per riga (NFC-19)
+        if (nome.indexOf('\n') >= 0 || nome.indexOf('\r') >= 0) {
+            throw new AccountNonValidoException("Il nome utente non può contenere a capo");
+        }
+        if (!isPasswordValida(password)) {
+            throw new AccountNonValidoException("La password deve avere almeno " + LUNGHEZZA_MINIMA_PASSWORD
+                    + " caratteri, di cui almeno " + CIFRE_MINIME_PASSWORD + " cifre e almeno "
+                    + SPECIALI_MINIMI_PASSWORD + " carattere speciale tra " + CARATTERI_SPECIALI_AMMESSI);
+        }
+        if (!password.equals(conferma)) {
+            throw new AccountNonValidoException("La password e la conferma non coincidono");
+        }
+        if (cerca(nome) != null) {
+            throw new AccountNonValidoException("Il nome utente «" + nome + "» è già usato");
+        }
+
+        String sale = HashPassword.generaSale();
+        Ruolo ruolo = primoAvvio ? Ruolo.SEGRETARIO_AMMINISTRATORE : Ruolo.SEGRETARIO;
+        Account nuovo = new Account(nome, ruolo, sale, HashPassword.calcolaHash(password, sale));
+
+        // si salva una copia: l'elenco in memoria cambia solo se il salvataggio riesce (NFC-17)
+        List<Account> candidato = new ArrayList<>(elencoAccount);
+        candidato.add(nuovo);
+        archivio.salva(candidato);
+        elencoAccount.add(nuovo);
+        return nuovo;
     }
 
     /**
@@ -143,8 +205,14 @@ public class GestoreAccount {
      * @throws ArchivioException se il salvataggio fallisce; l'elenco resta invariato (NFC-17)
      * @post account non è più nell'elenco e la modifica è salvata
      */
-    public void rimuovi(Account account) {
-        throw new UnsupportedOperationException("Da implementare");
+    public void rimuovi(Account account) throws ArchivioException {
+        verificaAmministratore();
+        verificaSegretarioPresente(account);
+
+        List<Account> candidato = new ArrayList<>(elencoAccount);
+        candidato.remove(account);
+        archivio.salva(candidato);
+        elencoAccount.remove(account);
     }
 
     /**
@@ -157,8 +225,28 @@ public class GestoreAccount {
      * @throws ArchivioException se il salvataggio fallisce; le credenziali precedenti sono ripristinate (NFC-17)
      * @post account ha un nuovo sale e l'hash della nuova password; nome utente e ruolo invariati
      */
-    public void ripristinaPassword(Account account, String nuovaPassword) {
-        throw new UnsupportedOperationException("Da implementare");
+    public void ripristinaPassword(Account account, String nuovaPassword) throws ArchivioException {
+        verificaAmministratore();
+        verificaSegretarioPresente(account);
+        // il controllo economico precede il calcolo PBKDF2
+        if (!isPasswordValida(nuovaPassword)) {
+            throw new AccountNonValidoException("La nuova password non rispetta i requisiti: almeno "
+                    + LUNGHEZZA_MINIMA_PASSWORD + " caratteri, " + CIFRE_MINIME_PASSWORD
+                    + " cifre e un carattere speciale tra " + CARATTERI_SPECIALI_AMMESSI);
+        }
+
+        // l'Account è condiviso con la tabella: si aggiornano le credenziali e,
+        // se il salvataggio fallisce, si rimettono quelle precedenti (NFC-17)
+        String vecchioSale = account.getSale();
+        String vecchioHash = account.getHashPassword();
+        String nuovoSale = HashPassword.generaSale();
+        account.impostaCredenziali(nuovoSale, HashPassword.calcolaHash(nuovaPassword, nuovoSale));
+        try {
+            archivio.salva(new ArrayList<>(elencoAccount));
+        } catch (ArchivioException e) {
+            account.impostaCredenziali(vecchioSale, vecchioHash);
+            throw e;
+        }
     }
 
     // ==================================================================
@@ -171,14 +259,63 @@ public class GestoreAccount {
      *         speciale tra quelli ammessi (DF-18.1); false se è null
      */
     public static boolean isPasswordValida(String password) {
-        throw new UnsupportedOperationException("Da implementare");
+        if (password == null || password.length() < LUNGHEZZA_MINIMA_PASSWORD) {
+            return false;
+        }
+        int cifre = 0;
+        int speciali = 0;
+        for (int i = 0; i < password.length(); i++) {
+            char c = password.charAt(i);
+            if (c >= '0' && c <= '9') {
+                cifre++;
+            } else if (CARATTERI_SPECIALI_AMMESSI.indexOf(c) >= 0) {
+                speciali++;
+            }
+        }
+        return cifre >= CIFRE_MINIME_PASSWORD && speciali >= SPECIALI_MINIMI_PASSWORD;
     }
 
     /**
      * @brief Cerca un account per nome utente secondo A-2 (trim e confronto senza maiuscole).
-     * @return l'account trovato, oppure null
+     * @return l'account trovato, oppure null (anche se nomeUtente è null)
      */
     private Account cerca(String nomeUtente) {
-        throw new UnsupportedOperationException("Da implementare");
+        if (nomeUtente == null) {
+            return null;
+        }
+        String chiave = normalizza(nomeUtente);
+        for (Account account : elencoAccount) {
+            if (normalizza(account.getNomeUtente()).equals(chiave)) {
+                return account;
+            }
+        }
+        return null;
+    }
+
+    // regola A-2: senza spazi esterni e in minuscolo
+    private static String normalizza(String testo) {
+        return testo.trim().toLowerCase(Locale.ROOT);
+    }
+
+    // aggiorna l'account connesso e la visibilità dell'elenco (NFC-24)
+    private void impostaAccountCorrente(Account account) {
+        accountCorrente.set(account);
+        final boolean amministratore = account != null && account.isAmministratore();
+        elencoVisibile.setPredicate(a -> amministratore);
+    }
+
+    private void verificaAmministratore() {
+        if (!isAmministratoreAutenticato()) {
+            throw new AccessoNegatoException("Operazione riservata al Segretario Amministratore");
+        }
+    }
+
+    private void verificaSegretarioPresente(Account account) {
+        if (account == null || !elencoAccount.contains(account)) {
+            throw new AccountNonValidoException("L'account indicato non è registrato");
+        }
+        if (account.isAmministratore()) {
+            throw new AccountNonValidoException("L'operazione non è consentita sull'account del Segretario Amministratore");
+        }
     }
 }

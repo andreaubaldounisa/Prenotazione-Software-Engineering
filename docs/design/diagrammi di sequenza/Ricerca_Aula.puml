@@ -1,0 +1,29 @@
+@startuml seq_cerca_aula
+title IF-1.5 – Ricerca Aula
+
+skin rose
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam responseMessageBelowArrow true
+hide footbox
+
+actor "Segretario" as S
+participant ":AulaView" as V
+participant ":AulaController" as C
+participant ":ArchivioAule" as A
+
+S -> V : inserisce criterio di ricerca e conferma
+V -> C ++ : cercaAule(criterio)
+C -> A ++ : cercaAule(criterio)
+return listaFiltrata
+
+alt #E2F4DF almeno un'aula trovata
+    C -> V ++ : mostraAule(listaFiltrata)
+    return
+else #FFF8E1 nessuna aula corrisponde al filtro
+    C -> V ++ : mostraMessaggio("Nessuna aula trovata")
+    return
+end
+
+deactivate C
+@enduml

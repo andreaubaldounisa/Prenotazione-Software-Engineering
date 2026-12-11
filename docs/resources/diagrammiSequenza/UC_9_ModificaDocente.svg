@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="705px" preserveAspectRatio="none" style="width:1334px;height:705px;background:#FEFEFE;" version="1.1" viewBox="0 0 1334 705" width="1334px" zoomAndPan="magnify">
+    <defs/>
+    <g>
+        <text fill="#000000" font-family="sans-serif" font-size="18" lengthAdjust="spacing" textLength="207" x="565" y="30.6855">UC-09 - Modifica Docente</text>
+        <rect fill="#FFFFFF" height="32.3516" style="stroke:#A80036;stroke-width:1.0;" width="10" x="314" y="506.4141"/>
+        <rect fill="#FFFFFF" height="503.7031" style="stroke:#A80036;stroke-width:1.0;" width="10" x="578" y="184.9531"/>
+        <rect fill="#FFFFFF" height="260.7578" style="stroke:#A80036;stroke-width:1.0;" width="10" x="847" y="215.3047"/>
+        <rect fill="#FFFFFF" height="28" style="stroke:#A80036;stroke-width:1.0;" width="10" x="852" y="253.6563"/>
+        <rect fill="#FFFFFF" height="28" style="stroke:#A80036;stroke-width:1.0;" width="10" x="852" y="429.0625"/>
+        <rect fill="#FFFFFF" height="29.8359" style="stroke:#A80036;stroke-width:1.0;" width="10" x="847" y="581.1172"/>
+        <rect fill="#FFFFFF" height="12" style="stroke:#A80036;stroke-width:1.0;" width="10" x="1164" y="369.7109"/>
+        <rect fill="#FFFFFF" height="12" style="stroke:#A80036;stroke-width:1.0;" width="10" x="1279.5" y="569.1172"/>
+        <rect fill="#FFFFFF" height="12" style="stroke:#A80036;stroke-width:1.0;" width="10" x="1279.5" y="659.6563"/>
+        <rect fill="#E2F4DF" height="378" style="stroke:#000000;stroke-width:2.0;" width="1068" x="259" y="303.6563"/>
+        <rect fill="#FFF8E1" height="62.7031" style="stroke:#000000;stroke-width:2.0;" width="468" x="784" y="329.0078"/>
+        <rect fill="#DCEBFA" height="90.5391" style="stroke:none;stroke-width:1.0;" width="1068" x="259" y="591.1172"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="41" x2="41" y1="122.25" y2="698.6563"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="319" x2="319" y1="122.25" y2="698.6563"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="582.5" x2="582.5" y1="122.25" y2="698.6563"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="852" x2="852" y1="122.25" y2="698.6563"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="1169" x2="1169" y1="122.25" y2="698.6563"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="1284" x2="1284" y1="122.25" y2="698.6563"/>
+        <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="66" x="5" y="119.1738">Segretario</text>
+        <ellipse cx="41" cy="51.6406" fill="#FEFECE" rx="8" ry="8" style="stroke:#A80036;stroke-width:2.0;"/>
+        <path d="M41,59.6406 L41,86.6406 M28,67.6406 L54,67.6406 M41,86.6406 L28,101.6406 M41,86.6406 L54,101.6406 " fill="none" style="stroke:#A80036;stroke-width:2.0;"/>
+        <rect fill="#FEFECE" height="31.6094" style="stroke:#A80036;stroke-width:1.5;" width="100" x="269" y="89.6406"/>
+        <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="86" x="276" y="111.1738">:DocenteView</text>
+        <rect fill="#FEFECE" height="31.6094" style="stroke:#A80036;stroke-width:1.5;" width="133" x="516.5" y="89.6406"/>
+        <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="119" x="523.5" y="111.1738">:DocenteController</text>
+        <rect fill="#FEFECE" height="31.6094" style="stroke:#A80036;stroke-width:1.5;" width="116" x="794" y="89.6406"/>
+        <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="102" x="801" y="111.1738">:ArchivioDocenti</text>
+        <rect fill="#FEFECE" height="31.6094" style="stroke:#A80036;stroke-width:1.5;" width="146" x="1096" y="89.6406"/>
+        <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="132" x="1103" y="111.1738">:ArchivioPrenotazioni</text>
+        <rect fill="#FEFECE" height="31.6094" style="stroke:#A80036;stroke-width:1.5;" width="65" x="1252" y="89.6406"/>
+        <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="51" x="1259" y="111.1738">Dialoghi</text>
+        <rect fill="#FFFFFF" height="32.3516" style="stroke:#A80036;stroke-width:1.0;" width="10" x="314" y="506.4141"/>
+        <rect fill="#FFFFFF" height="503.7031" style="stroke:#A80036;stroke-width:1.0;" width="10" x="578" y="184.9531"/>
+        <rect fill="#FFFFFF" height="260.7578" style="stroke:#A80036;stroke-width:1.0;" width="10" x="847" y="215.3047"/>
+        <rect fill="#FFFFFF" height="28" style="stroke:#A80036;stroke-width:1.0;" width="10" x="852" y="253.6563"/>
+        <rect fill="#FFFFFF" height="28" style="stroke:#A80036;stroke-width:1.0;" width="10" x="852" y="429.0625"/>
+        <rect fill="#FFFFFF" height="29.8359" style="stroke:#A80036;stroke-width:1.0;" width="10" x="847" y="581.1172"/>
+        <rect fill="#FFFFFF" height="12" style="stroke:#A80036;stroke-width:1.0;" width="10" x="1164" y="369.7109"/>
+        <rect fill="#FFFFFF" height="12" style="stroke:#A80036;stroke-width:1.0;" width="10" x="1279.5" y="569.1172"/>
+        <rect fill="#FFFFFF" height="12" style="stroke:#A80036;stroke-width:1.0;" width="10" x="1279.5" y="659.6563"/>
+        <polygon fill="#A80036" points="307,150.6016,317,154.6016,307,158.6016,311,154.6016" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="41" x2="313" y1="154.6016" y2="154.6016"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="254" x="48" y="149.7451">seleziona docente, modifica dati e conferma</text>
+        <polygon fill="#A80036" points="566,180.9531,576,184.9531,566,188.9531,570,184.9531" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="319" x2="572" y1="184.9531" y2="184.9531"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="240" x="326" y="180.0967">modificaDocente(vecchiaEmail, nuoviDati)</text>
+        <polygon fill="#A80036" points="835,211.3047,845,215.3047,835,219.3047,839,215.3047" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="588" x2="841" y1="215.3047" y2="215.3047"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="240" x="595" y="210.4482">modificaDocente(vecchiaEmail, nuoviDati)</text>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="862" x2="904" y1="245.6563" y2="245.6563"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="904" x2="904" y1="245.6563" y2="258.6563"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="863" x2="904" y1="258.6563" y2="258.6563"/>
+        <polygon fill="#A80036" points="873,254.6563,863,258.6563,873,262.6563,869,258.6563" style="stroke:#A80036;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="163" x="869" y="240.7998">validaDatiDocente(nuoviDati)</text>
+        <path d="M259,303.6563 L320,303.6563 L320,311.6563 L310,321.6563 L259,321.6563 L259,303.6563 " fill="#EEEEEE" style="stroke:#000000;stroke-width:1.0;"/>
+        <rect fill="none" height="378" style="stroke:#000000;stroke-width:2.0;" width="1068" x="259" y="303.6563"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="16" x="274" y="318.1514">alt</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" font-weight="bold" lengthAdjust="spacing" textLength="199" x="335" y="317.0752">[dati validi e nuova email non in uso]</text>
+        <path d="M784,329.0078 L849,329.0078 L849,337.0078 L839,347.0078 L784,347.0078 L784,329.0078 " fill="#EEEEEE" style="stroke:#000000;stroke-width:1.0;"/>
+        <rect fill="none" height="62.7031" style="stroke:#000000;stroke-width:2.0;" width="468" x="784" y="329.0078"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="20" x="799" y="343.5029">opt</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" font-weight="bold" lengthAdjust="spacing" textLength="127" x="864" y="342.4268">[email modificata (A-4)]</text>
+        <polygon fill="#A80036" points="1152,365.7109,1162,369.7109,1152,373.7109,1156,369.7109" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="857" x2="1158" y1="369.7109" y2="369.7109"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="288" x="864" y="364.8545">aggiornaEmailDocente(vecchiaEmail, nuovaEmail)</text>
+        <polygon fill="#A80036" points="868,377.7109,858,381.7109,868,385.7109,864,381.7109" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="862" x2="1168" y1="381.7109" y2="381.7109"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="862" x2="904" y1="421.0625" y2="421.0625"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="904" x2="904" y1="421.0625" y2="434.0625"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="863" x2="904" y1="434.0625" y2="434.0625"/>
+        <polygon fill="#A80036" points="873,430.0625,863,434.0625,873,438.0625,869,434.0625" style="stroke:#A80036;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="37" x="869" y="416.2061">salva()</text>
+        <polygon fill="#A80036" points="599,472.0625,589,476.0625,599,480.0625,595,476.0625" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="593" x2="851" y1="476.0625" y2="476.0625"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="145" x="605" y="490.5576">dati salvati correttamente</text>
+        <polygon fill="#A80036" points="335,502.4141,325,506.4141,335,510.4141,331,506.4141" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="329" x2="577" y1="506.4141" y2="506.4141"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="85" x="341" y="520.9092">aggiornaView()</text>
+        <polygon fill="#A80036" points="566,534.7656,576,538.7656,566,542.7656,570,538.7656" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="319" x2="572" y1="538.7656" y2="538.7656"/>
+        <polygon fill="#A80036" points="1267.5,565.1172,1277.5,569.1172,1267.5,573.1172,1271.5,569.1172" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="588" x2="1273.5" y1="569.1172" y2="569.1172"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="182" x="595" y="564.2607">mostraInfo("Docete modificato")</text>
+        <polygon fill="#A80036" points="599,577.1172,589,581.1172,599,585.1172,595,581.1172" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="593" x2="1283.5" y1="581.1172" y2="581.1172"/>
+        <line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="259" x2="1327" y1="592.1172" y2="592.1172"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" font-weight="bold" lengthAdjust="spacing" textLength="317" x="264" y="603.5361">[DocenteNonValidoException / SalvataggioFallitoException]</text>
+        <polygon fill="#E65100" points="599,606.9531,589,610.9531,599,614.9531,595,610.9531" style="stroke:#E65100;stroke-width:1.0;"/>
+        <line style="stroke:#E65100;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="593" x2="851" y1="610.9531" y2="610.9531"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="59" x="605" y="625.4482">eccezione</text>
+        <polygon fill="#A80036" points="1267.5,655.6563,1277.5,659.6563,1267.5,663.6563,1271.5,659.6563" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="588" x2="1273.5" y1="659.6563" y2="659.6563"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="173" x="595" y="654.7998">mostraErrore(e.getMessage())</text>
+        <polygon fill="#A80036" points="599,667.6563,589,671.6563,599,675.6563,595,671.6563" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="593" x2="1283.5" y1="671.6563" y2="671.6563"/>
+        <!--MD5=[6b10866a830a43aaaf2a8f828af9d7eb]
+@startuml
+
+title UC-09 - Modifica Docente
+
+skin rose
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam responseMessageBelowArrow true
+hide footbox
+
+actor "Segretario" as S
+participant ":DocenteView" as V
+participant ":DocenteController" as C
+participant ":ArchivioDocenti" as A
+participant ":ArchivioPrenotazioni" as P
+participant "Dialoghi" as D
+
+S -> V : seleziona docente, modifica dati e conferma
+V -> C ++ : modificaDocente(vecchiaEmail, nuoviDati)
+C -> A ++ : modificaDocente(vecchiaEmail, nuoviDati)
+A -> A ++ : validaDatiDocente(nuoviDati)
+deactivate A
+
+alt #E2F4DF dati validi e nuova email non in uso
+    opt #FFF8E1 email modificata (A-4)
+        A -> P ++ : aggiornaEmailDocente(vecchiaEmail, nuovaEmail)
+        return
+    end
+    A -> A ++ : salva()
+    deactivate A
+    A - -> C - - : dati salvati correttamente
+    C -> V ++ : aggiornaView()
+    return
+    C -> D ++ : mostraInfo("Docete modificato")
+    return
+else #DCEBFA DocenteNonValidoException / SalvataggioFallitoException
+    activate A
+    A -[#E65100]-> C - - : eccezione
+    C -> D ++ : mostraErrore(e.getMessage())
+    return
+end
+
+deactivate C
+
+@enduml
+
+PlantUML version 1.2021.3(Mon Mar 22 17:53:19 CET 2021)
+(GPL source distribution)
+Java Runtime: Java(TM) SE Runtime Environment
+JVM: Java HotSpot(TM) 64-Bit Server VM
+Default Encoding: Cp1252
+Language: it
+Country: IT
+-->
+    </g>
+</svg>

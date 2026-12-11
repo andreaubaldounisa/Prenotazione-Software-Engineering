@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="753px" preserveAspectRatio="none" style="width:1030px;height:753px;background:#FEFEFE;" version="1.1" viewBox="0 0 1030 753" width="1030px" zoomAndPan="magnify">
+    <defs/>
+    <g>
+        <text fill="#000000" font-family="sans-serif" font-size="18" lengthAdjust="spacing" textLength="204" x="415" y="30.6855">UC-10 - Rimuovi Docente</text>
+        <rect fill="#FFFFFF" height="32.3516" style="stroke:#A80036;stroke-width:1.0;" width="10" x="259" y="547.4688"/>
+        <rect fill="#FFFFFF" height="551.7578" style="stroke:#A80036;stroke-width:1.0;" width="10" x="410" y="184.9531"/>
+        <rect fill="#FFFFFF" height="215.7578" style="stroke:#A80036;stroke-width:1.0;" width="10" x="618" y="301.3594"/>
+        <rect fill="#FFFFFF" height="28" style="stroke:#A80036;stroke-width:1.0;" width="10" x="623" y="470.1172"/>
+        <rect fill="#FFFFFF" height="29.8359" style="stroke:#A80036;stroke-width:1.0;" width="10" x="618" y="622.1719"/>
+        <rect fill="#FFFFFF" height="12" style="stroke:#A80036;stroke-width:1.0;" width="10" x="851" y="331.7109"/>
+        <rect fill="#FFFFFF" height="12" style="stroke:#A80036;stroke-width:1.0;" width="10" x="851" y="417.7656"/>
+        <rect fill="#FFFFFF" height="12" style="stroke:#A80036;stroke-width:1.0;" width="10" x="966.5" y="215.3047"/>
+        <rect fill="#FFFFFF" height="12" style="stroke:#A80036;stroke-width:1.0;" width="10" x="966.5" y="610.1719"/>
+        <rect fill="#FFFFFF" height="12" style="stroke:#A80036;stroke-width:1.0;" width="10" x="966.5" y="700.7109"/>
+        <rect fill="#FFF8E1" height="469.0547" style="stroke:#000000;stroke-width:2.0;" width="830" x="194" y="260.6563"/>
+        <rect fill="#E2F4DF" height="345.6484" style="stroke:#000000;stroke-width:2.0;" width="810" x="204" y="377.0625"/>
+        <rect fill="#DCEBFA" height="90.5391" style="stroke:none;stroke-width:1.0;" width="810" x="204" y="632.1719"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="41" x2="41" y1="122.25" y2="746.7109"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="264" x2="264" y1="122.25" y2="746.7109"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="414.5" x2="414.5" y1="122.25" y2="746.7109"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="623" x2="623" y1="122.25" y2="746.7109"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="856" x2="856" y1="122.25" y2="746.7109"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="971" x2="971" y1="122.25" y2="746.7109"/>
+        <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="66" x="5" y="119.1738">Segretario</text>
+        <ellipse cx="41" cy="51.6406" fill="#FEFECE" rx="8" ry="8" style="stroke:#A80036;stroke-width:2.0;"/>
+        <path d="M41,59.6406 L41,86.6406 M28,67.6406 L54,67.6406 M41,86.6406 L28,101.6406 M41,86.6406 L54,101.6406 " fill="none" style="stroke:#A80036;stroke-width:2.0;"/>
+        <rect fill="#FEFECE" height="31.6094" style="stroke:#A80036;stroke-width:1.5;" width="100" x="214" y="89.6406"/>
+        <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="86" x="221" y="111.1738">:DocenteView</text>
+        <rect fill="#FEFECE" height="31.6094" style="stroke:#A80036;stroke-width:1.5;" width="133" x="348.5" y="89.6406"/>
+        <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="119" x="355.5" y="111.1738">:DocenteController</text>
+        <rect fill="#FEFECE" height="31.6094" style="stroke:#A80036;stroke-width:1.5;" width="116" x="565" y="89.6406"/>
+        <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="102" x="572" y="111.1738">:ArchivioDocenti</text>
+        <rect fill="#FEFECE" height="31.6094" style="stroke:#A80036;stroke-width:1.5;" width="146" x="783" y="89.6406"/>
+        <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="132" x="790" y="111.1738">:ArchivioPrenotazioni</text>
+        <rect fill="#FEFECE" height="31.6094" style="stroke:#A80036;stroke-width:1.5;" width="65" x="939" y="89.6406"/>
+        <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="51" x="946" y="111.1738">Dialoghi</text>
+        <rect fill="#FFFFFF" height="32.3516" style="stroke:#A80036;stroke-width:1.0;" width="10" x="259" y="547.4688"/>
+        <rect fill="#FFFFFF" height="551.7578" style="stroke:#A80036;stroke-width:1.0;" width="10" x="410" y="184.9531"/>
+        <rect fill="#FFFFFF" height="215.7578" style="stroke:#A80036;stroke-width:1.0;" width="10" x="618" y="301.3594"/>
+        <rect fill="#FFFFFF" height="28" style="stroke:#A80036;stroke-width:1.0;" width="10" x="623" y="470.1172"/>
+        <rect fill="#FFFFFF" height="29.8359" style="stroke:#A80036;stroke-width:1.0;" width="10" x="618" y="622.1719"/>
+        <rect fill="#FFFFFF" height="12" style="stroke:#A80036;stroke-width:1.0;" width="10" x="851" y="331.7109"/>
+        <rect fill="#FFFFFF" height="12" style="stroke:#A80036;stroke-width:1.0;" width="10" x="851" y="417.7656"/>
+        <rect fill="#FFFFFF" height="12" style="stroke:#A80036;stroke-width:1.0;" width="10" x="966.5" y="215.3047"/>
+        <rect fill="#FFFFFF" height="12" style="stroke:#A80036;stroke-width:1.0;" width="10" x="966.5" y="610.1719"/>
+        <rect fill="#FFFFFF" height="12" style="stroke:#A80036;stroke-width:1.0;" width="10" x="966.5" y="700.7109"/>
+        <polygon fill="#A80036" points="252,150.6016,262,154.6016,252,158.6016,256,154.6016" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="41" x2="258" y1="154.6016" y2="154.6016"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="199" x="48" y="149.7451">seleziona docente e clicca elimina</text>
+        <polygon fill="#A80036" points="398,180.9531,408,184.9531,398,188.9531,402,184.9531" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="264" x2="404" y1="184.9531" y2="184.9531"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="127" x="271" y="180.0967">rimuoviDocente(email)</text>
+        <polygon fill="#A80036" points="954.5,211.3047,964.5,215.3047,954.5,219.3047,958.5,215.3047" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="420" x2="960.5" y1="215.3047" y2="215.3047"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="228" x="427" y="210.4482">chiediConferma("Eliminare il docente?")</text>
+        <polygon fill="#A80036" points="431,223.3047,421,227.3047,431,231.3047,427,227.3047" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="425" x2="970.5" y1="227.3047" y2="227.3047"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="64" x="437" y="241.7998">confermato</text>
+        <path d="M194,260.6563 L259,260.6563 L259,268.6563 L249,278.6563 L194,278.6563 L194,260.6563 " fill="#EEEEEE" style="stroke:#000000;stroke-width:1.0;"/>
+        <rect fill="none" height="469.0547" style="stroke:#000000;stroke-width:2.0;" width="830" x="194" y="260.6563"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="20" x="209" y="275.1514">opt</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" font-weight="bold" lengthAdjust="spacing" textLength="72" x="274" y="274.0752">[confermato]</text>
+        <polygon fill="#A80036" points="606,297.3594,616,301.3594,606,305.3594,610,301.3594" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="420" x2="612" y1="301.3594" y2="301.3594"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="127" x="427" y="296.5029">rimuoviDocente(email)</text>
+        <polygon fill="#A80036" points="839,327.7109,849,331.7109,839,335.7109,843,331.7109" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="628" x2="845" y1="331.7109" y2="331.7109"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="204" x="635" y="326.8545">haPrenotazioniAttiveOFuture(email)</text>
+        <polygon fill="#A80036" points="639,339.7109,629,343.7109,639,347.7109,635,343.7109" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="633" x2="855" y1="343.7109" y2="343.7109"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="28" x="645" y="358.2061">esito</text>
+        <path d="M204,377.0625 L265,377.0625 L265,385.0625 L255,395.0625 L204,395.0625 L204,377.0625 " fill="#EEEEEE" style="stroke:#000000;stroke-width:1.0;"/>
+        <rect fill="none" height="345.6484" style="stroke:#000000;stroke-width:2.0;" width="810" x="204" y="377.0625"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="16" x="219" y="391.5576">alt</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" font-weight="bold" lengthAdjust="spacing" textLength="210" x="280" y="390.4814">[nessuna prenotazione attiva o futura]</text>
+        <polygon fill="#A80036" points="839,413.7656,849,417.7656,839,421.7656,843,417.7656" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="628" x2="845" y1="417.7656" y2="417.7656"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="199" x="635" y="412.9092">rimuoviPrenotazioniPassate(email)</text>
+        <polygon fill="#A80036" points="639,425.7656,629,429.7656,639,433.7656,635,429.7656" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="633" x2="855" y1="429.7656" y2="429.7656"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="633" x2="675" y1="462.1172" y2="462.1172"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="675" x2="675" y1="462.1172" y2="475.1172"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="634" x2="675" y1="475.1172" y2="475.1172"/>
+        <polygon fill="#A80036" points="644,471.1172,634,475.1172,644,479.1172,640,475.1172" style="stroke:#A80036;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="37" x="640" y="457.2607">salva()</text>
+        <polygon fill="#A80036" points="431,513.1172,421,517.1172,431,521.1172,427,517.1172" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="425" x2="622" y1="517.1172" y2="517.1172"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="174" x="437" y="531.6123">salvataggio andato a buon fine</text>
+        <polygon fill="#A80036" points="280,543.4688,270,547.4688,280,551.4688,276,547.4688" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="274" x2="409" y1="547.4688" y2="547.4688"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="85" x="286" y="561.9639">aggiornaView()</text>
+        <polygon fill="#A80036" points="398,575.8203,408,579.8203,398,583.8203,402,579.8203" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="264" x2="404" y1="579.8203" y2="579.8203"/>
+        <polygon fill="#A80036" points="954.5,606.1719,964.5,610.1719,954.5,614.1719,958.5,610.1719" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="420" x2="960.5" y1="610.1719" y2="610.1719"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="176" x="427" y="605.3154">mostraInfo("Docente rimosso")</text>
+        <polygon fill="#A80036" points="431,618.1719,421,622.1719,431,626.1719,427,622.1719" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="425" x2="970.5" y1="622.1719" y2="622.1719"/>
+        <line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="204" x2="1014" y1="633.1719" y2="633.1719"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" font-weight="bold" lengthAdjust="spacing" textLength="348" x="209" y="644.5908">[IntegritaDocenteException (DF-12) / SalvataggioFallitoException]</text>
+        <polygon fill="#E65100" points="431,648.0078,421,652.0078,431,656.0078,427,652.0078" style="stroke:#E65100;stroke-width:1.0;"/>
+        <line style="stroke:#E65100;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="425" x2="622" y1="652.0078" y2="652.0078"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="59" x="437" y="666.5029">eccezione</text>
+        <polygon fill="#A80036" points="954.5,696.7109,964.5,700.7109,954.5,704.7109,958.5,700.7109" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="420" x2="960.5" y1="700.7109" y2="700.7109"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="173" x="427" y="695.8545">mostraErrore(e.getMessage())</text>
+        <polygon fill="#A80036" points="431,708.7109,421,712.7109,431,716.7109,427,712.7109" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="425" x2="970.5" y1="712.7109" y2="712.7109"/>
+        <!--MD5=[ec50b16519249421183ecf620d1083bf]
+@startuml
+
+title UC-10 - Rimuovi Docente
+
+skin rose
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam responseMessageBelowArrow true
+hide footbox
+
+actor "Segretario" as S
+participant ":DocenteView" as V
+participant ":DocenteController" as C
+participant ":ArchivioDocenti" as A
+participant ":ArchivioPrenotazioni" as P
+participant "Dialoghi" as D
+
+S -> V : seleziona docente e clicca elimina
+V -> C ++ : rimuoviDocente(email)
+C -> D ++ : chiediConferma("Eliminare il docente?")
+return confermato
+
+opt #FFF8E1 confermato
+    C -> A ++ : rimuoviDocente(email)
+    A -> P ++ : haPrenotazioniAttiveOFuture(email)
+    return esito
+
+    alt #E2F4DF nessuna prenotazione attiva o futura
+        A -> P ++ : rimuoviPrenotazioniPassate(email)
+        return
+        A -> A ++ : salva()
+        deactivate A
+        A - -> C - - : salvataggio andato a buon fine
+        C -> V ++ : aggiornaView()
+        return
+        C -> D ++ : mostraInfo("Docente rimosso")
+        return
+    else #DCEBFA IntegritaDocenteException (DF-12) / SalvataggioFallitoException
+        activate A
+        A -[#E65100]-> C - - : eccezione
+        C -> D ++ : mostraErrore(e.getMessage())
+        return
+    end
+end
+
+deactivate C
+
+@enduml
+
+PlantUML version 1.2021.3(Mon Mar 22 17:53:19 CET 2021)
+(GPL source distribution)
+Java Runtime: Java(TM) SE Runtime Environment
+JVM: Java HotSpot(TM) 64-Bit Server VM
+Default Encoding: Cp1252
+Language: it
+Country: IT
+-->
+    </g>
+</svg>

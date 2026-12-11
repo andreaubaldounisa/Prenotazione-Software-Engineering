@@ -10,26 +10,17 @@ package it.unisa.diem.softeng.Eccezioni;
  * @see DF-6
  * @author Andrea Ubaldo Buscetto
  */
-public class DocenteNonValidoException extends ValidazioneException //Non controllata
-{
-    /**
-     * @brief Costruttore dell'eccezione.
-     * @pre Nessuna.
-     * @post Crea un'istanza della classe senza messaggio descrittivo.
-     */
-    public DocenteNonValidoException()
-    {
-        super();
-    }
+/**
+ * @class DocenteNonValidoException
+ * @brief Segnala dati del docente non validi, e-mail non univoca o criterio di ricerca non valido.
+ */
+public class DocenteNonValidoException extends Exception {
 
     /**
-     * @brief Costruttore con messaggio descrittivo.
-     * @param[in] msg Messaggio di errore.
-     * @pre Nessuna.
-     * @post Crea un'istanza della classe con un messaggio di errore associato.
+     * @brief Costruisce l'eccezione con un messaggio descrittivo.
+     * @param message Dettaglio dell'errore.
      */
-    public DocenteNonValidoException(String msg)
-    {
-        super(msg);
+    public DocenteNonValidoException(String message) {
+        super(message);
     }
 }

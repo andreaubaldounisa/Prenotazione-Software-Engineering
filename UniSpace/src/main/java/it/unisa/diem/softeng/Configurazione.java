@@ -1,7 +1,10 @@
-package  it.unisa.diem.softeng;
+package it.unisa.diem.softeng;
 
+import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.util.Collection;
+import java.util.Locale;
+import java.util.TreeSet;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
@@ -77,18 +80,32 @@ public class Configurazione {
      * @param nuoveFestivita date festive (sostituiscono le precedenti)
      * @pre inizio e fine non null, fine successiva a inizio; nuoveFestivita non null
      * @post festività senza duplicati e in ordine crescente
+     * @throws IllegalArgumentException se una precondizione è violata (anche per festività null)
      */
     void impostaPeriodo(LocalDate inizio, LocalDate fine, Collection<LocalDate> nuoveFestivita) {
-        throw new UnsupportedOperationException("Da implementare");
+        if (inizio == null || fine == null || !fine.isAfter(inizio)) {
+            throw new IllegalArgumentException("La fine del periodo deve essere successiva all'inizio");
+        }
+        if (nuoveFestivita == null || nuoveFestivita.contains(null)) {
+            throw new IllegalArgumentException("Le festività non possono essere null");
+        }
+        this.inizioPeriodo = inizio;
+        this.finePeriodo = fine;
+        // TreeSet elimina i duplicati e ordina; setAll notifica una sola volta chi osserva la lista
+        festivita.setAll(new TreeSet<>(nuoveFestivita));
     }
 
     /**
      * @brief Imposta il dominio e-mail istituzionale (IF-4.2).
      * @param dominio nuovo dominio; è memorizzato senza spazi esterni e in minuscolo (A-2)
      * @pre dominio valido secondo isDominioValido()
+     * @throws IllegalArgumentException se il dominio non è valido
      */
     void impostaDominioEmail(String dominio) {
-        throw new UnsupportedOperationException("Da implementare");
+        if (!isDominioValido(dominio)) {
+            throw new IllegalArgumentException("Dominio e-mail non valido");
+        }
+        this.dominioEmail = dominio.trim().toLowerCase(Locale.ROOT);
     }
 
     // ==================================================================
@@ -98,10 +115,11 @@ public class Configurazione {
     /**
      * @param data data da controllare
      * @return true se data è tra inizio e fine del periodo, estremi inclusi;
-     *         false se il periodo non è impostato
+     *         false se il periodo non è impostato o se data è null
      */
     public boolean isNelPeriodo(LocalDate data) {
-        throw new UnsupportedOperationException("Da implementare");
+        return isPeriodoImpostato() && data != null
+                && !data.isBefore(inizioPeriodo) && !data.isAfter(finePeriodo);
     }
 
     /**
@@ -109,7 +127,7 @@ public class Configurazione {
      * @return true se data è una festività
      */
     public boolean isFestivo(LocalDate data) {
-        throw new UnsupportedOperationException("Da implementare");
+        return festivita.contains(data);
     }
 
     /**
@@ -118,7 +136,7 @@ public class Configurazione {
      *         false se il periodo non è impostato
      */
     public boolean isGiornoPrenotabile(LocalDate data) {
-        throw new UnsupportedOperationException("Da implementare");
+        return isNelPeriodo(data) && data.getDayOfWeek() != DayOfWeek.SUNDAY && !isFestivo(data);
     }
 
     /**
@@ -128,16 +146,38 @@ public class Configurazione {
      *         perché in quel caso il controllo non è applicabile
      */
     public boolean isEmailIstituzionale(String email) {
-        throw new UnsupportedOperationException("Da implementare");
+        if (dominioEmail == null) {
+            return true;
+        }
+        if (email == null) {
+            return false;
+        }
+        int chiocciola = email.lastIndexOf('@');
+        // i sottodomini non valgono: «mail.unisa.it» è diverso da «unisa.it»
+        return chiocciola > 0 && email.substring(chiocciola + 1).trim().toLowerCase(Locale.ROOT).equals(dominioEmail);
     }
 
     /**
      * @param dominio dominio da controllare, anche null
-     * @return true se dominio rispetta le regole della parte dopo la @ di DF-4: non vuoto, senza spazi,
-     *         con almeno un punto, senza punti iniziali, finali o consecutivi (UC-30 passo 5)
+     * @return true se dominio rispetta le regole della parte dopo la @ di DF-4: non vuoto, senza spazi
+     *         né @, con almeno un punto, senza punti iniziali, finali o consecutivi (UC-30 passo 5);
+     *         gli spazi esterni sono ignorati
      */
     public static boolean isDominioValido(String dominio) {
-        throw new UnsupportedOperationException("Da implementare");
+        if (dominio == null) {
+            return false;
+        }
+        String d = dominio.trim();
+        if (d.isEmpty() || d.indexOf('@') >= 0 || !d.contains(".")
+                || d.startsWith(".") || d.endsWith(".") || d.contains("..")) {
+            return false;
+        }
+        for (int i = 0; i < d.length(); i++) {
+            if (Character.isWhitespace(d.charAt(i))) {
+                return false;
+            }
+        }
+        return true;
     }
 
     // ==================================================================

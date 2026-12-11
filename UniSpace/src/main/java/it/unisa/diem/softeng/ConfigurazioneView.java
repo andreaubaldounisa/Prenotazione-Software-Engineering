@@ -10,14 +10,24 @@ import javafx.beans.property.StringProperty;
 import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.control.Tab;
+import javafx.scene.control.TabPane;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
 /**
@@ -79,17 +89,17 @@ public class ConfigurazioneView {
         centralVBox = new VBox(8);
 
         // periodo e festività
-        lbTitoloPeriodo = new Label("Periodo delle attività accademiche");
+        lbTitoloPeriodo = new Label("Periodo accademico");
         lbPeriodoAttuale = new Label();
-        lbInizio = new Label("Inizio");
+        lbInizio = new Label("Inizio periodo");
         dpInizio = new DatePicker();
-        lbFine = new Label("Fine");
+        lbFine = new Label("Fine periodo");
         dpFine = new DatePicker();
         lbFestivita = new Label("Festività");
         dpFestivita = new DatePicker();
-        btAggiungiFestivita = new Button("Aggiungi festività");
+        btAggiungiFestivita = new Button("+ Aggiungi");
         lvFestivita = new ListView<>();
-        btRimuoviFestivita = new Button("Rimuovi festività");
+        btRimuoviFestivita = new Button("Rimuovi selezionata");
         btSalvaPeriodo = new Button("Salva periodo");
 
         // dominio e-mail
@@ -100,10 +110,12 @@ public class ConfigurazioneView {
         btSalvaDominio = new Button("Salva dominio");
 
         configuraFormatoDate();
+        applicaClassiDiStile();
         layout();
+        Stile.applica(root);
     }
 
-    // applica il formato gg-mm-aaaa ai selettori e all'elenco delle festività (DF-19)
+    // applico il formato gg-mm-aaaa ai selettori e all'elenco delle festività (DF-19)
     private void configuraFormatoDate() {
         for (DatePicker dp : new DatePicker[] {dpInizio, dpFine, dpFestivita}) {
             dp.setConverter(Formati.convertitoreData());
@@ -119,15 +131,116 @@ public class ConfigurazioneView {
         lvFestivita.setPlaceholder(new Label("Nessuna festività"));
     }
 
-    // dispone i controlli nella scena
+    // associo le classi del foglio di stile ai controlli
+    private void applicaClassiDiStile() {
+        root.getStyleClass().add("pagina");
+        lbTitoloPeriodo.getStyleClass().add("titolo-scheda");
+        lbTitoloDominio.getStyleClass().add("titolo-scheda");
+        lbFestivita.getStyleClass().add("titolo-scheda");
+        lbInizio.getStyleClass().add("etichetta-campo");
+        lbFine.getStyleClass().add("etichetta-campo");
+        lbPeriodoAttuale.getStyleClass().add("chip-info");
+        lbDominioAttuale.getStyleClass().add("chip-info");
+        btAggiungiFestivita.getStyleClass().add("pulsante-secondario");
+        btRimuoviFestivita.getStyleClass().add("pulsante-pericolo");
+        btSalvaPeriodo.getStyleClass().add("pulsante-primario");
+        btSalvaDominio.getStyleClass().add("pulsante-primario");
+        for (DatePicker dp : new DatePicker[] {dpInizio, dpFine, dpFestivita}) {
+            dp.setMaxWidth(Double.MAX_VALUE);
+        }
+        lvFestivita.setPrefHeight(170);
+        lvFestivita.setMinHeight(110);
+    }
+
+    // dispongo i controlli nella scena: intestazione e due schede (periodo e festività, dominio e-mail)
     private void layout() {
-        centralVBox.getChildren().addAll(
-                lbTitoloPeriodo, lbPeriodoAttuale,
-                lbInizio, dpInizio, lbFine, dpFine,
-                lbFestivita, dpFestivita, btAggiungiFestivita, lvFestivita, btRimuoviFestivita,
-                btSalvaPeriodo,
-                lbTitoloDominio, lbDominioAttuale, tfDominio, btSalvaDominio);
+        Label titolo = new Label("Configurazione");
+        titolo.getStyleClass().add("titolo-pagina");
+        Label sottotitolo = new Label("Impostazioni valide per tutti gli utenti. Solo l'amministratore può modificarle.");
+        sottotitolo.getStyleClass().add("sottotitolo-pagina");
+        VBox intestazione = new VBox(2, titolo, sottotitolo);
+
+        TabPane schede = new TabPane(
+                creaScheda("Periodo e festività", paginaPeriodo()),
+                creaScheda("Dominio e-mail", paginaDominio()));
+        schede.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
+        schede.getStyleClass().add("schede-pagina");
+        VBox.setVgrow(schede, Priority.ALWAYS);
+
+        centralVBox.setSpacing(14);
+        centralVBox.setPadding(new Insets(24, 28, 16, 28));
+        centralVBox.getChildren().addAll(intestazione, schede);
         root.setCenter(centralVBox);
+    }
+
+    // pagina «Periodo e festività»: periodo, festività e pulsante di salvataggio (UC-24)
+    private Node paginaPeriodo() {
+        GridPane date = new GridPane();
+        date.setHgap(16);
+        date.setVgap(6);
+        ColumnConstraints meta = new ColumnConstraints();
+        meta.setPercentWidth(50);
+        date.getColumnConstraints().addAll(meta, meta);
+        date.add(lbInizio, 0, 0);
+        date.add(dpInizio, 0, 1);
+        date.add(lbFine, 1, 0);
+        date.add(dpFine, 1, 1);
+        Label nota = notaTesto("Le prenotazioni sono ammesse solo dal giorno di inizio al giorno di fine, "
+                + "dal lunedì al sabato e fuori dalle festività.");
+        VBox schedaPeriodo = scheda(lbTitoloPeriodo, date, nota, lbPeriodoAttuale);
+
+        HBox aggiunta = new HBox(10, dpFestivita, btAggiungiFestivita);
+        aggiunta.setAlignment(Pos.CENTER_LEFT);
+        HBox.setHgrow(dpFestivita, Priority.ALWAYS);
+        HBox rimozione = new HBox(btRimuoviFestivita);
+        rimozione.setAlignment(Pos.CENTER_RIGHT);
+        VBox schedaFestivita = scheda(lbFestivita, aggiunta, lvFestivita, rimozione);
+
+        HBox salvataggio = new HBox(btSalvaPeriodo);
+        salvataggio.setAlignment(Pos.CENTER_RIGHT);
+        return pagina(schedaPeriodo, schedaFestivita, salvataggio);
+    }
+
+    // pagina «Dominio e-mail»: dominio istituzionale e pulsante di salvataggio (UC-30)
+    private Node paginaDominio() {
+        Label etichetta = new Label("Dominio");
+        etichetta.getStyleClass().add("etichetta-campo");
+        Label nota = notaTesto("Solo gli indirizzi e-mail di questo dominio sono accettati come istituzionali.");
+        VBox schedaDominio = scheda(lbTitoloDominio, lbDominioAttuale, etichetta, tfDominio, nota);
+
+        HBox salvataggio = new HBox(btSalvaDominio);
+        salvataggio.setAlignment(Pos.CENTER_RIGHT);
+        return pagina(schedaDominio, salvataggio);
+    }
+
+    // ==================================================================
+    // METODI DI UTILITÀ PER IL LAYOUT
+    // ==================================================================
+
+    private static Tab creaScheda(String titolo, Node contenuto) {
+        return new Tab(titolo, contenuto);
+    }
+
+    // contenitore scorrevole di una pagina
+    private static Node pagina(Node... figli) {
+        VBox contenuto = new VBox(16, figli);
+        contenuto.setPadding(new Insets(0, 4, 16, 0));
+        ScrollPane scorrevole = new ScrollPane(contenuto);
+        scorrevole.setFitToWidth(true);
+        scorrevole.getStyleClass().add("scorrimento");
+        return scorrevole;
+    }
+
+    private static VBox scheda(Node... figli) {
+        VBox box = new VBox(figli);
+        box.getStyleClass().add("scheda");
+        return box;
+    }
+
+    private static Label notaTesto(String testo) {
+        Label nota = new Label(testo);
+        nota.getStyleClass().add("nota");
+        return nota;
     }
 
     /** @return il nodo radice, da inserire nella finestra (Main) */
