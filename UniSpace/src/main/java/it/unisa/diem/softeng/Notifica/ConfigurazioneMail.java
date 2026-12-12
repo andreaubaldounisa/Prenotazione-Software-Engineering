@@ -1,5 +1,11 @@
 package it.unisa.diem.softeng.Notifica;
 
+import java.io.BufferedInputStream;
+import java.io.DataInputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+
 /**
  * @brief Contiene i parametri di configurazione per l'uso di un mail server (NFC-25, NFC-28).
  * @invariant porta >= 0
@@ -13,26 +19,33 @@ public class ConfigurazioneMail
      * @brief Attributi d'istanza.
      * Sono private in accordo con il principio di information-hiding.
      */
-    private final String host;
-    private final int porta;
-    private final String mittente;
-    private final String utente;
-    private final String password;
+    private String host;
+    private int porta;
+    private String mittente;
+    private String utente;
+    private String password;
+    File fileConfigurazione = new File("config-mail.bin");
 
-    /**
-     * @brief Costruttore che legge i parametri del mail server dal file specificato.
-     * @param[in] fileConfigurazione File contenente i parametri di configurazione.
-     * @pre Nessuna.
-     * @post Viene creata ed inizializzata un'istanza della classe.
-     */
-    public ConfigurazioneMail()
+
+    public ConfigurazioneMail() throws IOException
     {
-        //Bisogna leggere dal file di configurazione i dati!!
-        this.host = "smtp.gmail.com";
-        this.porta = 587;
-        this.mittente = "unispaceemail@gmail.com";
-        this.utente = "unispaceemail@gmail.com";
-        this.password = "mdsk bvio knjc uqyj";
+        leggiConfigurazioneMail();
+    }
+    
+    /**
+     * @brief Legge il file di configurazione.
+     * @throws IOException In caso di errori in lettura.
+     */
+    private void leggiConfigurazioneMail() throws IOException
+    {
+        try(DataInputStream dis = new DataInputStream(new BufferedInputStream(new FileInputStream(fileConfigurazione))))
+        {
+            this.host = dis.readUTF();            
+            this.porta = dis.readInt();            
+            this.mittente = dis.readUTF();
+            this.utente = dis.readUTF();
+            this.password = dis.readUTF();
+        }
     }
 
     /*
@@ -85,7 +98,7 @@ public class ConfigurazioneMail
     }
 
     /**
-     * @brief Getter della password per l'autenticazione.
+     * @brief Getter della password per l'autenticazione (visibile solo nel package).
      * @pre Nessuna.
      * @post Lo stato dell'oggetto non viene modificato.
      * @return Password del mail server.

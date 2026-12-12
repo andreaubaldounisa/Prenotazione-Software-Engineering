@@ -36,7 +36,8 @@ public class NotificaEmail implements Notificatore
      * @brief Costruttore con parametro per inizializzare la configurazione e-mail.
      * @param[in] configurazione Configurazione del mail server da utilizzare.
      * @pre configurazione != null.
-     * @post Viene creata e iniazializzata un'istanza della classe. L'istanza � valorizzata con la configurazione del mail server indicata.
+     * @post Viene creata e inizializzata un'istanza della classe. L'istanza è valorizzata con la configurazione del mail server indicata.
+     * @throws IllegalArgumentException Se le precondizioni non sono verificate.
      */
     public NotificaEmail(ConfigurazioneMail configurazione)
     {
@@ -49,6 +50,15 @@ public class NotificaEmail implements Notificatore
 
         proprieta.put("mail.smtp.host", configurazione.getHost());
         proprieta.put("mail.smtp.port", configurazione.getPorta());
+        proprieta.put("mail.smtp.auth", "true");
+        proprieta.put("mail.smtp.starttls.enable", "true");
+
+        //Cifratura:
+        proprieta.put("mail.smtp.starttls.required", "true");
+        proprieta.put("mail.smtp.ssl.checkserveridentity", "true");
+        proprieta.put("mail.smtp.connectiontimeout", "10000");
+        proprieta.put("mail.smtp.timeout", "10000");
+        proprieta.put("mail.smtp.writetimeout", "10000");
         proprieta.put("mail.smtp.auth", "true");
         proprieta.put("mail.smtp.starttls.enable", "true");
 
@@ -83,14 +93,14 @@ public class NotificaEmail implements Notificatore
             Message messaggio = new MimeMessage(sessione);
             messaggio.setFrom(new InternetAddress(configurazione.getMittente()));
             messaggio.setRecipient(Message.RecipientType.TO,new InternetAddress(p.getDocente().getEmail()));
-            messaggio.setSubject("Invio ricevuta circa la prenotazione: ");
+            messaggio.setSubject("Ricevuta prenotazione: ");
             messaggio.setText(p.toString() + "\n" + msg);
             
             Transport.send(messaggio);
         } 
         catch (MessagingException ex) 
         {
-            throw new NotificaException("Si � verificato un errore durante l'invio della notifica: " + ex.getMessage());
+            throw new NotificaException("Si è verificato un errore durante l'invio della notifica!");
         }
     }
 }
