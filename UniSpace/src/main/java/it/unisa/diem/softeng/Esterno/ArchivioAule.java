@@ -15,6 +15,8 @@ import java.nio.file.Files;
 import it.unisa.diem.softeng.Eccezioni.AulaNonValidaException;
 import it.unisa.diem.softeng.Prenotazione.FasciaOraria;
 import it.unisa.diem.softeng.Prenotazione.Prenotazione;
+import java.io.BufferedWriter;
+import java.nio.file.StandardCopyOption;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -97,6 +99,34 @@ public class ArchivioAule {
      * @throws ArchivioException Se la scrittura su disco fallisce, ripristinando lo stato precedente.
      */
     public void salvaSuFile() throws ArchivioException {
+         File parent = fileArchivio.getParentFile();
+        if (parent != null && !parent.exists() && !parent.mkdirs()) {
+            throw new ArchivioException("Impossibile creare la cartella dell'archivio aule.");
+        }
+        File temp = new File(fileArchivio.getAbsolutePath() + ".tmp");
+        try (BufferedWriter writer = Files.newBufferedWriter(temp.toPath(), StandardCharsets.UTF_8)) {
+            for (Aula a : aule) {
+                writer.write(a.getCodice() + SEPARATORE
+                        + a.getNome() + SEPARATORE
+                        + a.getEdificio() + SEPARATORE
+                        + a.getPiano() + SEPARATORE
+                        + a.getCapienza());
+                writer.newLine();
+            }
+        } catch (IOException e) {
+            temp.delete();
+            throw new ArchivioException("Errore durante il salvataggio dell'archivio aule.");
+        }
+
+        try {
+            if (fileArchivio.exists()) {
+                Files.copy(fileArchivio.toPath(), fileBackup.toPath(), StandardCopyOption.REPLACE_EXISTING);
+            }
+            Files.move(temp.toPath(), fileArchivio.toPath(), StandardCopyOption.REPLACE_EXISTING);
+        } catch (IOException e) {
+            temp.delete();
+            throw new ArchivioException("Errore durante l'aggiornamento del file archivio aule.");
+        }
     }
 
     /**
@@ -106,6 +136,17 @@ public class ArchivioAule {
      * @throws ArchivioException Se il salvataggio su file non riesce (NFC-17).
      */
     public void aggiungiAula(Aula aula) throws ValidazioneException, ArchivioException {
+                validaDatiAula(aula);
+        if (esisteCodice(aula.getCodice())) {
+            throw new AulaNonValidaException("Esiste già un'aula con il codice " + aula.getCodice() + ".");
+        }
+        aule.add(aula);
+        try {
+            salvaSuFile();
+        } catch (ArchivioException e) {
+            aule.remove(aula);
+            throw e;
+        }
     }
 
     /**
@@ -203,5 +244,25 @@ public class ArchivioAule {
      * @throws ValidazioneException Se almeno un campo viola i vincoli previsti.
      */
     private void validaDatiAula(Aula aula) throws ValidazioneException {
+                if (aula == null) {
+            throw new AulaNonValidaException("Dati aula mancanti.");
+        }
+        if (aula.getCodice() == null || aula.getCodice().trim().isEmpty()) {
+            throw new AulaNonValidaException("Il codice identificativo dell'aula è obbligatorio.");
+        }
+        if (aula.getNome() == null || aula.getNome().trim().isEmpty()) {
+            throw new AulaNonValidaException("Il nome dell'aula è obbligatorio.");
+        }
+        if (aula.getEdificio() == null || aula.getEdificio().trim().isEmpty()) {
+            throw new AulaNonValidaException("L'edificio dell'aula è obbligatorio.");
+        }
+        if (aula.getCodice().contains(SEPARATORE)
+                || aula.getNome().contains(SEPARATORE)
+                || aula.getEdificio().contains(SEPARATORE)) {
+            throw new AulaNonValidaException("I campi testuali non possono contenere il carattere ';'.");
+        }
+        if (aula.getCapienza() < 1) {
+            throw new AulaNonValidaException("La capienza deve essere un numero intero maggiore o uguale a 1.");
+        }
     }
-}
+    }
