@@ -8,12 +8,24 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import it.unisa.diem.softeng.Eccezioni.AulaNonValidaException;
+import it.unisa.diem.softeng.Prenotazione.FasciaOraria;
+import it.unisa.diem.softeng.Prenotazione.Prenotazione;
+import java.util.HashSet;
+import java.util.Set;
+
+
 
 /**
  * @class ArchivioAule
  * @brief Gestisce la collezione in memoria e la persistenza su file locale delle aule del dipartimento (DF-17, NFC-14).
  */
 public class ArchivioAule {
+    private static final String SEPARATORE = ";";
     /** @brief Elenco delle aule attualmente caricate in memoria (capacità minima 100 aule per NFC-10). */
     private List<Aula> aule;
 
@@ -43,6 +55,41 @@ public class ArchivioAule {
      * @throws ArchivioException Se il file è illeggibile o contiene dati non conformi.
      */
     public void caricaDaFile() throws ArchivioException {
+        aule.clear();
+        if (!fileArchivio.exists()) {
+            return;
+        }
+        try (BufferedReader reader = Files.newBufferedReader(fileArchivio.toPath(), StandardCharsets.UTF_8)) {
+            String riga;
+            int numeroRiga = 0;
+            while ((riga = reader.readLine()) != null) {
+                numeroRiga++;
+                if (riga.trim().isEmpty()) {
+                    continue;
+                }
+                String[] campi = riga.split(SEPARATORE, -1);
+                if (campi.length != 5) {
+                    throw new ArchivioException("Formato archivio aule non valido alla riga " + numeroRiga + ".");
+                }
+                try {
+                    String codice = campi[0].trim();
+                    String nome = campi[1].trim();
+                    String edificio = campi[2].trim();
+                    int piano = Integer.parseInt(campi[3].trim());
+                    int capienza = Integer.parseInt(campi[4].trim());
+                    Aula aula = new Aula(codice, nome, edificio, piano, capienza);
+                    validaDatiAula(aula);
+                    if (esisteCodice(codice)) {
+                        throw new ArchivioException("Codice aula duplicato nell'archivio: " + codice);
+                    }
+                    aule.add(aula);
+                } catch (NumberFormatException | ValidazioneException e) {
+                    throw new ArchivioException("Dati corrotti nell'archivio aule alla riga " + numeroRiga + ".");
+                }
+            }
+        } catch (IOException e) {
+            throw new ArchivioException("Impossibile leggere il file dell'archivio aule.");
+        }
     }
 
     /**
@@ -109,7 +156,36 @@ public class ArchivioAule {
      */
     public List<Aula> cercaAuleDisponibili(LocalDate data, LocalTime oraInizio, LocalTime oraFine)
             throws ValidazioneException {
-        return null;
+        if (data == null || oraInizio == null || oraFine == null) {
+            throw new AulaNonValidaException("Inserisci data, ora di inizio e ora di fine.");
+        }
+        if (!oraFine.isAfter(oraInizio)) {
+            throw new AulaNonValidaException("L'ora di fine deve essere successiva all'ora di inizio.");
+        }
+
+        Set<Aula> occupate = new HashSet<>();
+        if (registroPrenotazioni != null) {
+            List<Prenotazione> prenotazioni = registroPrenotazioni.getElencoPrenotazioniOrdinate();
+            if (prenotazioni != null) {
+                FasciaOraria richiesta = new FasciaOraria(oraInizio, oraFine);
+                for (Prenotazione p : prenotazioni) {
+                    if (p.getDateOccorrenze() != null
+                            && p.getDateOccorrenze().contains(data)
+                            && p.getFasciaOraria() != null
+                            && p.getFasciaOraria().siSovrappone(richiesta)) {
+                        occupate.add(p.getAula());
+                    }
+                }
+            }
+        }
+
+        List<Aula> disponibili = new ArrayList<>();
+        for (Aula a : aule) {
+            if (!occupate.contains(a)) {
+                disponibili.add(a);
+            }
+        }
+        return disponibili;
     }
 
     /**
