@@ -239,6 +239,20 @@ public class ValidatorePrenotazioneTest
     @Test
     public void testValida11() 
     {
+        System.out.println("Test di valida: ricorrente con festiva esclusa");
+
+        PrenotazioneRicorrente p = new PrenotazioneRicorrente(aula, docente, tipoAttivita, denominazioneAttivita, fasciaOraria, LocalDate.of(2026,12,11), dataTermine);
+        p.addDataEsclusa(this.festivitaRicorrente);
+        assertDoesNotThrow(() -> validatore.valida(p));
+    }
+    
+    /**
+     * @brief Verifica di valida.
+     * @post Il test ha successo se non viene sollevata alcuna eccezione.
+     */
+    @Test
+    public void testValida12() 
+    {
         System.out.println("Test di valida: singola valida");
 
         PrenotazioneSingola p = new PrenotazioneSingola(aula, docente, tipoAttivita, denominazioneAttivita, fasciaOraria, dataInizio);
@@ -250,7 +264,7 @@ public class ValidatorePrenotazioneTest
      * @post Il test ha successo se non viene sollevata alcuna eccezione.
      */
     @Test
-    public void testValida12() 
+    public void testValida13() 
     {
         System.out.println("Test di valida: ricorrente valida");
 
