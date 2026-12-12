@@ -1,7 +1,5 @@
 package it.unisa.diem.softeng.Notifica;
 
-import java.io.File;
-
 /**
  * @brief Contiene i parametri di configurazione per l'uso di un mail server (NFC-25, NFC-28).
  * @invariant porta >= 0
@@ -15,11 +13,11 @@ public class ConfigurazioneMail
      * @brief Attributi d'istanza.
      * Sono private in accordo con il principio di information-hiding.
      */
-    private String host;
-    private int porta;
-    private String mittente;
-    private String utente;
-    private String password;
+    private final String host;
+    private final int porta;
+    private final String mittente;
+    private final String utente;
+    private final String password;
 
     /**
      * @brief Costruttore che legge i parametri del mail server dal file specificato.
@@ -27,9 +25,14 @@ public class ConfigurazioneMail
      * @pre Nessuna.
      * @post Viene creata ed inizializzata un'istanza della classe.
      */
-    public ConfigurazioneMail(File fileConfigurazione)
+    public ConfigurazioneMail()
     {
-        
+        //Bisogna leggere dal file di configurazione i dati!!
+        this.host = "smtp.gmail.com";
+        this.porta = 587;
+        this.mittente = "unispaceemail@gmail.com";
+        this.utente = "unispaceemail@gmail.com";
+        this.password = "mdsk bvio knjc uqyj";
     }
 
     /*
@@ -45,7 +48,7 @@ public class ConfigurazioneMail
      */
     public String getHost()
     {
-        
+        return this.host;
     }
 
     /**
@@ -56,7 +59,7 @@ public class ConfigurazioneMail
      */
     public int getPorta()
     {
-        
+        return this.porta;
     }
 
     /**
@@ -67,7 +70,7 @@ public class ConfigurazioneMail
      */
     public String getMittente()
     {
-        
+        return this.mittente;
     }
 
     /**
@@ -78,7 +81,7 @@ public class ConfigurazioneMail
      */
     public String getUtente()
     {
-        
+        return this.utente;
     }
 
     /**
@@ -87,17 +90,8 @@ public class ConfigurazioneMail
      * @post Lo stato dell'oggetto non viene modificato.
      * @return Password del mail server.
      */
-    private String getPassword()
+    String getPassword()
     {
-        
-    }
-    
-    /**
-     * @brief Verifica che i dati per instaurare la connessione siano tutti presenti
-     * @return true se tutti i dati sono presenti; false altrimenti
-     */
-    public boolean isCompleta()
-    {
-        
+        return this.password;
     }
 }
