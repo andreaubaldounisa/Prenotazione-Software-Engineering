@@ -1,7 +1,7 @@
 package it.unisa.diem.softeng.Persistenza;
 
 import it.unisa.diem.softeng.Eccezioni.SovrapposizioneException;
-import Prenotazione.PrenotazioneRicorrente;
+import it.unisa.diem.softeng.Prenotazione.PrenotazioneRicorrente;
 import it.unisa.diem.softeng.Eccezioni.*;
 import it.unisa.diem.softeng.Esterno.*;
 import it.unisa.diem.softeng.Filtri.*;
@@ -9,8 +9,13 @@ import it.unisa.diem.softeng.Prenotazione.*;
 import it.unisa.diem.softeng.Validazione.*;
 import java.time.Clock;
 import java.time.LocalDate;
+import java.util.Comparator;
+import java.util.HashSet;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  * @brief Gestisce centralmente le prenotazioni in memoria e coordina validazione, sovrapposizioni e persistenza.
@@ -46,9 +51,9 @@ public class RegistroPrenotazioni
      * Sono private in accordo con il principio di information-hiding.
      */
     private Set<Prenotazione> registro;
-    private Validatore<Prenotazione> validatorePrenotazione;
-    private Archivio<Set<Prenotazione>> archivio;
-    private Clock clock;
+    private final Validatore<Prenotazione> validatorePrenotazione;
+    private final Archivio<Set<Prenotazione>> archivio;
+    private final Clock clock;
 
     /**
      * @brief Costruttore con parametri per inizializzare il registro delle prenotazioni.
@@ -57,10 +62,20 @@ public class RegistroPrenotazioni
      * @param[in] clock Orologio di riferimento per i controlli temporali.
      * @pre validatorePrenotazione != null && archivio != null && clock != null.
      * @post L'istanza è inizializzata con validatore, archivio e clock indicati e con il registro caricato/pronto.
+     * @throws IllegalArgumentException Se le precondizioni non sono verificate.
+     * @throws ArchivioException In caso di eccezioni operando con l'archivio.
      */
-    public RegistroPrenotazioni(Validatore<Prenotazione> validatorePrenotazione, Archivio<Set<Prenotazione>> archivio, Clock clock)
+    public RegistroPrenotazioni(Validatore<Prenotazione> validatorePrenotazione, ArchivioPrenotazioniFile archivio, Clock clock) throws ArchivioException
     {
+        if(validatorePrenotazione == null | archivio == null || clock == null) throw new IllegalArgumentException("Tutti gli "
+                + "argomenti devono essere valorizzati!");
         
+        this.validatorePrenotazione = validatorePrenotazione;
+        this.archivio = archivio;
+        this.clock = clock;
+        
+        this.registro = this.archivio.carica();
+        if(this.registro == null) this.registro = new HashSet<>();
     }
 
     /*
@@ -78,9 +93,27 @@ public class RegistroPrenotazioni
      * @throws SovrapposizioneException Se esistono conflitti di aula o docente.
      * @throws ArchivioException Se il salvataggio in archivio fallisce.
      */
-    public void aggiungiPrenotazione(Prenotazione p) throws ValidazioneException, SovrapposizioneException, ArchivioException
+    public void aggiungiPrenotazione(Prenotazione p) throws ValidazioneException, SovrapposizioneException
     {
+        if(p == null) throw new IllegalArgumentException("La prenotazione da aggiungere deve essere != null!");
+
+        //Verifica la correttezza della prenotazione
+        validatorePrenotazione.valida(p);
+
+        //Verifica le sovrapposizioni
+        verificaConflitti(p, null);
         
+        //Aggiungi la prenotazione al registro e salva su file
+        this.registro.add(p);
+        try 
+        {
+            this.archivio.salva(registro);
+        }
+        catch (ArchivioException ex) 
+        {
+            System.err.println(ex);
+            this.registro.remove(p);
+        }
     }
 
     /**
@@ -100,6 +133,16 @@ public class RegistroPrenotazioni
      */
     public void modifica(Prenotazione pAggiornata, Prenotazione pOriginale) throws ValidazioneException, SovrapposizioneException, PrenotazionePassataException, ArchivioException
     {
+        if (pAggiornata == null || pOriginale == null) throw new IllegalArgumentException("Le prenotazioni non possono essere "
+                + "nulle!");
+        if (!this.registro.contains(pOriginale)) throw new IllegalArgumentException("La prenotazione originale non è presente "
+                + "nel registro!");
+        
+        if (pOriginale.getStato(clock) == StatoPrenotazione.PASSATA) throw new PrenotazionePassataException("Impossibile "
+                + "modificare una prenotazione già passata!");
+        
+        validatorePrenotazione.valida(pAggiornata);
+        verificaConflitti(pAggiornata, pOriginale);
         
     }
 
@@ -118,7 +161,23 @@ public class RegistroPrenotazioni
      */
     public void rimuoviPrenotazioneSingola(Prenotazione p) throws PrenotazionePassataException, ArchivioException
     {
+        if (p == null) throw new IllegalArgumentException("La prenotazione non può essere nulla!");
         
+        if (!this.registro.contains(p)) throw new IllegalArgumentException("La prenotazione non è presente nel registro!");
+        
+        if (p.getStato(clock) == StatoPrenotazione.PASSATA) throw new PrenotazionePassataException("Impossibile "
+                + "rimuovere una prenotazione già passata!");
+        
+        this.registro.remove(p);
+        try 
+        {
+            this.archivio.salva(registro);
+        }
+        catch (ArchivioException ex) 
+        {
+            System.err.println(ex);
+            this.registro.add(p);
+        }
     }
 
     /**
@@ -130,9 +189,33 @@ public class RegistroPrenotazioni
      * @throws PrenotazionePassataException Se l'occorrenza è già passata.
      * @throws ArchivioException Se l'aggiornamento dell'archivio fallisce.
      */
-    public void rimuoviPrenotazioneOccorrenza(Prenotazione p, LocalDate dataOccorrenza) throws PrenotazionePassataException, ArchivioException
+    public void rimuoviPrenotazioneOccorrenza(PrenotazioneRicorrente p, LocalDate dataOccorrenza) throws PrenotazionePassataException, ArchivioException
     {
+        if (p == null || dataOccorrenza == null) throw new IllegalArgumentException("Prenotazione e data "
+                + "non possono essere nulle!");
         
+        if (!this.registro.contains(p)) throw new IllegalArgumentException("La prenotazione non è presente nel registro!");
+        
+        if(p.getStato(dataOccorrenza, clock) == StatoPrenotazione.PASSATA) throw new PrenotazionePassataException("Impossibile rimuovere un'occorrenza già passata!");
+
+        Set<Prenotazione> prossimoStato = new HashSet<>(this.registro);
+        prossimoStato.remove(p);
+
+        if (p instanceof PrenotazioneRicorrente)
+        {
+            Set<LocalDate> nuoveEscluse = new HashSet<>(p.getDateEscluse());
+            nuoveEscluse.add(dataOccorrenza);
+            prossimoStato.add(copiaRicorrenteConDateEscluse(
+                    p,
+                    p.getId(),
+                    p.getIdSerie(),
+                    p.getDataInizio(),
+                    p.getDataTermine(),
+                    nuoveEscluse
+            ));
+        }
+
+        salvaStato(prossimoStato);   
     }
 
     /**
@@ -160,7 +243,31 @@ public class RegistroPrenotazioni
      */
     public List<Prenotazione> getElencoPrenotazioniOrdinate()
     {
+        List<Prenotazione> prenotazioni = new LinkedList<>();
         
+        prenotazioni.addAll(this.registro);
+        
+        //Ordina
+        prenotazioni.sort(new Comparator<Prenotazione>(){
+           @Override
+           public int compare(Prenotazione a, Prenotazione b)
+           {
+               if(a.getDataInizio().equals(b.getDataInizio()))
+               {
+                   if(a.getFasciaOraria().equals(b.getFasciaOraria()))
+                   {
+                       return a.compareTo(b); //Se hanno stessa data di inizio e stessa fascia oraria ->
+                        //Rimanda al confronto per id
+                   }
+                   
+                   return a.getFasciaOraria().getOraInizio().compareTo(b.getFasciaOraria().getOraInizio()); //Se hanno stessa data di inizio ma diversa fascia 
+                    //oraria -> rimanda al confronto per fascia oraria
+               }
+               return a.getDataInizio().compareTo(b.getDataInizio()); //Se hanno diverse date di inizio -> Rimanda al confronto per date di inizio
+           }
+        });
+        
+        return prenotazioni;
     }
 
     /**
@@ -172,7 +279,16 @@ public class RegistroPrenotazioni
      */
     public List<Prenotazione> cerca(Filtrabile filtro)
     {
+        if (filtro == null) throw new IllegalArgumentException("Il filtro non può essere nullo!");
         
+        List<Prenotazione> lista = new LinkedList<>();
+        
+        for(Prenotazione p : this.registro)
+        {
+            if(filtro.checkFilter(p)) lista.add(p);
+        }
+        
+        return lista;
     }
 
     /**
@@ -187,7 +303,18 @@ public class RegistroPrenotazioni
      */
     private void verificaConflitti(Prenotazione candidata, Prenotazione daIgnorare) throws SovrapposizioneException
     {
-        
+        for (Prenotazione prenotazione : this.registro)
+        {
+            if (daIgnorare != null && prenotazione.equals(daIgnorare))
+            {
+                continue;
+            }
+            if (candidata.siSovrappone(prenotazione))
+            {
+                throw new SovrapposizioneException("Impossibile completare l'operazione: "
+                        + "si verificherebbe una sovrapposizione con: " + prenotazione.toString());
+            }
+        }   
     }
 
     /*
