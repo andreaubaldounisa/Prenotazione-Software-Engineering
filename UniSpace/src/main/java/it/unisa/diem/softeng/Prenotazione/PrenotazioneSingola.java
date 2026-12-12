@@ -99,11 +99,13 @@ public class PrenotazioneSingola extends Prenotazione
      * @param[in] otherPrenotazione Prenotazione con la quale verificare la sovrapposizione.
      * @pre otherPrenotazione != null.
      * @post Lo stato dell'oggetto non viene modificato.
-     * @return true se la data  è in comune tra le due prenotazioni  e le fascie orarie sono sovrapposte (NFC-2, NFC-3); false altrimenti.
+     * @return true se la data  è in comune tra le due prenotazioni  e le fascie orarie sono sovrapposte, docenti in comune o aule in comune  (NFC-2, NFC-3); false altrimenti.
      */
     public boolean siSovrappone(Prenotazione otherPrenotazione)
     {
-        //Se le due prenotazioni riguardano la stessa data e le ora si sovrappongono -> true
-        return (this.getDataInizio().equals(otherPrenotazione.getDataInizio()) && this.getFasciaOraria().siSovrappone(otherPrenotazione.getFasciaOraria()));
+        boolean sovrapposizioneDateeOre = this.getDataInizio().equals(otherPrenotazione.getDataInizio()) && this.getFasciaOraria().siSovrappone(otherPrenotazione.getFasciaOraria());
+        boolean sovrapposizioneAule = this.getAula().equals(otherPrenotazione.getAula());
+        boolean sovrapposizioneDocenti = this.getDocente().equals(otherPrenotazione.getDocente());
+        return sovrapposizioneDateeOre && (sovrapposizioneAule || sovrapposizioneDocenti);
     }
 }

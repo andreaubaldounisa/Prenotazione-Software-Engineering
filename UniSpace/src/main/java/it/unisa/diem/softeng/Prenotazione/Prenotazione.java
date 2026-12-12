@@ -188,7 +188,7 @@ public abstract class Prenotazione implements Comparable<Prenotazione>
      * @param[in] otherPrenotazione Prenotazione con la quale verificare la sovrapposizione.
      * @pre otherPrenotazione != null.
      * @post Lo stato dell'oggetto non viene modificato.
-     * @return true se esiste almeno una data in comune tra le occorrenze delle due prenotazioni con fasce orarie sovrapposte (NFC-2, NFC-3); false altrimenti.
+     * @return true se esiste almeno una data in comune tra le occorrenze delle due prenotazioni con fasce orarie sovrapposte, docenti in comune o aule in comune (NFC-2, NFC-3); false altrimenti.
      */
     public abstract boolean siSovrappone(Prenotazione otherPrenotazione);
 
