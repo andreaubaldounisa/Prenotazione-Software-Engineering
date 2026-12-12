@@ -123,4 +123,10 @@ public final class FasciaOraria
         
         return hash;
     }
+    
+    @Override
+    public String toString()
+    {
+        return this.oraInizio.toString() + "-" + this.oraFine.toString();
+    }
 }

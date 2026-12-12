@@ -2,9 +2,12 @@ package it.unisa.diem.softeng.Eccezioni;
 
 /**
  * @brief Eccezione legata alla presenza di una sovrapposizione tra prenotazioni (NFC-2 e NFC-3).
+ * Il messaggio è in italiano e privo di dettagli tecnici: il Controller lo mostra così com'è con Dialoghi.mostraErrore().
  * @see NFC-2
  * @see NFC-3
  * @see A-6
+ * @see NFC-5
+ * @see NFC-6
  * @author Andrea Ubaldo Buscetto
  */
 public class SovrapposizioneException extends RuntimeException //Non controllata
