@@ -82,6 +82,15 @@ public class PrenotazioneRicorrente extends Prenotazione
         this.dateEscluse = new HashSet<>();
     }
 
+    public PrenotazioneRicorrente(UUID id, UUID idSerie, Aula aula, Docente docente, TipoAttivita tipoAttivita, String denominazioneAttivita, FasciaOraria fasciaOraria, LocalDate dataInizio, LocalDate dataTermine, Set<LocalDate> dateEscluse) 
+    {
+        super(id, aula, docente, tipoAttivita, denominazioneAttivita, fasciaOraria, dataInizio);
+        if(dataTermine == null || !dataTermine.isAfter(dataInizio) || idSerie == null) throw new IllegalArgumentException("Tutti gli argomenti devono essere valorizzati. La data di termine deve seguirequella di inizio!");
+        this.dataTermine = dataTermine;
+        this.idSerie = idSerie;
+        this.dateEscluse = dateEscluse;
+    }
+
     /*
     ===========================================
     Getter e Setter degli attributi della classe:
@@ -248,6 +257,6 @@ public class PrenotazioneRicorrente extends Prenotazione
     @Override
     public String toString()
     {
-        return super.toString() + "Id serie: " + this.getIdSerie().toString() + "\n" + "Data termine: " + this.getDataTermine().toString();
+        return super.toString() + "Id serie: " + this.getIdSerie().toString() + "\n" + "Data termine: " + this.getDataTermine().toString() + "\nDate escluse: " + this.dateEscluse.toString();
     }
 }

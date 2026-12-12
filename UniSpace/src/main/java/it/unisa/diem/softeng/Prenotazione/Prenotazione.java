@@ -20,7 +20,7 @@ import java.util.UUID;
  * @see NFC-4
  * @author Andrea Ubaldo Buscetto
  */
-public abstract class Prenotazione
+public abstract class Prenotazione implements Comparable<Prenotazione>
 {
     /**
      * @brief Attributi d'istanza.
@@ -48,8 +48,14 @@ public abstract class Prenotazione
      */
     public Prenotazione(Aula aula, Docente docente, TipoAttivita tipoAttivita, String denominazioneAttivita, FasciaOraria fasciaOraria, LocalDate dataInizio) throws IllegalArgumentException //E' una scelta di stile specificare la throws per le unchecked exception
     {
+        this(UUID.randomUUID(), aula, docente, tipoAttivita, denominazioneAttivita, fasciaOraria, dataInizio);
+        
+    }
+    
+    public Prenotazione(UUID id, Aula aula, Docente docente, TipoAttivita tipoAttivita, String denominazioneAttivita, FasciaOraria fasciaOraria, LocalDate dataInizio) throws IllegalArgumentException //E' una scelta di stile specificare la throws per le unchecked exception
+    {
         //Verifica dei parametri: (trim su una stringa elimina gli spazi)
-        if(aula == null || docente == null || tipoAttivita == null || denominazioneAttivita == null || denominazioneAttivita.trim().isEmpty() || fasciaOraria == null || dataInizio == null) throw new IllegalArgumentException("Tutti gli argomenti forniti devono essere valorizzati != null!");
+        if(id == null || aula == null || docente == null || tipoAttivita == null || denominazioneAttivita == null || denominazioneAttivita.trim().isEmpty() || fasciaOraria == null || dataInizio == null) throw new IllegalArgumentException("Tutti gli argomenti forniti devono essere valorizzati != null!");
         
         this.aula = aula;
         this.docente = docente;
@@ -58,7 +64,7 @@ public abstract class Prenotazione
         this.fasciaOraria = fasciaOraria;
         this.dataInizio = dataInizio;
         
-        this.id = UUID.randomUUID();
+        this.id = id;
     }
 
     /*
@@ -225,6 +231,15 @@ public abstract class Prenotazione
         return hash;
     }
 
+    /**
+     * @brief Confronta per id.
+     * @return Esito del confronto
+     */
+    @Override
+    public int compareTo(Prenotazione b)
+    {
+        return this.getId().compareTo(b.getId());
+    }
     /*
     ===========================================
     toString:

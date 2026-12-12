@@ -8,6 +8,7 @@ import java.time.LocalDateTime;
 import java.time.Month;
 import java.util.SortedSet;
 import java.util.TreeSet;
+import java.util.UUID;
 
 /**
  * @brief Specializzazione di Prenotazione: rappresenta una prenotazione valida una tantum (IF-3.1 e DF-13).
@@ -34,6 +35,11 @@ public class PrenotazioneSingola extends Prenotazione
     public PrenotazioneSingola(Aula aula, Docente docente, TipoAttivita tipoAttivita, String denominazioneAttivita, FasciaOraria fasciaOraria, LocalDate dataInizio)
     {
         super(aula, docente, tipoAttivita, denominazioneAttivita, fasciaOraria, dataInizio);
+    }
+
+    public PrenotazioneSingola(UUID id, Aula aula, Docente docente, TipoAttivita tipoAttivita, String denominazioneAttivita, FasciaOraria fasciaOraria, LocalDate dataInizio)
+    {
+        super(id, aula, docente, tipoAttivita, denominazioneAttivita, fasciaOraria, dataInizio);
     }
 
     /*
