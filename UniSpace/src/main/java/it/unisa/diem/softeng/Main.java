@@ -1,0 +1,236 @@
+package it.unisa.diem.softeng;
+
+import it.unisa.diem.softeng.Eccezioni.ArchivioException;
+import it.unisa.diem.softeng.Prenotazione.Prenotazione;
+import java.io.File;
+import java.time.Clock;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
+import javafx.application.Application;
+import javafx.application.Platform;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.image.Image;
+import javafx.scene.layout.StackPane;
+import javafx.stage.Stage;
+
+/**
+ * @brief Punto di avvio di UniSpace: carica l'archivio, crea i gestori e passa da una scena all'altra.
+ *
+ * È l'unica classe che conosce tutte le parti dell'applicazione (composition root): crea gli archivi
+ * e i gestori, poi crea le View con i loro Controller quando servono. I Controller non conoscono Main:
+ * - l'accesso e la disconnessione si gestiscono osservando accountCorrenteProperty() di GestoreAccount
+ *   (UC-01, UC-28): se diventa null si mostra l'accesso, altrimenti la Home;
+ * - le altre transizioni passano per azioni (Runnable, Supplier) che Main fornisce ai costruttori.
+ *
+ * All'avvio (NFC-14, NFC-18, NFC-19):
+ * - archivio completo: si mostra l'accesso (UI-7);
+ * - nessun file: si crea l'archivio vuoto e si mostra la registrazione del primo account (UI-8);
+ * - archivio incompleto o file non conforme: si mostra il file coinvolto e si termina senza
+ *   modificare nulla e senza aprire la schermata di accesso.
+ */
+public class Main extends Application {
+
+    // ==================================================================
+    // COSTANTI
+    // ==================================================================
+
+    // file dell'archivio nella cartella UniSpace (DF-17, NFC-14)
+    private static final String FILE_ACCOUNT = "account.txt";
+    private static final String FILE_CONFIGURAZIONE = "configurazione.txt";
+
+    // finestra
+    private static final String TITOLO = "UniSpace";
+    private static final double LARGHEZZA = 1180;
+    private static final double ALTEZZA = 760;
+    private static final double LARGHEZZA_MINIMA = 960;
+    private static final double ALTEZZA_MINIMA = 640;
+
+    /*
+     * PROVVISORIO, da sostituire durante l'integrazione con le prenotazioni.
+     * GestoreConfigurazione chiede alle prenotazioni se un nuovo periodo è compatibile (IF-4.1 b).
+     * Per il design questo controllo lo fornisce RegistroPrenotazioni, che deve implementare
+     * ControlloCompatibilitaPeriodo; finché non lo fa, nessuna prenotazione blocca il cambio di periodo.
+     
+     */
+    private static final ControlloCompatibilitaPeriodo CONTROLLO_PERIODO_PROVVISORIO =
+            (inizio, fine, festivita) -> true;
+
+    /*
+     * PROVVISORIO, da sostituire durante l'integrazione con le prenotazioni.
+     * La dashboard legge prenotazioni e numero di aule da RegistroPrenotazioni e ArchivioAule;
+     * finché non sono collegati mostra zero prenotazioni e zero aule. Vedi LEGGIMI.md, «Integrazione».
+     */
+    private static final FonteDashboard FONTE_DASHBOARD_PROVVISORIA = new FonteDashboard() {
+        @Override
+        public Collection<? extends Prenotazione> getPrenotazioni() {
+            return Collections.emptyList();
+        }
+
+        @Override
+        public int getNumeroAule() {
+            return 0;
+        }
+    };
+
+    // ==================================================================
+    // ATTRIBUTI
+    // ==================================================================
+
+    private Stage finestra;
+    private Scene scena;
+
+    // gestori condivisi da tutte le scene
+    private GestoreAccount gestoreAccount;
+    private GestoreConfigurazione gestoreConfigurazione;
+
+    // controller della Home, presente solo mentre un utente è connesso
+    private HomeController home;
+
+    // ==================================================================
+    // AVVIO
+    // ==================================================================
+
+    /** @param args argomenti della riga di comando (non usati) */
+    public static void main(String[] args) {
+        launch(args);
+    }
+
+    /**
+     * @brief Carica l'archivio e mostra la prima scena (accesso o registrazione del primo account).
+     * @param stage finestra principale fornita da JavaFX
+     */
+    @Override
+    public void start(Stage stage) {
+        finestra = stage;
+        try {
+            caricaArchivio();
+        } catch (ArchivioException e) {
+            // NFC-19: si indica il file coinvolto e si termina senza aprire l'accesso
+            Dialoghi.mostraErrore(e.getMessage());
+            Platform.exit();
+            return;
+        }
+
+        scena = new Scene(new StackPane(), LARGHEZZA, ALTEZZA);
+        finestra.setScene(scena);
+        finestra.setMinWidth(LARGHEZZA_MINIMA);
+        finestra.setMinHeight(ALTEZZA_MINIMA);
+        Image icona = Stile.icona();
+        if (icona != null) {
+            finestra.getIcons().add(icona);
+        }
+
+        // UC-01 e UC-28: il cambio di scena segue l'account connesso
+        gestoreAccount.accountCorrenteProperty().addListener((osservato, prima, dopo) -> {
+            if (dopo == null) {
+                mostraAccesso();
+            } else {
+                mostraHome();
+            }
+        });
+
+        if (gestoreAccount.isPrimoAvvio()) {
+            mostraRegistrazionePrimoAvvio();
+        } else {
+            mostraAccesso();
+        }
+        finestra.show();
+    }
+
+    // ==================================================================
+    // ARCHIVIO
+    // ==================================================================
+
+    // crea gli archivi e i gestori; al primo avvio salva l'archivio vuoto (NFC-18)
+    private void caricaArchivio() throws ArchivioException {
+        CartellaArchivio cartella = CartellaArchivio.predefinita();
+        File fileAccount = cartella.file(FILE_ACCOUNT);
+        File fileConfigurazione = cartella.file(FILE_CONFIGURAZIONE);
+        ArchivioAccountFile archivioAccount = new ArchivioAccountFile(fileAccount);
+        ArchivioConfigurazioneFile archivioConfigurazione = new ArchivioConfigurazioneFile(fileConfigurazione);
+
+        boolean primoAvvio = cartella.preparaAvvio(Arrays.asList(fileAccount, fileConfigurazione));
+        if (primoAvvio) {
+            // si creano subito tutti i file: un avvio successivo troverà l'archivio completo (NFC-19)
+            archivioAccount.salva(new ArrayList<Account>());
+            archivioConfigurazione.salva(new Configurazione());
+        }
+
+        gestoreAccount = new GestoreAccount(archivioAccount.carica(), archivioAccount);
+        gestoreConfigurazione = new GestoreConfigurazione(archivioConfigurazione.carica(), archivioConfigurazione,
+                CONTROLLO_PERIODO_PROVVISORIO);
+    }
+
+    // ==================================================================
+    // SCENE A TUTTA FINESTRA
+    // ==================================================================
+
+    // UI-7: schermata di accesso
+    private void mostraAccesso() {
+        if (home != null) {
+            home.ferma();
+            home = null;
+        }
+        LoginView vista = new LoginView();
+        new LoginController(vista, gestoreAccount);
+        mostra(vista.getRoot(), "Accesso");
+        Platform.runLater(vista::attivaNomeUtente);
+    }
+
+    // UI-8 al primo avvio (NFC-18): dopo la registrazione si accede con le nuove credenziali (UC-02, poi UC-01)
+    private void mostraRegistrazionePrimoAvvio() {
+        RegistrazioneView vista = new RegistrazioneView();
+        new RegistrazioneController(vista, gestoreAccount, this::mostraAccesso);
+        mostra(vista.getRoot(), "Registrazione");
+    }
+
+    // 01_home: cornice con barra laterale, aperta dopo un accesso riuscito (UC-01 passo 4)
+    private void mostraHome() {
+        HomeView vista = new HomeView();
+        home = new HomeController(vista, gestoreAccount, FONTE_DASHBOARD_PROVVISORIA, Clock.systemDefaultZone());
+        registraSezioni(home);
+        mostra(vista.getRoot(), null);
+    }
+
+    private void mostra(Parent radice, String sottotitolo) {
+        scena.setRoot(radice);
+        finestra.setTitle(sottotitolo == null ? TITOLO : TITOLO + " – " + sottotitolo);
+    }
+
+    // ==================================================================
+    // SEZIONI DELLA HOME
+    // ==================================================================
+
+    // Crea View e Controller quando l'utente la apre.
+    // Le sezioni Prenotazioni, Aule e Docenti si registrano qui quando le loro classi sono pronte
+    // finché non sono registrate la Home mostra un avviso.
+    private void registraSezioni(HomeController controllerHome) {
+        controllerHome.registraSezione(Sezione.ACCOUNT, this::creaSezioneAccount);
+        controllerHome.registraSezione(Sezione.CONFIGURAZIONE, this::creaSezioneConfigurazione);
+    }
+
+    // UI-9; UC-25 .. UC-28
+    private Parent creaSezioneAccount() {
+        AccountView vista = new AccountView();
+        new AccountController(vista, gestoreAccount, this::apriRegistrazioneAmministratore);
+        return vista.getRoot();
+    }
+
+    // UI-6; UC-24, UC-30
+    private Parent creaSezioneConfigurazione() {
+        ConfigurazioneView vista = new ConfigurazioneView();
+        new ConfigurazioneController(vista, gestoreConfigurazione);
+        return vista.getRoot();
+    }
+
+    // UC-02 chiesto dall'amministratore: la registrazione si apre dentro la Home e, al termine,
+    // si torna a «Il mio account», che mostra il nuovo account nell'elenco
+    private void apriRegistrazioneAmministratore() {
+        RegistrazioneView vista = new RegistrazioneView();
+        new RegistrazioneController(vista, gestoreAccount, () -> home.mostraSezione(Sezione.ACCOUNT));
+        home.mostraPagina(vista.getRoot(), Sezione.ACCOUNT);
+    }
+}
