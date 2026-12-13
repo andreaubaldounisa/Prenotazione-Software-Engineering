@@ -66,7 +66,7 @@ public class PrenotazioneController
      */
     public PrenotazioneController(PrenotazioneView view, RegistroPrenotazioni model, ArchivioAule aule, ArchivioDocenti docenti, Notificatore notificatore)
     {
-        if (view == null || model == null || aule == null || docenti == null) throw new 
+        if (view == null || model == null || aule == null || docenti == null || notificatore == null) throw new 
             IllegalArgumentException("Gli argomenti non possono essere null.");
         
         this.view = view;
@@ -202,7 +202,14 @@ public class PrenotazioneController
      */
     private void inviaRicevuta(Prenotazione p, String messaggio)
     {
-        notificatore.inviaRicevuta(p, messaggio);
+        try
+        {
+            notificatore.inviaRicevuta(p, messaggio);
+        }
+        catch(NotificaException ex)
+        {
+            Dialoghi.mostraInfo("Si è verificato un errore con le notifiche!");
+        }
     }
 
     /*
@@ -317,19 +324,22 @@ public class PrenotazioneController
     {
         try
         {
-            operazione.esegui();
-            aggiornaTabella();
-            Dialoghi.mostraInfo(messaggio);
-            inviaRicevuta(p, messaggio);
+            operazione.esegui(); //Usando l'interfaccia limitiamo la duplicazione del codice per le operazioni di rimozione prenotazione e occorrenza: devono fare le stesse operazioni dopo esegui
         }
         catch (ArchivioException | PrenotazionePassataException ex)
         {
             Dialoghi.mostraErrore(ex.getMessage());
+            return;
         }
         catch (RuntimeException ex)
         {
             Dialoghi.mostraErrore("Operazione non riuscita. Riprova."); //NFC-6
+            return;
         }
+        
+        aggiornaTabella();
+        Dialoghi.mostraInfo(messaggio);
+        inviaRicevuta(p, messaggio); //Invio della ricevuta dopo aver completato l'operazione
     }
 
     /** @brief Apre il modulo in una finestra modale; riga null per un nuovo inserimento. */
@@ -352,3 +362,4 @@ public class PrenotazioneController
         return s == null ? "" : s.trim();
     }
 }
+    

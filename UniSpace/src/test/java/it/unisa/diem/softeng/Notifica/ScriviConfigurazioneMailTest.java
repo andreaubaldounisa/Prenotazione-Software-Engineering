@@ -42,7 +42,7 @@ public class ScriviConfigurazioneMailTest
      * @post Il test ha successo se viene sollevata un'eccezione.
      */
     @Test
-    public void testSalvaConfigurazioneMail2() 
+    public void testSalvaConfigurazioneMail2() throws IOException 
     {
         System.out.println("Test di salvaConfigurazioneMail: porta < 0");
         

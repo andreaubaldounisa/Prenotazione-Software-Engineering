@@ -27,7 +27,7 @@ public class ScriviConfigurazioneMail
     {
         if(file == null) throw new IllegalArgumentException("Il file non può essere nullo!");
         if(host == null || host.isEmpty()) throw new IllegalArgumentException("L'host deve essere valorizzato!");
-        if(porta < 0) throw new IllegalArgumentException("La porta deve essere >= 0!");
+        if(porta <= 0) throw new IllegalArgumentException("La porta deve essere >= 0!");
         if(mittente == null || mittente.isEmpty()) throw new IllegalArgumentException("Il mittente deve essere valorizzato!");
         if(utente == null || utente.isEmpty()) throw new IllegalArgumentException("L'utente deve essere valorizzato!");
         if(password == null || password.isEmpty()) throw new IllegalArgumentException("La password deve essere valorizzata!");

@@ -30,8 +30,8 @@ public class NotificaEmail implements Notificatore
      * @brief Attributi d'istanza.
      * Sono private in accordo con il principio di information-hiding.
      */
-    private ConfigurazioneMail configurazione;
-    private Session sessione;
+    private final ConfigurazioneMail configurazione;
+    private final Session sessione;
     
     /**
      * @brief Costruttore con parametro per inizializzare la configurazione e-mail.
@@ -42,7 +42,7 @@ public class NotificaEmail implements Notificatore
      */
     public NotificaEmail(ConfigurazioneMail configurazione) throws NotificaException
     {
-        if(configurazione == null) throw new IllegalArgumentException("La configurazione non pu� essere nulla!");
+        if(configurazione == null) throw new IllegalArgumentException("La configurazione non può essere nulla!");
         
         this.configurazione = configurazione;
         
@@ -51,17 +51,14 @@ public class NotificaEmail implements Notificatore
 
         proprieta.put("mail.smtp.host", configurazione.getHost());
         proprieta.put("mail.smtp.port", String.valueOf(configurazione.getPorta()));
-        proprieta.put("mail.smtp.auth", "true");
-        proprieta.put("mail.smtp.starttls.enable", "true");
 
         //Cifratura:
-        proprieta.put("mail.smtp.starttls.required", "true");
+        proprieta.put("mail.smtp.auth", "true");
+        proprieta.put("mail.smtp.starttls.enable", "true");
         proprieta.put("mail.smtp.ssl.checkserveridentity", "true");
         proprieta.put("mail.smtp.connectiontimeout", "10000");
         proprieta.put("mail.smtp.timeout", "10000");
         proprieta.put("mail.smtp.writetimeout", "10000");
-        proprieta.put("mail.smtp.auth", "true");
-        proprieta.put("mail.smtp.starttls.enable", "true");
 
         //Autenticazione
         sessione = Session.getInstance(proprieta,

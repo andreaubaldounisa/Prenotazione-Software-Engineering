@@ -56,13 +56,13 @@ public class FormPrenotazioneController
      * @param[in] aule Archivio delle aule.
      * @param[in] docenti Archivio dei docenti.
      * @param[in] notificatore Per l'invio delle ricevute.
-     * @param[in] onSalvato Thread eseguito al momento del salvataggio di una operazione.
+     * @param[in] onSalvato .
      * @pre view != null && model != null && aule != null && docenti != null && notificatore != null && onSalvato != null.
      * @post L'istanza è inizializzata, i campi sono popolati e i binding sono attivi.
      */
     public FormPrenotazioneController(FormPrenotazioneView view, RegistroPrenotazioni model, ArchivioAule aule, ArchivioDocenti docenti, Notificatore notificatore, Runnable onSalvato)
     {
-        if (view == null || model == null || aule == null || docenti == null || onSalvato == null)
+        if (view == null || model == null || aule == null || docenti == null || onSalvato == null || notificatore == null)
             throw new IllegalArgumentException("Gli argomenti non possono essere null.");
         
         this.view = view;
@@ -70,7 +70,7 @@ public class FormPrenotazioneController
         this.aule = aule;
         this.docenti = docenti;
         this.notificatore = notificatore;
-        this.onSalvato = onSalvato;
+        this.onSalvato = onSalvato; //Codice da eseguire (Runnable) al momento del salvataggio (aggiorna la tabella)
         
         startBindings();
         setBehaviors();
@@ -197,7 +197,7 @@ public class FormPrenotazioneController
         }
         catch(NotificaException ex)
         {
-            Dialoghi.mostraInfo("Si è verificato un errore durante l'invio della ricevuta");
+            Dialoghi.mostraInfo("Si è verificato un errore con le notifiche!");
         }
     }
 
@@ -213,7 +213,8 @@ public class FormPrenotazioneController
      */
     private void onSalva()
     {
-        Prenotazione nuova = null;
+        Prenotazione nuova;
+
         try
         {
             nuova = costruisciPrenotazione();
@@ -230,9 +231,9 @@ public class FormPrenotazioneController
             return;
         }
 
+        String messaggio;
         try
         {
-            String messaggio;
             if (daModificare == null)
             {
                 model.aggiungiPrenotazione(nuova);
@@ -243,18 +244,22 @@ public class FormPrenotazioneController
                 model.modifica(nuova, daModificare);
                 messaggio = "La prenotazione è stata modificata.";
             }
-            onSalvato.run();
-            Dialoghi.mostraInfo(messaggio);
-            inviaRicevuta(nuova, messaggio);
-            view.chiudi();
         }
         catch (ValidazioneException | SovrapposizioneException | PrenotazionePassataException | ArchivioException ex)
         {
             Dialoghi.mostraErrore(ex.getMessage());
+            return;
         }
         catch (RuntimeException ex)
         {
             Dialoghi.mostraErrore("Operazione non riuscita. Riprova.");
+            return;
         }
+
+        onSalvato.run();
+        Dialoghi.mostraInfo(messaggio);
+        view.chiudi();
+
+        inviaRicevuta(nuova, messaggio);
     }
 }

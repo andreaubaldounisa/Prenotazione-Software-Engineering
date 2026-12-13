@@ -20,11 +20,11 @@ public class ConfigurazioneMail
      * @brief Attributi d'istanza.
      * Sono private in accordo con il principio di information-hiding.
      */
-    private static String host;
-    private static int porta;
-    private static String mittente;
-    private static String utente;
-    private static String password;
+    private final String host;
+    private final int porta;
+    private final String mittente;
+    private final String utente;
+    private final String password;
 
     /**
      * @brief Costruttore della classe. Legge il file fornito in inpuut.
@@ -46,16 +46,7 @@ public class ConfigurazioneMail
 
     }
 
-    /**
-     * @brief Verifica che tutti i parametri siano valorizzati correttamente.
-     * @return true se la configurazione è completa, false altrimenti.
-     */
-    public boolean isCompleta()
-    {
-        return host != null && !host.trim().isEmpty() && porta > 0 && mittente != null && !mittente.trim().isEmpty()
-                && utente != null && !utente.trim().isEmpty() && password != null && !password.isEmpty();
-    }
-
+    
     /*
     ===========================================
     Getter degli attributi della classe:
