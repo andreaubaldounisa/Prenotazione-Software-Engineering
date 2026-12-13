@@ -20,6 +20,7 @@ remove FasciaOraria
 remove TipoAttivita
 remove StatoPrenotazione
 
+
 package "Notifica"
 {
     interface Notificatore
@@ -31,6 +32,7 @@ package "Notifica"
     class NotificaEmail
     {   
         - configurazione : ConfigurazioneMail
+        - sessione : Session
 
         + NotificaEmail(configurazione : ConfigurazioneMail)
         + inviaRicevuta(p : Prenotazione, msg : String) : void
@@ -43,16 +45,56 @@ package "Notifica"
         - mittente : String 
         - utente : String 
         - password : String 
-
-        'Legge i parametri dal file; se manca o è incompleto non interrompe l'applicazione (NFC-25)
-        + ConfigurazioneMail(fileConfigurazione : File)
         
+        + ConfigurazioneMail(fileConfigurazione : File) 
+
         + getHost() : String 
         + getPorta() : int 
         + getMittente() : String 
         + getUtente() : String 
-        - getPassword() : String 
+        ~ getPassword() : String 
         + isCompleta() : boolean
+    }
+
+    class ScriviConfigurazioneMail
+    {
+        + {static} salvaConfigurazioneMail(file : File, host : String, porta : int, mittente : String, utente : String, password : String) : void
+    }
+    
+    class NotificatoreAsincrono
+    {
+        - notificatore : Notificatore
+
+        + NotificatoreAsincrono(notificatore : Notificatore)
+
+        + inviaRicevuta(p :Prenotazione, messaggio : String) : void
+    }
+
+    class NotificatoreDisabilitato
+    {
+        + inviaRicevuta(p :Prenotazione, messaggio : String) : void
+    }
+    
+    class ServiceInvioEmail
+    {
+        - notificatore : Notificatore 
+        - prenotazione : Prenotazione
+        - messaggio : String
+
+        + ServiceInvioEmail(notificatore : Notificatore, p :Prenotazione, messaggio : String)
+        
+        # protected createTask() : Task<Void>
+    }
+
+    class TaskInvioEmail
+    {
+        - notificatore : Notificatore 
+        - prenotazione : Prenotazione
+        - messaggio : String
+
+        + TaskInvioEmail(notificatore : Notificatore, p :Prenotazione, messaggio : String)
+        
+        # protected call() : void
     }
 }
 
@@ -61,9 +103,23 @@ package "Notifica"
 '===============================
 Notificatore <|.. NotificaEmail : implementa
 Notificatore ..> NotificaException : può sollevare
+Notificatore <|.. NotificatoreAsincrono : implementa
+Notificatore <|.. NotificatoreDisabilitato : implementa
 
 NotificaEmail ..> NotificaException : può sollevare
 NotificaEmail ..> Docente : dipende da
 NotificaEmail ..> Prenotazione : dipende da
+NotificaEmail ..> ScriviConfigurazioneMail: dipende da
 NotificaEmail --> ConfigurazioneMail
+
+NotificatoreAsincrono o--> Notificatore
+NotificatoreAsincrono ..> ServiceInvioEmail 
+NotificatoreAsincrono ..> Prenotazione : dipende da
+
+ServiceInvioEmail o--> Notificatore
+ServiceInvioEmail ..> Prenotazione : dipende da
+ServiceInvioEmail ..> TaskInvioEmail : crea
+
+TaskInvioEmail o--> Notificatore
+TaskInvioEmail ..> Prenotazione : dipende da
 @enduml

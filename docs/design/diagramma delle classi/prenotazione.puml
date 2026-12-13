@@ -14,12 +14,18 @@ package "Prenotazione"
     abstract class Prenotazione <<abstract>> 
     {
         'Attributi d'istanza
+        - aula : Aula
+        - docente : Docente 
+        - tipoAttivita : TipoAttivita 
         - denominazioneAttivita : String
+        - fasciaOraria : FasciaOraria 
         - dataInizio : LocalDate
         'Identificatore della prenotazione: è un dettaglio tecnico, pertanto può non comparire nel SRS
         - final id : UUID  
-        'Costruttore:
+        
+        'Costruttori:
         + Prenotazione(aula : Aula , docente : Docente , tipoAttivita : TipoAttivita , denominazioneAttivita : String , fasciaOraria : FasciaOraria , dataInizio : LocalDate )
+        + Prenotazione(id : UUID, aula : Aula , docente : Docente , tipoAttivita : TipoAttivita , denominazioneAttivita : String , fasciaOraria : FasciaOraria , dataInizio : LocalDate )
 
         'Getter:
         + getAula() : Aula 
@@ -46,6 +52,7 @@ package "Prenotazione"
         'Metodi di confronto basati sull'id:
         + equals(obj : Object) : boolean 
         + hashCode() : int 
+        + compareTo(p : Prenotazione) : int
 
         'toString
         + toString() : String 
@@ -55,8 +62,6 @@ package "Prenotazione"
     {
         'Identificativo comune alle versioni della stessa serie dopo una modifica
         - final idSerie : UUID
-
-        'Attributi d'istanza:
         - dataTermine : LocalDate
         'Tiene conto delle occorrenze cancellate
         - dateEscluse : Set<LocalDate>
@@ -65,6 +70,7 @@ package "Prenotazione"
         + PrenotazioneRicorrente(aula : Aula, docente : Docente,  tipoAttivita : TipoAttivita, denominazioneAttivita : String, fasciaOraria : FasciaOraria, dataInizio : LocalDate, dataTermine : LocalDate)
         'Costruttore usato per creare una nuova versione mantenendo l'identità della serie
         + PrenotazioneRicorrente(aula : Aula,  docente : Docente, tipoAttivita : TipoAttivita,  denominazioneAttivita : String, fasciaOraria : FasciaOraria, dataInizio : LocalDate,  dataTermine : LocalDate, idSerie : UUID)
+        + PrenotazioneRicorrente(id : UUID, idSerie aula : Aula,  docente : Docente, tipoAttivita : TipoAttivita,  denominazioneAttivita : String, fasciaOraria : FasciaOraria, dataInizio : LocalDate,  dataTermine : LocalDate, dateEscluse : Set<LocalDate>)
         
         'Getter:
         + getDataTermine() : LocalDate 
@@ -77,12 +83,15 @@ package "Prenotazione"
         'Override dei metodi della superclasse
         + isRicorrente() : boolean 
         + getDateOccorrenze() : SortedSet<LocalDate>
+
+        + toString() : String
     }
 
     class PrenotazioneSingola 
     {
-        'Costruttore
+        'Costruttori
         + PrenotazioneSingola(aula : Aula, docente : Docente, tipoAttivita : TipoAttivita, denominazioneAttivita : String, fasciaOraria : FasciaOraria, dataInizio : LocalDate)
+        + PrenotazioneSingola(id : UUID, aula : Aula, docente : Docente, tipoAttivita : TipoAttivita, denominazioneAttivita : String, fasciaOraria : FasciaOraria, dataInizio : LocalDate)
 
         'Override dei metodi della superclasse
         + isRicorrente() : boolean
@@ -104,6 +113,8 @@ package "Prenotazione"
         
         + equals(obj : Object) : boolean 
         + hashCode() : int 
+
+        + toString() : String
     }
 
     'Enumerazione delle attività associabili ad una prenotazione

@@ -10,6 +10,7 @@ skinparam classFontSize 13
 
 remove ValidatorePrenotazione
 remove <<external>>
+remove ComparatorePrenotazioniCronologicamente
 
 package "Persistenza e Gestione delle Prenotazioni"
 {
@@ -22,6 +23,7 @@ package "Persistenza e Gestione delle Prenotazioni"
     'Si occupa dell'Input/Output su File
     class ArchivioPrenotazioniFile
     {
+        - {static} CAMPI : int
         - fileArchivio : File 
         - archivioAule : ArchivioAule
         - archivioDocenti : ArchivioDocenti
@@ -30,7 +32,9 @@ package "Persistenza e Gestione delle Prenotazioni"
 
         'Input/Output:
         + salva(dati : Set<Prenotazione>) : void
+        - rigaPrenotazione(p : Prenotazione, righe : List<String>) : void
         + carica() : Set<Prenotazione> 
+        - leggiPrenotazione(righe : List<String>, idx : int) : Prenotazione
     }
 
     'Gestisce le prenotazioni salvate in archivio
@@ -52,28 +56,32 @@ package "Persistenza e Gestione delle Prenotazioni"
         'con lo stesso idSerie e la stessa dataInizio (ancora della cadenza settimanale),
         'escludendo da essa le occorrenze passate. Le esclusioni manuali già presenti
         'vanno preservate nella versione a cui appartengono. 
-        + modifica(Prenotazione pAggiornata, Prenotazione pOriginale): void 
-        + rimuoviPrenotazioneSingola(p : Prenotazione) : void 
+        + modifica(pAggiornata : Prenotazione , pOriginale : Prenotazione ): void 
+        + rimuoviPrenotazioneSingola(p : PrenotazioneSingola) : void 
         + rimuoviPrenotazioneOccorrenza(p : Prenotazione, dataOccorrenza : LocalDate) : void 
         + rimuoviOccorrenzeNonPassate(p : PrenotazioneRicorrente) : void 
         
         
         + getElencoPrenotazioniOrdinate() : List<Prenotazione>
         + cerca(filtro : Filtrabile) : List<Prenotazione> 
-        'Verifica se la prenotazione modificata/nuova è in conflitto con le altre (considerando anche aula e docente). Se la prenotazione candidata è una modifica, quella da ignorare, per evitare false segnalazioni, è quella originale
-        'Internamente usa il siSovrappone di Prenotazione
-        - verificaConflitti(candidata : Prenotazione, daIgnorare : Prenotazione) : void
-        
-        'Altri:
-        
+                
         'Verificano se la prenotazione può essere cancellata
         + haPrenotazioniAttivePerAula(aula : Aula) : boolean
         + haPrenotazioniAttivePerDocente(docente : Docente) : boolean
         + haPrenotazioniNonPassateFuoriPeriodo(inizio : LocalDate, fine : LocalDate) : boolean
         
-        'Per una pulizia completa (*)
-        '+ rimuoviPrenotazioniPassatePerAula(aula : Aula) : void
-        '+ rimuoviPrenotazioniPassatePerDocente(docente : Docente) : void
+        + isCompatibile(inizio : LocalDate, fine : LocalDate, festivita : Collection<LocalDate>) : boolean
+        + rimuoviPrenotazioniPerAula(aula : Aula) : void
+        + rimuoviPrenotazioniPerDocente(docente : Docente) : void
+        
+        'Verifica se la prenotazione modificata/nuova è in conflitto con le altre (considerando anche aula e docente). Se la prenotazione candidata è una modifica, quella da ignorare, per evitare false segnalazioni, è quella originale
+        'Internamente usa il siSovrappone di Prenotazione
+        - verificaConflitti(candidata : Prenotazione, daIgnorare : Prenotazione) : void
+    }
+
+    class ComparatorePrenotazioniCronologicamente
+    {
+        + compare(pA : Prenotazione, pb : Prenotazione) : int
     }
 }
 
@@ -87,6 +95,8 @@ RegistroPrenotazioni ..> SovrapposizioneException : può sollevare
 RegistroPrenotazioni --> Validatore
 RegistroPrenotazioni ..> Filtrabile
 RegistroPrenotazioni ..> PrenotazionePassataException : può sollevare
+RegistroPrenotazioni ..> ComparatorePrenotazioniCronologicamente: dipende da
+
 Validatore ..> ValidazioneException : può sollevare
 
 Archivio <|.. ArchivioPrenotazioniFile: implementa

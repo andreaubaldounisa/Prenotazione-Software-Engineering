@@ -11,7 +11,6 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -48,10 +47,6 @@ import java.util.UUID;
 public class RegistroPrenotazioni implements ControlloCompatibilitaPeriodo
 {
     /** @brief Ordine cronologico: data di inizio, ora di inizio, ordine naturale (id). */
-    private static final Comparator<Prenotazione> ORDINE_CRONOLOGICO =
-            Comparator.comparing((Prenotazione p) -> p.getDataInizio())
-                    .thenComparing(p -> p.getFasciaOraria().getOraInizio())
-                    .thenComparing((a, b) -> a.compareTo(b));
 
     private Set<Prenotazione> registro;
     private final Validatore<Prenotazione> validatorePrenotazione;
@@ -274,7 +269,7 @@ public class RegistroPrenotazioni implements ControlloCompatibilitaPeriodo
     public List<Prenotazione> getElencoPrenotazioniOrdinate()
     {
         List<Prenotazione> lista = new ArrayList<>(registro);
-        lista.sort(ORDINE_CRONOLOGICO);
+        lista.sort(new ComparatorePrenotazioniCronologicamente());
         return lista;
     }
 
@@ -294,7 +289,7 @@ public class RegistroPrenotazioni implements ControlloCompatibilitaPeriodo
         {
             if (filtro.checkFilter(p)) lista.add(p);
         }
-        lista.sort(ORDINE_CRONOLOGICO);
+        lista.sort(new ComparatorePrenotazioniCronologicamente());
         return lista;
     }
 

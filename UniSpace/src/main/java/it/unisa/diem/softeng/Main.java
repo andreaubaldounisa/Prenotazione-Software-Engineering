@@ -10,6 +10,8 @@ import it.unisa.diem.softeng.Esterno.Docente;
 import it.unisa.diem.softeng.Notifica.ConfigurazioneMail;
 import it.unisa.diem.softeng.Notifica.NotificaEmail;
 import it.unisa.diem.softeng.Notifica.Notificatore;
+import it.unisa.diem.softeng.Notifica.NotificatoreAsincrono;
+import it.unisa.diem.softeng.Notifica.NotificatoreDisabilitato;
 import it.unisa.diem.softeng.Notifica.ScriviConfigurazioneMail;
 import it.unisa.diem.softeng.Persistenza.ArchivioPrenotazioniFile;
 import it.unisa.diem.softeng.Persistenza.RegistroPrenotazioni;
@@ -116,7 +118,8 @@ public class Main extends Application {
     private ArchivioAule archivioAule;
     private ArchivioDocenti archivioDocenti;
     private ConfigurazioneMail configurazioneMail;
-    private Notificatore notificatore;
+    private Notificatore notificatoreEmail;
+    private Notificatore notificatoreAsincrono;
     private ValidatorePrenotazione validatorePrenotazione;
     private ArchivioPrenotazioniFile archivioPrenotazioni;
     private Configurazione configurazione;
@@ -214,27 +217,18 @@ public class Main extends Application {
         this.archivioPrenotazioni = new ArchivioPrenotazioniFile(fileArchivioPrenotazioni, archivioAule, archivioDocenti);
         this.archivioPrenotazioni.carica();
 
-        this.configurazioneMail = new ConfigurazioneMail();
-
         try
         {
-            this.configurazioneMail.leggiConfigurazioneMail();
+            this.configurazioneMail = new ConfigurazioneMail(fileConfigurazioneMail);
+            this.notificatoreEmail = new NotificaEmail(configurazioneMail);
         }
-        catch(IOException ex)
+        catch (IOException | NotificaException ex)
         {
-            Dialoghi.mostraInfo("Le informazioni sulla configurazione delle email sono incomplete.\nNon sarà possibile"
-                    + "usufruire del servizio");
+            this.notificatoreEmail = new NotificatoreDisabilitato(); //Notificatore vuoto: permette il proseguio del sistema
+            Dialoghi.mostraInfo("Servizio email non disponibile a causa di problemi con la configurazione del mail server.");
         }
+        this.notificatoreAsincrono = new NotificatoreAsincrono(notificatoreEmail);
         
-        try 
-        {
-            this.notificatore = new NotificaEmail(configurazioneMail);
-        } 
-        catch (NotificaException ex)
-        {
-            this.notificatore = null;
-            Dialoghi.mostraInfo("Servizio email non disponibile: configurazione assente o non valida.");
-        }
         this.validatorePrenotazione = new ValidatorePrenotazione(configurazione, Clock.systemDefaultZone());
         this.registroPrenotazioni = new RegistroPrenotazioni(validatorePrenotazione, archivioPrenotazioni, Clock.systemDefaultZone());
         
@@ -300,14 +294,14 @@ public class Main extends Application {
     // UI-6; UC-24, UC-30
     private Parent creaSezioneConfigurazione() {
         ConfigurazioneView vista = new ConfigurazioneView();
-        new ConfigurazioneController(vista, gestoreConfigurazione);
+        new ConfigurazioneController(vista, gestoreConfigurazione, fileConfigurazioneMail);
         return vista.getRoot();
     }
     
     // IF-3.4 .. IF-3.9; NFC-25, NFC-26; UI-10
     private Parent creaSezionePrenotazioni() {
         PrenotazioneView vista = new PrenotazioneView();
-        new PrenotazioneController(vista, registroPrenotazioni, archivioAule, archivioDocenti, notificatore);
+        new PrenotazioneController(vista, registroPrenotazioni, archivioAule, archivioDocenti, notificatoreAsincrono);
         return vista.getRoot();
     }
     

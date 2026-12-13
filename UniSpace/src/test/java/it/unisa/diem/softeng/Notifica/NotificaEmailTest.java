@@ -8,6 +8,7 @@ import it.unisa.diem.softeng.Prenotazione.TipoAttivita;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.io.File;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -35,10 +36,12 @@ public class NotificaEmailTest
     @BeforeEach
     public void setUp() throws IOException 
     {
-        ScriviConfigurazioneMail.salvaConfigurazioneMail("smtp.gmail.com", 587,"unispaceemail@gmail.com",
+        File file = File.createTempFile("mailSettings", ".bin");
+
+        ScriviConfigurazioneMail.salvaConfigurazioneMail(file, "smtp.gmail.com", 587,"unispaceemail@gmail.com",
             "unispaceemail@gmail.com", "password");
         
-        configurazione = new ConfigurazioneMail();
+        configurazione = new ConfigurazioneMail(file);
         notificatore = new NotificaEmail(configurazione);
         
         aula = new Aula("001", "A", "E", 1,100);
