@@ -4,6 +4,7 @@ import it.unisa.diem.softeng.Eccezioni.*;
 import it.unisa.diem.softeng.Esterno.ArchivioAule;
 import it.unisa.diem.softeng.Esterno.ArchivioDocenti;
 import it.unisa.diem.softeng.Esterno.Aula;
+import it.unisa.diem.softeng.Esterno.Docente;
 import it.unisa.diem.softeng.Prenotazione.*;
 import it.unisa.diem.softeng.SupportoFile;
 import java.io.File;
@@ -32,6 +33,9 @@ import java.util.stream.Collectors;
  */
 public class ArchivioPrenotazioniFile implements Archivio<Set<Prenotazione>>
 {
+    /** @brief Numero di righe occupate da ogni prenotazione. */
+    private static final int CAMPI = 10;
+
     /**
      * @brief Attributi d'istanza.
      * Sono private in accordo con il principio di information-hiding.
@@ -97,7 +101,7 @@ public class ArchivioPrenotazioniFile implements Archivio<Set<Prenotazione>>
         righe.add(p.getId().toString());
         righe.add(p.getAula().getCodice());
         righe.add(p.getDocente().getEmail());
-        righe.add(p.getTipoAttivita().toString());
+        righe.add(p.getTipoAttivita().name());
         righe.add(p.getDenominazioneAttivita());
         righe.add(p.getFasciaOraria().toString());
         righe.add(p.getDataInizio().toString());
@@ -143,7 +147,17 @@ public class ArchivioPrenotazioniFile implements Archivio<Set<Prenotazione>>
         }
         
         if(numeroElementi < 0) throw new ArchivioException("Numero degli elementi non conforme con quanto atteso!");
-            
+        
+        for(int n = 0; n < numeroElementi; n++)
+        {
+            prenotazioni.add(leggiPrenotazione(righe, 1 + n * CAMPI));
+        }
+        
+        return prenotazioni;
+    }
+    
+    private Prenotazione leggiPrenotazione(List<String> righe, int idx) throws ArchivioException
+    {
         UUID id = null;
         String Codiceaula = null;
         String Emaildocente = null;
@@ -156,55 +170,49 @@ public class ArchivioPrenotazioniFile implements Archivio<Set<Prenotazione>>
         Set<LocalDate> dateEscluse = null;
 
         String orari[];
+
+        try {id = UUID.fromString(righe.get(idx).trim());}
+        catch(IllegalArgumentException ex) {throw new ArchivioException("Il formato dei dati in archivio non è conforme con quanto atteso: id!");}
+
+        Codiceaula = righe.get(idx+1).trim();
+        Emaildocente = righe.get(idx+2).trim();
+        try{tipoAttivita = TipoAttivita.valueOf(righe.get(idx+3).trim());}
+        catch(IllegalArgumentException ex) {throw new ArchivioException("Il formato dei dati in archivio non è conforme con quanto atteso: tipo di attività!");}
+
+        denominazioneAttivita = righe.get(idx+4).trim();
+
+        orari = righe.get(idx+5).split("-");
+        try {fasciaOraria = new FasciaOraria(LocalTime.parse(orari[0]), LocalTime.parse(orari[1]));}
+        catch(DateTimeParseException ex) {throw new ArchivioException("Il formato dei dati in archivio non è conforme con quanto atteso: fascia oraria!");}
+
+        try{dataInizio = LocalDate.parse(righe.get(idx+6));}
+        catch(DateTimeParseException ex) {throw new ArchivioException("Il formato dei dati in archivio non è conforme con quanto atteso: data di inizio!");}
+
+        String dataTermineColumn = righe.get(idx+7);
+
+        List<Aula> aule = archivioAule.getTutteLeAule();
+        int idAula = aule.indexOf(new Aula(Codiceaula,"","",0,0));
+        if(idAula < 0 || idAula >= aule.size()) throw new ArchivioException("Non è stata trovata un'aula col codice specificato");
+
+        Docente docente = archivioDocenti.cercaPerEmail(Emaildocente);
+        if (docente == null) throw new ArchivioException("Non è stato trovato alcun docente con l'email specificata!");
         
-        int idx = 1;
-        for(int n = 0; n < numeroElementi; n++) //Analizza tutte le righe del file
-        {
-            try {id = UUID.fromString(righe.get(idx).trim());}
-            catch(IllegalArgumentException ex) {throw new ArchivioException("Il formato dei dati in archivio non è conforme con quanto atteso: id!");}
-            
-            Codiceaula = righe.get(idx+1).trim();
-            Emaildocente = righe.get(idx+2).trim();
-            try{tipoAttivita = TipoAttivita.valueOf(righe.get(idx+3).trim());}
-            catch(IllegalArgumentException ex) {throw new ArchivioException("Il formato dei dati in archivio non è conforme con quanto atteso: tipo di attività!");}
-
-            denominazioneAttivita = righe.get(idx+4).trim();
-
-            orari = righe.get(idx+5).split("-");
-            try {fasciaOraria = new FasciaOraria(LocalTime.parse(orari[0]), LocalTime.parse(orari[1]));}
-            catch(DateTimeParseException ex) {throw new ArchivioException("Il formato dei dati in archivio non è conforme con quanto atteso: fascia oraria!");}
-
-            try{dataInizio = LocalDate.parse(righe.get(idx+6));}
-            catch(DateTimeParseException ex) {throw new ArchivioException("Il formato dei dati in archivio non è conforme con quanto atteso: data di inizio!");}
-
-            String dataTermineColumn = righe.get(idx+7);
-            
-            List<Aula> aule = archivioAule.getTutteLeAule();
-            int idAula = aule.indexOf(new Aula(Codiceaula,"","",0,0));
-            if(idAula < 0 || idAula > aule.size()) throw new ArchivioException("Non è stata trovata un'aula col codice specificato");
-            
-            if(dataTermineColumn.isEmpty()) //Se singola -> Crea Prenotazione Singola; 
-            {                
-                PrenotazioneSingola prenotazione = new PrenotazioneSingola(id,aule.get(idAula),archivioDocenti.cercaPerEmail(Emaildocente), tipoAttivita, denominazioneAttivita, fasciaOraria, dataInizio);
-                prenotazioni.add(prenotazione); //Aggiungi la prenotazione al Set
-            }
-            else //se Ricorrente crae Prenotazione ricorrente
-            {
-                try{dataTermine = LocalDate.parse(dataTermineColumn);}
-                catch(DateTimeParseException ex) {throw new ArchivioException("Il formato dei dati in archivio non è conforme con quanto atteso: data di termine!");}
-
-                try{idSerie = UUID.fromString(righe.get(idx+8).trim());}
-                catch(IllegalArgumentException ex) {throw new ArchivioException("Il formato dei dati in archivio non è conforme con quanto atteso: id serie!");}
-
-                dateEscluse = new HashSet<>();
-                for(String data : righe.get(idx+9).split(",")) if(!data.isEmpty()) dateEscluse.add(LocalDate.parse(data.trim()));
-
-                PrenotazioneRicorrente prenotazione = new PrenotazioneRicorrente(id, idSerie, aule.get(idAula), archivioDocenti.cercaPerEmail(Emaildocente), tipoAttivita, denominazioneAttivita, fasciaOraria, dataInizio, dataTermine, dateEscluse);
-                prenotazioni.add(prenotazione); //Aggiungi la prenotazione al Set
-            }
-            
-            idx += 10; //numero dei campi degli elementi
+        if(dataTermineColumn.isEmpty()) //Se singola -> Crea Prenotazione Singola; 
+        {                
+            return new PrenotazioneSingola(id,aule.get(idAula),docente, tipoAttivita, denominazioneAttivita, fasciaOraria, dataInizio);
         }
-        return prenotazioni;
+        else //se Ricorrente crae Prenotazione ricorrente
+        {
+            try{dataTermine = LocalDate.parse(dataTermineColumn);}
+            catch(DateTimeParseException ex) {throw new ArchivioException("Il formato dei dati in archivio non è conforme con quanto atteso: data di termine!");}
+
+            try{idSerie = UUID.fromString(righe.get(idx+8).trim());}
+            catch(IllegalArgumentException ex) {throw new ArchivioException("Il formato dei dati in archivio non è conforme con quanto atteso: id serie!");}
+
+            dateEscluse = new HashSet<>();
+            for(String data : righe.get(idx+9).split(",")) if(!data.isEmpty()) dateEscluse.add(LocalDate.parse(data.trim()));
+
+            return new PrenotazioneRicorrente(id, idSerie, aule.get(idAula), docente, tipoAttivita, denominazioneAttivita, fasciaOraria, dataInizio, dataTermine, dateEscluse);
+        }
     }
 }

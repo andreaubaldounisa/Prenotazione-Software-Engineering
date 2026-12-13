@@ -85,7 +85,7 @@ public class ArchivioPrenotazioniFileTest
         
         prenotazioneConID.addDataEsclusa(LocalDate.of(2026,12,24));
 
-        archivioAule = new ArchivioAule(new File("aule.txt"), null);
+        archivioAule = new ArchivioAule(new File("aule.bin"));
 
         archivioDocenti = new ArchivioDocenti();
 
@@ -158,7 +158,9 @@ public class ArchivioPrenotazioniFileTest
         daSalvare.add(prenotazioneConID);
         
         archivio.salva(daSalvare);
-
+        archivioAule.aggiungiAula(aula);
+        archivioDocenti.aggiungiDocente(docente);
+        
         assertTrue(fileArchivio.exists());
         Set<Prenotazione> caricate = archivio.carica();
         
