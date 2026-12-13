@@ -227,13 +227,13 @@ public class Main extends Application {
         LoginView vista = new LoginView();
         new LoginController(vista, gestoreAccount);
         mostra(vista.getRoot(), "Accesso");
-        Platform.runLater(vista::attivaNomeUtente);
+        Platform.runLater(() -> vista.attivaNomeUtente());
     }
 
     // UI-8 al primo avvio (NFC-18): dopo la registrazione si accede con le nuove credenziali (UC-02, poi UC-01)
     private void mostraRegistrazionePrimoAvvio() {
         RegistrazioneView vista = new RegistrazioneView();
-        new RegistrazioneController(vista, gestoreAccount, this::mostraAccesso);
+        new RegistrazioneController(vista, gestoreAccount, () -> mostraAccesso());
         mostra(vista.getRoot(), "Registrazione");
     }
 
@@ -266,21 +266,24 @@ public class Main extends Application {
     // SEZIONI DELLA HOME
     // ==================================================================
 
-    // Crea View e Controller quando l'utente la apre.
-    // Le sezioni Prenotazioni, Aule e Docenti si registrano qui quando le loro classi sono pronte
-    // finché non sono registrate la Home mostra un avviso.
+    // Ogni sezione si registra con il metodo che costruisce View e Controller:
+    // la Home lo chiama solo quando l'utente apre la sezione (Supplier<Parent>).
+    // Una sezione non registrata mostra nella Home un avviso.
     private void registraSezioni(HomeController controllerHome) {
-        controllerHome.registraSezione(Sezione.ACCOUNT, this::creaSezioneAccount);
-        controllerHome.registraSezione(Sezione.CONFIGURAZIONE, this::creaSezioneConfigurazione);
-        controllerHome.registraSezione(Sezione.PRENOTAZIONI, this::creaSezionePrenotazioni);
-        controllerHome.registraSezione(Sezione.AULE, this::creaSezioneAule);
-        controllerHome.registraSezione(Sezione.DOCENTI, this::creaSezioneDocenti);
+        controllerHome.registraSezione(Sezione.ACCOUNT, () -> creaSezioneAccount());
+        controllerHome.registraSezione(Sezione.CONFIGURAZIONE, () -> creaSezioneConfigurazione());
+        controllerHome.registraSezione(Sezione.PRENOTAZIONI, () -> creaSezionePrenotazioni());
+        controllerHome.registraSezione(Sezione.AULE, () -> creaSezioneAule());
+
+        // DOCENTI: da registrare quando DocenteView non avrà più una barra laterale propria
+        // (nella Home comparirebbe doppia). Il metodo creaSezioneDocenti() è già pronto.
+        // controllerHome.registraSezione(Sezione.DOCENTI, () -> creaSezioneDocenti());
     }
 
     // UI-9; UC-25 .. UC-28
     private Parent creaSezioneAccount() {
         AccountView vista = new AccountView();
-        new AccountController(vista, gestoreAccount, this::apriRegistrazioneAmministratore);
+        new AccountController(vista, gestoreAccount, () -> apriRegistrazioneAmministratore());
         return vista.getRoot();
     }
 
