@@ -630,3 +630,145 @@
     -fx-text-fill: #166534;
     -fx-font-size: 11px;
 }
+
+/* =====================================================================
+   Accesso, registrazione e Home (LoginView, RegistrazioneView, HomeView)
+   ===================================================================== */
+
+/* ---------- pannello scuro a sinistra (mock-up 00 e 08) ---------- */
+.accesso-pannello {
+    -fx-background-color: #0a2341;
+    -fx-padding: 34 36 26 36;
+    -fx-min-width: 360; -fx-pref-width: 380; -fx-max-width: 380;
+}
+.accesso-marchio { -fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: bold; }
+.accesso-slogan { -fx-text-fill: white; -fx-font-size: 26px; -fx-font-weight: bold; }
+.accesso-testo { -fx-text-fill: #94a3b8; -fx-font-size: 13px; }
+.accesso-punto { -fx-text-fill: #cbd5e1; -fx-font-size: 12.5px; }
+.accesso-piede { -fx-text-fill: #64748b; -fx-font-size: 11px; }
+
+/* ---------- modulo a destra ---------- */
+.accesso-modulo { -fx-background-color: white; }
+.accesso-titolo { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #0f172a; }
+.accesso-sottotitolo { -fx-font-size: 13px; -fx-text-fill: #64748b; }
+.pulsante-largo { -fx-padding: 11 18 11 18; }
+
+/* collegamenti testuali («Password dimenticata?», «Torna a…») */
+.collegamento, .collegamento:visited, .collegamento:hover {
+    -fx-text-fill: #0369a1;
+    -fx-font-size: 12px;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+    -fx-underline: false;
+}
+.collegamento:hover { -fx-underline: true; }
+
+/* ---------- logo ---------- */
+.logo { -fx-background-color: white; -fx-background-radius: 9; }
+
+/* ---------- Home: area centrale e schede della dashboard ---------- */
+.area-contenuto { -fx-background-color: #f7f9fa; }
+.scheda-sezione { -fx-min-width: 250; -fx-pref-width: 270; -fx-max-width: 300; -fx-min-height: 150; }
+
+/* ---------- icone a tratto (classe Icona) ---------- */
+.icona { -fx-fill: transparent; -fx-stroke: #475569; -fx-stroke-width: 2; }
+.voce-menu-attiva .icona { -fx-stroke: #0369a1; }
+
+/* ---------- Home: barra laterale come nel mock-up 01 ---------- */
+.sidebar-home { -fx-min-width: 250; -fx-pref-width: 250; -fx-max-width: 250; }
+.sidebar-marchio { -fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #0f172a; }
+.stato-sistema-attivo { -fx-max-width: 1000; }
+
+/* ---------- Home: testata con data e ora ---------- */
+.chip-data {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 8;
+    -fx-padding: 7 12 7 12;
+}
+.chip-data .icona { -fx-stroke: #64748b; }
+.data-testo { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #0f172a; }
+
+/* ---------- Home: schede con i numeri della giornata ---------- */
+.scheda-statistica { -fx-padding: 14 16 14 16; -fx-spacing: 6; -fx-min-width: 150; }
+.titolo-statistica { -fx-font-size: 12px; -fx-text-fill: #475569; }
+.riquadro-icona {
+    -fx-background-radius: 6;
+    -fx-min-width: 26; -fx-min-height: 26; -fx-pref-width: 26; -fx-pref-height: 26;
+    -fx-max-width: 26; -fx-max-height: 26;
+}
+.icona-rossa { -fx-background-color: #fee2e2; }
+.icona-rossa .icona { -fx-stroke: #dc2626; }
+.icona-blu { -fx-background-color: #e0f2fe; }
+.icona-blu .icona { -fx-stroke: #0284c7; }
+.icona-verde { -fx-background-color: #dcfce7; }
+.icona-verde .icona { -fx-stroke: #16a34a; }
+.icona-viola { -fx-background-color: #ede9fe; }
+.icona-viola .icona { -fx-stroke: #7c3aed; }
+.numero-statistica { -fx-font-size: 26px; -fx-font-weight: bold; }
+.numero-scuro { -fx-text-fill: #0f172a; }
+.numero-blu { -fx-text-fill: #0284c7; }
+.numero-verde { -fx-text-fill: #16a34a; }
+.numero-viola { -fx-text-fill: #7c3aed; }
+.nota-statistica { -fx-font-size: 11.5px; -fx-text-fill: #64748b; }
+.nota-positiva { -fx-text-fill: #16a34a; }
+.nota-negativa { -fx-text-fill: #dc2626; }
+
+/* ---------- Home: schede centrali ---------- */
+.titolo-scheda-home { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0f172a; }
+.intestazione-scheda .icona { -fx-stroke: #ea580c; }
+.scheda-azioni { -fx-min-width: 250; -fx-pref-width: 250; -fx-max-width: 250; -fx-spacing: 10; }
+.scheda-azioni .intestazione-scheda .icona { -fx-stroke: #eab308; }
+.scheda-tipologie { -fx-min-width: 380; -fx-pref-width: 380; }
+.pulsante-piccolo {
+    -fx-background-color: #f1f5f9;
+    -fx-background-radius: 6;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 6;
+    -fx-padding: 4 10 4 10;
+    -fx-font-size: 12px;
+    -fx-text-fill: #334155;
+    -fx-cursor: hand;
+}
+.pulsante-piccolo:hover { -fx-background-color: #e2e8f0; }
+.pulsante-azione {
+    -fx-background-color: #f8fafc;
+    -fx-background-radius: 6;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 6;
+    -fx-padding: 8 12 8 12;
+    -fx-font-size: 12.5px;
+    -fx-text-fill: #0f172a;
+    -fx-cursor: hand;
+}
+.pulsante-azione:hover { -fx-background-color: #f1f5f9; }
+.pulsante-azione .icona { -fx-stroke: #334155; }
+.pagina .tabella-oggi .table-row-cell { -fx-cell-size: 30; }
+.pagina .tabella-oggi .table-cell { -fx-padding: 4 8 4 8; -fx-font-size: 12px; }
+.pagina .tabella-oggi .column-header .label { -fx-alignment: CENTER; }
+
+/* ---------- Home: utilizzo delle aule ---------- */
+.percentuale-utilizzo { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #0284c7; }
+.barra-utilizzo { -fx-pref-height: 14; }
+.barra-utilizzo > .track {
+    -fx-background-color: #e5e7eb;
+    -fx-background-insets: 0;
+    -fx-background-radius: 4;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 4;
+}
+.barra-utilizzo > .bar {
+    -fx-background-color: #0284c7;
+    -fx-background-insets: 1;
+    -fx-background-radius: 4;
+    -fx-padding: 5;
+}
+.legenda-occupate { -fx-font-size: 11.5px; -fx-text-fill: #0284c7; }
+.legenda-libere { -fx-font-size: 11.5px; -fx-text-fill: #475569; }
+
+/* ---------- badge delle tipologie (TipoAttivita) ---------- */
+.badge-tipologia { -fx-font-size: 11.5px; -fx-font-weight: bold; }
+.sidebar-home .voce-menu { -fx-font-size: 12.5px; -fx-padding: 8 10 8 10; }
+.scheda-azioni .button { -fx-font-size: 12px; }
+.btn-nuova-prenotazione { -fx-padding: 9 12 9 12; }

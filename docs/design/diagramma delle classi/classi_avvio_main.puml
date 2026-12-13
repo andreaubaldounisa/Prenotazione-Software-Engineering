@@ -1,0 +1,104 @@
+@startuml
+title UniSpace - Avvio dell'applicazione: Main e CartellaArchivio
+
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+left to right direction
+
+'==================================================================
+'ELEMENTI ESTERNI AL DIAGRAMMA CORRENTE
+'==================================================================
+package "Model" {
+    class GestoreAccount <<model>>
+    class GestoreConfigurazione <<model>>
+    class ArchivioAccountFile <<model>>
+    class ArchivioConfigurazioneFile <<model>>
+    interface ControlloCompatibilitaPeriodo <<model>>
+    interface FonteDashboard <<model>>
+    class ArchivioException <<exception>>
+}
+package "Scene (View + Controller)" {
+    class LoginView <<view>>
+    class LoginController <<controller>>
+    class RegistrazioneView <<view>>
+    class RegistrazioneController <<controller>>
+    class HomeView <<view>>
+    class HomeController <<controller>>
+    class AccountView <<view>>
+    class AccountController <<controller>>
+    class ConfigurazioneView <<view>>
+    class ConfigurazioneController <<controller>>
+}
+class Application <<javafx>>
+
+'==================================================================
+'AVVIO E COMPOSIZIONE (composition root)
+'==================================================================
+class Main
+{
+    - {static} FILE_ACCOUNT : String
+    - {static} FILE_CONFIGURAZIONE : String
+    'Provvisorio fino all'integrazione con RegistroPrenotazioni
+    - {static} CONTROLLO_PERIODO_PROVVISORIO : ControlloCompatibilitaPeriodo
+    - {static} FONTE_DASHBOARD_PROVVISORIA : FonteDashboard
+    - finestra : Stage
+    - scena : Scene
+    - gestoreAccount : GestoreAccount
+    - gestoreConfigurazione : GestoreConfigurazione
+    - home : HomeController
+    --
+    + {static} main(args : String[]) : void
+    + start(stage : Stage) : void
+    'NFC-14, NFC-18, NFC-19
+    - caricaArchivio() : void
+    'Scene a tutta finestra
+    - mostraAccesso() : void
+    - mostraRegistrazionePrimoAvvio() : void
+    - mostraHome() : void
+    - mostra(radice : Parent, sottotitolo : String) : void
+    'Fabbriche delle sezioni registrate nella Home
+    - registraSezioni(controllerHome : HomeController) : void
+    - creaSezioneAccount() : Parent
+    - creaSezioneConfigurazione() : Parent
+    - apriRegistrazioneAmministratore() : void
+}
+
+'Controlli all'avvio, separati da Main perché collaudabili con JUnit
+class CartellaArchivio
+{
+    + {static} NOME_CARTELLA : String
+    - cartella : File
+    --
+    + CartellaArchivio(cartella : File)
+    + {static} predefinita() : CartellaArchivio
+    + getCartella() : File
+    + file(nome : String) : File
+    'true = primo avvio; eccezione se l'archivio è incompleto
+    + preparaAvvio(fileArchivio : List<File>) : boolean
+}
+
+'==================================================================
+'RELAZIONI
+'==================================================================
+Main --|> Application
+Main "1" --> "1" GestoreAccount : gestoreAccount
+Main "1" --> "1" GestoreConfigurazione : gestoreConfigurazione
+Main "1" --> "0..1" HomeController : home
+Main ..> CartellaArchivio : <<usa>>
+Main ..> ArchivioAccountFile : <<crea>>
+Main ..> ArchivioConfigurazioneFile : <<crea>>
+Main ..> LoginView : <<crea>>
+Main ..> LoginController : <<crea>>
+Main ..> RegistrazioneView : <<crea>>
+Main ..> RegistrazioneController : <<crea>>
+Main ..> HomeView : <<crea>>
+Main ..> AccountView : <<crea>>
+Main ..> AccountController : <<crea>>
+Main ..> ConfigurazioneView : <<crea>>
+Main ..> ConfigurazioneController : <<crea>>
+Main ..> ControlloCompatibilitaPeriodo : <<usa>>
+Main ..> FonteDashboard : <<usa>>
+Main ..> ArchivioException : gestisce
+CartellaArchivio ..> ArchivioException : lancia
+
+@enduml

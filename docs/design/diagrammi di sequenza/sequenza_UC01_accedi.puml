@@ -1,0 +1,84 @@
+@startuml
+title UC-01 – Accedi al sistema
+
+skin rose
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 8
+skinparam ParticipantPadding 12
+hide footbox
+
+'==================================================================
+'PARTECIPANTI
+'==================================================================
+actor "Segretario" as S
+
+box "View" #FFF0F5
+    boundary "__:LoginView__" as V
+    boundary "Dialoghi" as D
+end box
+
+box "Controller" #FFFDE7
+    control "__:LoginController__" as C
+end box
+
+box "Model" #FFF8E1
+    entity "__:GestoreAccount__" as G
+    entity "HashPassword" as H
+end box
+
+control "__:Main__" as M
+
+'==================================================================
+'SCENARIO
+'Precondizioni: archivio degli account caricato e non vuoto (NFC-18);
+'Main mostra la LoginView (UI-7)
+'==================================================================
+S -> V : digita nome utente e password (mascherata, NFC-23)
+note right of V
+  «Accedi» è disabilitato finché
+  un campo è vuoto (binding del Controller)
+end note
+S -> V : preme «Accedi» (o Invio)
+V -> C ++ : onAccedi()
+C -> V ++ : getTfNomeUtenteTextProperty().get()\ngetPfPasswordTextProperty().get()
+return nomeUtente, password
+C -> G ++ : accedi(nomeUtente, password)
+G -> G ++ : cerca(nomeUtente)
+note right: confronto senza spazi esterni\ne senza maiuscole (A-2)
+return account
+
+alt account trovato e password corretta
+    G -> H ++ : verifica(password, sale, hash)
+    return true
+    G -> G ++ : impostaAccountCorrente(account)
+    'Main osserva accountCorrenteProperty() e gestisce il cambio di scena
+    G -> M ++ : notifica il cambiamento di accountCorrenteProperty()
+    M -> M ++ : mostraHome()
+    note right of M
+      crea HomeView e HomeController,
+      registra le sezioni e mostra
+      la dashboard (UC-01 passo 4)
+    end note
+    deactivate M
+    return
+    deactivate G
+    G --> C : account
+    deactivate G
+else UC-01 3a: account inesistente o password errata
+    G -->> C : AccessoNegatoException("Nome utente o password errati")
+    deactivate G
+    C -> V ++ : pulisciPassword()
+    return
+    C -> D ++ : mostraErrore("Nome utente o password errati")
+    return
+    note right of C
+      messaggio generico: non dice
+      quale dato è sbagliato;
+      l'account corrente non cambia
+    end note
+end
+deactivate C
+
+@enduml
