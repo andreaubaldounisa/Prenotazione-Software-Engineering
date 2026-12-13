@@ -4,8 +4,6 @@ import it.unisa.diem.softeng.Eccezioni.*;
 import it.unisa.diem.softeng.Prenotazione.*;
 import java.io.IOException;
 import java.util.Properties;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.mail.Authenticator;
 import javax.mail.Message;
 import javax.mail.MessagingException;
@@ -47,19 +45,12 @@ public class NotificaEmail implements Notificatore
         if(configurazione == null) throw new IllegalArgumentException("La configurazione non pu� essere nulla!");
         
         this.configurazione = configurazione;
-        try 
-        {
-            this.configurazione.leggiConfigurazioneMail();
-        } 
-        catch (IOException ex) {
-            throw new NotificaException("Si è verificato un errore durante la lettura del file di configurazione!");
-        }
         
         //Configurazione del server
         Properties proprieta = new Properties();
 
         proprieta.put("mail.smtp.host", configurazione.getHost());
-        proprieta.put("mail.smtp.port", configurazione.getPorta());
+        proprieta.put("mail.smtp.port", String.valueOf(configurazione.getPorta()));
         proprieta.put("mail.smtp.auth", "true");
         proprieta.put("mail.smtp.starttls.enable", "true");
 

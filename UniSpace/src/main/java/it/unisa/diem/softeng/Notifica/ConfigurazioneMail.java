@@ -4,6 +4,7 @@ import java.io.BufferedInputStream;
 import java.io.DataInputStream;
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 
 /**
@@ -16,7 +17,7 @@ import java.io.IOException;
 public class ConfigurazioneMail
 {
     /**
-     * @brief Attributi statici.
+     * @brief Attributi d'istanza.
      * Sono private in accordo con il principio di information-hiding.
      */
     private static String host;
@@ -24,15 +25,16 @@ public class ConfigurazioneMail
     private static String mittente;
     private static String utente;
     private static String password;
-    static File fileConfigurazione = new File("mailSettings.bin");
-
 
     /**
-     * @brief Legge il file di configurazione.
-     * @throws IOException In caso di errori in lettura.
+     * @brief Costruttore della classe. Legge il file fornito in inpuut.
+     * @param fileConfigurazione File dal quale leggere le informazioni.
+     * @post Viene creata un'istanza della classe.
      */
-    public static void leggiConfigurazioneMail() throws IOException
+    public ConfigurazioneMail(File fileConfigurazione) throws IOException
     {
+        if (fileConfigurazione == null) throw new IllegalArgumentException("Il file non può essere nullo!");
+        
         try(DataInputStream dis = new DataInputStream(new BufferedInputStream(new FileInputStream(fileConfigurazione))))
         {
             host = dis.readUTF();            
@@ -41,6 +43,17 @@ public class ConfigurazioneMail
             utente = dis.readUTF();
             password = dis.readUTF();
         }
+
+    }
+
+    /**
+     * @brief Verifica che tutti i parametri siano valorizzati correttamente.
+     * @return true se la configurazione è completa, false altrimenti.
+     */
+    public boolean isCompleta()
+    {
+        return host != null && !host.trim().isEmpty() && porta > 0 && mittente != null && !mittente.trim().isEmpty()
+                && utente != null && !utente.trim().isEmpty() && password != null && !password.isEmpty();
     }
 
     /*

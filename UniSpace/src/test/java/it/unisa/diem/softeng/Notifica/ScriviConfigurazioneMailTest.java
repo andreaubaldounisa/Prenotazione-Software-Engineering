@@ -2,10 +2,6 @@ package it.unisa.diem.softeng.Notifica;
 
 import java.io.File;
 import java.io.IOException;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -27,7 +23,7 @@ public class ScriviConfigurazioneMailTest
      * @post Il test ha successo se viene sollevata un'eccezione.
      */
     @Test
-    public void testSalvaConfigurazioneMail1() 
+    public void testSalvaConfigurazioneMail1() throws IOException 
     {
         System.out.println("Test di salvaConfigurazioneMail: host vuoto");
         
@@ -36,8 +32,9 @@ public class ScriviConfigurazioneMailTest
         mittente = "unispaceemail@gmail.com";
         utente = "unispaceemail@gmail.com";
         password = "password-di-esempio";
+        File file = File.createTempFile("mailSettings", ".bin");
 
-        assertThrows(IllegalArgumentException.class, () -> ScriviConfigurazioneMail.salvaConfigurazioneMail(host, porta, mittente, utente, password));
+        assertThrows(IllegalArgumentException.class, () -> ScriviConfigurazioneMail.salvaConfigurazioneMail(file,host, porta, mittente, utente, password));
     }
     
     /**
@@ -54,8 +51,9 @@ public class ScriviConfigurazioneMailTest
         mittente = "unispaceemail@gmail.com";
         utente = "unispaceemail@gmail.com";
         password = "password-di-esempio";
+        File file = File.createTempFile("mailSettings", ".bin");
 
-        assertThrows(IllegalArgumentException.class, () -> ScriviConfigurazioneMail.salvaConfigurazioneMail(host, porta, mittente, utente, password));
+        assertThrows(IllegalArgumentException.class, () -> ScriviConfigurazioneMail.salvaConfigurazioneMail(file,host, porta, mittente, utente, password));
     }
    
     /**
@@ -63,7 +61,7 @@ public class ScriviConfigurazioneMailTest
      * @post Il test ha successo se viene sollevata un'eccezione.
      */
     @Test
-    public void testSalvaConfigurazioneMail3() 
+    public void testSalvaConfigurazioneMail3() throws IOException 
     {
         System.out.println("Test di salvaConfigurazioneMail: mitente vuoto");
         
@@ -72,8 +70,9 @@ public class ScriviConfigurazioneMailTest
         mittente = "";
         utente = "unispaceemail@gmail.com";
         password = "password-di-esempio";
+        File file = File.createTempFile("mailSettings", ".bin");
 
-        assertThrows(IllegalArgumentException.class, () -> ScriviConfigurazioneMail.salvaConfigurazioneMail(host, porta, mittente, utente, password));
+        assertThrows(IllegalArgumentException.class, () -> ScriviConfigurazioneMail.salvaConfigurazioneMail(file,host, porta, mittente, utente, password));
     }
     
     /**
@@ -81,7 +80,7 @@ public class ScriviConfigurazioneMailTest
      * @post Il test ha successo se viene sollevata un'eccezione.
      */
     @Test
-    public void testSalvaConfigurazioneMail4() 
+    public void testSalvaConfigurazioneMail4() throws IOException 
     {
         System.out.println("Test di salvaConfigurazioneMail: utente vuoto");
         
@@ -90,8 +89,9 @@ public class ScriviConfigurazioneMailTest
         mittente = "unispaceemail@gmail.com";
         utente = "";
         password = "password-di-esempio";
+        File file = File.createTempFile("mailSettings", ".bin");
 
-        assertThrows(IllegalArgumentException.class, () -> ScriviConfigurazioneMail.salvaConfigurazioneMail(host, porta, mittente, utente, password));
+        assertThrows(IllegalArgumentException.class, () -> ScriviConfigurazioneMail.salvaConfigurazioneMail(file,host, porta, mittente, utente, password));
     }
     
     /**
@@ -99,7 +99,7 @@ public class ScriviConfigurazioneMailTest
      * @post Il test ha successo se viene sollevata un'eccezione.
      */
     @Test
-    public void testSalvaConfigurazioneMail5() 
+    public void testSalvaConfigurazioneMail5() throws IOException 
     {
         System.out.println("Test di salvaConfigurazioneMail: password vuota");
         
@@ -108,8 +108,9 @@ public class ScriviConfigurazioneMailTest
         mittente = "unispaceemail@gmail.com";
         utente = "unispaceemail@gmail.com";
         password = "";
+        File file = File.createTempFile("mailSettings", ".bin");
 
-        assertThrows(IllegalArgumentException.class, () -> ScriviConfigurazioneMail.salvaConfigurazioneMail(host, porta, mittente, utente, password));
+        assertThrows(IllegalArgumentException.class, () -> ScriviConfigurazioneMail.salvaConfigurazioneMail(file,host, porta, mittente, utente, password));
     }
    
     /**
@@ -126,10 +127,11 @@ public class ScriviConfigurazioneMailTest
         mittente = "unispaceemail@gmail.com";
         utente = "unispaceemail@gmail.com";
         password = "password-di-esempio";
-                
-        ScriviConfigurazioneMail.salvaConfigurazioneMail(host, porta, mittente, utente, password);
+        File file = File.createTempFile("mailSettings", ".bin");
+
+        ScriviConfigurazioneMail.salvaConfigurazioneMail(file,host, porta, mittente, utente, password);
         
-        configurazioneMail = new ConfigurazioneMail();
+        configurazioneMail = new ConfigurazioneMail(file);
 
         assertEquals(configurazioneMail.getHost(), host);
         assertEquals(configurazioneMail.getPorta(), porta);
