@@ -20,6 +20,11 @@ package it.unisa.diem.softeng.Eccezioni;
 public class DocenteNonValidoException extends ValidazioneException
 {
 
+    public DocenteNonValidoException()
+    {
+        super();
+    }
+    
     /**
      * @brief Costruisce l'eccezione con un messaggio descrittivo.
      * @param message Dettaglio dell'errore.
