@@ -32,4 +32,14 @@ public class ArchivioException extends Exception //è un'eccezione controllata
     {
         super(msg);
     }
+    
+    /**
+     * @brief Costruttore che conserva l'errore originale.
+     * @param[in] msg Messaggio per l'utente.
+     * @param[in] causa Eccezione che ha provocato l'errore.
+     */
+    public ArchivioException(String msg, Throwable causa)
+    {
+        super(msg, causa);
+    }
 }

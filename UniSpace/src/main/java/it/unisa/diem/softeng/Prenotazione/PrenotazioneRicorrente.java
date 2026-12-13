@@ -2,9 +2,7 @@ package it.unisa.diem.softeng.Prenotazione;
 
 import it.unisa.diem.softeng.Esterno.Aula;
 import it.unisa.diem.softeng.Esterno.Docente;
-import java.time.Clock;
 import java.time.LocalDate;
-import java.util.Collection;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
@@ -80,6 +78,15 @@ public class PrenotazioneRicorrente extends Prenotazione
         this.dataTermine = dataTermine;
         this.idSerie = idSerie;
         this.dateEscluse = new HashSet<>();
+    }
+
+    public PrenotazioneRicorrente(UUID id, UUID idSerie, Aula aula, Docente docente, TipoAttivita tipoAttivita, String denominazioneAttivita, FasciaOraria fasciaOraria, LocalDate dataInizio, LocalDate dataTermine, Set<LocalDate> dateEscluse) 
+    {
+        super(id, aula, docente, tipoAttivita, denominazioneAttivita, fasciaOraria, dataInizio);
+        if(dataTermine == null || !dataTermine.isAfter(dataInizio) || idSerie == null) throw new IllegalArgumentException("Tutti gli argomenti devono essere valorizzati. La data di termine deve seguirequella di inizio!");
+        this.dataTermine = dataTermine;
+        this.idSerie = idSerie;
+        this.dateEscluse = dateEscluse == null ? new HashSet<>() : new HashSet<>(dateEscluse);
     }
 
     /*
@@ -172,48 +179,6 @@ public class PrenotazioneRicorrente extends Prenotazione
         occorrenze.removeAll(dateEscluse);
         return occorrenze;
     }
-
-    /**
-     * @brief Determina lo stato della prenotazione intesa nel suo complesso.
-     * @param[in] clock Orologio di riferimento per la valutazione temporale (NFC-04).
-     * @pre clock != null.
-     * @post Lo stato dell'oggetto non viene modificato.
-     * @return Stato complessivo della prenotazione.
-     */
-    @Override
-    public StatoPrenotazione getStato(Clock clock) 
-    {
-        SortedSet<LocalDate> occorrenze = this.getDateOccorrenze();
-        if(occorrenze.isEmpty()) throw new RuntimeException("Non ci sono occorrenze per la serie!"); //TODO: Da specializzare!
-        
-        //Leggi la prima e l'ultima occorrenza 
-        PrenotazioneSingola primaOccorrenza = new PrenotazioneSingola(this.getAula(), this.getDocente(), this.getTipoAttivita(), this.getDenominazioneAttivita(), this.getFasciaOraria(), occorrenze.first());
-        PrenotazioneSingola ultimaOccorrenza = new PrenotazioneSingola(this.getAula(), this.getDocente(), this.getTipoAttivita(), this.getDenominazioneAttivita(), this.getFasciaOraria(), occorrenze.last());
-        
-        if(primaOccorrenza.getStato(clock) == StatoPrenotazione.FUTURA) return StatoPrenotazione.FUTURA; //Se la prima occorrenza non è ancora passata
-        else if(ultimaOccorrenza.getStato(clock) == StatoPrenotazione.PASSATA) return StatoPrenotazione.PASSATA; //Se l'ultima occorrenza è passata
-        return StatoPrenotazione.IN_CORSO; 
-    }
-
-    /**
-     * @brief Determina lo stato di una occorrenza specificandone la data.
-     * @param[in] data Data dell'occorrenza da valutare.
-     * @param[in] clock Orologio di riferimento per la valutazione temporale (NFC-04).
-     * @pre data != null && clock != null.
-     * @post Lo stato dell'oggetto non viene modificato.
-     * @return Stato dell'occorrenza.
-     * @throws IllegalArgumentException Se la data non è tra le occorrenze della prenotazione.
-     */
-    public StatoPrenotazione getStato(LocalDate data, Clock clock)
-    {
-        //Se la data non identifica alcuna occorrenza
-        if(!this.getDateOccorrenze().contains(data)) throw new IllegalArgumentException("La data indicata non indica alcuna occorrenza della prenotazione");
-        
-        //Crea una prenotazione fantoccio sulla data indicata
-        PrenotazioneSingola occorrenza = new PrenotazioneSingola(this.getAula(), this.getDocente(), this.getTipoAttivita(), this.getDenominazioneAttivita(), this.getFasciaOraria(), data);    
-        
-        return occorrenza.getStato(clock);
-    }
     
     /**
      * @brief Verifica se la prenotazione corrente si sovrappone temporalmente (data e ora) con un'altra.
@@ -225,21 +190,31 @@ public class PrenotazioneRicorrente extends Prenotazione
     @Override
     public boolean siSovrappone(Prenotazione otherPrenotazione) 
     {
-        // Se le fasce orarie non si sovrappongono, non può esserci sovrapposizione tra prenotazioni
+        // Se le fasce orarie non si sovrappongono, non può esserci sovrapposizione
         if (!this.getFasciaOraria().siSovrappone(otherPrenotazione.getFasciaOraria())) return false;
         
+
+        boolean sovrapposizioneAule = this.getAula().equals(otherPrenotazione.getAula());
+        boolean sovrapposizioneDocenti = this.getDocente().equals(otherPrenotazione.getDocente());
+
+        // Se né l'aula né il docente coincidono, non c'è conflitto su alcuna data
+        if (!sovrapposizioneAule && !sovrapposizioneDocenti) return false;
+        
+
         SortedSet<LocalDate> mieDate = this.getDateOccorrenze();
         SortedSet<LocalDate> altreDate = otherPrenotazione.getDateOccorrenze();
 
+        if (mieDate == null || altreDate == null) return false;
+        
+
         // Cerca almeno una data in comune
-        for (LocalDate data : mieDate) 
-        {
-            if (altreDate.contains(data)) 
-            {
+        for (LocalDate data : mieDate) {
+            if (altreDate.contains(data)) {
                 return true;
             }
         }
-        return false;
+
+        return false;    
     }
     
     /**
@@ -248,6 +223,6 @@ public class PrenotazioneRicorrente extends Prenotazione
     @Override
     public String toString()
     {
-        return super.toString() + "Id serie: " + this.getIdSerie().toString() + "\n" + "Data termine: " + this.getDataTermine().toString();
+        return super.toString() + "Id serie: " + this.getIdSerie().toString() + "\n" + "Data termine: " + this.getDataTermine().toString() + "\nDate escluse: " + this.dateEscluse.toString();
     }
 }

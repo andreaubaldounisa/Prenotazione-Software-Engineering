@@ -10,10 +10,7 @@ import java.time.LocalTime;
 import java.time.ZoneId;
 import java.util.SortedSet;
 import java.util.TreeSet;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -31,11 +28,11 @@ public class PrenotazioneSingolaTest
     private FasciaOraria fasciaOraria;
     private LocalDate dataInizio;
     
-    @BeforeEach
     /**
      * @brief Fixture da eseguire prima di ogni test: crea una nuova istanza della PrenotazioneSingola
      * E' inizializzata con valori validi:
      */
+    @BeforeEach
     public void setUp() 
     {
         aula = new Aula("001", "A", "E", 1,100);
@@ -351,6 +348,20 @@ public class PrenotazioneSingolaTest
         PrenotazioneSingola otherPrenotazione = new PrenotazioneSingola(aula,docente,tipoAttivita,denominazioneAttivita,new FasciaOraria(LocalTime.of(9,00), LocalTime.of(10,00)),dataInizio);
         boolean result = prenotazione.siSovrappone(otherPrenotazione);
         assertTrue(result);
+    }
+   
+    /**
+     * @brief Test del metodo siSovrappone
+     * @post Il test è di successo se non viene rilevata una sovrapposizione
+     */
+    @Test
+    public void testSiSovrappone7() 
+    {
+        System.out.println("Test di siSovrappone: docenti e aula diversi");
+        
+        PrenotazioneSingola otherPrenotazione = new PrenotazioneSingola(new Aula("Codice","Nome","Edificio",1,120),new Docente("Federico","Cavallini","f.cavallini@unisa.it"),tipoAttivita,denominazioneAttivita,new FasciaOraria(LocalTime.of(9,00), LocalTime.of(10,00)),dataInizio);
+        boolean result = prenotazione.siSovrappone(otherPrenotazione);
+        assertFalse(result);
     }
     
     /*
