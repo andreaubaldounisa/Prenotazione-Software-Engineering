@@ -17,6 +17,7 @@ import it.unisa.diem.softeng.Prenotazione.FasciaOraria;
 import it.unisa.diem.softeng.Prenotazione.Prenotazione;
 import java.io.BufferedWriter;
 import java.nio.file.StandardCopyOption;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -157,6 +158,29 @@ public class ArchivioAule {
      * @throws ArchivioException Se il salvataggio su file non riesce (NFC-17).
      */
     public void modificaAula(String codiceOriginale, Aula aulaAggiornata) throws ValidazioneException, ArchivioException {
+                if (codiceOriginale == null || codiceOriginale.trim().isEmpty()) {
+            throw new AulaNonValidaException("Codice originale dell'aula non valido.");
+        }
+        validaDatiAula(aulaAggiornata);
+
+        int indice = trovaIndicePerCodice(codiceOriginale);
+        if (indice == -1) {
+            throw new AulaNonValidaException("Aula non trovata in archivio.");
+        }
+
+        boolean codiceCambiato = !codiceOriginale.trim().equalsIgnoreCase(aulaAggiornata.getCodice().trim());
+        if (codiceCambiato && esisteCodice(aulaAggiornata.getCodice())) {
+            throw new AulaNonValidaException("Il codice " + aulaAggiornata.getCodice() + " è già utilizzato da un'altra aula.");
+        }
+
+        Aula precedente = aule.get(indice);
+        aule.set(indice, aulaAggiornata);
+        try {
+            salvaSuFile();
+        } catch (ArchivioException e) {
+            aule.set(indice, precedente);
+            throw e;
+        }
     }
 
     /**
@@ -166,6 +190,23 @@ public class ArchivioAule {
      * @throws ArchivioException Se il salvataggio su file non riesce (NFC-17).
      */
     public void rimuoviAula(String codice) throws ValidazioneException, ArchivioException {
+                int indice = trovaIndicePerCodice(codice);
+        if (indice == -1) {
+            throw new AulaNonValidaException("Aula non trovata in archivio.");
+        }
+        Aula daRimuovere = aule.get(indice);
+
+        if (registroPrenotazioni != null && registroPrenotazioni.haPrenotazioniAttivePerAula(daRimuovere)) {
+            throw new AulaNonValidaException("Impossibile eliminare l'aula: esistono prenotazioni future o in corso associate.");
+        }
+
+        aule.remove(indice);
+        try {
+            salvaSuFile();
+        } catch (ArchivioException e) {
+            aule.add(indice, daRimuovere);
+            throw e;
+        }
     }
 
     /**
@@ -173,7 +214,7 @@ public class ArchivioAule {
      * @return Lista non modificabile delle aule.
      */
     public List<Aula> getTutteLeAule() {
-        return null;
+        return Collections.unmodifiableList(new ArrayList<>(aule));
     }
 
     /**
@@ -184,7 +225,50 @@ public class ArchivioAule {
      * @throws ValidazioneException Se il valore di ricerca non è valido (es. capienza non numerica).
      */
     public List<Aula> cercaAule(CriterioRicercaAule criterio, String valore) throws ValidazioneException {
-        return null;
+                if (criterio == null) {
+            throw new AulaNonValidaException("Criterio di ricerca non specificato.");
+        }
+        String testo = valore == null ? "" : valore.trim();
+        if (testo.isEmpty()) {
+            return getTutteLeAule();
+        }
+
+        List<Aula> risultati = new ArrayList<>();
+        switch (criterio) {
+            case CODICE:
+                String codiceCercato = testo.toLowerCase();
+                for (Aula a : aule) {
+                    if (a.getCodice().toLowerCase().contains(codiceCercato)) {
+                        risultati.add(a);
+                    }
+                }
+                break;
+            case NOME:
+                String nomeCercato = testo.toLowerCase();
+                for (Aula a : aule) {
+                    if (a.getNome().toLowerCase().contains(nomeCercato)) {
+                        risultati.add(a);
+                    }
+                }
+                break;
+            case CAPIENZA_MINIMA:
+                int capienzaMinima;
+                try {
+                    capienzaMinima = Integer.parseInt(testo);
+                } catch (NumberFormatException e) {
+                    throw new AulaNonValidaException("La capienza minima deve essere un numero intero.");
+                }
+                if (capienzaMinima < 1) {
+                    throw new AulaNonValidaException("La capienza minima deve essere almeno 1.");
+                }
+                for (Aula a : aule) {
+                    if (a.getCapienza() >= capienzaMinima) {
+                        risultati.add(a);
+                    }
+                }
+                break;
+        }
+        return risultati;
     }
 
     /**
@@ -235,7 +319,20 @@ public class ArchivioAule {
      * @return true se il codice è già presente in archivio, false altrimenti.
      */
     public boolean esisteCodice(String codice) {
-        return false;
+                return trovaIndicePerCodice(codice) != -1;
+    }
+
+    private int trovaIndicePerCodice(String codice) {
+        if (codice == null) {
+            return -1;
+        }
+        String norm = codice.trim();
+        for (int i = 0; i < aule.size(); i++) {
+            if (aule.get(i).getCodice().equalsIgnoreCase(norm)) {
+                return i;
+            }
+        }
+        return -1;
     }
 
     /**
