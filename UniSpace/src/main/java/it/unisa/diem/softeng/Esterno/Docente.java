@@ -108,4 +108,19 @@ public class Docente {
         String normalized = this.email == null ? null : this.email.trim().toLowerCase(Locale.ROOT);
         return Objects.hashCode(normalized);
     }
+    
+    /**
+     * @brief Override del metodo toString di Object.
+     * @post Restituisce una rappresentazione testuale del docente.
+     */
+    @Override
+    public String toString()
+    {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Nome: ").append(this.getNome());
+        sb.append("Cognome: ").append(this.getCognome());
+        sb.append("E-mail: ").append(this.getEmail());
+        
+        return sb.toString();
+    }
 }
