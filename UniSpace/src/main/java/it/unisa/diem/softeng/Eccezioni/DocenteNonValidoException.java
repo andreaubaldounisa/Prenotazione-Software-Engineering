@@ -17,7 +17,8 @@ package it.unisa.diem.softeng.Eccezioni;
  * @class DocenteNonValidoException
  * @brief Segnala dati del docente non validi, e-mail non univoca o criterio di ricerca non valido.
  */
-public class DocenteNonValidoException extends Exception {
+public class DocenteNonValidoException extends ValidazioneException
+{
 
     /**
      * @brief Costruisce l'eccezione con un messaggio descrittivo.
