@@ -20,4 +20,6 @@ remove ValidazioneException
 remove PrenotazioneNonValidaException
 remove AulaNonValidaException
 remove DocenteNonValidoException
+remove ComparatorePrenotazioniCronologicamente
+
 @enduml

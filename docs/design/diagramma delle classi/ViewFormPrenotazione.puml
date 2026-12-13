@@ -38,6 +38,7 @@ class FormPrenotazioneView
     - tipologiaBox : VBox
     - lbTipologia : Label
     - tipologiaRow : HBox
+    - rbGroup : ToggleGroup
     - rbSingola : RadioButton
     - rbRicorrente : RadioButton
 
@@ -77,6 +78,7 @@ class FormPrenotazioneView
     'Pulsanti
     - separatore : Separator
     - rigaPulsanti : HBox
+    - spaziatorePulsanti : Region
     - btAnnulla : Button
     - btSalva : Button
 
@@ -95,6 +97,7 @@ class FormPrenotazioneView
     'Metodi:
     + FormPrenotazioneView()
     - layout() : void
+    - applicaStili() : void
 
     + getRoot() : Parent
 
@@ -120,7 +123,6 @@ class FormPrenotazioneView
     + setDocenti(docenti: Collection<Docente>): void
     ' Blocca i campi non modificabili in modalita' modifica (UI-4)
     + setCampiModificabili(natura: boolean, dataInizio: boolean): void
-    + pulisci(): void
     + chiudi() : void
 }
 

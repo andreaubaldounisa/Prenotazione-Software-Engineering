@@ -5,6 +5,8 @@
  */
 package  it.unisa.diem.softeng;
 
+import it.unisa.diem.softeng.Eccezioni.ArchivioException;
+import it.unisa.diem.softeng.Eccezioni.DocenteNonValidoException;
 import java.util.List;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -15,6 +17,8 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import it.unisa.diem.softeng.Esterno.*;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  *
@@ -501,10 +505,22 @@ public class DocenteView extends BorderPane {
             String email = txtEmail.getText();
 
             if (vecchiaEmailSelezionata == null) {
-                controller.aggiungiDocente(nome, cognome, email);
+                try {
+                    controller.aggiungiDocente(nome, cognome, email);
+                } catch (DocenteNonValidoException ex) {
+                    Logger.getLogger(DocenteView.class.getName()).log(Level.SEVERE, null, ex);
+                } catch (ArchivioException ex) {
+                    Logger.getLogger(DocenteView.class.getName()).log(Level.SEVERE, null, ex);
+                }
             } else {
                 Docente nuoviDati = new Docente(nome, cognome, email);
-                controller.modificaDocente(vecchiaEmailSelezionata, nuoviDati);
+                try {
+                    controller.modificaDocente(vecchiaEmailSelezionata, nuoviDati);
+                } catch (DocenteNonValidoException ex) {
+                    Logger.getLogger(DocenteView.class.getName()).log(Level.SEVERE, null, ex);
+                } catch (ArchivioException ex) {
+                    Logger.getLogger(DocenteView.class.getName()).log(Level.SEVERE, null, ex);
+                }
             }
         });
 
@@ -514,7 +530,11 @@ public class DocenteView extends BorderPane {
                 if (selezionato == null) {
                     selezionato = new Docente(txtNome.getText(), txtCognome.getText(), txtEmail.getText());
                 }
-                controller.rimuoviDocente(selezionato);
+                try {
+                    controller.rimuoviDocente(selezionato);
+                } catch (ArchivioException ex) {
+                    Logger.getLogger(DocenteView.class.getName()).log(Level.SEVERE, null, ex);
+                }
             }
         });
     }

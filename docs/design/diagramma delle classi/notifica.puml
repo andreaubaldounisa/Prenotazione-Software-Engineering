@@ -31,6 +31,7 @@ package "Notifica"
     class NotificaEmail
     {   
         - configurazione : ConfigurazioneMail
+        - sessione : Session
 
         + NotificaEmail(configurazione : ConfigurazioneMail)
         + inviaRicevuta(p : Prenotazione, msg : String) : void
@@ -43,16 +44,21 @@ package "Notifica"
         - mittente : String 
         - utente : String 
         - password : String 
-
-        'Legge i parametri dal file; se manca o è incompleto non interrompe l'applicazione (NFC-25)
-        + ConfigurazioneMail(fileConfigurazione : File)
+        - {static} fileConfigurazione : File
         
+        + {static} leggiConfigurazioneMail() : void
+
         + getHost() : String 
         + getPorta() : int 
         + getMittente() : String 
         + getUtente() : String 
-        - getPassword() : String 
+        ~ getPassword() : String 
         + isCompleta() : boolean
+    }
+
+    class ScriviConfigurazioneMail
+    {
+        + {static} salvaConfigurazioneMail(host : String, porta : int, mittente : String, utente : String, password : String) : void
     }
 }
 
@@ -65,5 +71,6 @@ Notificatore ..> NotificaException : può sollevare
 NotificaEmail ..> NotificaException : può sollevare
 NotificaEmail ..> Docente : dipende da
 NotificaEmail ..> Prenotazione : dipende da
+NotificaEmail ..> ScriviConfigurazioneMail: dipende da
 NotificaEmail --> ConfigurazioneMail
 @enduml

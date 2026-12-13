@@ -1,139 +1,157 @@
-<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="1228px" preserveAspectRatio="none" style="width:1187px;height:1228px;" version="1.1" viewBox="0 0 1187 1228" width="1187px" zoomAndPan="magnify">
+<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="1421px" preserveAspectRatio="none" style="width:1187px;height:1421px;" version="1.1" viewBox="0 0 1187 1421" width="1187px" zoomAndPan="magnify">
     <defs/>
     <g>
         <!--MD5=[a1d31a344bc10bd4b165aee1e1835e5c]
 cluster Prenotazione-->
-        <polygon fill="#FFFFFF" points="270,749,369,749,376,772.6094,1074,772.6094,1074,1204,270,1204,270,749" style="stroke:#000000;stroke-width:1.5;"/>
-        <line style="stroke:#000000;stroke-width:1.5;" x1="270" x2="376" y1="772.6094" y2="772.6094"/>
-        <text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="93" x="274" y="765.5332">Prenotazione</text>
+        <polygon fill="#FFFFFF" points="247,859,346,859,353,882.6094,1097,882.6094,1097,1397,247,1397,247,859" style="stroke:#000000;stroke-width:1.5;"/>
+        <line style="stroke:#000000;stroke-width:1.5;" x1="247" x2="353" y1="882.6094" y2="882.6094"/>
+        <text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="93" x="251" y="875.5332">Prenotazione</text>
         <!--MD5=[2878f07f100acb229dadd56c87f4e362]
 cluster Filtri-->
-        <polygon fill="#FFFFFF" points="716,372,754,372,761,395.6094,960,395.6094,960,486,716,486,716,372" style="stroke:#000000;stroke-width:1.5;"/>
-        <line style="stroke:#000000;stroke-width:1.5;" x1="716" x2="761" y1="395.6094" y2="395.6094"/>
-        <text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="32" x="720" y="388.5332">Filtri</text>
+        <polygon fill="#FFFFFF" points="716,441,754,441,761,464.6094,960,464.6094,960,555,716,555,716,441" style="stroke:#000000;stroke-width:1.5;"/>
+        <line style="stroke:#000000;stroke-width:1.5;" x1="716" x2="761" y1="464.6094" y2="464.6094"/>
+        <text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="32" x="720" y="457.5332">Filtri</text>
         <!--MD5=[5992a8b20f60e1a86c80eac811b4443c]
 cluster Validazione-->
-        <polygon fill="#FFFFFF" points="984,372,1070,372,1077,395.6094,1170,395.6094,1170,486,984,486,984,372" style="stroke:#000000;stroke-width:1.5;"/>
-        <line style="stroke:#000000;stroke-width:1.5;" x1="984" x2="1077" y1="395.6094" y2="395.6094"/>
-        <text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="80" x="988" y="388.5332">Validazione</text>
+        <polygon fill="#FFFFFF" points="984,441,1070,441,1077,464.6094,1170,464.6094,1170,555,984,555,984,441" style="stroke:#000000;stroke-width:1.5;"/>
+        <line style="stroke:#000000;stroke-width:1.5;" x1="984" x2="1077" y1="464.6094" y2="464.6094"/>
+        <text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="80" x="988" y="457.5332">Validazione</text>
         <!--MD5=[ab7f80c6d30a30c34b2be6e7e2099697]
 cluster Persistenza e Gestione delle Prenotazioni-->
-        <polygon fill="#FFFFFF" points="16,6,316,6,323,29.6094,692,29.6094,692,716,16,716,16,6" style="stroke:#000000;stroke-width:1.5;"/>
+        <polygon fill="#FFFFFF" points="16,6,316,6,323,29.6094,692,29.6094,692,826,16,826,16,6" style="stroke:#000000;stroke-width:1.5;"/>
         <line style="stroke:#000000;stroke-width:1.5;" x1="16" x2="323" y1="29.6094" y2="29.6094"/>
         <text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="294" x="20" y="22.5332">Persistenza e Gestione delle Prenotazioni</text>
         <!--MD5=[a1ff96ea83d85d73135e9ddfdb1f10be]
 class Prenotazione-->
-        <rect codeLine="13" fill="#FEFECE" height="403.3438" id="Prenotazione" style="stroke:#A80036;stroke-width:1.5;" width="771" x="286.5" y="785"/>
-        <ellipse cx="629.75" cy="805.7227" fill="#A9DCDF" rx="11" ry="11" style="stroke:#A80036;stroke-width:1.0;"/>
-        <path d="M631.9375,807.4883 L627.7969,807.4883 L627.375,808.5195 L627.7969,808.5195 Q628.4063,808.5195 628.6719,808.7539 Q628.9375,808.9883 628.9375,809.3789 Q628.9375,809.7539 628.6719,809.9883 Q628.4063,810.2227 627.7969,810.2227 L625.5,810.2227 Q624.8906,810.2227 624.6328,809.9883 Q624.375,809.7539 624.375,809.3633 Q624.375,808.9883 624.6484,808.7461 Q624.9219,808.5039 625.5469,808.5195 L628.2188,801.8633 L627.1094,801.8633 Q626.5,801.8633 626.2344,801.6289 Q625.9688,801.3945 625.9688,801.0039 Q625.9688,800.6289 626.2344,800.3945 Q626.5,800.1602 627.1094,800.1602 L630.7813,800.1602 L634.1719,808.5195 Q634.7656,808.5195 634.9531,808.6602 Q635.3438,808.9258 635.3438,809.3789 Q635.3438,809.7539 635.0859,809.9883 Q634.8281,810.2227 634.2188,810.2227 L631.9219,810.2227 Q631.3125,810.2227 631.0469,809.9883 Q630.7813,809.7539 630.7813,809.3633 Q630.7813,808.9883 631.0469,808.7539 Q631.3125,808.5195 631.9219,808.5195 L632.3438,808.5195 L631.9375,807.4883 Z M631.2188,805.7852 L629.8594,802.4102 L628.4844,805.7852 L631.2188,805.7852 Z " fill="#000000"/>
-        <text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="58" x="659.25" y="802.457">«abstract»</text>
-        <text fill="#000000" font-family="sans-serif" font-size="13" font-style="italic" lengthAdjust="spacing" textLength="76" x="650.25" y="818.5889">Prenotazione</text>
-        <line style="stroke:#A80036;stroke-width:1.5;" x1="287.5" x2="1056.5" y1="826.4453" y2="826.4453"/>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="294.5" y="834.4453"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="142" x="306.5" y="841.8643">denominazioneAttivita : String</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="294.5" y="848.2813"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="102" x="306.5" y="855.7002">dataInizio : LocalDate</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="294.5" y="862.1172"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="63" x="306.5" y="869.5361">final id : UUID</text>
-        <line style="stroke:#A80036;stroke-width:1.5;" x1="287.5" x2="1056.5" y1="875.9531" y2="875.9531"/>
-        <ellipse cx="297.5" cy="886.9531" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="745" x="306.5" y="891.3721">Prenotazione(aula : Aula , docente : Docente , tipoAttivita : TipoAttivita , denominazioneAttivita : String , fasciaOraria : FasciaOraria , dataInizio : LocalDate )</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="309.5" y="905.208"/>
-        <ellipse cx="297.5" cy="914.625" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="76" x="306.5" y="919.0439">getAula() : Aula</text>
-        <ellipse cx="297.5" cy="928.4609" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="112" x="306.5" y="932.8799">getDocente() : Docente</text>
-        <ellipse cx="297.5" cy="942.2969" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="138" x="306.5" y="946.7158">getTipoAttivita() : TipoAttivita</text>
-        <ellipse cx="297.5" cy="956.1328" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="166" x="306.5" y="960.5518">getDenominazioneAttivita() : String</text>
-        <ellipse cx="297.5" cy="969.9688" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="156" x="306.5" y="974.3877">getFasciaOraria() : FasciaOraria</text>
-        <ellipse cx="297.5" cy="983.8047" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="126" x="306.5" y="988.2236">getDataInizio() : LocalDate</text>
-        <ellipse cx="297.5" cy="997.6406" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="63" x="306.5" y="1002.0596">getId() : UUID</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="309.5" y="1015.8955"/>
-        <ellipse cx="297.5" cy="1025.3125" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" font-style="italic" lengthAdjust="spacing" textLength="118" x="306.5" y="1029.7314">isRicorrente() : boolean</text>
-        <ellipse cx="297.5" cy="1039.1484" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" font-style="italic" lengthAdjust="spacing" textLength="224" x="306.5" y="1043.5674">getDateOccorrenze() : SortedSet&lt;LocalDate&gt;</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="309.5" y="1057.4033"/>
-        <ellipse cx="297.5" cy="1066.8203" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="205" x="306.5" y="1071.2393">getStato(clock : Clock) : StatoPrenotazione</text>
-        <ellipse cx="297.5" cy="1080.6563" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="289" x="306.5" y="1085.0752">getStato(data : LocalDate, clock : Clock) : StatoPrenotazione</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="309.5" y="1098.9111"/>
-        <ellipse cx="297.5" cy="1108.3281" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="282" x="306.5" y="1112.7471">siSovrappone(otherPrenotazione : Prenotazione) : boolean</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="309.5" y="1126.583"/>
-        <ellipse cx="297.5" cy="1136" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="141" x="306.5" y="1140.4189">equals(obj : Object) : boolean</text>
-        <ellipse cx="297.5" cy="1149.8359" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="77" x="306.5" y="1154.2549">hashCode() : int</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="309.5" y="1168.0908"/>
-        <ellipse cx="297.5" cy="1177.5078" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="82" x="306.5" y="1181.9268">toString() : String</text>
+        <rect codeLine="13" fill="#FEFECE" height="486.3594" id="Prenotazione" style="stroke:#A80036;stroke-width:1.5;" width="817" x="263.5" y="895"/>
+        <ellipse cx="629.75" cy="915.7227" fill="#A9DCDF" rx="11" ry="11" style="stroke:#A80036;stroke-width:1.0;"/>
+        <path d="M631.9375,917.4883 L627.7969,917.4883 L627.375,918.5195 L627.7969,918.5195 Q628.4063,918.5195 628.6719,918.7539 Q628.9375,918.9883 628.9375,919.3789 Q628.9375,919.7539 628.6719,919.9883 Q628.4063,920.2227 627.7969,920.2227 L625.5,920.2227 Q624.8906,920.2227 624.6328,919.9883 Q624.375,919.7539 624.375,919.3633 Q624.375,918.9883 624.6484,918.7461 Q624.9219,918.5039 625.5469,918.5195 L628.2188,911.8633 L627.1094,911.8633 Q626.5,911.8633 626.2344,911.6289 Q625.9688,911.3945 625.9688,911.0039 Q625.9688,910.6289 626.2344,910.3945 Q626.5,910.1602 627.1094,910.1602 L630.7813,910.1602 L634.1719,918.5195 Q634.7656,918.5195 634.9531,918.6602 Q635.3438,918.9258 635.3438,919.3789 Q635.3438,919.7539 635.0859,919.9883 Q634.8281,920.2227 634.2188,920.2227 L631.9219,920.2227 Q631.3125,920.2227 631.0469,919.9883 Q630.7813,919.7539 630.7813,919.3633 Q630.7813,918.9883 631.0469,918.7539 Q631.3125,918.5195 631.9219,918.5195 L632.3438,918.5195 L631.9375,917.4883 Z M631.2188,915.7852 L629.8594,912.4102 L628.4844,915.7852 L631.2188,915.7852 Z " fill="#000000"/>
+        <text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="58" x="659.25" y="912.457">«abstract»</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" font-style="italic" lengthAdjust="spacing" textLength="76" x="650.25" y="928.5889">Prenotazione</text>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="264.5" x2="1079.5" y1="936.4453" y2="936.4453"/>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="271.5" y="944.4453"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="51" x="283.5" y="951.8643">aula : Aula</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="271.5" y="958.2813"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="88" x="283.5" y="965.7002">docente : Docente</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="271.5" y="972.1172"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="112" x="283.5" y="979.5361">tipoAttivita : TipoAttivita</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="271.5" y="985.9531"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="142" x="283.5" y="993.3721">denominazioneAttivita : String</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="271.5" y="999.7891"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="131" x="283.5" y="1007.208">fasciaOraria : FasciaOraria</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="271.5" y="1013.625"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="102" x="283.5" y="1021.0439">dataInizio : LocalDate</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="271.5" y="1027.4609"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="63" x="283.5" y="1034.8799">final id : UUID</text>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="264.5" x2="1079.5" y1="1041.2969" y2="1041.2969"/>
+        <ellipse cx="274.5" cy="1052.2969" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="745" x="283.5" y="1056.7158">Prenotazione(aula : Aula , docente : Docente , tipoAttivita : TipoAttivita , denominazioneAttivita : String , fasciaOraria : FasciaOraria , dataInizio : LocalDate )</text>
+        <ellipse cx="274.5" cy="1066.1328" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="791" x="283.5" y="1070.5518">Prenotazione(id : UUID, aula : Aula , docente : Docente , tipoAttivita : TipoAttivita , denominazioneAttivita : String , fasciaOraria : FasciaOraria , dataInizio : LocalDate )</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="286.5" y="1084.3877"/>
+        <ellipse cx="274.5" cy="1093.8047" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="76" x="283.5" y="1098.2236">getAula() : Aula</text>
+        <ellipse cx="274.5" cy="1107.6406" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="112" x="283.5" y="1112.0596">getDocente() : Docente</text>
+        <ellipse cx="274.5" cy="1121.4766" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="138" x="283.5" y="1125.8955">getTipoAttivita() : TipoAttivita</text>
+        <ellipse cx="274.5" cy="1135.3125" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="166" x="283.5" y="1139.7314">getDenominazioneAttivita() : String</text>
+        <ellipse cx="274.5" cy="1149.1484" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="156" x="283.5" y="1153.5674">getFasciaOraria() : FasciaOraria</text>
+        <ellipse cx="274.5" cy="1162.9844" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="126" x="283.5" y="1167.4033">getDataInizio() : LocalDate</text>
+        <ellipse cx="274.5" cy="1176.8203" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="63" x="283.5" y="1181.2393">getId() : UUID</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="286.5" y="1195.0752"/>
+        <ellipse cx="274.5" cy="1204.4922" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" font-style="italic" lengthAdjust="spacing" textLength="118" x="283.5" y="1208.9111">isRicorrente() : boolean</text>
+        <ellipse cx="274.5" cy="1218.3281" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" font-style="italic" lengthAdjust="spacing" textLength="224" x="283.5" y="1222.7471">getDateOccorrenze() : SortedSet&lt;LocalDate&gt;</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="286.5" y="1236.583"/>
+        <ellipse cx="274.5" cy="1246" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="205" x="283.5" y="1250.4189">getStato(clock : Clock) : StatoPrenotazione</text>
+        <ellipse cx="274.5" cy="1259.8359" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="289" x="283.5" y="1264.2549">getStato(data : LocalDate, clock : Clock) : StatoPrenotazione</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="286.5" y="1278.0908"/>
+        <ellipse cx="274.5" cy="1287.5078" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" font-style="italic" lengthAdjust="spacing" textLength="288" x="283.5" y="1291.9268">siSovrappone(otherPrenotazione : Prenotazione) : boolean</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="286.5" y="1305.7627"/>
+        <ellipse cx="274.5" cy="1315.1797" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="141" x="283.5" y="1319.5986">equals(obj : Object) : boolean</text>
+        <ellipse cx="274.5" cy="1329.0156" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="77" x="283.5" y="1333.4346">hashCode() : int</text>
+        <ellipse cx="274.5" cy="1342.8516" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="160" x="283.5" y="1347.2705">compareTo(p : Prenotazione) : int</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="286.5" y="1361.1064"/>
+        <ellipse cx="274.5" cy="1370.5234" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="82" x="283.5" y="1374.9424">toString() : String</text>
         <!--MD5=[01a7bdac6db05347a8b8d75625466cc3]
 class Filtrabile-->
-        <rect codeLine="16" fill="#FEFECE" height="61.8359" id="Filtrabile" style="stroke:#A80036;stroke-width:1.5;" width="211" x="732.5" y="408"/>
-        <ellipse cx="808.75" cy="424" fill="#B4A7E5" rx="11" ry="11" style="stroke:#A80036;stroke-width:1.0;"/>
-        <path d="M809.7031,420.6406 L809.7031,427.2969 L811.4219,427.2969 Q812.0313,427.2969 812.2969,427.5313 Q812.5625,427.7656 812.5625,428.1563 Q812.5625,428.5313 812.2969,428.7656 Q812.0313,429 811.4219,429 L806.2813,429 Q805.6719,429 805.4063,428.7656 Q805.1406,428.5313 805.1406,428.1406 Q805.1406,427.7656 805.4063,427.5313 Q805.6719,427.2969 806.2813,427.2969 L808,427.2969 L808,420.6406 L806.2813,420.6406 Q805.6719,420.6406 805.4063,420.4063 Q805.1406,420.1719 805.1406,419.7813 Q805.1406,419.4063 805.4063,419.1719 Q805.6719,418.9375 806.2813,418.9375 L811.4219,418.9375 Q812.0313,418.9375 812.2969,419.1719 Q812.5625,419.4063 812.5625,419.7813 Q812.5625,420.1719 812.2969,420.4063 Q812.0313,420.6406 811.4219,420.6406 L809.7031,420.6406 Z " fill="#000000"/>
-        <text fill="#000000" font-family="sans-serif" font-size="13" font-style="italic" lengthAdjust="spacing" textLength="50" x="829.25" y="429.3193">Filtrabile</text>
-        <line style="stroke:#A80036;stroke-width:1.5;" x1="733.5" x2="942.5" y1="440" y2="440"/>
-        <line style="stroke:#A80036;stroke-width:1.5;" x1="733.5" x2="942.5" y1="448" y2="448"/>
-        <ellipse cx="743.5" cy="459" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="185" x="752.5" y="463.4189">checkFilter(p : Prenotazione) : boolean</text>
+        <rect codeLine="16" fill="#FEFECE" height="61.8359" id="Filtrabile" style="stroke:#A80036;stroke-width:1.5;" width="211" x="732.5" y="477"/>
+        <ellipse cx="808.75" cy="493" fill="#B4A7E5" rx="11" ry="11" style="stroke:#A80036;stroke-width:1.0;"/>
+        <path d="M809.7031,489.6406 L809.7031,496.2969 L811.4219,496.2969 Q812.0313,496.2969 812.2969,496.5313 Q812.5625,496.7656 812.5625,497.1563 Q812.5625,497.5313 812.2969,497.7656 Q812.0313,498 811.4219,498 L806.2813,498 Q805.6719,498 805.4063,497.7656 Q805.1406,497.5313 805.1406,497.1406 Q805.1406,496.7656 805.4063,496.5313 Q805.6719,496.2969 806.2813,496.2969 L808,496.2969 L808,489.6406 L806.2813,489.6406 Q805.6719,489.6406 805.4063,489.4063 Q805.1406,489.1719 805.1406,488.7813 Q805.1406,488.4063 805.4063,488.1719 Q805.6719,487.9375 806.2813,487.9375 L811.4219,487.9375 Q812.0313,487.9375 812.2969,488.1719 Q812.5625,488.4063 812.5625,488.7813 Q812.5625,489.1719 812.2969,489.4063 Q812.0313,489.6406 811.4219,489.6406 L809.7031,489.6406 Z " fill="#000000"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" font-style="italic" lengthAdjust="spacing" textLength="50" x="829.25" y="498.3193">Filtrabile</text>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="733.5" x2="942.5" y1="509" y2="509"/>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="733.5" x2="942.5" y1="517" y2="517"/>
+        <ellipse cx="743.5" cy="528" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="185" x="752.5" y="532.4189">checkFilter(p : Prenotazione) : boolean</text>
         <!--MD5=[04bd32fae8845a918df2653c3f598b32]
 class Validatore-->
-        <rect codeLine="25" fill="#FEFECE" height="61.8359" id="Validatore" style="stroke:#A80036;stroke-width:1.5;" width="153" x="1000.5" y="408"/>
-        <ellipse cx="1038.9" cy="424" fill="#B4A7E5" rx="11" ry="11" style="stroke:#A80036;stroke-width:1.0;"/>
-        <path d="M1039.8531,420.6406 L1039.8531,427.2969 L1041.5719,427.2969 Q1042.1813,427.2969 1042.4469,427.5313 Q1042.7125,427.7656 1042.7125,428.1563 Q1042.7125,428.5313 1042.4469,428.7656 Q1042.1813,429 1041.5719,429 L1036.4313,429 Q1035.8219,429 1035.5563,428.7656 Q1035.2906,428.5313 1035.2906,428.1406 Q1035.2906,427.7656 1035.5563,427.5313 Q1035.8219,427.2969 1036.4313,427.2969 L1038.15,427.2969 L1038.15,420.6406 L1036.4313,420.6406 Q1035.8219,420.6406 1035.5563,420.4063 Q1035.2906,420.1719 1035.2906,419.7813 Q1035.2906,419.4063 1035.5563,419.1719 Q1035.8219,418.9375 1036.4313,418.9375 L1041.5719,418.9375 Q1042.1813,418.9375 1042.4469,419.1719 Q1042.7125,419.4063 1042.7125,419.7813 Q1042.7125,420.1719 1042.4469,420.4063 Q1042.1813,420.6406 1041.5719,420.6406 L1039.8531,420.6406 Z " fill="#000000"/>
-        <text fill="#000000" font-family="sans-serif" font-size="13" font-style="italic" lengthAdjust="spacing" textLength="58" x="1058.1" y="429.3193">Validatore</text>
-        <rect fill="#FFFFFF" height="17.0938" style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" width="9" x="1147.5" y="405"/>
-        <text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="7" x="1148.5" y="418.457">T</text>
-        <line style="stroke:#A80036;stroke-width:1.5;" x1="1001.5" x2="1152.5" y1="440" y2="440"/>
-        <line style="stroke:#A80036;stroke-width:1.5;" x1="1001.5" x2="1152.5" y1="448" y2="448"/>
-        <ellipse cx="1011.5" cy="459" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" font-style="italic" lengthAdjust="spacing" textLength="127" x="1020.5" y="463.4189">valida(elemento : T) : void</text>
+        <rect codeLine="25" fill="#FEFECE" height="61.8359" id="Validatore" style="stroke:#A80036;stroke-width:1.5;" width="153" x="1000.5" y="477"/>
+        <ellipse cx="1038.9" cy="493" fill="#B4A7E5" rx="11" ry="11" style="stroke:#A80036;stroke-width:1.0;"/>
+        <path d="M1039.8531,489.6406 L1039.8531,496.2969 L1041.5719,496.2969 Q1042.1813,496.2969 1042.4469,496.5313 Q1042.7125,496.7656 1042.7125,497.1563 Q1042.7125,497.5313 1042.4469,497.7656 Q1042.1813,498 1041.5719,498 L1036.4313,498 Q1035.8219,498 1035.5563,497.7656 Q1035.2906,497.5313 1035.2906,497.1406 Q1035.2906,496.7656 1035.5563,496.5313 Q1035.8219,496.2969 1036.4313,496.2969 L1038.15,496.2969 L1038.15,489.6406 L1036.4313,489.6406 Q1035.8219,489.6406 1035.5563,489.4063 Q1035.2906,489.1719 1035.2906,488.7813 Q1035.2906,488.4063 1035.5563,488.1719 Q1035.8219,487.9375 1036.4313,487.9375 L1041.5719,487.9375 Q1042.1813,487.9375 1042.4469,488.1719 Q1042.7125,488.4063 1042.7125,488.7813 Q1042.7125,489.1719 1042.4469,489.4063 Q1042.1813,489.6406 1041.5719,489.6406 L1039.8531,489.6406 Z " fill="#000000"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" font-style="italic" lengthAdjust="spacing" textLength="58" x="1058.1" y="498.3193">Validatore</text>
+        <rect fill="#FFFFFF" height="17.0938" style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" width="9" x="1147.5" y="474"/>
+        <text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="7" x="1148.5" y="487.457">T</text>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="1001.5" x2="1152.5" y1="509" y2="509"/>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="1001.5" x2="1152.5" y1="517" y2="517"/>
+        <ellipse cx="1011.5" cy="528" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" font-style="italic" lengthAdjust="spacing" textLength="127" x="1020.5" y="532.4189">valida(elemento : T) : void</text>
         <!--MD5=[27e645423a6c03b7c62770042bceabef]
 class Archivio-->
-        <rect codeLine="15" fill="#FEFECE" height="75.6719" id="Archivio" style="stroke:#A80036;stroke-width:1.5;" width="123" x="292.5" y="401"/>
-        <ellipse cx="322.8" cy="417" fill="#B4A7E5" rx="11" ry="11" style="stroke:#A80036;stroke-width:1.0;"/>
-        <path d="M323.7531,413.6406 L323.7531,420.2969 L325.4719,420.2969 Q326.0813,420.2969 326.3469,420.5313 Q326.6125,420.7656 326.6125,421.1563 Q326.6125,421.5313 326.3469,421.7656 Q326.0813,422 325.4719,422 L320.3313,422 Q319.7219,422 319.4563,421.7656 Q319.1906,421.5313 319.1906,421.1406 Q319.1906,420.7656 319.4563,420.5313 Q319.7219,420.2969 320.3313,420.2969 L322.05,420.2969 L322.05,413.6406 L320.3313,413.6406 Q319.7219,413.6406 319.4563,413.4063 Q319.1906,413.1719 319.1906,412.7813 Q319.1906,412.4063 319.4563,412.1719 Q319.7219,411.9375 320.3313,411.9375 L325.4719,411.9375 Q326.0813,411.9375 326.3469,412.1719 Q326.6125,412.4063 326.6125,412.7813 Q326.6125,413.1719 326.3469,413.4063 Q326.0813,413.6406 325.4719,413.6406 L323.7531,413.6406 Z " fill="#000000"/>
-        <text fill="#000000" font-family="sans-serif" font-size="13" font-style="italic" lengthAdjust="spacing" textLength="46" x="340.2" y="422.3193">Archivio</text>
-        <rect fill="#FFFFFF" height="17.0938" style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" width="9" x="409.5" y="398"/>
-        <text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="7" x="410.5" y="411.457">T</text>
-        <line style="stroke:#A80036;stroke-width:1.5;" x1="293.5" x2="414.5" y1="433" y2="433"/>
-        <line style="stroke:#A80036;stroke-width:1.5;" x1="293.5" x2="414.5" y1="441" y2="441"/>
-        <ellipse cx="303.5" cy="452" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" font-style="italic" lengthAdjust="spacing" textLength="97" x="312.5" y="456.4189">salva(dati : T) : void</text>
-        <ellipse cx="303.5" cy="465.8359" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" font-style="italic" lengthAdjust="spacing" textLength="55" x="312.5" y="470.2549">carica() : T</text>
+        <rect codeLine="15" fill="#FEFECE" height="75.6719" id="Archivio" style="stroke:#A80036;stroke-width:1.5;" width="123" x="292.5" y="470"/>
+        <ellipse cx="322.8" cy="486" fill="#B4A7E5" rx="11" ry="11" style="stroke:#A80036;stroke-width:1.0;"/>
+        <path d="M323.7531,482.6406 L323.7531,489.2969 L325.4719,489.2969 Q326.0813,489.2969 326.3469,489.5313 Q326.6125,489.7656 326.6125,490.1563 Q326.6125,490.5313 326.3469,490.7656 Q326.0813,491 325.4719,491 L320.3313,491 Q319.7219,491 319.4563,490.7656 Q319.1906,490.5313 319.1906,490.1406 Q319.1906,489.7656 319.4563,489.5313 Q319.7219,489.2969 320.3313,489.2969 L322.05,489.2969 L322.05,482.6406 L320.3313,482.6406 Q319.7219,482.6406 319.4563,482.4063 Q319.1906,482.1719 319.1906,481.7813 Q319.1906,481.4063 319.4563,481.1719 Q319.7219,480.9375 320.3313,480.9375 L325.4719,480.9375 Q326.0813,480.9375 326.3469,481.1719 Q326.6125,481.4063 326.6125,481.7813 Q326.6125,482.1719 326.3469,482.4063 Q326.0813,482.6406 325.4719,482.6406 L323.7531,482.6406 Z " fill="#000000"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" font-style="italic" lengthAdjust="spacing" textLength="46" x="340.2" y="491.3193">Archivio</text>
+        <rect fill="#FFFFFF" height="17.0938" style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" width="9" x="409.5" y="467"/>
+        <text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="7" x="410.5" y="480.457">T</text>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="293.5" x2="414.5" y1="502" y2="502"/>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="293.5" x2="414.5" y1="510" y2="510"/>
+        <ellipse cx="303.5" cy="521" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" font-style="italic" lengthAdjust="spacing" textLength="97" x="312.5" y="525.4189">salva(dati : T) : void</text>
+        <ellipse cx="303.5" cy="534.8359" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" font-style="italic" lengthAdjust="spacing" textLength="55" x="312.5" y="539.2549">carica() : T</text>
         <!--MD5=[6c5b4fb4781370869967248852616643]
 class ArchivioPrenotazioniFile-->
-        <rect codeLine="22" fill="#FEFECE" height="144.8516" id="ArchivioPrenotazioniFile" style="stroke:#A80036;stroke-width:1.5;" width="530" x="89" y="555"/>
-        <ellipse cx="280.75" cy="571" fill="#ADD1B2" rx="11" ry="11" style="stroke:#A80036;stroke-width:1.0;"/>
-        <path d="M283.5156,566.875 Q283.6719,566.6563 283.8594,566.5469 Q284.0469,566.4375 284.2656,566.4375 Q284.6406,566.4375 284.875,566.6953 Q285.1094,566.9531 285.1094,567.5625 L285.1094,569.0156 Q285.1094,569.625 284.875,569.8906 Q284.6406,570.1563 284.2656,570.1563 Q283.9219,570.1563 283.7188,569.9531 Q283.5156,569.7656 283.4063,569.25 Q283.3594,568.8906 283.1719,568.7031 Q282.8438,568.3281 282.2344,568.1094 Q281.625,567.8906 281,567.8906 Q280.2344,567.8906 279.6016,568.2188 Q278.9688,568.5469 278.4766,569.2969 Q277.9844,570.0469 277.9844,571.0781 L277.9844,572.1719 Q277.9844,573.4063 278.875,574.2266 Q279.7656,575.0469 281.3594,575.0469 Q282.2969,575.0469 282.9531,574.7969 Q283.3438,574.6406 283.7656,574.2031 Q284.0313,573.9375 284.1797,573.8594 Q284.3281,573.7813 284.5313,573.7813 Q284.8594,573.7813 285.1172,574.0391 Q285.375,574.2969 285.375,574.6406 Q285.375,574.9844 285.0313,575.3906 Q284.5313,575.9688 283.7344,576.2969 Q282.6563,576.75 281.3594,576.75 Q279.8438,576.75 278.6406,576.125 Q277.6563,575.625 276.9688,574.5547 Q276.2813,573.4844 276.2813,572.2031 L276.2813,571.0469 Q276.2813,569.7188 276.8984,568.5703 Q277.5156,567.4219 278.6094,566.8047 Q279.7031,566.1875 280.9375,566.1875 Q281.6719,566.1875 282.3203,566.3516 Q282.9688,566.5156 283.5156,566.875 Z " fill="#000000"/>
-        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="138" x="301.25" y="576.3193">ArchivioPrenotazioniFile</text>
-        <line style="stroke:#A80036;stroke-width:1.5;" x1="90" x2="618" y1="587" y2="587"/>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="97" y="595"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="79" x="109" y="602.4189">fileArchivio : File</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="97" y="608.8359"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="131" x="109" y="616.2549">archivioAule : ArchivioAule</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="97" y="622.6719"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="159" x="109" y="630.0908">archivioDocenti : ArchivioDocenti</text>
-        <line style="stroke:#A80036;stroke-width:1.5;" x1="90" x2="618" y1="636.5078" y2="636.5078"/>
-        <ellipse cx="100" cy="647.5078" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="504" x="109" y="651.9268">ArchivioPrenotazioniFile(fileArchivio : File, archivioAule : ArchivioAule,archivioDocenti :  ArchivioDocenti)</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="112" y="665.7627"/>
-        <ellipse cx="100" cy="675.1797" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="180" x="109" y="679.5986">salva(dati : Set&lt;Prenotazione&gt;) : void</text>
-        <ellipse cx="100" cy="689.0156" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="138" x="109" y="693.4346">carica() : Set&lt;Prenotazione&gt;</text>
+        <rect codeLine="22" fill="#FEFECE" height="186.3594" id="ArchivioPrenotazioniFile" style="stroke:#A80036;stroke-width:1.5;" width="530" x="89" y="624"/>
+        <ellipse cx="280.75" cy="640" fill="#ADD1B2" rx="11" ry="11" style="stroke:#A80036;stroke-width:1.0;"/>
+        <path d="M283.5156,635.875 Q283.6719,635.6563 283.8594,635.5469 Q284.0469,635.4375 284.2656,635.4375 Q284.6406,635.4375 284.875,635.6953 Q285.1094,635.9531 285.1094,636.5625 L285.1094,638.0156 Q285.1094,638.625 284.875,638.8906 Q284.6406,639.1563 284.2656,639.1563 Q283.9219,639.1563 283.7188,638.9531 Q283.5156,638.7656 283.4063,638.25 Q283.3594,637.8906 283.1719,637.7031 Q282.8438,637.3281 282.2344,637.1094 Q281.625,636.8906 281,636.8906 Q280.2344,636.8906 279.6016,637.2188 Q278.9688,637.5469 278.4766,638.2969 Q277.9844,639.0469 277.9844,640.0781 L277.9844,641.1719 Q277.9844,642.4063 278.875,643.2266 Q279.7656,644.0469 281.3594,644.0469 Q282.2969,644.0469 282.9531,643.7969 Q283.3438,643.6406 283.7656,643.2031 Q284.0313,642.9375 284.1797,642.8594 Q284.3281,642.7813 284.5313,642.7813 Q284.8594,642.7813 285.1172,643.0391 Q285.375,643.2969 285.375,643.6406 Q285.375,643.9844 285.0313,644.3906 Q284.5313,644.9688 283.7344,645.2969 Q282.6563,645.75 281.3594,645.75 Q279.8438,645.75 278.6406,645.125 Q277.6563,644.625 276.9688,643.5547 Q276.2813,642.4844 276.2813,641.2031 L276.2813,640.0469 Q276.2813,638.7188 276.8984,637.5703 Q277.5156,636.4219 278.6094,635.8047 Q279.7031,635.1875 280.9375,635.1875 Q281.6719,635.1875 282.3203,635.3516 Q282.9688,635.5156 283.5156,635.875 Z " fill="#000000"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="138" x="301.25" y="645.3193">ArchivioPrenotazioniFile</text>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="90" x2="618" y1="656" y2="656"/>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="97" y="664"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" text-decoration="underline" textLength="51" x="109" y="671.4189">CAMPI : int</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="97" y="677.8359"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="79" x="109" y="685.2549">fileArchivio : File</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="97" y="691.6719"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="131" x="109" y="699.0908">archivioAule : ArchivioAule</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="97" y="705.5078"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="159" x="109" y="712.9268">archivioDocenti : ArchivioDocenti</text>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="90" x2="618" y1="719.3438" y2="719.3438"/>
+        <ellipse cx="100" cy="730.3438" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="504" x="109" y="734.7627">ArchivioPrenotazioniFile(fileArchivio : File, archivioAule : ArchivioAule,archivioDocenti :  ArchivioDocenti)</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="112" y="748.5986"/>
+        <ellipse cx="100" cy="758.0156" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="180" x="109" y="762.4346">salva(dati : Set&lt;Prenotazione&gt;) : void</text>
+        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="97" y="768.8516"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="292" x="109" y="776.2705">rigaPrenotazione(p : Prenotazione, righe : List&lt;String&gt;) : void</text>
+        <ellipse cx="100" cy="785.6875" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="138" x="109" y="790.1064">carica() : Set&lt;Prenotazione&gt;</text>
+        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="97" y="796.5234"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="295" x="109" y="803.9424">leggiPrenotazione(righe : List&lt;String&gt;, idx : int) : Prenotazione</text>
         <!--MD5=[e07154e56142243e6ab231303a5fa27d]
 class RegistroPrenotazioni-->
-        <rect codeLine="36" fill="#FEFECE" height="283.2109" id="RegistroPrenotazioni" style="stroke:#A80036;stroke-width:1.5;" width="644" x="32" y="42"/>
+        <rect codeLine="39" fill="#FEFECE" height="352.3906" id="RegistroPrenotazioni" style="stroke:#A80036;stroke-width:1.5;" width="644" x="32" y="42"/>
         <ellipse cx="289.75" cy="58" fill="#ADD1B2" rx="11" ry="11" style="stroke:#A80036;stroke-width:1.0;"/>
         <path d="M292.5156,53.875 Q292.6719,53.6563 292.8594,53.5469 Q293.0469,53.4375 293.2656,53.4375 Q293.6406,53.4375 293.875,53.6953 Q294.1094,53.9531 294.1094,54.5625 L294.1094,56.0156 Q294.1094,56.625 293.875,56.8906 Q293.6406,57.1563 293.2656,57.1563 Q292.9219,57.1563 292.7188,56.9531 Q292.5156,56.7656 292.4063,56.25 Q292.3594,55.8906 292.1719,55.7031 Q291.8438,55.3281 291.2344,55.1094 Q290.625,54.8906 290,54.8906 Q289.2344,54.8906 288.6016,55.2188 Q287.9688,55.5469 287.4766,56.2969 Q286.9844,57.0469 286.9844,58.0781 L286.9844,59.1719 Q286.9844,60.4063 287.875,61.2266 Q288.7656,62.0469 290.3594,62.0469 Q291.2969,62.0469 291.9531,61.7969 Q292.3438,61.6406 292.7656,61.2031 Q293.0313,60.9375 293.1797,60.8594 Q293.3281,60.7813 293.5313,60.7813 Q293.8594,60.7813 294.1172,61.0391 Q294.375,61.2969 294.375,61.6406 Q294.375,61.9844 294.0313,62.3906 Q293.5313,62.9688 292.7344,63.2969 Q291.6563,63.75 290.3594,63.75 Q288.8438,63.75 287.6406,63.125 Q286.6563,62.625 285.9688,61.5547 Q285.2813,60.4844 285.2813,59.2031 L285.2813,58.0469 Q285.2813,56.7188 285.8984,55.5703 Q286.5156,54.4219 287.6094,53.8047 Q288.7031,53.1875 289.9375,53.1875 Q290.6719,53.1875 291.3203,53.3516 Q291.9688,53.5156 292.5156,53.875 Z " fill="#000000"/>
         <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="120" x="310.25" y="63.3193">RegistroPrenotazioni</text>
@@ -153,9 +171,9 @@ class RegistroPrenotazioni-->
         <ellipse cx="43" cy="176.0156" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
         <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="218" x="52" y="180.4346">aggiungiPrenotazione(p : Prenotazione) : void</text>
         <ellipse cx="43" cy="189.8516" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="319" x="52" y="194.2705">modifica(Prenotazione pAggiornata, Prenotazione pOriginale): void</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="337" x="52" y="194.2705">modifica(pAggiornata : Prenotazione , pOriginale : Prenotazione ): void</text>
         <ellipse cx="43" cy="203.6875" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="247" x="52" y="208.1064">rimuoviPrenotazioneSingola(p : Prenotazione) : void</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="282" x="52" y="208.1064">rimuoviPrenotazioneSingola(p : PrenotazioneSingola) : void</text>
         <ellipse cx="43" cy="217.5234" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
         <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="412" x="52" y="221.9424">rimuoviPrenotazioneOccorrenza(p : Prenotazione, dataOccorrenza : LocalDate) : void</text>
         <ellipse cx="43" cy="231.3594" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
@@ -164,48 +182,56 @@ class RegistroPrenotazioni-->
         <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="256" x="52" y="249.6143">getElencoPrenotazioniOrdinate() : List&lt;Prenotazione&gt;</text>
         <ellipse cx="43" cy="259.0313" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
         <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="206" x="52" y="263.4502">cerca(filtro : Filtrabile) : List&lt;Prenotazione&gt;</text>
-        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="40" y="269.8672"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="357" x="52" y="277.2861">verificaConflitti(candidata : Prenotazione, daIgnorare : Prenotazione) : void</text>
+        <ellipse cx="43" cy="272.8672" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="243" x="52" y="277.2861">haPrenotazioniAttivePerAula(aula : Aula) : boolean</text>
         <ellipse cx="43" cy="286.7031" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="243" x="52" y="291.1221">haPrenotazioniAttivePerAula(aula : Aula) : boolean</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="298" x="52" y="291.1221">haPrenotazioniAttivePerDocente(docente : Docente) : boolean</text>
         <ellipse cx="43" cy="300.5391" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="298" x="52" y="304.958">haPrenotazioniAttivePerDocente(docente : Docente) : boolean</text>
-        <ellipse cx="43" cy="314.375" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="406" x="52" y="318.7939">haPrenotazioniNonPassateFuoriPeriodo(inizio : LocalDate, fine : LocalDate) : boolean</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="406" x="52" y="304.958">haPrenotazioniNonPassateFuoriPeriodo(inizio : LocalDate, fine : LocalDate) : boolean</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="55" y="318.7939"/>
+        <ellipse cx="43" cy="328.2109" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="438" x="52" y="332.6299">isCompatibile(inizio : LocalDate, fine : LocalDate, festivita : Collection&lt;LocalDate&gt;) : boolean</text>
+        <ellipse cx="43" cy="342.0469" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="219" x="52" y="346.4658">rimuoviPrenotazioniPerAula(aula : Aula) : void</text>
+        <ellipse cx="43" cy="355.8828" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="274" x="52" y="360.3018">rimuoviPrenotazioniPerDocente(docente : Docente) : void</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="55" y="374.1377"/>
+        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="40" y="380.5547"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="357" x="52" y="387.9736">verificaConflitti(candidata : Prenotazione, daIgnorare : Prenotazione) : void</text>
         <!--MD5=[99c56809dc57376f759661a0ab1bd76c]
 link Filtrabile to Prenotazione-->
-        <path codeLine="77" d="M828.84,470.11 C810.97,528.82 770.11,663.09 734.58,779.86 " fill="none" id="Filtrabile-to-Prenotazione" style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/>
-        <polygon fill="#A80036" points="733.1,784.7,739.5542,777.2607,734.5604,779.918,731.9031,774.9241,733.1,784.7" style="stroke:#A80036;stroke-width:1.0;"/>
+        <path codeLine="87" d="M829.99,539.29 C813.22,602.73 773.01,754.86 737.35,889.76 " fill="none" id="Filtrabile-to-Prenotazione" style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/>
+        <polygon fill="#A80036" points="735.98,894.95,742.1611,887.2823,737.2665,890.1184,734.4304,885.2238,735.98,894.95" style="stroke:#A80036;stroke-width:1.0;"/>
         <!--MD5=[4983e9cd104d65e93684cd14657086d3]
 link RegistroPrenotazioni to Prenotazione-->
-        <path codeLine="82" d="M499.8711,334.4661 C499.8711,334.4661 606.35,475.21 637,555 C663.04,622.79 674.38,700.91 678.43,771.83 " fill="none" id="RegistroPrenotazioni-Prenotazione" style="stroke:#A80036;stroke-width:1.0;"/>
-        <polygon fill="#A80036" points="679.1,784.98,682.64,775.7893,678.8473,779.9864,674.6502,776.1937,679.1,784.98" style="stroke:#A80036;stroke-width:1.0;"/>
-        <line style="stroke:#A80036;stroke-width:1.0;" x1="678.8473" x2="678.435" y1="779.9864" y2="772"/>
-        <polygon fill="#A80036" points="492.15,325.28,492.9485,332.4468,499.8711,334.4661,499.0726,327.2994,492.15,325.28" style="stroke:#A80036;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="5" x="674.2797" y="774.2909">*</text>
+        <path codeLine="89" d="M514.6823,403.9204 C514.6823,403.9204 609.64,546.41 637,624 C665.56,705 677.6,797.57 681.5,881.57 " fill="none" id="RegistroPrenotazioni-Prenotazione" style="stroke:#A80036;stroke-width:1.0;"/>
+        <polygon fill="#A80036" points="682.04,894.71,685.6606,885.5508,681.8312,889.7144,677.6676,885.8849,682.04,894.71" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="681.8312" x2="681.505" y1="889.7144" y2="881.72"/>
+        <polygon fill="#A80036" points="507.55,394.27,507.8994,401.4726,514.6823,403.9204,514.333,396.7178,507.55,394.27" style="stroke:#A80036;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="5" x="677.2874" y="883.9595">*</text>
         <!--MD5=[2990ff52a08e76ec0011c273bcf77ba1]
 link RegistroPrenotazioni to Archivio-->
-        <path codeLine="83" d="M354,325.33 C354,350.97 354,375.82 354,395.63 " fill="none" id="RegistroPrenotazioni-to-Archivio" style="stroke:#A80036;stroke-width:1.0;"/>
-        <polygon fill="#A80036" points="354,400.82,358,391.82,354,395.82,350,391.82,354,400.82" style="stroke:#A80036;stroke-width:1.0;"/>
+        <path codeLine="90" d="M354,394 C354,420.28 354,445.1 354,464.76 " fill="none" id="RegistroPrenotazioni-to-Archivio" style="stroke:#A80036;stroke-width:1.0;"/>
+        <polygon fill="#A80036" points="354,469.9,358,460.9,354,464.9,350,460.9,354,469.9" style="stroke:#A80036;stroke-width:1.0;"/>
         <!--MD5=[744300d8fb2963fe7441e31966c50a3f]
 link RegistroPrenotazioni to Validatore-->
-        <path codeLine="86" d="M676.09,262.03 C769.6,289.28 870.57,323.42 960,364 C984.72,375.22 1010.41,390.95 1031.4,405.02 " fill="none" id="RegistroPrenotazioni-to-Validatore" style="stroke:#A80036;stroke-width:1.0;"/>
-        <polygon fill="#A80036" points="1035.8,407.99,1030.5832,399.6363,1031.6574,405.1902,1026.1035,406.2644,1035.8,407.99" style="stroke:#A80036;stroke-width:1.0;"/>
+        <path codeLine="93" d="M676.35,317.78 C769.63,350.36 870.41,389.53 960,433 C984.02,444.66 1009.23,460.13 1030.07,473.92 " fill="none" id="RegistroPrenotazioni-to-Validatore" style="stroke:#A80036;stroke-width:1.0;"/>
+        <polygon fill="#A80036" points="1034.45,476.83,1029.1672,468.5178,1030.2854,474.0631,1024.7401,475.1813,1034.45,476.83" style="stroke:#A80036;stroke-width:1.0;"/>
         <!--MD5=[15321f40ac4541ae79250da1f211ac9d]
 link RegistroPrenotazioni to Filtrabile-->
-        <path codeLine="87" d="M641.55,325.01 C660.74,335 679.7,345.06 698,355 C727.1,370.81 758.91,389.54 784.84,405.21 " fill="none" id="RegistroPrenotazioni-to-Filtrabile" style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/>
-        <polygon fill="#A80036" points="789.28,407.9,783.6522,399.8174,785.0027,405.3107,779.5094,406.6611,789.28,407.9" style="stroke:#A80036;stroke-width:1.0;"/>
+        <path codeLine="94" d="M648.1,394 C699.63,424.66 747.85,453.36 782.8,474.16 " fill="none" id="RegistroPrenotazioni-to-Filtrabile" style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/>
+        <polygon fill="#A80036" points="787.43,476.91,781.739,468.8718,783.1325,474.3543,777.65,475.7478,787.43,476.91" style="stroke:#A80036;stroke-width:1.0;"/>
         <!--MD5=[80bb784ec47a15201e79f177b63841c7]
 reverse link Archivio to ArchivioPrenotazioniFile-->
-        <path codeLine="91" d="M354,497.43 C354,515.59 354,535.9 354,554.92 " fill="none" id="Archivio-backto-ArchivioPrenotazioniFile" style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/>
-        <polygon fill="none" points="347,497.29,354,477.29,361,497.29,347,497.29" style="stroke:#A80036;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="67" x="355" y="521.4951">implementa</text>
+        <path codeLine="100" d="M354,566.09 C354,583.94 354,604.12 354,623.76 " fill="none" id="Archivio-backto-ArchivioPrenotazioniFile" style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/>
+        <polygon fill="none" points="347,566.01,354,546.01,361,566.01,347,566.01" style="stroke:#A80036;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="67" x="355" y="590.4951">implementa</text>
         <!--MD5=[2d2ca71bea107c5e41005e4614860b1e]
 link ArchivioPrenotazioniFile to Prenotazione-->
-        <path codeLine="93" d="M417.97,700.31 C439.23,724.19 464.08,752.08 489.75,780.9 " fill="none" id="ArchivioPrenotazioniFile-to-Prenotazione" style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/>
-        <polygon fill="#A80036" points="493.21,784.78,490.2204,775.3959,489.8882,781.043,484.2411,780.7108,493.21,784.78" style="stroke:#A80036;stroke-width:1.0;"/>
-        <text fill="#888888" font-family="sans-serif" font-size="10" lengthAdjust="spacing" textLength="160" x="0" y="1220.3809">Andrea Ubaldo Buscetto, cfr. SRS</text>
-        <!--MD5=[72369e26a9dc7f7cb1f288cae4c7d7a3]
+        <path codeLine="102" d="M423.98,810.21 C442.46,834.55 463.3,862.01 484.85,890.41 " fill="none" id="ArchivioPrenotazioniFile-to-Prenotazione" style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/>
+        <polygon fill="#A80036" points="488.04,894.61,485.7798,885.024,485.0149,890.6289,479.41,889.8641,488.04,894.61" style="stroke:#A80036;stroke-width:1.0;"/>
+        <text fill="#888888" font-family="sans-serif" font-size="10" lengthAdjust="spacing" textLength="160" x="0" y="1413.3809">Andrea Ubaldo Buscetto, cfr. SRS</text>
+        <!--MD5=[1f67abdd3d9ab1a6c9fba90ba7b89810]
 @startuml
 
 skinparam classFontSize 13
@@ -235,6 +261,7 @@ remove DocenteNonValidoException
 remove PrenotazioneNonValidaException
 remove ValidazioneException
 remove NotificaException
+remove ComparatorePrenotazioniCronologicamente
 @enduml
 
 @startuml
@@ -266,10 +293,16 @@ package "Prenotazione"
 {
     abstract class Prenotazione <<abstract>> 
     {
+        - aula : Aula
+        - docente : Docente 
+        - tipoAttivita : TipoAttivita 
         - denominazioneAttivita : String
+        - fasciaOraria : FasciaOraria 
         - dataInizio : LocalDate
         - final id : UUID  
+        
         + Prenotazione(aula : Aula , docente : Docente , tipoAttivita : TipoAttivita , denominazioneAttivita : String , fasciaOraria : FasciaOraria , dataInizio : LocalDate )
+        + Prenotazione(id : UUID, aula : Aula , docente : Docente , tipoAttivita : TipoAttivita , denominazioneAttivita : String , fasciaOraria : FasciaOraria , dataInizio : LocalDate )
 
         + getAula() : Aula 
         + getDocente() : Docente 
@@ -285,10 +318,11 @@ package "Prenotazione"
         + getStato(clock : Clock) : StatoPrenotazione 
         + getStato(data : LocalDate, clock : Clock) : StatoPrenotazione
 
-        + siSovrappone(otherPrenotazione : Prenotazione) : boolean
+        + {abstract} siSovrappone(otherPrenotazione : Prenotazione) : boolean
 
         + equals(obj : Object) : boolean 
         + hashCode() : int 
+        + compareTo(p : Prenotazione) : int
 
         + toString() : String 
     }
@@ -296,12 +330,12 @@ package "Prenotazione"
     class PrenotazioneRicorrente 
     {
         - final idSerie : UUID
-
         - dataTermine : LocalDate
         - dateEscluse : Set<LocalDate>
         
         + PrenotazioneRicorrente(aula : Aula, docente : Docente,  tipoAttivita : TipoAttivita, denominazioneAttivita : String, fasciaOraria : FasciaOraria, dataInizio : LocalDate, dataTermine : LocalDate)
         + PrenotazioneRicorrente(aula : Aula,  docente : Docente, tipoAttivita : TipoAttivita,  denominazioneAttivita : String, fasciaOraria : FasciaOraria, dataInizio : LocalDate,  dataTermine : LocalDate, idSerie : UUID)
+        + PrenotazioneRicorrente(id : UUID, idSerie aula : Aula,  docente : Docente, tipoAttivita : TipoAttivita,  denominazioneAttivita : String, fasciaOraria : FasciaOraria, dataInizio : LocalDate,  dataTermine : LocalDate, dateEscluse : Set<LocalDate>)
         
         + getDataTermine() : LocalDate 
         + getDateEscluse() : Set<LocalDate>
@@ -311,14 +345,19 @@ package "Prenotazione"
 
         + isRicorrente() : boolean 
         + getDateOccorrenze() : SortedSet<LocalDate>
+        + siSovrappone(Prenotazione p) : boolean
+
+        + toString() : String
     }
 
     class PrenotazioneSingola 
     {
         + PrenotazioneSingola(aula : Aula, docente : Docente, tipoAttivita : TipoAttivita, denominazioneAttivita : String, fasciaOraria : FasciaOraria, dataInizio : LocalDate)
+        + PrenotazioneSingola(id : UUID, aula : Aula, docente : Docente, tipoAttivita : TipoAttivita, denominazioneAttivita : String, fasciaOraria : FasciaOraria, dataInizio : LocalDate)
 
         + isRicorrente() : boolean
         + getDateOccorrenze() : SortedSet<LocalDate>
+        + siSovrappone(Prenotazione p) : boolean
     }
 
     class FasciaOraria 
@@ -334,6 +373,8 @@ package "Prenotazione"
         
         + equals(obj : Object) : boolean 
         + hashCode() : int 
+
+        + toString() : String
     }
 
     enum TipoAttivita <<enumeration>> 
@@ -383,6 +424,8 @@ package "Filtri"
 
     class FiltroAula
     {
+        - aula : Aula
+
         + FiltroAula(aula: Aula)
 
         + checkFilter(p : Prenotazione ) : boolean 
@@ -390,6 +433,8 @@ package "Filtri"
 
     class FiltroDocente
     {
+        - docente : Docente
+
         + FiltroDocente(docente : Docente)
 
         + checkFilter(p : Prenotazione ) : boolean
@@ -397,6 +442,8 @@ package "Filtri"
 
     class FiltroTipoAttivita
     {
+        - tipoAttivita : TipoAttivita
+
         + FiltroTipoAttivita(tipoAttivita : TipoAttivita)
 
         + checkFilter(p : Prenotazione) : boolean
@@ -404,13 +451,17 @@ package "Filtri"
 
     class FiltroFasciaOraria
     {
-        + FiltroFasciaOraria(fasciaOraria : FasciaOraria )
+        - fasciaOraria : FasciaOraria
+
+        + FiltroFasciaOraria(fasciaOraria : FasciaOraria)
 
         + checkFilter(p : Prenotazione) : boolean 
     }
 
     class FiltroDataInizio
     {
+        - dataInizio : LocalDate
+
         + FiltroDataInizio(dataInizio : LocalDate)
 
         + checkFilter(p : Prenotazione) : boolean 
@@ -441,7 +492,9 @@ package "Eccezioni"
     {
         + ArchivioException()
         + ArchivioException(msg : String)
+        + ArchivioException(msg : String, causa : Throwable)
     }
+
 
     class PrenotazioneNonValidaException <<exception>>
     {
@@ -513,6 +566,7 @@ package "Validazione"
 
     class ValidatorePrenotazione 
     {
+        - {static} FORMATO_DATA : DateTimeFormatter 
         - configurazione : Configurazione
         - clock : Clock
 
@@ -543,6 +597,7 @@ package "Persistenza e Gestione delle Prenotazioni"
 
     class ArchivioPrenotazioniFile
     {
+        - {static} CAMPI : int
         - fileArchivio : File 
         - archivioAule : ArchivioAule
         - archivioDocenti : ArchivioDocenti
@@ -550,7 +605,9 @@ package "Persistenza e Gestione delle Prenotazioni"
         + ArchivioPrenotazioniFile(fileArchivio : File, archivioAule : ArchivioAule,archivioDocenti :  ArchivioDocenti)
 
         + salva(dati : Set<Prenotazione>) : void
+        - rigaPrenotazione(p : Prenotazione, righe : List<String>) : void
         + carica() : Set<Prenotazione> 
+        - leggiPrenotazione(righe : List<String>, idx : int) : Prenotazione
     }
 
     class RegistroPrenotazioni
@@ -563,21 +620,29 @@ package "Persistenza e Gestione delle Prenotazioni"
         + RegistroPrenotazioni(validatorePrenotazione : Validatore<Prenotazione> , archivio : Archivio<Set<Prenotazione>>, clock : Clock )
 
         + aggiungiPrenotazione(p : Prenotazione) : void 
-        + modifica(Prenotazione pAggiornata, Prenotazione pOriginale): void 
-        + rimuoviPrenotazioneSingola(p : Prenotazione) : void 
+        + modifica(pAggiornata : Prenotazione , pOriginale : Prenotazione ): void 
+        + rimuoviPrenotazioneSingola(p : PrenotazioneSingola) : void 
         + rimuoviPrenotazioneOccorrenza(p : Prenotazione, dataOccorrenza : LocalDate) : void 
         + rimuoviOccorrenzeNonPassate(p : PrenotazioneRicorrente) : void 
         
         
         + getElencoPrenotazioniOrdinate() : List<Prenotazione>
         + cerca(filtro : Filtrabile) : List<Prenotazione> 
-        - verificaConflitti(candidata : Prenotazione, daIgnorare : Prenotazione) : void
-        
-        
+                
         + haPrenotazioniAttivePerAula(aula : Aula) : boolean
         + haPrenotazioniAttivePerDocente(docente : Docente) : boolean
         + haPrenotazioniNonPassateFuoriPeriodo(inizio : LocalDate, fine : LocalDate) : boolean
         
+        + isCompatibile(inizio : LocalDate, fine : LocalDate, festivita : Collection<LocalDate>) : boolean
+        + rimuoviPrenotazioniPerAula(aula : Aula) : void
+        + rimuoviPrenotazioniPerDocente(docente : Docente) : void
+        
+        - verificaConflitti(candidata : Prenotazione, daIgnorare : Prenotazione) : void
+    }
+
+    class ComparatorePrenotazioniCronologicamente
+    {
+        + compare(pA : Prenotazione, pb : Prenotazione) : int
     }
 }
 
@@ -588,6 +653,8 @@ RegistroPrenotazioni ..> SovrapposizioneException : può sollevare
 RegistroPrenotazioni - -> Validatore
 RegistroPrenotazioni ..> Filtrabile
 RegistroPrenotazioni ..> PrenotazionePassataException : può sollevare
+RegistroPrenotazioni ..> ComparatorePrenotazioniCronologicamente: dipende da
+
 Validatore ..> ValidazioneException : può sollevare
 
 Archivio <|.. ArchivioPrenotazioniFile: implementa
@@ -612,6 +679,7 @@ remove DocenteNonValidoException
 remove PrenotazioneNonValidaException
 remove ValidazioneException
 remove NotificaException
+remove ComparatorePrenotazioniCronologicamente
 @enduml
 
 PlantUML version 1.2021.3(Mon Mar 22 17:53:19 CET 2021)

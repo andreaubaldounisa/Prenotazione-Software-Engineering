@@ -1,6 +1,6 @@
-<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="2492px" preserveAspectRatio="none" style="width:996px;height:2492px;" version="1.1" viewBox="0 0 996 2492" width="996px" zoomAndPan="magnify">
+<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="2313px" preserveAspectRatio="none" style="width:1042px;height:2313px;" version="1.1" viewBox="0 0 1042 2313" width="1042px" zoomAndPan="magnify">
     <defs>
-        <filter height="300%" id="f15qh7mxtvchva" width="300%" x="-1" y="-1">
+        <filter height="300%" id="fxbtzb1r201wn" width="300%" x="-1" y="-1">
             <feGaussianBlur result="blurOut" stdDeviation="2.0"/>
             <feColorMatrix in="blurOut" result="blurOut2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0"/>
             <feOffset dx="4.0" dy="4.0" in="blurOut2" result="blurOut3"/>
@@ -10,329 +10,307 @@
     <g>
         <!--MD5=[a1d31a344bc10bd4b165aee1e1835e5c]
 cluster Prenotazione-->
-        <polygon fill="#FFFFFF" filter="url(#f15qh7mxtvchva)" points="16,1822,115,1822,122,1845.6094,820,1845.6094,820,2468,16,2468,16,1822" style="stroke:#000000;stroke-width:1.5;"/>
-        <line style="stroke:#000000;stroke-width:1.5;" x1="16" x2="122" y1="1845.6094" y2="1845.6094"/>
-        <text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="93" x="20" y="1838.5332">Prenotazione</text>
+        <polygon fill="#FFFFFF" filter="url(#fxbtzb1r201wn)" points="16,1560,115,1560,122,1583.6094,866,1583.6094,866,2289,16,2289,16,1560" style="stroke:#000000;stroke-width:1.5;"/>
+        <line style="stroke:#000000;stroke-width:1.5;" x1="16" x2="122" y1="1583.6094" y2="1583.6094"/>
+        <text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="93" x="20" y="1576.5332">Prenotazione</text>
         <!--MD5=[a1ff96ea83d85d73135e9ddfdb1f10be]
 class Prenotazione-->
-        <rect codeLine="13" fill="#FEFECE" filter="url(#f15qh7mxtvchva)" height="403.3438" id="Prenotazione" style="stroke:#A80036;stroke-width:1.5;" width="771" x="32.5" y="1858"/>
-        <ellipse cx="375.75" cy="1878.7227" fill="#A9DCDF" rx="11" ry="11" style="stroke:#A80036;stroke-width:1.0;"/>
-        <path d="M377.9375,1880.4883 L373.7969,1880.4883 L373.375,1881.5195 L373.7969,1881.5195 Q374.4063,1881.5195 374.6719,1881.7539 Q374.9375,1881.9883 374.9375,1882.3789 Q374.9375,1882.7539 374.6719,1882.9883 Q374.4063,1883.2227 373.7969,1883.2227 L371.5,1883.2227 Q370.8906,1883.2227 370.6328,1882.9883 Q370.375,1882.7539 370.375,1882.3633 Q370.375,1881.9883 370.6484,1881.7461 Q370.9219,1881.5039 371.5469,1881.5195 L374.2188,1874.8633 L373.1094,1874.8633 Q372.5,1874.8633 372.2344,1874.6289 Q371.9688,1874.3945 371.9688,1874.0039 Q371.9688,1873.6289 372.2344,1873.3945 Q372.5,1873.1602 373.1094,1873.1602 L376.7813,1873.1602 L380.1719,1881.5195 Q380.7656,1881.5195 380.9531,1881.6602 Q381.3438,1881.9258 381.3438,1882.3789 Q381.3438,1882.7539 381.0859,1882.9883 Q380.8281,1883.2227 380.2188,1883.2227 L377.9219,1883.2227 Q377.3125,1883.2227 377.0469,1882.9883 Q376.7813,1882.7539 376.7813,1882.3633 Q376.7813,1881.9883 377.0469,1881.7539 Q377.3125,1881.5195 377.9219,1881.5195 L378.3438,1881.5195 L377.9375,1880.4883 Z M377.2188,1878.7852 L375.8594,1875.4102 L374.4844,1878.7852 L377.2188,1878.7852 Z " fill="#000000"/>
-        <text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="58" x="405.25" y="1875.457">«abstract»</text>
-        <text fill="#000000" font-family="sans-serif" font-size="13" font-style="italic" lengthAdjust="spacing" textLength="76" x="396.25" y="1891.5889">Prenotazione</text>
-        <line style="stroke:#A80036;stroke-width:1.5;" x1="33.5" x2="802.5" y1="1899.4453" y2="1899.4453"/>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="40.5" y="1907.4453"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="142" x="52.5" y="1914.8643">denominazioneAttivita : String</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="40.5" y="1921.2813"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="102" x="52.5" y="1928.7002">dataInizio : LocalDate</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="40.5" y="1935.1172"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="63" x="52.5" y="1942.5361">final id : UUID</text>
-        <line style="stroke:#A80036;stroke-width:1.5;" x1="33.5" x2="802.5" y1="1948.9531" y2="1948.9531"/>
-        <ellipse cx="43.5" cy="1959.9531" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="745" x="52.5" y="1964.3721">Prenotazione(aula : Aula , docente : Docente , tipoAttivita : TipoAttivita , denominazioneAttivita : String , fasciaOraria : FasciaOraria , dataInizio : LocalDate )</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="55.5" y="1978.208"/>
-        <ellipse cx="43.5" cy="1987.625" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="76" x="52.5" y="1992.0439">getAula() : Aula</text>
-        <ellipse cx="43.5" cy="2001.4609" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="112" x="52.5" y="2005.8799">getDocente() : Docente</text>
-        <ellipse cx="43.5" cy="2015.2969" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="138" x="52.5" y="2019.7158">getTipoAttivita() : TipoAttivita</text>
-        <ellipse cx="43.5" cy="2029.1328" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="166" x="52.5" y="2033.5518">getDenominazioneAttivita() : String</text>
-        <ellipse cx="43.5" cy="2042.9688" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="156" x="52.5" y="2047.3877">getFasciaOraria() : FasciaOraria</text>
-        <ellipse cx="43.5" cy="2056.8047" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="126" x="52.5" y="2061.2236">getDataInizio() : LocalDate</text>
-        <ellipse cx="43.5" cy="2070.6406" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="63" x="52.5" y="2075.0596">getId() : UUID</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="55.5" y="2088.8955"/>
-        <ellipse cx="43.5" cy="2098.3125" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" font-style="italic" lengthAdjust="spacing" textLength="118" x="52.5" y="2102.7314">isRicorrente() : boolean</text>
-        <ellipse cx="43.5" cy="2112.1484" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" font-style="italic" lengthAdjust="spacing" textLength="224" x="52.5" y="2116.5674">getDateOccorrenze() : SortedSet&lt;LocalDate&gt;</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="55.5" y="2130.4033"/>
-        <ellipse cx="43.5" cy="2139.8203" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="205" x="52.5" y="2144.2393">getStato(clock : Clock) : StatoPrenotazione</text>
-        <ellipse cx="43.5" cy="2153.6563" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="289" x="52.5" y="2158.0752">getStato(data : LocalDate, clock : Clock) : StatoPrenotazione</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="55.5" y="2171.9111"/>
-        <ellipse cx="43.5" cy="2181.3281" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="282" x="52.5" y="2185.7471">siSovrappone(otherPrenotazione : Prenotazione) : boolean</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="55.5" y="2199.583"/>
-        <ellipse cx="43.5" cy="2209" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="141" x="52.5" y="2213.4189">equals(obj : Object) : boolean</text>
-        <ellipse cx="43.5" cy="2222.8359" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="77" x="52.5" y="2227.2549">hashCode() : int</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="55.5" y="2241.0908"/>
-        <ellipse cx="43.5" cy="2250.5078" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="82" x="52.5" y="2254.9268">toString() : String</text>
+        <rect codeLine="13" fill="#FEFECE" filter="url(#fxbtzb1r201wn)" height="486.3594" id="Prenotazione" style="stroke:#A80036;stroke-width:1.5;" width="817" x="32.5" y="1596"/>
+        <ellipse cx="398.75" cy="1616.7227" fill="#A9DCDF" rx="11" ry="11" style="stroke:#A80036;stroke-width:1.0;"/>
+        <path d="M400.9375,1618.4883 L396.7969,1618.4883 L396.375,1619.5195 L396.7969,1619.5195 Q397.4063,1619.5195 397.6719,1619.7539 Q397.9375,1619.9883 397.9375,1620.3789 Q397.9375,1620.7539 397.6719,1620.9883 Q397.4063,1621.2227 396.7969,1621.2227 L394.5,1621.2227 Q393.8906,1621.2227 393.6328,1620.9883 Q393.375,1620.7539 393.375,1620.3633 Q393.375,1619.9883 393.6484,1619.7461 Q393.9219,1619.5039 394.5469,1619.5195 L397.2188,1612.8633 L396.1094,1612.8633 Q395.5,1612.8633 395.2344,1612.6289 Q394.9688,1612.3945 394.9688,1612.0039 Q394.9688,1611.6289 395.2344,1611.3945 Q395.5,1611.1602 396.1094,1611.1602 L399.7813,1611.1602 L403.1719,1619.5195 Q403.7656,1619.5195 403.9531,1619.6602 Q404.3438,1619.9258 404.3438,1620.3789 Q404.3438,1620.7539 404.0859,1620.9883 Q403.8281,1621.2227 403.2188,1621.2227 L400.9219,1621.2227 Q400.3125,1621.2227 400.0469,1620.9883 Q399.7813,1620.7539 399.7813,1620.3633 Q399.7813,1619.9883 400.0469,1619.7539 Q400.3125,1619.5195 400.9219,1619.5195 L401.3438,1619.5195 L400.9375,1618.4883 Z M400.2188,1616.7852 L398.8594,1613.4102 L397.4844,1616.7852 L400.2188,1616.7852 Z " fill="#000000"/>
+        <text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="58" x="428.25" y="1613.457">«abstract»</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" font-style="italic" lengthAdjust="spacing" textLength="76" x="419.25" y="1629.5889">Prenotazione</text>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="33.5" x2="848.5" y1="1637.4453" y2="1637.4453"/>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="40.5" y="1645.4453"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="51" x="52.5" y="1652.8643">aula : Aula</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="40.5" y="1659.2813"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="88" x="52.5" y="1666.7002">docente : Docente</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="40.5" y="1673.1172"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="112" x="52.5" y="1680.5361">tipoAttivita : TipoAttivita</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="40.5" y="1686.9531"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="142" x="52.5" y="1694.3721">denominazioneAttivita : String</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="40.5" y="1700.7891"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="131" x="52.5" y="1708.208">fasciaOraria : FasciaOraria</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="40.5" y="1714.625"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="102" x="52.5" y="1722.0439">dataInizio : LocalDate</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="40.5" y="1728.4609"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="63" x="52.5" y="1735.8799">final id : UUID</text>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="33.5" x2="848.5" y1="1742.2969" y2="1742.2969"/>
+        <ellipse cx="43.5" cy="1753.2969" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="745" x="52.5" y="1757.7158">Prenotazione(aula : Aula , docente : Docente , tipoAttivita : TipoAttivita , denominazioneAttivita : String , fasciaOraria : FasciaOraria , dataInizio : LocalDate )</text>
+        <ellipse cx="43.5" cy="1767.1328" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="791" x="52.5" y="1771.5518">Prenotazione(id : UUID, aula : Aula , docente : Docente , tipoAttivita : TipoAttivita , denominazioneAttivita : String , fasciaOraria : FasciaOraria , dataInizio : LocalDate )</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="55.5" y="1785.3877"/>
+        <ellipse cx="43.5" cy="1794.8047" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="76" x="52.5" y="1799.2236">getAula() : Aula</text>
+        <ellipse cx="43.5" cy="1808.6406" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="112" x="52.5" y="1813.0596">getDocente() : Docente</text>
+        <ellipse cx="43.5" cy="1822.4766" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="138" x="52.5" y="1826.8955">getTipoAttivita() : TipoAttivita</text>
+        <ellipse cx="43.5" cy="1836.3125" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="166" x="52.5" y="1840.7314">getDenominazioneAttivita() : String</text>
+        <ellipse cx="43.5" cy="1850.1484" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="156" x="52.5" y="1854.5674">getFasciaOraria() : FasciaOraria</text>
+        <ellipse cx="43.5" cy="1863.9844" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="126" x="52.5" y="1868.4033">getDataInizio() : LocalDate</text>
+        <ellipse cx="43.5" cy="1877.8203" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="63" x="52.5" y="1882.2393">getId() : UUID</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="55.5" y="1896.0752"/>
+        <ellipse cx="43.5" cy="1905.4922" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" font-style="italic" lengthAdjust="spacing" textLength="118" x="52.5" y="1909.9111">isRicorrente() : boolean</text>
+        <ellipse cx="43.5" cy="1919.3281" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" font-style="italic" lengthAdjust="spacing" textLength="224" x="52.5" y="1923.7471">getDateOccorrenze() : SortedSet&lt;LocalDate&gt;</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="55.5" y="1937.583"/>
+        <ellipse cx="43.5" cy="1947" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="205" x="52.5" y="1951.4189">getStato(clock : Clock) : StatoPrenotazione</text>
+        <ellipse cx="43.5" cy="1960.8359" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="289" x="52.5" y="1965.2549">getStato(data : LocalDate, clock : Clock) : StatoPrenotazione</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="55.5" y="1979.0908"/>
+        <ellipse cx="43.5" cy="1988.5078" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" font-style="italic" lengthAdjust="spacing" textLength="288" x="52.5" y="1992.9268">siSovrappone(otherPrenotazione : Prenotazione) : boolean</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="55.5" y="2006.7627"/>
+        <ellipse cx="43.5" cy="2016.1797" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="141" x="52.5" y="2020.5986">equals(obj : Object) : boolean</text>
+        <ellipse cx="43.5" cy="2030.0156" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="77" x="52.5" y="2034.4346">hashCode() : int</text>
+        <ellipse cx="43.5" cy="2043.8516" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="160" x="52.5" y="2048.2705">compareTo(p : Prenotazione) : int</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="55.5" y="2062.1064"/>
+        <ellipse cx="43.5" cy="2071.5234" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="82" x="52.5" y="2075.9424">toString() : String</text>
         <!--MD5=[d9ec9556b169f58c5da9e9dcf1177893]
 class TipoAttivita-->
-        <rect codeLine="109" fill="#FEFECE" filter="url(#f15qh7mxtvchva)" height="112.7891" id="TipoAttivita" style="stroke:#A80036;stroke-width:1.5;" width="112" x="609" y="2339"/>
-        <ellipse cx="624" cy="2359.7227" fill="#EB937F" rx="11" ry="11" style="stroke:#A80036;stroke-width:1.0;"/>
-        <path d="M622.8594,2360.5195 L622.8594,2363.0195 L627.1875,2363.0195 L627.1875,2362.0977 Q627.1875,2361.4883 627.4297,2361.2227 Q627.6719,2360.957 628.0469,2360.957 Q628.4219,2360.957 628.6563,2361.2227 Q628.8906,2361.4883 628.8906,2362.0977 L628.8906,2364.7227 L620.8906,2364.7227 Q620.2656,2364.7227 620.0078,2364.4883 Q619.75,2364.2539 619.75,2363.8633 Q619.75,2363.4883 620.0156,2363.2539 Q620.2813,2363.0195 620.8906,2363.0195 L621.1563,2363.0195 L621.1563,2356.3633 L620.8906,2356.3633 Q620.2656,2356.3633 620.0078,2356.1289 Q619.75,2355.8945 619.75,2355.5039 Q619.75,2355.1289 620.0078,2354.8945 Q620.2656,2354.6602 620.8906,2354.6602 L628.5156,2354.6602 L628.5156,2357.2539 Q628.5156,2357.8633 628.2891,2358.1211 Q628.0625,2358.3789 627.6719,2358.3789 Q627.2969,2358.3789 627.0625,2358.1211 Q626.8281,2357.8633 626.8281,2357.2539 L626.8281,2356.3633 L622.8594,2356.3633 L622.8594,2358.8164 L624.3438,2358.8164 Q624.3438,2358.1602 624.4688,2357.9727 Q624.7344,2357.5664 625.2031,2357.5664 Q625.5781,2357.5664 625.8125,2357.8242 Q626.0469,2358.082 626.0469,2358.6914 L626.0469,2360.6602 Q626.0469,2361.207 625.9219,2361.3945 Q625.6563,2361.7852 625.2031,2361.7852 Q624.7344,2361.7852 624.4688,2361.3789 Q624.3438,2361.1914 624.3438,2360.5195 L622.8594,2360.5195 Z " fill="#000000"/>
-        <text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="84" x="636" y="2356.457">«enumeration»</text>
-        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="63" x="646.5" y="2372.5889">TipoAttivita</text>
-        <line style="stroke:#A80036;stroke-width:1.5;" x1="610" x2="720" y1="2380.4453" y2="2380.4453"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="42" x="615" y="2395.8643">LEZIONE</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="35" x="615" y="2409.7002">ESAME</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="55" x="615" y="2423.5361">SEMINARIO</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="35" x="615" y="2437.3721">ALTRO</text>
-        <line style="stroke:#A80036;stroke-width:1.5;" x1="610" x2="720" y1="2443.7891" y2="2443.7891"/>
+        <rect codeLine="122" fill="#FEFECE" filter="url(#fxbtzb1r201wn)" height="112.7891" id="TipoAttivita" style="stroke:#A80036;stroke-width:1.5;" width="112" x="649" y="2160"/>
+        <ellipse cx="664" cy="2180.7227" fill="#EB937F" rx="11" ry="11" style="stroke:#A80036;stroke-width:1.0;"/>
+        <path d="M662.8594,2181.5195 L662.8594,2184.0195 L667.1875,2184.0195 L667.1875,2183.0977 Q667.1875,2182.4883 667.4297,2182.2227 Q667.6719,2181.957 668.0469,2181.957 Q668.4219,2181.957 668.6563,2182.2227 Q668.8906,2182.4883 668.8906,2183.0977 L668.8906,2185.7227 L660.8906,2185.7227 Q660.2656,2185.7227 660.0078,2185.4883 Q659.75,2185.2539 659.75,2184.8633 Q659.75,2184.4883 660.0156,2184.2539 Q660.2813,2184.0195 660.8906,2184.0195 L661.1563,2184.0195 L661.1563,2177.3633 L660.8906,2177.3633 Q660.2656,2177.3633 660.0078,2177.1289 Q659.75,2176.8945 659.75,2176.5039 Q659.75,2176.1289 660.0078,2175.8945 Q660.2656,2175.6602 660.8906,2175.6602 L668.5156,2175.6602 L668.5156,2178.2539 Q668.5156,2178.8633 668.2891,2179.1211 Q668.0625,2179.3789 667.6719,2179.3789 Q667.2969,2179.3789 667.0625,2179.1211 Q666.8281,2178.8633 666.8281,2178.2539 L666.8281,2177.3633 L662.8594,2177.3633 L662.8594,2179.8164 L664.3438,2179.8164 Q664.3438,2179.1602 664.4688,2178.9727 Q664.7344,2178.5664 665.2031,2178.5664 Q665.5781,2178.5664 665.8125,2178.8242 Q666.0469,2179.082 666.0469,2179.6914 L666.0469,2181.6602 Q666.0469,2182.207 665.9219,2182.3945 Q665.6563,2182.7852 665.2031,2182.7852 Q664.7344,2182.7852 664.4688,2182.3789 Q664.3438,2182.1914 664.3438,2181.5195 L662.8594,2181.5195 Z " fill="#000000"/>
+        <text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="84" x="676" y="2177.457">«enumeration»</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="63" x="686.5" y="2193.5889">TipoAttivita</text>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="650" x2="760" y1="2201.4453" y2="2201.4453"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="42" x="655" y="2216.8643">LEZIONE</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="35" x="655" y="2230.7002">ESAME</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="55" x="655" y="2244.5361">SEMINARIO</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="35" x="655" y="2258.3721">ALTRO</text>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="650" x2="760" y1="2264.7891" y2="2264.7891"/>
         <!--MD5=[13284a0d44bef3f394f0f9b9ca17cb58]
 class PrenotazioneView-->
-        <rect codeLine="18" fill="#FEFECE" filter="url(#f15qh7mxtvchva)" height="1445.4297" id="PrenotazioneView" style="stroke:#A80036;stroke-width:1.5;" width="499" x="483.5" y="7"/>
-        <ellipse cx="676.75" cy="23" fill="#ADD1B2" rx="11" ry="11" style="stroke:#A80036;stroke-width:1.0;"/>
-        <path d="M679.5156,18.875 Q679.6719,18.6563 679.8594,18.5469 Q680.0469,18.4375 680.2656,18.4375 Q680.6406,18.4375 680.875,18.6953 Q681.1094,18.9531 681.1094,19.5625 L681.1094,21.0156 Q681.1094,21.625 680.875,21.8906 Q680.6406,22.1563 680.2656,22.1563 Q679.9219,22.1563 679.7188,21.9531 Q679.5156,21.7656 679.4063,21.25 Q679.3594,20.8906 679.1719,20.7031 Q678.8438,20.3281 678.2344,20.1094 Q677.625,19.8906 677,19.8906 Q676.2344,19.8906 675.6016,20.2188 Q674.9688,20.5469 674.4766,21.2969 Q673.9844,22.0469 673.9844,23.0781 L673.9844,24.1719 Q673.9844,25.4063 674.875,26.2266 Q675.7656,27.0469 677.3594,27.0469 Q678.2969,27.0469 678.9531,26.7969 Q679.3438,26.6406 679.7656,26.2031 Q680.0313,25.9375 680.1797,25.8594 Q680.3281,25.7813 680.5313,25.7813 Q680.8594,25.7813 681.1172,26.0391 Q681.375,26.2969 681.375,26.6406 Q681.375,26.9844 681.0313,27.3906 Q680.5313,27.9688 679.7344,28.2969 Q678.6563,28.75 677.3594,28.75 Q675.8438,28.75 674.6406,28.125 Q673.6563,27.625 672.9688,26.5547 Q672.2813,25.4844 672.2813,24.2031 L672.2813,23.0469 Q672.2813,21.7188 672.8984,20.5703 Q673.5156,19.4219 674.6094,18.8047 Q675.7031,18.1875 676.9375,18.1875 Q677.6719,18.1875 678.3203,18.3516 Q678.9688,18.5156 679.5156,18.875 Z " fill="#000000"/>
-        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="104" x="697.25" y="28.3193">PrenotazioneView</text>
-        <line style="stroke:#A80036;stroke-width:1.5;" x1="484.5" x2="981.5" y1="39" y2="39"/>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="47"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="85" x="503.5" y="54.4189">root : BorderPane</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="60.8359"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="72" x="503.5" y="68.2549">sidebar : VBox</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="74.6719"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="117" x="503.5" y="82.0908">centralPane : ScrollPane</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="506.5" y="95.9268"/>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="102.3438"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="83" x="503.5" y="109.7627">hboxLogo : HBox</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="116.1797"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="83" x="503.5" y="123.5986">logo : ImageView</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="130.0156"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="89" x="503.5" y="137.4346">lbUniSpace : Label</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="506.5" y="151.2705"/>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="157.6875"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="110" x="503.5" y="165.1064">separatore : Separator</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="171.5234"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="145" x="503.5" y="178.9424">lbGestionePrenotazioni : Label</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="185.3594"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="103" x="503.5" y="192.7783">lbAnagrafiche : Label</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="199.1953"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="129" x="503.5" y="206.6143">btDashBoardView : Button</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="213.0313"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="134" x="503.5" y="220.4502">btPrenotazioniView : Button</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="226.8672"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="97" x="503.5" y="234.2861">btAuleView : Button</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="240.7031"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="111" x="503.5" y="248.1221">btDocentiView : Button</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="254.5391"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="131" x="503.5" y="261.958">spaziatoreSideBar : Region</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="506.5" y="275.7939"/>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="282.2109"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="84" x="503.5" y="289.6299">hboxStato : HBox</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="296.0469"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="68" x="503.5" y="303.4658">lbStato : Label</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="506.5" y="317.3018"/>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="323.7188"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="95" x="503.5" y="331.1377">centralVbox : VBox</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="337.5547"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="77" x="503.5" y="344.9736">firstRow : HBox</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="351.3906"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="94" x="503.5" y="358.8096">secondRow : HBox</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="365.2266"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="188" x="503.5" y="372.6455">tabella : TableView&lt;RigaPrenotazione&gt;</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="379.0625"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="75" x="503.5" y="386.4814">lastRow : HBox</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="506.5" y="400.3174"/>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="406.7344"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="105" x="503.5" y="414.1533">firstRowVBox : VBox</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="420.5703"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="94" x="503.5" y="427.9893">lbTitoloView : Label</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="434.4063"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="126" x="503.5" y="441.8252">lbDescrizioneView : Label</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="448.2422"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="137" x="503.5" y="455.6611">spaziatoreFirstRow : Region</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="462.0781"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="143" x="503.5" y="469.4971">btNuovaPrenotazione : Button</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="506.5" y="483.333"/>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="489.75"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="128" x="503.5" y="497.1689">secondRowVBox1 : VBox</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="503.5859"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="102" x="503.5" y="511.0049">lbDataRicerca : Label</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="517.4219"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="110" x="503.5" y="524.8408">datePicker : DatePicker</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="531.2578"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="128" x="503.5" y="538.6768">secondRowVBox2 : VBox</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="545.0938"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="105" x="503.5" y="552.5127">lbFasciaOraria : Label</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="558.9297"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="114" x="503.5" y="566.3486">innerHBox2Row : HBox</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="572.7656"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="105" x="503.5" y="580.1846">tfStartHour : TextField</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="586.6016"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="100" x="503.5" y="594.0205">tfEndHour : TextField</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="600.4375"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="128" x="503.5" y="607.8564">secondRowVBox3 : VBox</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="614.2734"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="88" x="503.5" y="621.6924">lbFiltraAula : Label</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="628.1094"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="114" x="503.5" y="635.5283">tfCodiceAula : TextField</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="641.9453"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="106" x="503.5" y="649.3643">lbFiltraDocente : Label</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="655.7813"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="123" x="503.5" y="663.2002">tfEmailDocente : TextField</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="669.6172"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="128" x="503.5" y="677.0361">secondRowVBox4 : VBox</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="683.4531"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="96" x="503.5" y="690.8721">lbTipoAttivita : Label</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="697.2891"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="191" x="503.5" y="704.708">cbTipoAttivita : ComboBox&lt;TipoAttivita&gt;</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="506.5" y="718.5439"/>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="724.9609"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="78" x="503.5" y="732.3799">btCerca : Button</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="738.7969"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="77" x="503.5" y="746.2158">btReset : Button</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="506.5" y="760.0518"/>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="766.4688"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="231" x="503.5" y="773.8877">tcData : TableColumn&lt;RigaPrenotazione, String&gt;</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="780.3047"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="239" x="503.5" y="787.7236">tcOrario : TableColumn&lt;RigaPrenotazione, String&gt;</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="794.1406"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="231" x="503.5" y="801.5596">tcAula : TableColumn&lt;RigaPrenotazione, String&gt;</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="807.9766"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="249" x="503.5" y="815.3955">tcDocente : TableColumn&lt;RigaPrenotazione, String&gt;</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="821.8125"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="284" x="503.5" y="829.2314">tcTipologiaAttivita : TableColumn&lt;RigaPrenotazione, String&gt;</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="835.6484"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="314" x="503.5" y="843.0674">tcInsegnamentoAScelta : TableColumn&lt;RigaPrenotazione, String&gt;</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="849.4844"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="262" x="503.5" y="856.9033">tcRicorrenza : TableColumn&lt;RigaPrenotazione, String&gt;</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="506.5" y="870.7393"/>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="877.1563"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="112" x="503.5" y="884.5752">lbLegendaColori : Label</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="890.9922"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="81" x="503.5" y="898.4111">lbLezione : Label</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="904.8281"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="75" x="503.5" y="912.2471">lbEsame : Label</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="918.6641"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="90" x="503.5" y="926.083">lbSeminario : Label</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="932.5"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="66" x="503.5" y="939.9189">lbAltro : Label</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="946.3359"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="137" x="503.5" y="953.7549">spaziatoreLastRow : Region</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="960.1719"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="152" x="503.5" y="967.5908">btModificaPrenotazione : Button</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="974.0078"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="149" x="503.5" y="981.4268">btRimuoviPrenotazione : Button</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="987.8438"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="144" x="503.5" y="995.2627">btRimuoviOccorrenza : Button</text>
-        <line style="stroke:#A80036;stroke-width:1.5;" x1="484.5" x2="981.5" y1="1001.6797" y2="1001.6797"/>
-        <ellipse cx="494.5" cy="1012.6797" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="97" x="503.5" y="1017.0986">PrenotazioneView()</text>
-        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="1023.5156"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="66" x="503.5" y="1030.9346">layout() : void</text>
-        <ellipse cx="494.5" cy="1040.3516" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="85" x="503.5" y="1044.7705">getRoot() : Parent</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="506.5" y="1058.6064"/>
-        <ellipse cx="494.5" cy="1068.0234" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="281" x="503.5" y="1072.4424">getDatePickerValueProperty(): ObjectProperty&lt;LocalDate&gt;</text>
-        <ellipse cx="494.5" cy="1081.8594" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="216" x="503.5" y="1086.2783">getTfStartHourTextProperty(): StringProperty</text>
-        <ellipse cx="494.5" cy="1095.6953" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="211" x="503.5" y="1100.1143">getTfEndHourTextProperty(): StringProperty</text>
-        <ellipse cx="494.5" cy="1109.5313" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="225" x="503.5" y="1113.9502">getTfCodiceAulaTextProperty(): StringProperty</text>
-        <ellipse cx="494.5" cy="1123.3672" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="234" x="503.5" y="1127.7861">getTfEmailDocenteTextProperty(): StringProperty</text>
-        <ellipse cx="494.5" cy="1137.2031" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="301" x="503.5" y="1141.6221">getCbTipoAttivitaValueProperty(): ObjectProperty&lt;TipoAttivita&gt;</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="506.5" y="1155.458"/>
-        <ellipse cx="494.5" cy="1164.875" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="342" x="503.5" y="1169.2939">setPrenotazioni(prenotazioni: ObservableList&lt;RigaPrenotazione&gt;): void</text>
-        <ellipse cx="494.5" cy="1178.7109" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="232" x="503.5" y="1183.1299">getPrenotazioneSelezionata(): RigaPrenotazione</text>
-        <ellipse cx="494.5" cy="1192.5469" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="380" x="503.5" y="1196.9658">getTabellaSelectedItemProperty(): ReadOnlyObjectProperty&lt;RigaPrenotazione&gt;</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="506.5" y="1210.8018"/>
-        <ellipse cx="494.5" cy="1220.2188" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="344" x="503.5" y="1224.6377">btNuovaPrenotazioneSetOnAction(e: EventHandler&lt;ActionEvent&gt;): void</text>
-        <ellipse cx="494.5" cy="1234.0547" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="279" x="503.5" y="1238.4736">btCercaSetOnAction(e: EventHandler&lt;ActionEvent&gt;): void</text>
-        <ellipse cx="494.5" cy="1247.8906" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="278" x="503.5" y="1252.3096">btResetSetOnAction(e: EventHandler&lt;ActionEvent&gt;): void</text>
-        <ellipse cx="494.5" cy="1261.7266" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="353" x="503.5" y="1266.1455">btModificaPrenotazioneSetOnAction(e: EventHandler&lt;ActionEvent&gt;): void</text>
-        <ellipse cx="494.5" cy="1275.5625" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="350" x="503.5" y="1279.9814">btRimuoviPrenotazioneSetOnAction(e: EventHandler&lt;ActionEvent&gt;): void</text>
-        <ellipse cx="494.5" cy="1289.3984" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="345" x="503.5" y="1293.8174">btRimuoviOccorrenzaSetOnAction(e: EventHandler&lt;ActionEvent&gt;): void</text>
-        <ellipse cx="494.5" cy="1303.2344" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="473" x="503.5" y="1307.6533">btModificaPrenotazioneSetDisableProperty(booleanObservable: ObservableValue&lt;Boolean&gt;): void</text>
-        <ellipse cx="494.5" cy="1317.0703" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="470" x="503.5" y="1321.4893">btRimuoviPrenotazioneSetDisableProperty(booleanObservable: ObservableValue&lt;Boolean&gt;): void</text>
-        <ellipse cx="494.5" cy="1330.9063" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="465" x="503.5" y="1335.3252">btRimuoviOccorrenzaSetDisableProperty(booleanObservable: ObservableValue&lt;Boolean&gt;): void</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="506.5" y="1349.1611"/>
-        <ellipse cx="494.5" cy="1358.5781" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="330" x="503.5" y="1362.9971">btDashBoardViewSetOnAction(e: EventHandler&lt;ActionEvent&gt;): void</text>
-        <ellipse cx="494.5" cy="1372.4141" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="335" x="503.5" y="1376.833">btPrenotazioniViewSetOnAction(e: EventHandler&lt;ActionEvent&gt;): void</text>
-        <ellipse cx="494.5" cy="1386.25" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="298" x="503.5" y="1390.6689">btAuleViewSetOnAction(e: EventHandler&lt;ActionEvent&gt;): void</text>
-        <ellipse cx="494.5" cy="1400.0859" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="312" x="503.5" y="1404.5049">btDocentiViewSetOnAction(e: EventHandler&lt;ActionEvent&gt;): void</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="506.5" y="1418.3408"/>
-        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="491.5" y="1424.7578"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="125" x="503.5" y="1432.1768">impostaColoriRighe(): void</text>
-        <ellipse cx="494.5" cy="1441.5938" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="78" x="503.5" y="1446.0127">resetFiltri(): void</text>
+        <rect codeLine="18" fill="#FEFECE" filter="url(#fxbtzb1r201wn)" height="1182.5469" id="PrenotazioneView" style="stroke:#A80036;stroke-width:1.5;" width="499" x="529.5" y="7"/>
+        <ellipse cx="722.75" cy="23" fill="#ADD1B2" rx="11" ry="11" style="stroke:#A80036;stroke-width:1.0;"/>
+        <path d="M725.5156,18.875 Q725.6719,18.6563 725.8594,18.5469 Q726.0469,18.4375 726.2656,18.4375 Q726.6406,18.4375 726.875,18.6953 Q727.1094,18.9531 727.1094,19.5625 L727.1094,21.0156 Q727.1094,21.625 726.875,21.8906 Q726.6406,22.1563 726.2656,22.1563 Q725.9219,22.1563 725.7188,21.9531 Q725.5156,21.7656 725.4063,21.25 Q725.3594,20.8906 725.1719,20.7031 Q724.8438,20.3281 724.2344,20.1094 Q723.625,19.8906 723,19.8906 Q722.2344,19.8906 721.6016,20.2188 Q720.9688,20.5469 720.4766,21.2969 Q719.9844,22.0469 719.9844,23.0781 L719.9844,24.1719 Q719.9844,25.4063 720.875,26.2266 Q721.7656,27.0469 723.3594,27.0469 Q724.2969,27.0469 724.9531,26.7969 Q725.3438,26.6406 725.7656,26.2031 Q726.0313,25.9375 726.1797,25.8594 Q726.3281,25.7813 726.5313,25.7813 Q726.8594,25.7813 727.1172,26.0391 Q727.375,26.2969 727.375,26.6406 Q727.375,26.9844 727.0313,27.3906 Q726.5313,27.9688 725.7344,28.2969 Q724.6563,28.75 723.3594,28.75 Q721.8438,28.75 720.6406,28.125 Q719.6563,27.625 718.9688,26.5547 Q718.2813,25.4844 718.2813,24.2031 L718.2813,23.0469 Q718.2813,21.7188 718.8984,20.5703 Q719.5156,19.4219 720.6094,18.8047 Q721.7031,18.1875 722.9375,18.1875 Q723.6719,18.1875 724.3203,18.3516 Q724.9688,18.5156 725.5156,18.875 Z " fill="#000000"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="104" x="743.25" y="28.3193">PrenotazioneView</text>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="530.5" x2="1027.5" y1="39" y2="39"/>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="47"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="85" x="549.5" y="54.4189">root : BorderPane</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="60.8359"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="117" x="549.5" y="68.2549">centralPane : ScrollPane</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="552.5" y="82.0908"/>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="88.5078"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="95" x="549.5" y="95.9268">centralVbox : VBox</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="102.3438"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="77" x="549.5" y="109.7627">firstRow : HBox</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="116.1797"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="94" x="549.5" y="123.5986">secondRow : HBox</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="130.0156"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="188" x="549.5" y="137.4346">tabella : TableView&lt;RigaPrenotazione&gt;</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="143.8516"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="75" x="549.5" y="151.2705">lastRow : HBox</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="552.5" y="165.1064"/>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="171.5234"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="105" x="549.5" y="178.9424">firstRowVBox : VBox</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="185.3594"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="94" x="549.5" y="192.7783">lbTitoloView : Label</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="199.1953"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="126" x="549.5" y="206.6143">lbDescrizioneView : Label</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="213.0313"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="137" x="549.5" y="220.4502">spaziatoreFirstRow : Region</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="226.8672"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="143" x="549.5" y="234.2861">btNuovaPrenotazione : Button</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="552.5" y="248.1221"/>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="254.5391"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="128" x="549.5" y="261.958">secondRowVBox1 : VBox</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="268.375"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="102" x="549.5" y="275.7939">lbDataRicerca : Label</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="282.2109"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="110" x="549.5" y="289.6299">datePicker : DatePicker</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="296.0469"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="128" x="549.5" y="303.4658">secondRowVBox2 : VBox</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="309.8828"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="105" x="549.5" y="317.3018">lbFasciaOraria : Label</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="323.7188"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="114" x="549.5" y="331.1377">innerHBox2Row : HBox</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="337.5547"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="105" x="549.5" y="344.9736">tfStartHour : TextField</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="351.3906"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="100" x="549.5" y="358.8096">tfEndHour : TextField</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="365.2266"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="128" x="549.5" y="372.6455">secondRowVBox3 : VBox</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="379.0625"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="88" x="549.5" y="386.4814">lbFiltraAula : Label</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="392.8984"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="114" x="549.5" y="400.3174">tfCodiceAula : TextField</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="406.7344"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="128" x="549.5" y="414.1533">secondRowVBox4 : VBox</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="420.5703"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="106" x="549.5" y="427.9893">lbFiltraDocente : Label</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="434.4063"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="123" x="549.5" y="441.8252">tfEmailDocente : TextField</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="448.2422"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="128" x="549.5" y="455.6611">secondRowVBox5 : VBox</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="462.0781"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="96" x="549.5" y="469.4971">lbTipoAttivita : Label</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="475.9141"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="191" x="549.5" y="483.333">cbTipoAttivita : ComboBox&lt;TipoAttivita&gt;</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="552.5" y="497.1689"/>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="503.5859"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="153" x="549.5" y="511.0049">spaziatoreSecondRow : Region</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="517.4219"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="78" x="549.5" y="524.8408">btCerca : Button</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="531.2578"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="77" x="549.5" y="538.6768">btReset : Button</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="552.5" y="552.5127"/>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="558.9297"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="231" x="549.5" y="566.3486">tcData : TableColumn&lt;RigaPrenotazione, String&gt;</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="572.7656"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="239" x="549.5" y="580.1846">tcOrario : TableColumn&lt;RigaPrenotazione, String&gt;</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="586.6016"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="231" x="549.5" y="594.0205">tcAula : TableColumn&lt;RigaPrenotazione, String&gt;</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="600.4375"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="249" x="549.5" y="607.8564">tcDocente : TableColumn&lt;RigaPrenotazione, String&gt;</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="614.2734"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="284" x="549.5" y="621.6924">tcTipologiaAttivita : TableColumn&lt;RigaPrenotazione, String&gt;</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="628.1094"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="314" x="549.5" y="635.5283">tcInsegnamentoAScelta : TableColumn&lt;RigaPrenotazione, String&gt;</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="641.9453"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="262" x="549.5" y="649.3643">tcRicorrenza : TableColumn&lt;RigaPrenotazione, String&gt;</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="552.5" y="663.2002"/>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="669.6172"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="112" x="549.5" y="677.0361">lbLegendaColori : Label</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="683.4531"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="81" x="549.5" y="690.8721">lbLezione : Label</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="697.2891"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="75" x="549.5" y="704.708">lbEsame : Label</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="711.125"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="90" x="549.5" y="718.5439">lbSeminario : Label</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="724.9609"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="66" x="549.5" y="732.3799">lbAltro : Label</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="738.7969"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="137" x="549.5" y="746.2158">spaziatoreLastRow : Region</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="752.6328"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="152" x="549.5" y="760.0518">btModificaPrenotazione : Button</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="766.4688"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="149" x="549.5" y="773.8877">btRimuoviPrenotazione : Button</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="780.3047"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="144" x="549.5" y="787.7236">btRimuoviOccorrenza : Button</text>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="530.5" x2="1027.5" y1="794.1406" y2="794.1406"/>
+        <ellipse cx="540.5" cy="805.1406" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="97" x="549.5" y="809.5596">PrenotazioneView()</text>
+        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="815.9766"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="66" x="549.5" y="823.3955">layout() : void</text>
+        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="829.8125"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="87" x="549.5" y="837.2314">applicaStili() : void</text>
+        <ellipse cx="540.5" cy="846.6484" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="85" x="549.5" y="851.0674">getRoot() : Parent</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="552.5" y="864.9033"/>
+        <ellipse cx="540.5" cy="874.3203" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="281" x="549.5" y="878.7393">getDatePickerValueProperty(): ObjectProperty&lt;LocalDate&gt;</text>
+        <ellipse cx="540.5" cy="888.1563" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="216" x="549.5" y="892.5752">getTfStartHourTextProperty(): StringProperty</text>
+        <ellipse cx="540.5" cy="901.9922" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="211" x="549.5" y="906.4111">getTfEndHourTextProperty(): StringProperty</text>
+        <ellipse cx="540.5" cy="915.8281" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="225" x="549.5" y="920.2471">getTfCodiceAulaTextProperty(): StringProperty</text>
+        <ellipse cx="540.5" cy="929.6641" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="234" x="549.5" y="934.083">getTfEmailDocenteTextProperty(): StringProperty</text>
+        <ellipse cx="540.5" cy="943.5" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="301" x="549.5" y="947.9189">getCbTipoAttivitaValueProperty(): ObjectProperty&lt;TipoAttivita&gt;</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="552.5" y="961.7549"/>
+        <ellipse cx="540.5" cy="971.1719" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="342" x="549.5" y="975.5908">setPrenotazioni(prenotazioni: ObservableList&lt;RigaPrenotazione&gt;): void</text>
+        <ellipse cx="540.5" cy="985.0078" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="232" x="549.5" y="989.4268">getPrenotazioneSelezionata(): RigaPrenotazione</text>
+        <ellipse cx="540.5" cy="998.8438" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="380" x="549.5" y="1003.2627">getTabellaSelectedItemProperty(): ReadOnlyObjectProperty&lt;RigaPrenotazione&gt;</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="552.5" y="1017.0986"/>
+        <ellipse cx="540.5" cy="1026.5156" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="344" x="549.5" y="1030.9346">btNuovaPrenotazioneSetOnAction(e: EventHandler&lt;ActionEvent&gt;): void</text>
+        <ellipse cx="540.5" cy="1040.3516" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="279" x="549.5" y="1044.7705">btCercaSetOnAction(e: EventHandler&lt;ActionEvent&gt;): void</text>
+        <ellipse cx="540.5" cy="1054.1875" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="278" x="549.5" y="1058.6064">btResetSetOnAction(e: EventHandler&lt;ActionEvent&gt;): void</text>
+        <ellipse cx="540.5" cy="1068.0234" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="353" x="549.5" y="1072.4424">btModificaPrenotazioneSetOnAction(e: EventHandler&lt;ActionEvent&gt;): void</text>
+        <ellipse cx="540.5" cy="1081.8594" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="350" x="549.5" y="1086.2783">btRimuoviPrenotazioneSetOnAction(e: EventHandler&lt;ActionEvent&gt;): void</text>
+        <ellipse cx="540.5" cy="1095.6953" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="345" x="549.5" y="1100.1143">btRimuoviOccorrenzaSetOnAction(e: EventHandler&lt;ActionEvent&gt;): void</text>
+        <ellipse cx="540.5" cy="1109.5313" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="473" x="549.5" y="1113.9502">btModificaPrenotazioneSetDisableProperty(booleanObservable: ObservableValue&lt;Boolean&gt;): void</text>
+        <ellipse cx="540.5" cy="1123.3672" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="470" x="549.5" y="1127.7861">btRimuoviPrenotazioneSetDisableProperty(booleanObservable: ObservableValue&lt;Boolean&gt;): void</text>
+        <ellipse cx="540.5" cy="1137.2031" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="465" x="549.5" y="1141.6221">btRimuoviOccorrenzaSetDisableProperty(booleanObservable: ObservableValue&lt;Boolean&gt;): void</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="552.5" y="1155.458"/>
+        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="1161.875"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="122" x="549.5" y="1169.2939">configuraColonne() : void</text>
+        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="537.5" y="1175.7109"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="125" x="549.5" y="1183.1299">impostaColoriRighe(): void</text>
         <!--MD5=[c037a3c9798553d89b86d66b12cf7fc5]
 class RigaPrenotazione-->
-        <rect codeLine="138" fill="#FEFECE" filter="url(#f15qh7mxtvchva)" height="227.8672" id="RigaPrenotazione" style="stroke:#A80036;stroke-width:1.5;" width="389" x="366.5" y="1530"/>
-        <ellipse cx="505.75" cy="1546" fill="#ADD1B2" rx="11" ry="11" style="stroke:#A80036;stroke-width:1.0;"/>
-        <path d="M508.5156,1541.875 Q508.6719,1541.6563 508.8594,1541.5469 Q509.0469,1541.4375 509.2656,1541.4375 Q509.6406,1541.4375 509.875,1541.6953 Q510.1094,1541.9531 510.1094,1542.5625 L510.1094,1544.0156 Q510.1094,1544.625 509.875,1544.8906 Q509.6406,1545.1563 509.2656,1545.1563 Q508.9219,1545.1563 508.7188,1544.9531 Q508.5156,1544.7656 508.4063,1544.25 Q508.3594,1543.8906 508.1719,1543.7031 Q507.8438,1543.3281 507.2344,1543.1094 Q506.625,1542.8906 506,1542.8906 Q505.2344,1542.8906 504.6016,1543.2188 Q503.9688,1543.5469 503.4766,1544.2969 Q502.9844,1545.0469 502.9844,1546.0781 L502.9844,1547.1719 Q502.9844,1548.4063 503.875,1549.2266 Q504.7656,1550.0469 506.3594,1550.0469 Q507.2969,1550.0469 507.9531,1549.7969 Q508.3438,1549.6406 508.7656,1549.2031 Q509.0313,1548.9375 509.1797,1548.8594 Q509.3281,1548.7813 509.5313,1548.7813 Q509.8594,1548.7813 510.1172,1549.0391 Q510.375,1549.2969 510.375,1549.6406 Q510.375,1549.9844 510.0313,1550.3906 Q509.5313,1550.9688 508.7344,1551.2969 Q507.6563,1551.75 506.3594,1551.75 Q504.8438,1551.75 503.6406,1551.125 Q502.6563,1550.625 501.9688,1549.5547 Q501.2813,1548.4844 501.2813,1547.2031 L501.2813,1546.0469 Q501.2813,1544.7188 501.8984,1543.5703 Q502.5156,1542.4219 503.6094,1541.8047 Q504.7031,1541.1875 505.9375,1541.1875 Q506.6719,1541.1875 507.3203,1541.3516 Q507.9688,1541.5156 508.5156,1541.875 Z " fill="#000000"/>
-        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="102" x="526.25" y="1551.3193">RigaPrenotazione</text>
-        <line style="stroke:#A80036;stroke-width:1.5;" x1="367.5" x2="754.5" y1="1562" y2="1562"/>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="374.5" y="1570"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="132" x="386.5" y="1577.4189">prenotazione: Prenotazione</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="374.5" y="1583.8359"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="133" x="386.5" y="1591.2549">dataOccorrenza: LocalDate</text>
-        <line style="stroke:#A80036;stroke-width:1.0;" x1="367.5" x2="754.5" y1="1597.6719" y2="1597.6719"/>
-        <ellipse cx="377.5" cy="1608.6719" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="363" x="386.5" y="1613.0908">RigaPrenotazione(prenotazione: Prenotazione, dataOccorrenza: LocalDate)</text>
-        <ellipse cx="377.5" cy="1622.5078" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="155" x="386.5" y="1626.9268">getPrenotazione(): Prenotazione</text>
-        <ellipse cx="377.5" cy="1636.3438" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="157" x="386.5" y="1640.7627">getDataOccorrenza(): LocalDate</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="389.5" y="1654.5986"/>
-        <ellipse cx="377.5" cy="1664.0156" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="79" x="386.5" y="1668.4346">getData(): String</text>
-        <ellipse cx="377.5" cy="1677.8516" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="87" x="386.5" y="1682.2705">getOrario(): String</text>
-        <ellipse cx="377.5" cy="1691.6875" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="79" x="386.5" y="1696.1064">getAula(): String</text>
-        <ellipse cx="377.5" cy="1705.5234" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="97" x="386.5" y="1709.9424">getDocente(): String</text>
-        <ellipse cx="377.5" cy="1719.3594" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="99" x="386.5" y="1723.7783">getTipologia(): String</text>
-        <ellipse cx="377.5" cy="1733.1953" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="130" x="386.5" y="1737.6143">getDenominazione(): String</text>
-        <ellipse cx="377.5" cy="1747.0313" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="110" x="386.5" y="1751.4502">getRicorrenza(): String</text>
+        <rect codeLine="117" fill="#FEFECE" filter="url(#fxbtzb1r201wn)" height="227.8672" id="RigaPrenotazione" style="stroke:#A80036;stroke-width:1.5;" width="389" x="407.5" y="1268"/>
+        <ellipse cx="546.75" cy="1284" fill="#ADD1B2" rx="11" ry="11" style="stroke:#A80036;stroke-width:1.0;"/>
+        <path d="M549.5156,1279.875 Q549.6719,1279.6563 549.8594,1279.5469 Q550.0469,1279.4375 550.2656,1279.4375 Q550.6406,1279.4375 550.875,1279.6953 Q551.1094,1279.9531 551.1094,1280.5625 L551.1094,1282.0156 Q551.1094,1282.625 550.875,1282.8906 Q550.6406,1283.1563 550.2656,1283.1563 Q549.9219,1283.1563 549.7188,1282.9531 Q549.5156,1282.7656 549.4063,1282.25 Q549.3594,1281.8906 549.1719,1281.7031 Q548.8438,1281.3281 548.2344,1281.1094 Q547.625,1280.8906 547,1280.8906 Q546.2344,1280.8906 545.6016,1281.2188 Q544.9688,1281.5469 544.4766,1282.2969 Q543.9844,1283.0469 543.9844,1284.0781 L543.9844,1285.1719 Q543.9844,1286.4063 544.875,1287.2266 Q545.7656,1288.0469 547.3594,1288.0469 Q548.2969,1288.0469 548.9531,1287.7969 Q549.3438,1287.6406 549.7656,1287.2031 Q550.0313,1286.9375 550.1797,1286.8594 Q550.3281,1286.7813 550.5313,1286.7813 Q550.8594,1286.7813 551.1172,1287.0391 Q551.375,1287.2969 551.375,1287.6406 Q551.375,1287.9844 551.0313,1288.3906 Q550.5313,1288.9688 549.7344,1289.2969 Q548.6563,1289.75 547.3594,1289.75 Q545.8438,1289.75 544.6406,1289.125 Q543.6563,1288.625 542.9688,1287.5547 Q542.2813,1286.4844 542.2813,1285.2031 L542.2813,1284.0469 Q542.2813,1282.7188 542.8984,1281.5703 Q543.5156,1280.4219 544.6094,1279.8047 Q545.7031,1279.1875 546.9375,1279.1875 Q547.6719,1279.1875 548.3203,1279.3516 Q548.9688,1279.5156 549.5156,1279.875 Z " fill="#000000"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="102" x="567.25" y="1289.3193">RigaPrenotazione</text>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="408.5" x2="795.5" y1="1300" y2="1300"/>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="415.5" y="1308"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="132" x="427.5" y="1315.4189">prenotazione: Prenotazione</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="415.5" y="1321.8359"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="133" x="427.5" y="1329.2549">dataOccorrenza: LocalDate</text>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="408.5" x2="795.5" y1="1335.6719" y2="1335.6719"/>
+        <ellipse cx="418.5" cy="1346.6719" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="363" x="427.5" y="1351.0908">RigaPrenotazione(prenotazione: Prenotazione, dataOccorrenza: LocalDate)</text>
+        <ellipse cx="418.5" cy="1360.5078" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="155" x="427.5" y="1364.9268">getPrenotazione(): Prenotazione</text>
+        <ellipse cx="418.5" cy="1374.3438" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="157" x="427.5" y="1378.7627">getDataOccorrenza(): LocalDate</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="430.5" y="1392.5986"/>
+        <ellipse cx="418.5" cy="1402.0156" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="79" x="427.5" y="1406.4346">getData(): String</text>
+        <ellipse cx="418.5" cy="1415.8516" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="87" x="427.5" y="1420.2705">getOrario(): String</text>
+        <ellipse cx="418.5" cy="1429.6875" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="79" x="427.5" y="1434.1064">getAula(): String</text>
+        <ellipse cx="418.5" cy="1443.5234" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="97" x="427.5" y="1447.9424">getDocente(): String</text>
+        <ellipse cx="418.5" cy="1457.3594" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="99" x="427.5" y="1461.7783">getTipologia(): String</text>
+        <ellipse cx="418.5" cy="1471.1953" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="130" x="427.5" y="1475.6143">getDenominazione(): String</text>
+        <ellipse cx="418.5" cy="1485.0313" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="110" x="427.5" y="1489.4502">getRicorrenza(): String</text>
         <!--MD5=[3ea11711342c2a7004f298e6861e476b]
 link Prenotazione to TipoAttivita-->
-        <path codeLine="134" d="M566.31,2261.05 C586.01,2287.68 604.82,2313.12 620.64,2334.51 " fill="none" id="Prenotazione-to-TipoAttivita" style="stroke:#A80036;stroke-width:1.0;"/>
-        <polygon fill="#A80036" points="623.76,2338.74,621.6368,2329.1227,620.7921,2334.7162,615.1986,2333.8714,623.76,2338.74" style="stroke:#A80036;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="60" x="599" y="2305.4951">tipoAttivita</text>
-        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="22" x="595.0668" y="2327.9738">1..1</text>
+        <path codeLine="147" d="M611.18,2082.06 C630.17,2109.06 648,2134.43 662.92,2155.64 " fill="none" id="Prenotazione-to-TipoAttivita" style="stroke:#A80036;stroke-width:1.0;"/>
+        <polygon fill="#A80036" points="665.86,2159.83,663.951,2150.1679,662.9822,2155.7412,657.4089,2154.7724,665.86,2159.83" style="stroke:#A80036;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="60" x="642" y="2126.4951">tipoAttivita</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="22" x="637.4358" y="2149.0753">1..1</text>
         <!--MD5=[2bf02533ab118dac6c2be577a3911771]
 link PrenotazioneView to RigaPrenotazione-->
-        <path codeLine="161" d="M596.95,1452.27 C592,1478.51 587.4,1502.97 583.24,1525.01 " fill="none" id="PrenotazioneView-to-RigaPrenotazione" style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/>
-        <polygon fill="#A80036" points="582.3,1529.97,587.8787,1521.8535,583.2145,1525.0543,580.0137,1520.3902,582.3,1529.97" style="stroke:#A80036;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="35" x="590" y="1496.4951">«usa»</text>
+        <path codeLine="140" d="M645.19,1190.32 C639.3,1216.33 633.77,1240.72 628.77,1262.8 " fill="none" id="PrenotazioneView-to-RigaPrenotazione" style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/>
+        <polygon fill="#A80036" points="627.65,1267.77,633.5511,1259.8848,628.7618,1262.8952,625.7514,1258.1059,627.65,1267.77" style="stroke:#A80036;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="35" x="636" y="1234.4951">«usa»</text>
         <!--MD5=[24a890cf3aba22a98998c2dcb0fa8614]
 link PrenotazioneView to TipoAttivita-->
-        <path codeLine="162" d="M912.81,1452.19 C943.75,1717.04 935.37,2012.59 821,2261 C801.3,2303.78 760.38,2337.97 725.39,2361.03 " fill="none" id="PrenotazioneView-to-TipoAttivita" style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/>
-        <polygon fill="#A80036" points="721.16,2363.79,730.8863,2362.2412,725.3529,2361.0661,726.528,2355.5326,721.16,2363.79" style="stroke:#A80036;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="35" x="927" y="1802.4951">«usa»</text>
+        <path codeLine="141" d="M941.75,1190.26 C988.3,1472.5 996.39,1807.71 867,2082 C846.08,2126.34 802.41,2160.95 765.68,2183.8 " fill="none" id="PrenotazioneView-to-TipoAttivita" style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/>
+        <polygon fill="#A80036" points="761.23,2186.53,770.9925,2185.2289,765.4907,2183.9135,766.8061,2178.4117,761.23,2186.53" style="stroke:#A80036;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="35" x="973" y="1540.4951">«usa»</text>
         <!--MD5=[823c458137e470ee576f1f8f799e6fb6]
 link RigaPrenotazione to Prenotazione-->
-        <path codeLine="163" d="M521.83,1758.26 C511.66,1787.66 500.39,1820.26 489.13,1852.81 " fill="none" id="RigaPrenotazione-to-Prenotazione" style="stroke:#A80036;stroke-width:1.0;"/>
-        <polygon fill="#A80036" points="487.47,1857.62,494.1827,1850.4131,489.0982,1852.8925,486.6188,1847.808,487.47,1857.62" style="stroke:#A80036;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="74" x="511" y="1802.4951">prenotazione</text>
-        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="7" x="512.2298" y="1779.2201">1</text>
-        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="7" x="483.047" y="1846.9168">1</text>
-        <text fill="#888888" font-family="sans-serif" font-size="10" lengthAdjust="spacing" textLength="160" x="0" y="2484.3809">Andrea Ubaldo Buscetto, cfr. SRS</text>
-        <!--MD5=[72370d87b1b355ba22ef5757af482f33]
+        <path codeLine="142" d="M562,1496.06 C551.65,1525.28 540.11,1557.91 528.37,1591.1 " fill="none" id="RigaPrenotazione-to-Prenotazione" style="stroke:#A80036;stroke-width:1.0;"/>
+        <polygon fill="#A80036" points="526.63,1596,533.4075,1588.854,528.3008,1591.2874,525.8674,1586.1807,526.63,1596" style="stroke:#A80036;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="74" x="550" y="1540.4951">prenotazione</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="7" x="552.2133" y="1517.3901">1</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="7" x="522.3249" y="1585.2591">1</text>
+        <text fill="#888888" font-family="sans-serif" font-size="10" lengthAdjust="spacing" textLength="160" x="0" y="2305.3809">Andrea Ubaldo Buscetto, cfr. SRS</text>
+        <!--MD5=[0bca330349cf1fc6cb6012c48f2bc864]
 @startuml
 
 ' Stile e impostazioni generali
@@ -355,25 +333,7 @@ class PrenotazioneView
 {
     'Attributi d'istanza private: contenitori principali
     - root : BorderPane
-    - sidebar : VBox
     - centralPane : ScrollPane
-
-    'Sidebar:
-    - hboxLogo : HBox
-    - logo : ImageView
-    - lbUniSpace : Label
-
-    - separatore : Separator
-    - lbGestionePrenotazioni : Label
-    - lbAnagrafiche : Label
-    - btDashBoardView : Button
-    - btPrenotazioniView : Button
-    - btAuleView : Button
-    - btDocentiView : Button
-    - spaziatoreSideBar : Region
-
-    - hboxStato : HBox
-    - lbStato : Label
 
     'CentralPane
     - centralVbox : VBox
@@ -401,12 +361,14 @@ class PrenotazioneView
     - secondRowVBox3 : VBox
     - lbFiltraAula : Label
     - tfCodiceAula : TextField
+    - secondRowVBox4 : VBox
     - lbFiltraDocente : Label
     - tfEmailDocente : TextField
-    - secondRowVBox4 : VBox
+    - secondRowVBox5 : VBox
     - lbTipoAttivita : Label
     - cbTipoAttivita : ComboBox<TipoAttivita>
-
+    
+    - spaziatoreSecondRow : Region
     - btCerca : Button
     - btReset : Button
 
@@ -432,6 +394,7 @@ class PrenotazioneView
     'Metodi:
     + PrenotazioneView()
     - layout() : void 
+    - applicaStili() : void
     + getRoot() : Parent
     
     'Getter delle Property (campi di input e selezione)
@@ -459,16 +422,10 @@ class PrenotazioneView
     + btRimuoviPrenotazioneSetDisableProperty(booleanObservable: ObservableValue<Boolean>): void
     + btRimuoviOccorrenzaSetDisableProperty(booleanObservable: ObservableValue<Boolean>): void
     
-    'Setter dei comportamenti dei pulsanti della sidebar
-    + btDashBoardViewSetOnAction(e: EventHandler<ActionEvent>): void
-    + btPrenotazioniViewSetOnAction(e: EventHandler<ActionEvent>): void
-    + btAuleViewSetOnAction(e: EventHandler<ActionEvent>): void
-    + btDocentiViewSetOnAction(e: EventHandler<ActionEvent>): void
-
+    - configuraColonne() : void
     'Altro:
     ' Colora le righe in base al tipo di attivita'
     - impostaColoriRighe(): void
-    + resetFiltri(): void
 }
 
 class RigaPrenotazione 
@@ -528,10 +485,16 @@ package "Prenotazione"
 {
     abstract class Prenotazione <<abstract>> 
     {
+        - aula : Aula
+        - docente : Docente 
+        - tipoAttivita : TipoAttivita 
         - denominazioneAttivita : String
+        - fasciaOraria : FasciaOraria 
         - dataInizio : LocalDate
         - final id : UUID  
+        
         + Prenotazione(aula : Aula , docente : Docente , tipoAttivita : TipoAttivita , denominazioneAttivita : String , fasciaOraria : FasciaOraria , dataInizio : LocalDate )
+        + Prenotazione(id : UUID, aula : Aula , docente : Docente , tipoAttivita : TipoAttivita , denominazioneAttivita : String , fasciaOraria : FasciaOraria , dataInizio : LocalDate )
 
         + getAula() : Aula 
         + getDocente() : Docente 
@@ -547,10 +510,11 @@ package "Prenotazione"
         + getStato(clock : Clock) : StatoPrenotazione 
         + getStato(data : LocalDate, clock : Clock) : StatoPrenotazione
 
-        + siSovrappone(otherPrenotazione : Prenotazione) : boolean
+        + {abstract} siSovrappone(otherPrenotazione : Prenotazione) : boolean
 
         + equals(obj : Object) : boolean 
         + hashCode() : int 
+        + compareTo(p : Prenotazione) : int
 
         + toString() : String 
     }
@@ -558,12 +522,12 @@ package "Prenotazione"
     class PrenotazioneRicorrente 
     {
         - final idSerie : UUID
-
         - dataTermine : LocalDate
         - dateEscluse : Set<LocalDate>
         
         + PrenotazioneRicorrente(aula : Aula, docente : Docente,  tipoAttivita : TipoAttivita, denominazioneAttivita : String, fasciaOraria : FasciaOraria, dataInizio : LocalDate, dataTermine : LocalDate)
         + PrenotazioneRicorrente(aula : Aula,  docente : Docente, tipoAttivita : TipoAttivita,  denominazioneAttivita : String, fasciaOraria : FasciaOraria, dataInizio : LocalDate,  dataTermine : LocalDate, idSerie : UUID)
+        + PrenotazioneRicorrente(id : UUID, idSerie aula : Aula,  docente : Docente, tipoAttivita : TipoAttivita,  denominazioneAttivita : String, fasciaOraria : FasciaOraria, dataInizio : LocalDate,  dataTermine : LocalDate, dateEscluse : Set<LocalDate>)
         
         + getDataTermine() : LocalDate 
         + getDateEscluse() : Set<LocalDate>
@@ -573,14 +537,19 @@ package "Prenotazione"
 
         + isRicorrente() : boolean 
         + getDateOccorrenze() : SortedSet<LocalDate>
+        + siSovrappone(Prenotazione p) : boolean
+
+        + toString() : String
     }
 
     class PrenotazioneSingola 
     {
         + PrenotazioneSingola(aula : Aula, docente : Docente, tipoAttivita : TipoAttivita, denominazioneAttivita : String, fasciaOraria : FasciaOraria, dataInizio : LocalDate)
+        + PrenotazioneSingola(id : UUID, aula : Aula, docente : Docente, tipoAttivita : TipoAttivita, denominazioneAttivita : String, fasciaOraria : FasciaOraria, dataInizio : LocalDate)
 
         + isRicorrente() : boolean
         + getDateOccorrenze() : SortedSet<LocalDate>
+        + siSovrappone(Prenotazione p) : boolean
     }
 
     class FasciaOraria 
@@ -596,6 +565,8 @@ package "Prenotazione"
         
         + equals(obj : Object) : boolean 
         + hashCode() : int 
+
+        + toString() : String
     }
 
     enum TipoAttivita <<enumeration>> 
@@ -638,24 +609,7 @@ remove Docente
 class PrenotazioneView
 {
     - root : BorderPane
-    - sidebar : VBox
     - centralPane : ScrollPane
-
-    - hboxLogo : HBox
-    - logo : ImageView
-    - lbUniSpace : Label
-
-    - separatore : Separator
-    - lbGestionePrenotazioni : Label
-    - lbAnagrafiche : Label
-    - btDashBoardView : Button
-    - btPrenotazioniView : Button
-    - btAuleView : Button
-    - btDocentiView : Button
-    - spaziatoreSideBar : Region
-
-    - hboxStato : HBox
-    - lbStato : Label
 
     - centralVbox : VBox
     - firstRow : HBox
@@ -680,12 +634,14 @@ class PrenotazioneView
     - secondRowVBox3 : VBox
     - lbFiltraAula : Label
     - tfCodiceAula : TextField
+    - secondRowVBox4 : VBox
     - lbFiltraDocente : Label
     - tfEmailDocente : TextField
-    - secondRowVBox4 : VBox
+    - secondRowVBox5 : VBox
     - lbTipoAttivita : Label
     - cbTipoAttivita : ComboBox<TipoAttivita>
-
+    
+    - spaziatoreSecondRow : Region
     - btCerca : Button
     - btReset : Button
 
@@ -708,6 +664,7 @@ class PrenotazioneView
     - btRimuoviOccorrenza : Button
     + PrenotazioneView()
     - layout() : void 
+    - applicaStili() : void
     + getRoot() : Parent
     
     + getDatePickerValueProperty(): ObjectProperty<LocalDate>
@@ -731,13 +688,8 @@ class PrenotazioneView
     + btRimuoviPrenotazioneSetDisableProperty(booleanObservable: ObservableValue<Boolean>): void
     + btRimuoviOccorrenzaSetDisableProperty(booleanObservable: ObservableValue<Boolean>): void
     
-    + btDashBoardViewSetOnAction(e: EventHandler<ActionEvent>): void
-    + btPrenotazioniViewSetOnAction(e: EventHandler<ActionEvent>): void
-    + btAuleViewSetOnAction(e: EventHandler<ActionEvent>): void
-    + btDocentiViewSetOnAction(e: EventHandler<ActionEvent>): void
-
+    - configuraColonne() : void
     - impostaColoriRighe(): void
-    + resetFiltri(): void
 }
 
 class RigaPrenotazione 
