@@ -90,3 +90,4 @@ public class NotificaEmailTest
         assertDoesNotThrow(() -> notificatore.inviaRicevuta(prenotazione, ""));
     }
 }
+

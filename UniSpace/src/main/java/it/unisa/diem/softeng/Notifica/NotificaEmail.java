@@ -2,7 +2,10 @@ package it.unisa.diem.softeng.Notifica;
 
 import it.unisa.diem.softeng.Eccezioni.*;
 import it.unisa.diem.softeng.Prenotazione.*;
+import java.io.IOException;
 import java.util.Properties;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.mail.Authenticator;
 import javax.mail.Message;
 import javax.mail.MessagingException;
@@ -39,11 +42,18 @@ public class NotificaEmail implements Notificatore
      * @post Viene creata e inizializzata un'istanza della classe. L'istanza è valorizzata con la configurazione del mail server indicata.
      * @throws IllegalArgumentException Se le precondizioni non sono verificate.
      */
-    public NotificaEmail(ConfigurazioneMail configurazione)
+    public NotificaEmail(ConfigurazioneMail configurazione) throws NotificaException
     {
         if(configurazione == null) throw new IllegalArgumentException("La configurazione non pu� essere nulla!");
         
         this.configurazione = configurazione;
+        try 
+        {
+            this.configurazione.leggiConfigurazioneMail();
+        } 
+        catch (IOException ex) {
+            throw new NotificaException("Si è verificato un errore durante la lettura del file di configurazione!");
+        }
         
         //Configurazione del server
         Properties proprieta = new Properties();

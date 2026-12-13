@@ -2,7 +2,6 @@ package it.unisa.diem.softeng.Notifica;
 
 import java.io.BufferedOutputStream;
 import java.io.DataOutputStream;
-import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 
@@ -16,10 +15,8 @@ public class ScriviConfigurazioneMail
         if(mittente == null || mittente.isEmpty()) throw new IllegalArgumentException("Il mittente deve essere valorizzato!");
         if(utente == null || utente.isEmpty()) throw new IllegalArgumentException("L'utente deve essere valorizzato!");
         if(password == null || password.isEmpty()) throw new IllegalArgumentException("La password deve essere valorizzata!");
-
-        File fileConfigurazione = new File("config-mail.bin");
         
-        try (DataOutputStream dos = new DataOutputStream(new BufferedOutputStream(new FileOutputStream(fileConfigurazione)))) 
+        try (DataOutputStream dos = new DataOutputStream(new BufferedOutputStream(new FileOutputStream("mailSettings.bin")))) 
         {
             dos.writeUTF(host);
             dos.writeInt(porta);
