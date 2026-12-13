@@ -276,6 +276,19 @@ public class GestoreAccount {
     }
 
     /**
+     * @brief Descrive le regole della password (DF-18.1), da mostrare come suggerimento nella
+     *        schermata di registrazione (UI-8).
+     *
+     * Il testo si compone dalle stesse costanti usate da isPasswordValida(), così la View non
+     * ripete i valori (7 caratteri, 2 cifre, 1 carattere speciale).
+     * @return il testo dei requisiti della password
+     */
+    public static String getRequisitiPassword() {
+        return "Almeno " + LUNGHEZZA_MINIMA_PASSWORD + " caratteri, di cui almeno " + CIFRE_MINIME_PASSWORD
+                + " cifre e " + SPECIALI_MINIMI_PASSWORD + " carattere speciale tra " + CARATTERI_SPECIALI_AMMESSI;
+    }
+
+    /**
      * @brief Cerca un account per nome utente secondo A-2 (trim e confronto senza maiuscole).
      * @return l'account trovato, oppure null (anche se nomeUtente è null)
      */
