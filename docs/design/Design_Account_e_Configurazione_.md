@@ -166,3 +166,30 @@ Dichiariamo i seguenti limiti:
 5. **`AccessoNegatoException` unica.** Copre sia le credenziali errate sia i privilegi insufficienti; per trattarli in modo differenziato andrebbe suddivisa.
 6. **Tabella per timbro.** Se `Account` avesse attributi da non mostrare, servirebbe un DTO; sale e hash sono già raggiungibili dai getter pubblici, anche se la tabella non li legge.
 7. **Package unico.** Tutte le classi risiedono in un solo package: la visibilità di package di `impostaCredenziali()`, `impostaPeriodo()` e `impostaDominioEmail()` non impedisce ad altre classi di invocarli, e `Configurazione.toString()` utilizza `Formati`, una dipendenza da eliminare. La suddivisione in package distinti per model, view e controller rimedierebbe a entrambe le criticità.
+
+---
+
+## Modifiche emerse in implementazione: accesso, registrazione e Home
+
+Durante l'implementazione abbiamo dato una forma concreta a `Main`, che nei diagrammi precedenti (UC-25, UC-28) compariva solo come partecipante. Sono state implementate le scene di accesso (UI-7), di registrazione (UI-8) e la Home (mock-up 01). Le scelte seguono lo stesso schema MVC delle altre scene.
+
+![View e Controller di accesso, registrazione e Home](../resources/diagrammiClassi/classi_accesso_navigazione.svg)
+
+![Avvio dell'applicazione](../resources/diagrammiClassi/classi_avvio_main.svg)
+
+**`Main` come punto di composizione.** `Main` è l'unica classe che conosce tutte le parti: crea archivi e gestori, poi crea View e Controller quando servono. I Controller non dipendono da `Main`. L'accesso e la disconnessione si basano sull'osservatore già previsto per UC-28: `Main` ascolta `accountCorrenteProperty()` e mostra la Home quando un account si connette e l'accesso quando si disconnette. Così `LoginController` si limita a chiamare `accedi()`, e il flusso di UC-01 è simmetrico a quello di UC-28.
+
+**La Home non conosce le sezioni.** `HomeController` riceve da `Main` una fabbrica (`Supplier<Parent>`) per ogni `Sezione` e la invoca quando l'utente sceglie la voce di menu. Aggiungere le sezioni Prenotazioni, Aule e Docenti non richiede di modificare la Home (principio aperto/chiuso), e la Home dipende solo da un'astrazione (inversione delle dipendenze). Una sezione non ancora registrata mostra un avviso invece di bloccare l'applicazione. Ogni apertura crea una scena nuova, coerentemente con il diagramma di UC-25, quindi i dati mostrati sono sempre aggiornati. L'enum `Sezione` raccoglie in un solo punto titolo, gruppo e descrizione delle voci (coesione funzionale).
+
+**La dashboard riproduce il mock-up senza dipendere dalle prenotazioni.** I numeri della giornata (prenotazioni di oggi e variazione rispetto a ieri, aule occupate e libere in questo momento, percentuale di utilizzo, docenti coinvolti) li calcola `RiepilogoGiornata`. È un oggetto immutabile senza JavaFX, coperto da `RiepilogoGiornataTest`, che conta le occorrenze tramite `getDateOccorrenze()`: in questo modo valgono anche le prenotazioni ricorrenti e le date escluse. Un'aula è «occupata ora» con l'ora di fine esclusa, come in `FasciaOraria`. `HomeController` legge i dati da un'interfaccia, `FonteDashboard`, che `Main` implementa sopra `RegistroPrenotazioni` e `ArchivioAule`. La Home non conosce quindi le classi concrete delle prenotazioni (inversione delle dipendenze), e la View si limita a formattare un `RiepilogoGiornata` già calcolato. Il riepilogo si ricalcola all'apertura, con «Aggiorna» e ogni 30 secondi tramite una `Timeline`, che `Main` ferma con `ferma()` quando l'utente si disconnette. Le icone del mock-up sono emoji, che JavaFX 8 non disegna: le abbiamo sostituite con percorsi vettoriali (`Icona`). 
+
+**Una sola scena di registrazione, due modalità.** `RegistrazioneController` legge `isPrimoAvvio()` alla creazione. Al primo avvio la scena occupa tutta la finestra e, al termine, porta all'accesso (UC-02 e poi UC-01, come chiede NFC-18). Per l'amministratore la scena è mostrata dentro la Home e riporta a «Il mio account». La destinazione finale la sceglie `Main` tramite il `Runnable alTermine`, come già avviene per `apriRegistrazione` in `AccountController`. Il testo dei requisiti della password viene da `GestoreAccount.getRequisitiPassword()`, composto dalle stesse costanti di `isPasswordValida()`, così la View non ripete i valori.
+
+**Controlli all'avvio separati e collaudati.** La verifica di NFC-14, NFC-18 e NFC-19 (cartella, primo avvio, archivio incompleto) è in `CartellaArchivio`, che non dipende da JavaFX ed è coperta da `CartellaArchivioTest`. Al primo avvio `Main` salva subito tutti i file vuoti: in questo modo l'avvio successivo trova un archivio completo, e la sola mancanza di un file viene riconosciuta come archivio danneggiato invece di far ripartire la creazione dell'amministratore.
+
+**Scostamenti dal mock-up.** Rispetto al mock-up mancano il pulsante «mostra password», escluso da NFC-23, e la casella «Ricordami», non prevista dai requisiti. «Password dimenticata?» (UI-7) spiega che la password non è recuperabile, perché è salvata solo come hash (NFC-22), e indica di chiedere il ripristino all'amministratore (UC-27). La registrazione contiene solo i campi di UI-8: il ruolo lo assegna il sistema (DF-18.2).
+
+
+![UC-01 Accedi](../resources/diagrammiSequenza/sequenza_UC01_accedi.svg)
+
+![UC-02 Registra account](../resources/diagrammiSequenza/sequenza_UC02_registra_account.svg)
