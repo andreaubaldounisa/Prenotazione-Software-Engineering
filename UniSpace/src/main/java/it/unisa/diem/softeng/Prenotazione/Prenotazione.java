@@ -4,6 +4,8 @@ import it.unisa.diem.softeng.Esterno.Aula;
 import it.unisa.diem.softeng.Esterno.Docente;
 import java.time.Clock;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.SortedSet;
 import java.util.UUID;
 
@@ -52,6 +54,12 @@ public abstract class Prenotazione implements Comparable<Prenotazione>
         
     }
     
+    /**
+     * @brief Costruttore con identificatore già assegnato, serve per mantenere coerenza con le operazioni di lettura/scrittura 
+     * su archivi.
+     * @pre Tutti gli argomenti sono valorizzati e denominazioneAttivita non è vuota.
+     * @throws IllegalArgumentException Se le precondizioni non sono verificate.
+     */
     public Prenotazione(UUID id, Aula aula, Docente docente, TipoAttivita tipoAttivita, String denominazioneAttivita, FasciaOraria fasciaOraria, LocalDate dataInizio) throws IllegalArgumentException //E' una scelta di stile specificare la throws per le unchecked exception
     {
         //Verifica dei parametri: (trim su una stringa elimina gli spazi)
@@ -181,7 +189,36 @@ public abstract class Prenotazione implements Comparable<Prenotazione>
      * @post Lo stato dell'oggetto non viene modificato.
      * @return Stato complessivo della prenotazione.
      */
-    public abstract StatoPrenotazione getStato(Clock clock);
+    public StatoPrenotazione getStato(Clock clock)
+    {
+        SortedSet<LocalDate> occorrenze = this.getDateOccorrenze();
+        if(occorrenze.isEmpty())  return StatoPrenotazione.PASSATA; //Se non ci sono occorrenze, considera la prenotazione come passata
+        
+        if(this.getStato(occorrenze.first(),clock) == StatoPrenotazione.FUTURA) return StatoPrenotazione.FUTURA; //Se la prima occorrenza non è ancora passata
+        else if(this.getStato(occorrenze.last(),clock) == StatoPrenotazione.PASSATA) return StatoPrenotazione.PASSATA; //Se l'ultima occorrenza è passata
+        return StatoPrenotazione.IN_CORSO; 
+
+    }
+    
+    /**
+     * @brief Determina lo stato di una occorrenza che si svolge nella data specificata.
+     * @param[in] data Data dell'occorrenza da valutare.
+     * @param[in] clock Orologio di riferimento per la valutazione temporale (NFC-04).
+     * @pre data != null && clock != null && data è una data contenuta in getDateOccorrenze().
+     * @post Lo stato dell'oggetto non viene modificato.
+     * @return Stato dell'occorrenza.
+     * @throws IllegalArgumentException Se le precondizioni non sono soddisfatte.
+     */
+    public StatoPrenotazione getStato(LocalDate data, Clock clock)
+    {
+        //Se la data non identifica alcuna occorrenza
+        if(!this.getDateOccorrenze().contains(data) || data == null) throw new IllegalArgumentException("La data indicata non indica alcuna occorrenza della prenotazione");
+        if(clock == null) throw new IllegalArgumentException("L'orologio deve essere valorizzato!");
+        
+        if(data.atTime(fasciaOraria.getOraInizio()).isAfter(LocalDateTime.now(clock))) return StatoPrenotazione.FUTURA; //Se l'ora di inizio > ora -> futura
+        if(data.atTime(fasciaOraria.getOraFine()).isAfter(LocalDateTime.now(clock))) return StatoPrenotazione.IN_CORSO; //Se l'ora di fine > ora -> In corso
+        return StatoPrenotazione.PASSATA;
+    }
     
     /**
      * @brief Verifica se la prenotazione corrente si sovrappone temporalmente (data e ora) con un'altra.
