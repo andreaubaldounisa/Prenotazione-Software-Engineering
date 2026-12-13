@@ -241,7 +241,7 @@ public class HomeView {
     private Node creaBarraLaterale() {
         Label titolo = new Label("UniSpace");
         titolo.getStyleClass().add("sidebar-marchio");
-        HBox marchio = new HBox(10, Stile.logo(38), titolo);
+        HBox marchio = new HBox(); //new HBox(10, Stile.logo(38), titolo);
         marchio.setAlignment(Pos.CENTER_LEFT);
         marchio.setPadding(new Insets(0, 2, 12, 2));
 

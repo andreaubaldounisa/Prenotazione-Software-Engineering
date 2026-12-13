@@ -30,7 +30,7 @@ final class PannelloAccesso {
     static VBox crea(String titolo, String testo, String... punti) {
         Label marchio = new Label("UniSpace");
         marchio.getStyleClass().add("accesso-marchio");
-        HBox testata = new HBox(12, Stile.logo(40), marchio);
+        HBox testata = new HBox(); //new HBox(12, Stile.logo(40), marchio);
         testata.setAlignment(Pos.CENTER_LEFT);
 
         Label lbTitolo = new Label(titolo);

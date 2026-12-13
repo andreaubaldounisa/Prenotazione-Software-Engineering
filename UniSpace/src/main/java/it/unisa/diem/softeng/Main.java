@@ -1,8 +1,23 @@
 package it.unisa.diem.softeng;
 
+import it.unisa.diem.softeng.Controller.PrenotazioneController;
 import it.unisa.diem.softeng.Eccezioni.ArchivioException;
+import it.unisa.diem.softeng.Eccezioni.NotificaException;
+import it.unisa.diem.softeng.Esterno.ArchivioAule;
+import it.unisa.diem.softeng.Esterno.ArchivioDocenti;
+import it.unisa.diem.softeng.Esterno.Aula;
+import it.unisa.diem.softeng.Esterno.Docente;
+import it.unisa.diem.softeng.Notifica.ConfigurazioneMail;
+import it.unisa.diem.softeng.Notifica.NotificaEmail;
+import it.unisa.diem.softeng.Notifica.Notificatore;
+import it.unisa.diem.softeng.Notifica.ScriviConfigurazioneMail;
+import it.unisa.diem.softeng.Persistenza.ArchivioPrenotazioniFile;
+import it.unisa.diem.softeng.Persistenza.RegistroPrenotazioni;
 import it.unisa.diem.softeng.Prenotazione.Prenotazione;
+import it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView;
+import it.unisa.diem.softeng.Validazione.ValidatorePrenotazione;
 import java.io.File;
+import java.io.IOException;
 import java.time.Clock;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -40,6 +55,16 @@ public class Main extends Application {
     // file dell'archivio nella cartella UniSpace (DF-17, NFC-14)
     private static final String FILE_ACCOUNT = "account.txt";
     private static final String FILE_CONFIGURAZIONE = "configurazione.txt";
+    private static final String FILE_CONFIGURAZIONE_MAIL = "mailSettings.bin";
+    private static final String FILE_ARCHIVIO_AULE = "aule.bin";
+    private static final String FILE_ARCHIVIO_DOCENTI = "docenti.bin";
+    private static final String FILE_ARCHIVIO_PRENOTAZIONI = "prenotazioni.bin";
+    
+    private static File fileArchivioDocenti;
+    private static File fileArchivioAule; 
+    private static File fileArchivioPrenotazioni;
+    private static File fileConfigurazione;
+    private static File fileConfigurazioneMail;
 
     // finestra
     private static final String TITOLO = "UniSpace";
@@ -85,7 +110,17 @@ public class Main extends Application {
     // gestori condivisi da tutte le scene
     private GestoreAccount gestoreAccount;
     private GestoreConfigurazione gestoreConfigurazione;
-
+    
+    // dipendenze della sezione Prenotazioni
+    private RegistroPrenotazioni registroPrenotazioni;
+    private ArchivioAule archivioAule;
+    private ArchivioDocenti archivioDocenti;
+    private ConfigurazioneMail configurazioneMail;
+    private Notificatore notificatore;
+    private ValidatorePrenotazione validatorePrenotazione;
+    private ArchivioPrenotazioniFile archivioPrenotazioni;
+    private Configurazione configurazione;
+    
     // controller della Home, presente solo mentre un utente è connesso
     private HomeController home;
 
@@ -103,7 +138,7 @@ public class Main extends Application {
      * @param stage finestra principale fornita da JavaFX
      */
     @Override
-    public void start(Stage stage) {
+    public void start(Stage stage) throws IOException {
         finestra = stage;
         try {
             caricaArchivio();
@@ -118,7 +153,7 @@ public class Main extends Application {
         finestra.setScene(scena);
         finestra.setMinWidth(LARGHEZZA_MINIMA);
         finestra.setMinHeight(ALTEZZA_MINIMA);
-        Image icona = Stile.icona();
+        Image icona = null; //Stile.icona();
         if (icona != null) {
             finestra.getIcons().add(icona);
         }
@@ -137,6 +172,8 @@ public class Main extends Application {
         } else {
             mostraAccesso();
         }
+        
+        finestra.setMaximized(true); //A schermo pieno
         finestra.show();
     }
 
@@ -145,10 +182,17 @@ public class Main extends Application {
     // ==================================================================
 
     // crea gli archivi e i gestori; al primo avvio salva l'archivio vuoto (NFC-18)
-    private void caricaArchivio() throws ArchivioException {
+    private void caricaArchivio() throws ArchivioException, IOException 
+    {
         CartellaArchivio cartella = CartellaArchivio.predefinita();
         File fileAccount = cartella.file(FILE_ACCOUNT);
-        File fileConfigurazione = cartella.file(FILE_CONFIGURAZIONE);
+        fileConfigurazione = cartella.file(FILE_CONFIGURAZIONE);
+        
+        fileConfigurazioneMail = cartella.file(FILE_CONFIGURAZIONE_MAIL);
+        fileArchivioAule = cartella.file(FILE_ARCHIVIO_AULE);
+        fileArchivioDocenti = cartella.file(FILE_ARCHIVIO_DOCENTI);
+        fileArchivioPrenotazioni = cartella.file(FILE_ARCHIVIO_PRENOTAZIONI);
+        
         ArchivioAccountFile archivioAccount = new ArchivioAccountFile(fileAccount);
         ArchivioConfigurazioneFile archivioConfigurazione = new ArchivioConfigurazioneFile(fileConfigurazione);
 
@@ -160,8 +204,41 @@ public class Main extends Application {
         }
 
         gestoreAccount = new GestoreAccount(archivioAccount.carica(), archivioAccount);
-        gestoreConfigurazione = new GestoreConfigurazione(archivioConfigurazione.carica(), archivioConfigurazione,
-                CONTROLLO_PERIODO_PROVVISORIO);
+        
+        this.configurazione = archivioConfigurazione.carica();
+        gestoreConfigurazione = new GestoreConfigurazione(configurazione, archivioConfigurazione, CONTROLLO_PERIODO_PROVVISORIO);
+        this.archivioAule = new ArchivioAule(fileArchivioAule);
+        this.archivioAule.caricaDaFile();
+        this.archivioDocenti = new ArchivioDocenti(fileArchivioDocenti, configurazione);
+        this.archivioDocenti.caricaDaFile();
+        this.archivioPrenotazioni = new ArchivioPrenotazioniFile(fileArchivioPrenotazioni, archivioAule, archivioDocenti);
+        this.archivioPrenotazioni.carica();
+
+        this.configurazioneMail = new ConfigurazioneMail();
+
+        try
+        {
+            this.configurazioneMail.leggiConfigurazioneMail();
+        }
+        catch(IOException ex)
+        {
+            Dialoghi.mostraInfo("Le informazioni sulla configurazione delle email sono incomplete.\nNon sarà possibile"
+                    + "usufruire del servizio");
+        }
+        
+        try 
+        {
+            this.notificatore = new NotificaEmail(configurazioneMail);
+        } 
+        catch (NotificaException ex)
+        {
+            this.notificatore = null;
+            Dialoghi.mostraInfo("Servizio email non disponibile: configurazione assente o non valida.");
+        }
+        this.validatorePrenotazione = new ValidatorePrenotazione(configurazione, Clock.systemDefaultZone());
+        this.registroPrenotazioni = new RegistroPrenotazioni(validatorePrenotazione, archivioPrenotazioni, Clock.systemDefaultZone());
+        
+        this.archivioAule.collega(registroPrenotazioni);
     }
 
     // ==================================================================
@@ -210,6 +287,7 @@ public class Main extends Application {
     private void registraSezioni(HomeController controllerHome) {
         controllerHome.registraSezione(Sezione.ACCOUNT, this::creaSezioneAccount);
         controllerHome.registraSezione(Sezione.CONFIGURAZIONE, this::creaSezioneConfigurazione);
+        controllerHome.registraSezione(Sezione.PRENOTAZIONI, this::creaSezionePrenotazioni);
     }
 
     // UI-9; UC-25 .. UC-28
@@ -225,7 +303,14 @@ public class Main extends Application {
         new ConfigurazioneController(vista, gestoreConfigurazione);
         return vista.getRoot();
     }
-
+    
+    // IF-3.4 .. IF-3.9; NFC-25, NFC-26; UI-10
+    private Parent creaSezionePrenotazioni() {
+        PrenotazioneView vista = new PrenotazioneView();
+        new PrenotazioneController(vista, registroPrenotazioni, archivioAule, archivioDocenti, notificatore);
+        return vista.getRoot();
+    }
+    
     // UC-02 chiesto dall'amministratore: la registrazione si apre dentro la Home e, al termine,
     // si torna a «Il mio account», che mostra il nuovo account nell'elenco
     private void apriRegistrazioneAmministratore() {
