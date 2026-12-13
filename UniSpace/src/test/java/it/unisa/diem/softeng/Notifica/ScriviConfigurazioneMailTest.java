@@ -1,5 +1,6 @@
 package it.unisa.diem.softeng.Notifica;
 
+import java.io.File;
 import java.io.IOException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.AfterAll;
@@ -20,7 +21,7 @@ public class ScriviConfigurazioneMailTest
     private String utente;
     private String password;
     private ConfigurazioneMail configurazioneMail;
-    
+
     /**
      * @brief Verifica di SalvaConfigurazioneMail
      * @post Il test ha successo se viene sollevata un'eccezione.

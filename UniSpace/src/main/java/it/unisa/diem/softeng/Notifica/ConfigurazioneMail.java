@@ -16,35 +16,30 @@ import java.io.IOException;
 public class ConfigurazioneMail
 {
     /**
-     * @brief Attributi d'istanza.
+     * @brief Attributi statici.
      * Sono private in accordo con il principio di information-hiding.
      */
-    private String host;
-    private int porta;
-    private String mittente;
-    private String utente;
-    private String password;
-    File fileConfigurazione = new File("config-mail.bin");
+    private static String host;
+    private static int porta;
+    private static String mittente;
+    private static String utente;
+    private static String password;
+    static File fileConfigurazione = new File("mailSettings.bin");
 
 
-    public ConfigurazioneMail() throws IOException
-    {
-        leggiConfigurazioneMail();
-    }
-    
     /**
      * @brief Legge il file di configurazione.
      * @throws IOException In caso di errori in lettura.
      */
-    private void leggiConfigurazioneMail() throws IOException
+    public static void leggiConfigurazioneMail() throws IOException
     {
         try(DataInputStream dis = new DataInputStream(new BufferedInputStream(new FileInputStream(fileConfigurazione))))
         {
-            this.host = dis.readUTF();            
-            this.porta = dis.readInt();            
-            this.mittente = dis.readUTF();
-            this.utente = dis.readUTF();
-            this.password = dis.readUTF();
+            host = dis.readUTF();            
+            porta = dis.readInt();            
+            mittente = dis.readUTF();
+            utente = dis.readUTF();
+            password = dis.readUTF();
         }
     }
 
@@ -61,7 +56,7 @@ public class ConfigurazioneMail
      */
     public String getHost()
     {
-        return this.host;
+        return host;
     }
 
     /**
@@ -72,7 +67,7 @@ public class ConfigurazioneMail
      */
     public int getPorta()
     {
-        return this.porta;
+        return porta;
     }
 
     /**
@@ -83,7 +78,7 @@ public class ConfigurazioneMail
      */
     public String getMittente()
     {
-        return this.mittente;
+        return mittente;
     }
 
     /**
@@ -94,7 +89,7 @@ public class ConfigurazioneMail
      */
     public String getUtente()
     {
-        return this.utente;
+        return utente;
     }
 
     /**
@@ -105,6 +100,6 @@ public class ConfigurazioneMail
      */
     String getPassword()
     {
-        return this.password;
+        return password;
     }
 }

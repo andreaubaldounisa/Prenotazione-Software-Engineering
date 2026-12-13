@@ -2,7 +2,9 @@ package it.unisa.diem.softeng.PrenotazioneView;
 
 import it.unisa.diem.softeng.Prenotazione.TipoAttivita;
 import it.unisa.diem.softeng.Stile;
-
+import it.unisa.diem.softeng.Esterno.Aula;
+import it.unisa.diem.softeng.Esterno.Docente;
+import it.unisa.diem.softeng.Formati;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -35,9 +37,6 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import testdarimuovere.Aula;
-import testdarimuovere.Docente;
-import testdarimuovere.TipoAttivita;
 
 /**
  * @brief Classe che rappresenta la vista secondaria (View) per l'inserimento e la modifica di una prenotazione.
@@ -172,7 +171,7 @@ public class FormPrenotazioneView
         this.hboxLogo.setSpacing(10);
         this.hboxLogo.setAlignment(Pos.CENTER_LEFT);
         this.logo = new ImageView();
-        this.logo.setImage(new Image("testdarimuovere/logo.jpg"));
+        //this.logo.setImage(new Image("testdarimuovere/logo.jpg"));
         this.logo.setPreserveRatio(true);
         this.logo.setFitHeight(48);
         this.intestazioneVBox = new VBox();
@@ -202,6 +201,8 @@ public class FormPrenotazioneView
         this.rbSingola.setToggleGroup(this.rbGroup);
         this.rbRicorrente = new RadioButton("Ricorrenza Settimanale");
         this.rbRicorrente.setToggleGroup(this.rbGroup);
+        this.rbSingola.setSelected(true);
+        //this.rbSingola.selectedProperty().bindBidirectional(this.rbRicorrente.selectedProperty().not());
         this.rigaAulaDocente = new HBox();
         this.rigaAulaDocente.setSpacing(14);
         this.aulaVBox = new VBox();
@@ -237,15 +238,20 @@ public class FormPrenotazioneView
         this.rigaDataOrario.setAlignment(Pos.BOTTOM_LEFT);
         this.dataInizioVBox = new VBox();
         this.dataInizioVBox.setSpacing(4);
-        this.lbDataInizio = new Label("Data Inizio *");
+        this.lbDataInizio = new Label("Data Inizio");
         this.dpDataInizio = new DatePicker();
-        this.dpDataInizio.setPromptText("Seleziona data");
+        this.dpDataInizio.setPromptText("gg-mm-aaaa");
+        this.dpDataInizio.setConverter(Formati.convertitoreData()); //DF-19
         this.dpDataInizio.setPrefWidth(145);
         this.dataTermineVBox = new VBox();
         this.dataTermineVBox.setSpacing(4);
         this.lbDataTermine = new Label("Data Termine");
         this.dpDataTermine = new DatePicker();
-        this.dpDataTermine.setPromptText("Seleziona data");
+        this.dpDataTermine.setPromptText("gg-mm-aaaa");
+        this.dpDataTermine.setConverter(Formati.convertitoreData()); //DF-19
+
+        
+        //this.dpDataTermine.setPromptText("Seleziona data");
         this.dpDataTermine.setPrefWidth(145);
         this.oraInizioVBox = new VBox();
         this.oraInizioVBox.setSpacing(4);

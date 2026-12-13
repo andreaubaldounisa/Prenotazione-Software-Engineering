@@ -3,10 +3,9 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package  it.unisa.diem.softeng;
+package it.unisa.diem.softeng;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import it.unisa.diem.softeng.Eccezioni.*;
@@ -18,7 +17,9 @@ import it.unisa.diem.softeng.Esterno.*;
  * @author Franc
  */
 public class DocenteController {
-    
+
+    private static final String MESSAGGIO_GENERICO = "Operazione non riuscita. Riprova.";
+
     private final DocenteView view;
     private final ArchivioDocenti archivioDocenti;
     private final ArchivioPrenotazioniFile archivioPrenotazioni;
@@ -33,6 +34,7 @@ public class DocenteController {
      * @param view Vista della gestione docenti.
      * @param archivioDocenti Archivio dei docenti.
      * @param archivioPrenotazioni Archivio delle prenotazioni per controlli di integrità.
+     * @param registroPrenotazioni Registro delle prenotazioni.
      * @param dialoghi Gestore dei dialoghi utente.
      */
     public DocenteController(DocenteView view, ArchivioDocenti archivioDocenti, ArchivioPrenotazioniFile archivioPrenotazioni, RegistroPrenotazioni registroPrenotazioni, Dialoghi dialoghi) {
@@ -52,12 +54,20 @@ public class DocenteController {
      * @param email E-mail istituzionale del docente.
      */
     public void aggiungiDocente(String nome, String cognome, String email) {
-        Docente nuovoDocente = new Docente(nome, cognome, email);
-        archivioDocenti.aggiungiDocente(nuovoDocente);
-        view.aggiornaView();
-        visualizzaListaDocenti();
-        view.mostraStato("Docente aggiunto");
-        dialoghi.mostraInfo("Docente aggiunto");
+        try {
+            Docente nuovoDocente = new Docente(nome, cognome, email);
+            archivioDocenti.aggiungiDocente(nuovoDocente);
+            view.aggiornaView();
+            visualizzaListaDocenti();
+            view.mostraStato("Docente aggiunto");
+            Dialoghi.mostraInfo("Docente aggiunto");
+        } catch (ValidazioneException | ArchivioException e) {
+            view.mostraStato(e.getMessage());
+            Dialoghi.mostraErrore(e.getMessage());
+        } catch (RuntimeException e) {
+            view.mostraStato(MESSAGGIO_GENERICO);
+            Dialoghi.mostraErrore(MESSAGGIO_GENERICO);
+        }
     }
 
     /**
@@ -66,37 +76,52 @@ public class DocenteController {
      * @param nuoviDati Oggetto contenente i dati aggiornati del docente.
      */
     public void modificaDocente(String vecchiaEmail, Docente nuoviDati) {
-        String vecchiaNorm = normalizza(vecchiaEmail);
-        String nuovaNorm = (nuoviDati == null) ? "" : normalizza(nuoviDati.getEmail());
-        archivioDocenti.modificaDocente(vecchiaEmail, nuoviDati);
-        view.aggiornaView();
-        visualizzaListaDocenti();
-        view.mostraStato("Docente modificato");
-        Dialoghi.mostraInfo("Docente modificato");
+        try {
+            archivioDocenti.modificaDocente(vecchiaEmail, nuoviDati);
+            view.aggiornaView();
+            visualizzaListaDocenti();
+            view.mostraStato("Docente modificato");
+            Dialoghi.mostraInfo("Docente modificato");
+        } catch (ValidazioneException | ArchivioException e) {
+            view.mostraStato(e.getMessage());
+            Dialoghi.mostraErrore(e.getMessage());
+        } catch (RuntimeException e) {
+            view.mostraStato(MESSAGGIO_GENERICO);
+            Dialoghi.mostraErrore(MESSAGGIO_GENERICO);
+        }
     }
 
     /**
      * @brief UC-10: Rimuove un docente previa conferma e controllo di integrità sulle prenotazioni.
-     * @param email E-mail istituzionale del docente da rimuovere.
+     * @param docente Docente da rimuovere.
      */
     public void rimuoviDocente(Docente docente) {
+        if (docente == null) {
+            return;
+        }
         boolean confermato = Dialoghi.chiediConferma("Eliminare il docente?");
         if (!confermato) {
             return;
         }
 
         try {
-            if (archivioPrenotazioni != null && registroPrenotazioni.haPrenotazioniAttivePerDocente(docente)) {
+            if (registroPrenotazioni != null && registroPrenotazioni.haPrenotazioniAttivePerDocente(docente)) {
                 throw new DocenteNonValidoException("Impossibile eliminare il docente: ha prenotazioni attive o future.");
             }
             archivioDocenti.rimuoviDocente(docente.getEmail());
+            if (registroPrenotazioni != null) {
+                registroPrenotazioni.rimuoviPrenotazioniPerDocente(docente);
+            }
             view.aggiornaView();
             visualizzaListaDocenti();
             view.mostraStato("Docente rimosso");
             Dialoghi.mostraInfo("Docente rimosso");
-        } catch (DocenteNonValidoException e) {
+        } catch (ValidazioneException | ArchivioException e) {
             view.mostraStato(e.getMessage());
             Dialoghi.mostraErrore(e.getMessage());
+        } catch (RuntimeException e) {
+            view.mostraStato(MESSAGGIO_GENERICO);
+            Dialoghi.mostraErrore(MESSAGGIO_GENERICO);
         }
     }
 
@@ -191,7 +216,7 @@ public class DocenteController {
             view.mostraDocentiFiltrati(risultatiRicerca);
         } catch (DocenteNonValidoException e) {
             view.mostraStato(e.getMessage());
-            dialoghi.mostraErrore(e.getMessage());
+            Dialoghi.mostraErrore(e.getMessage());
         }
     }
 

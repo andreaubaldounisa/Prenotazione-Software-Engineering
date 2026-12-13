@@ -5,18 +5,14 @@
  */
 package  it.unisa.diem.softeng.Esterno;
 
-
-import java.io.Serializable;
-
-
-import java.io.Serializable;
 import java.util.Objects;
 
 /**
  * @class Aula
  * @brief Rappresenta uno spazio didattico del dipartimento universitario (DF-7).
  */
-public class Aula implements Serializable {
+public class Aula
+{
     /** @brief Codice identificativo univoco dell'aula assegnato dal dipartimento (DF-9). */
     private String codice;
 

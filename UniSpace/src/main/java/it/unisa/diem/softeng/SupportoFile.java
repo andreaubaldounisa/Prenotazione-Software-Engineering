@@ -22,7 +22,7 @@ import java.util.List;
  *
  * Scrittura sicura: le righe vanno in un file .tmp; se la scrittura riesce, la versione
  * precedente si copia nel file .bak e il .tmp sostituisce l'originale. Un errore in
- * qualunque passo lascia l'originale intatto. Classe di utilità visibile solo nel package.
+ * qualunque passo lascia l'originale intatto.
  */
 public final class SupportoFile {
 

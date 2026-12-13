@@ -2,10 +2,8 @@ package it.unisa.diem.softeng.Validazione;
 
 import it.unisa.diem.softeng.Configurazione;
 import it.unisa.diem.softeng.Eccezioni.*;
-import it.unisa.diem.softeng.Esterno.*;
 import it.unisa.diem.softeng.Prenotazione.*;
 import java.time.Clock;
-import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -68,7 +66,7 @@ public class ValidatorePrenotazione implements Validatore<Prenotazione>
         //Verifica che le prenotazioni cadano nel periodo accademico, siano non festive e non di Domenica
         for(LocalDate data : p.getDateOccorrenze())
         {
-            if (configurazione.isGiornoPrenotabile(data) == false) throw new PrenotazioneNonValidaException("Il giorno" + data.format(FORMATO_DATA) + "della prenotazione non è valido!");
+            if (configurazione.isGiornoPrenotabile(data) == false) throw new PrenotazioneNonValidaException("Il giorno " + data.format(FORMATO_DATA) + " della prenotazione non è valido!");
         }
     }
 }

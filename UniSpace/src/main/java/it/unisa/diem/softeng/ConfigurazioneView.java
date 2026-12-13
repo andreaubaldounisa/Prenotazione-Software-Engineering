@@ -156,7 +156,7 @@ public class ConfigurazioneView {
     private void layout() {
         Label titolo = new Label("Configurazione");
         titolo.getStyleClass().add("titolo-pagina");
-        Label sottotitolo = new Label("Impostazioni valide per tutti gli utenti");
+        Label sottotitolo = new Label("Impostazioni valide per tutti gli utenti.");
         sottotitolo.getStyleClass().add("sottotitolo-pagina");
         VBox intestazione = new VBox(2, titolo, sottotitolo);
 
