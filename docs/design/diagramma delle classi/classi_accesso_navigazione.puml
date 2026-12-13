@@ -1,0 +1,286 @@
+@startuml
+title UniSpace - View e Controller di accesso, registrazione e Home
+
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+
+'==================================================================
+'ELEMENTI ESTERNI AL DIAGRAMMA CORRENTE
+'==================================================================
+package "Esterno"
+{
+    'Model (diagramma del Model)
+    class GestoreAccount <<model>>
+    class Account <<model>>
+    abstract class Prenotazione <<model>>
+
+
+    'Utilità ed eccezioni condivise
+    class Dialoghi <<utility>>
+    class ArchivioException <<exception>>
+    class AccessoNegatoException <<exception>>
+    class ValidazioneException <<exception>>
+}
+
+enum Sezione
+{
+    PRENOTAZIONI
+    AULE
+    DOCENTI
+    CONFIGURAZIONE
+    ACCOUNT
+    --
+    - titolo : String
+    - gruppo : Gruppo
+    - descrizione : String
+    + getTitolo() : String
+    + getGruppo() : Gruppo
+    + getDescrizione() : String
+}
+
+enum "Sezione.Gruppo" as Gruppo
+{
+    GESTIONE
+    ANAGRAFICHE
+    SISTEMA
+    --
+    + getIntestazione() : String
+}
+
+'==================================================================
+'VIEW (UI-7, UI-8, 01_home)
+'==================================================================
+class LoginView
+{
+    - root : BorderPane
+    - lbTitolo : Label
+    - lbSottotitolo : Label
+    - tfNomeUtente : TextField
+    - pfPassword : PasswordField
+    - lnkPasswordDimenticata : Hyperlink
+    - btAccedi : Button
+    - lbNota : Label
+    --
+    + LoginView()
+    + getRoot() : Parent
+    + getTfNomeUtenteTextProperty() : StringProperty
+    + getPfPasswordTextProperty() : StringProperty
+    + btAccediSetOnAction(e : EventHandler<ActionEvent>) : void
+    + btAccediSetDisableProperty(booleanObservable : ObservableValue<Boolean>) : void
+    + lnkPasswordDimenticataSetOnAction(e : EventHandler<ActionEvent>) : void
+    + pulisciPassword() : void
+    + attivaNomeUtente() : void
+}
+
+class RegistrazioneView
+{
+    - root : BorderPane
+    - pannello : VBox
+    - lnkIndietro : Hyperlink
+    - lbTitolo : Label
+    - lbSottotitolo : Label
+    - tfNomeUtente : TextField
+    - pfPassword : PasswordField
+    - pfConferma : PasswordField
+    - lbRequisiti : Label
+    - btRegistra : Button
+    --
+    + RegistrazioneView()
+    + getRoot() : Parent
+    + getTfNomeUtenteTextProperty() : StringProperty
+    + getPfPasswordTextProperty() : StringProperty
+    + getPfConfermaTextProperty() : StringProperty
+    'primo avvio: pannello visibile; altrimenti dentro la Home con «indietro»
+    + setModalitaPrimoAvvio(primoAvvio : boolean) : void
+    + setRequisitiPassword(requisiti : String) : void
+    + btRegistraSetOnAction(e : EventHandler<ActionEvent>) : void
+    + btRegistraSetDisableProperty(booleanObservable : ObservableValue<Boolean>) : void
+    + lnkIndietroSetOnAction(e : EventHandler<ActionEvent>) : void
+    + pulisciPassword() : void
+}
+
+class HomeView
+{
+    - root : BorderPane
+    - areaContenuto : StackPane
+    - dashboard : Parent
+    'Barra laterale
+    - btDashboard : Button
+    - vociMenu : Map<Sezione, Button>
+    - schedaUtente : HBox
+    - lbNomeUtente : Label
+    - lbRuolo : Label
+    'Dashboard: testata e schede con i numeri della giornata
+    - lbData : Label
+    - lbOra : Label
+    - lbPrenotazioniOggi : Label
+    - lbVariazione : Label
+    - lbAuleOccupate : Label
+    - lbAuleOccupateNota : Label
+    - lbAuleLibere : Label
+    - lbAuleLibereNota : Label
+    - lbDocenti : Label
+    'Dashboard: orario di oggi, azioni rapide, utilizzo delle aule
+    - btAggiorna : Button
+    - tabellaOggi : TableView<Prenotazione>
+    - tcOra : TableColumn<Prenotazione, String>
+    - tcAula : TableColumn<Prenotazione, String>
+    - tcDocente : TableColumn<Prenotazione, String>
+    - tcAttivita : TableColumn<Prenotazione, Prenotazione>
+    - btNuovaPrenotazione : Button
+    - btCercaDisponibilita : Button
+    - btGestisciAule : Button
+    - btGestisciDocenti : Button
+    - lbPercentualeUtilizzo : Label
+    - pbUtilizzo : ProgressBar
+    - lbLegendaOccupate : Label
+    - lbLegendaLibere : Label
+    --
+    + HomeView()
+    - configuraTabella() : void
+    - creaBarraLaterale() : Node
+    - creaDashboard() : Parent
+    + getRoot() : Parent
+    + getLbNomeUtenteTextProperty() : StringProperty
+    + getLbRuoloTextProperty() : StringProperty
+    + getLbDataTextProperty() : StringProperty
+    + getLbOraTextProperty() : StringProperty
+    'Formatta i numeri già calcolati
+    + mostraRiepilogo(riepilogo : RiepilogoGiornata) : void
+    + mostraDashboard() : void
+    + mostraContenuto(contenuto : Parent, sezione : Sezione) : void
+    + mostraSezioneNonDisponibile(sezione : Sezione) : void
+    + btDashboardSetOnAction(e : EventHandler<ActionEvent>) : void
+    + voceMenuSetOnAction(sezione : Sezione, e : EventHandler<ActionEvent>) : void
+    + schedaUtenteSetOnMouseClicked(e : EventHandler<MouseEvent>) : void
+    + btAggiornaSetOnAction(e : EventHandler<ActionEvent>) : void
+    + btNuovaPrenotazioneSetOnAction(e : EventHandler<ActionEvent>) : void
+    + btCercaDisponibilitaSetOnAction(e : EventHandler<ActionEvent>) : void
+    + btGestisciAuleSetOnAction(e : EventHandler<ActionEvent>) : void
+    + btGestisciDocentiSetOnAction(e : EventHandler<ActionEvent>) : void
+}
+
+'Icone a tratto (SVGPath): JavaFX 8 non disegna le emoji del mock-up
+enum Icona
+{
+    HOME
+    CALENDARIO
+    EDIFICIO
+    PERSONA
+    ...
+    --
+    - percorso : String
+    + crea(lato : double) : Node
+}
+
+'==================================================================
+'MODEL DELLA DASHBOARD (senza JavaFX, collaudato con JUnit)
+'==================================================================
+interface FonteDashboard
+{
+    + getPrenotazioni() : Collection<? extends Prenotazione>
+    + getNumeroAule() : int
+}
+
+class RiepilogoGiornata
+{
+    - numeroAule : int
+    - prenotazioniDiOggi : List<Prenotazione>
+    - prenotazioniDiIeri : int
+    - auleOccupateOra : int
+    - docentiCoinvoltiOggi : int
+    --
+    + RiepilogoGiornata(prenotazioni : Collection<? extends Prenotazione>, numeroAule : int, adesso : LocalDateTime)
+    + getPrenotazioniDiOggi() : List<Prenotazione>
+    + getNumeroPrenotazioniOggi() : int
+    + getVariazioneRispettoAIeri() : int
+    + getNumeroAule() : int
+    + getAuleOccupateOra() : int
+    + getAuleLibereOra() : int
+    + getPercentualeOccupazione() : int
+    + getPercentualeDisponibilita() : int
+    + getDocentiCoinvoltiOggi() : int
+}
+
+'Pannello scuro di accesso e registrazione: solo presentazione, visibile nel package
+class PannelloAccesso <<utility>>
+{
+    ~ {static} crea(titolo : String, testo : String, punti : String...) : VBox
+}
+
+'==================================================================
+'CONTROLLER
+'==================================================================
+class LoginController
+{
+    + LoginController(view : LoginView, model : GestoreAccount)
+    - setBehaviours() : void
+    - onAccedi() : void
+    - onPasswordDimenticata() : void
+}
+
+class RegistrazioneController
+{
+    - alTermine : Runnable
+    - primoAvvio : boolean
+    --
+    + RegistrazioneController(view : RegistrazioneView, model : GestoreAccount, alTermine : Runnable)
+    - bindings() : void
+    - setBehaviours() : void
+    - onRegistra() : void
+}
+
+class HomeController
+{
+    - {static} INTERVALLO_AGGIORNAMENTO : Duration
+    - orologio : Clock
+    - fabbriche : Map<Sezione, Supplier<Parent>>
+    - aggiornamentoAutomatico : Timeline
+    --
+    + HomeController(view : HomeView, model : GestoreAccount, fonte : FonteDashboard, orologio : Clock)
+    - bindings() : void
+    - setBehaviours() : void
+    'Rilegge la fonte e ricalcola il riepilogo per l'istante attuale
+    - aggiornaDashboard() : void
+    + ferma() : void
+    + registraSezione(sezione : Sezione, fabbrica : Supplier<Parent>) : void
+    + mostraDashboard() : void
+    + mostraSezione(sezione : Sezione) : void
+    + mostraPagina(pagina : Parent, sezione : Sezione) : void
+}
+
+'==================================================================
+'RELAZIONI
+'==================================================================
+
+LoginController "1" --> "1" LoginView : view
+LoginController "1" --> "1" GestoreAccount : model
+LoginController ..> Dialoghi : <<usa>>
+LoginController ..> AccessoNegatoException : gestisce
+
+RegistrazioneController "1" --> "1" RegistrazioneView : view
+RegistrazioneController "1" --> "1" GestoreAccount : model
+RegistrazioneController ..> Account : <<usa>>
+RegistrazioneController ..> Dialoghi : <<usa>>
+RegistrazioneController ..> ValidazioneException : gestisce
+RegistrazioneController ..> AccessoNegatoException : gestisce
+RegistrazioneController ..> ArchivioException : gestisce
+
+HomeController "1" --> "1" HomeView : view
+HomeController "1" --> "1" GestoreAccount : model
+HomeController ..> Sezione : <<usa>>
+HomeController ..> Dialoghi : <<usa>>
+HomeView ..> Sezione : <<usa>>
+HomeView ..> Icona : <<usa>>
+HomeView ..> RiepilogoGiornata : <<usa>>
+HomeView ..> Prenotazione : <<usa>>
+HomeController "1" --> "1" FonteDashboard : fonte
+HomeController ..> RiepilogoGiornata : <<crea>>
+RiepilogoGiornata ..> Prenotazione : <<usa>>
+FonteDashboard ..> Prenotazione : <<usa>>
+Sezione +-- Gruppo
+
+LoginView ..> PannelloAccesso : <<usa>>
+RegistrazioneView ..> PannelloAccesso : <<usa>>
+
+@enduml
