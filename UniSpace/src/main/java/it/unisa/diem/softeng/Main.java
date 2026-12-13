@@ -61,7 +61,7 @@ public class Main extends Application {
     /*
      * PROVVISORIO, da sostituire durante l'integrazione con le prenotazioni.
      * La dashboard legge prenotazioni e numero di aule da RegistroPrenotazioni e ArchivioAule;
-     * finché non sono collegati mostra zero prenotazioni e zero aule. Vedi LEGGIMI.md, «Integrazione».
+     * finché non sono collegati mostra zero prenotazioni e zero aule.
      */
     private static final FonteDashboard FONTE_DASHBOARD_PROVVISORIA = new FonteDashboard() {
         @Override
