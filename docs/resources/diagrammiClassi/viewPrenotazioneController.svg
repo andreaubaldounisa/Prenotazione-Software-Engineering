@@ -1,6 +1,6 @@
-<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="1351px" preserveAspectRatio="none" style="width:1499px;height:1351px;" version="1.1" viewBox="0 0 1499 1351" width="1499px" zoomAndPan="magnify">
+<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="1935px" preserveAspectRatio="none" style="width:1610px;height:1935px;" version="1.1" viewBox="0 0 1610 1935" width="1610px" zoomAndPan="magnify">
     <defs>
-        <filter height="300%" id="f15upu1yi4udi6" width="300%" x="-1" y="-1">
+        <filter height="300%" id="f1o4t4y4ftmk2h" width="300%" x="-1" y="-1">
             <feGaussianBlur result="blurOut" stdDeviation="2.0"/>
             <feColorMatrix in="blurOut" result="blurOut2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0"/>
             <feOffset dx="4.0" dy="4.0" in="blurOut2" result="blurOut3"/>
@@ -10,225 +10,325 @@
     <g>
         <!--MD5=[ab7f80c6d30a30c34b2be6e7e2099697]
 cluster Persistenza e Gestione delle Prenotazioni-->
-        <polygon fill="#FFFFFF" filter="url(#f15upu1yi4udi6)" points="806.43,923,1106.43,923,1113.43,946.6094,1482.43,946.6094,1482.43,1327,806.43,1327,806.43,923" style="stroke:#000000;stroke-width:1.5;"/>
-        <line style="stroke:#000000;stroke-width:1.5;" x1="806.43" x2="1113.43" y1="946.6094" y2="946.6094"/>
-        <text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="294" x="810.43" y="939.5332">Persistenza e Gestione delle Prenotazioni</text>
+        <polygon fill="#FFFFFF" filter="url(#f1o4t4y4ftmk2h)" points="917.62,923,1217.62,923,1224.62,946.6094,1593.62,946.6094,1593.62,1327,917.62,1327,917.62,923" style="stroke:#000000;stroke-width:1.5;"/>
+        <line style="stroke:#000000;stroke-width:1.5;" x1="917.62" x2="1224.62" y1="946.6094" y2="946.6094"/>
+        <text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="294" x="921.62" y="939.5332">Persistenza e Gestione delle Prenotazioni</text>
         <!--MD5=[8477e266fb339ce14155e813f46dfcf2]
 cluster Notifica-->
-        <polygon fill="#FFFFFF" filter="url(#f15upu1yi4udi6)" points="385.43,1068,444.43,1068,451.43,1091.6094,685.43,1091.6094,685.43,1182,385.43,1182,385.43,1068" style="stroke:#000000;stroke-width:1.5;"/>
-        <line style="stroke:#000000;stroke-width:1.5;" x1="385.43" x2="451.43" y1="1091.6094" y2="1091.6094"/>
-        <text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="53" x="389.43" y="1084.5332">Notifica</text>
+        <polygon fill="#FFFFFF" filter="url(#f1o4t4y4ftmk2h)" points="155.62,1068,214.62,1068,221.62,1091.6094,891.62,1091.6094,891.62,1911,155.62,1911,155.62,1068" style="stroke:#000000;stroke-width:1.5;"/>
+        <line style="stroke:#000000;stroke-width:1.5;" x1="155.62" x2="221.62" y1="1091.6094" y2="1091.6094"/>
+        <text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="53" x="159.62" y="1084.5332">Notifica</text>
         <!--MD5=[e07154e56142243e6ab231303a5fa27d]
 class RegistroPrenotazioni-->
-        <rect codeLine="40" fill="#FEFECE" filter="url(#f15upu1yi4udi6)" height="352.3906" id="RegistroPrenotazioni" style="stroke:#A80036;stroke-width:1.5;" width="644" x="822.43" y="959"/>
-        <ellipse cx="1080.18" cy="975" fill="#ADD1B2" rx="11" ry="11" style="stroke:#A80036;stroke-width:1.0;"/>
-        <path d="M1082.9456,970.875 Q1083.1019,970.6563 1083.2894,970.5469 Q1083.4769,970.4375 1083.6956,970.4375 Q1084.0706,970.4375 1084.305,970.6953 Q1084.5394,970.9531 1084.5394,971.5625 L1084.5394,973.0156 Q1084.5394,973.625 1084.305,973.8906 Q1084.0706,974.1563 1083.6956,974.1563 Q1083.3519,974.1563 1083.1487,973.9531 Q1082.9456,973.7656 1082.8362,973.25 Q1082.7894,972.8906 1082.6019,972.7031 Q1082.2737,972.3281 1081.6644,972.1094 Q1081.055,971.8906 1080.43,971.8906 Q1079.6644,971.8906 1079.0316,972.2188 Q1078.3987,972.5469 1077.9066,973.2969 Q1077.4144,974.0469 1077.4144,975.0781 L1077.4144,976.1719 Q1077.4144,977.4063 1078.305,978.2266 Q1079.1956,979.0469 1080.7894,979.0469 Q1081.7269,979.0469 1082.3831,978.7969 Q1082.7737,978.6406 1083.1956,978.2031 Q1083.4612,977.9375 1083.6097,977.8594 Q1083.7581,977.7813 1083.9612,977.7813 Q1084.2894,977.7813 1084.5472,978.0391 Q1084.805,978.2969 1084.805,978.6406 Q1084.805,978.9844 1084.4612,979.3906 Q1083.9612,979.9688 1083.1644,980.2969 Q1082.0862,980.75 1080.7894,980.75 Q1079.2737,980.75 1078.0706,980.125 Q1077.0862,979.625 1076.3987,978.5547 Q1075.7112,977.4844 1075.7112,976.2031 L1075.7112,975.0469 Q1075.7112,973.7188 1076.3284,972.5703 Q1076.9456,971.4219 1078.0394,970.8047 Q1079.1331,970.1875 1080.3675,970.1875 Q1081.1019,970.1875 1081.7503,970.3516 Q1082.3987,970.5156 1082.9456,970.875 Z " fill="#000000"/>
-        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="120" x="1100.68" y="980.3193">RegistroPrenotazioni</text>
-        <line style="stroke:#A80036;stroke-width:1.5;" x1="823.43" x2="1465.43" y1="991" y2="991"/>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="830.43" y="999"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="134" x="842.43" y="1006.4189">registro: Set&lt;Prenotazione&gt;</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="830.43" y="1012.8359"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="243" x="842.43" y="1020.2549">validatorePrenotazione : Validatore&lt;Prenotazione&gt;</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="830.43" y="1026.6719"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="190" x="842.43" y="1034.0908">archivio : Archivio&lt;Set&lt;Prenotazione&gt;&gt;</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="830.43" y="1040.5078"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="60" x="842.43" y="1047.9268">clock : Clock</text>
-        <line style="stroke:#A80036;stroke-width:1.5;" x1="823.43" x2="1465.43" y1="1054.3438" y2="1054.3438"/>
-        <ellipse cx="833.43" cy="1065.3438" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="618" x="842.43" y="1069.7627">RegistroPrenotazioni(validatorePrenotazione : Validatore&lt;Prenotazione&gt; , archivio : Archivio&lt;Set&lt;Prenotazione&gt;&gt;, clock : Clock )</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="845.43" y="1083.5986"/>
-        <ellipse cx="833.43" cy="1093.0156" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="218" x="842.43" y="1097.4346">aggiungiPrenotazione(p : Prenotazione) : void</text>
-        <ellipse cx="833.43" cy="1106.8516" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="337" x="842.43" y="1111.2705">modifica(pAggiornata : Prenotazione , pOriginale : Prenotazione ): void</text>
-        <ellipse cx="833.43" cy="1120.6875" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="282" x="842.43" y="1125.1064">rimuoviPrenotazioneSingola(p : PrenotazioneSingola) : void</text>
-        <ellipse cx="833.43" cy="1134.5234" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="412" x="842.43" y="1138.9424">rimuoviPrenotazioneOccorrenza(p : Prenotazione, dataOccorrenza : LocalDate) : void</text>
-        <ellipse cx="833.43" cy="1148.3594" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="315" x="842.43" y="1152.7783">rimuoviOccorrenzeNonPassate(p : PrenotazioneRicorrente) : void</text>
-        <ellipse cx="833.43" cy="1162.1953" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="256" x="842.43" y="1166.6143">getElencoPrenotazioniOrdinate() : List&lt;Prenotazione&gt;</text>
-        <ellipse cx="833.43" cy="1176.0313" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="206" x="842.43" y="1180.4502">cerca(filtro : Filtrabile) : List&lt;Prenotazione&gt;</text>
-        <ellipse cx="833.43" cy="1189.8672" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="243" x="842.43" y="1194.2861">haPrenotazioniAttivePerAula(aula : Aula) : boolean</text>
-        <ellipse cx="833.43" cy="1203.7031" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="298" x="842.43" y="1208.1221">haPrenotazioniAttivePerDocente(docente : Docente) : boolean</text>
-        <ellipse cx="833.43" cy="1217.5391" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="406" x="842.43" y="1221.958">haPrenotazioniNonPassateFuoriPeriodo(inizio : LocalDate, fine : LocalDate) : boolean</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="845.43" y="1235.7939"/>
-        <ellipse cx="833.43" cy="1245.2109" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="438" x="842.43" y="1249.6299">isCompatibile(inizio : LocalDate, fine : LocalDate, festivita : Collection&lt;LocalDate&gt;) : boolean</text>
-        <ellipse cx="833.43" cy="1259.0469" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="219" x="842.43" y="1263.4658">rimuoviPrenotazioniPerAula(aula : Aula) : void</text>
-        <ellipse cx="833.43" cy="1272.8828" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="274" x="842.43" y="1277.3018">rimuoviPrenotazioniPerDocente(docente : Docente) : void</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="845.43" y="1291.1377"/>
-        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="830.43" y="1297.5547"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="357" x="842.43" y="1304.9736">verificaConflitti(candidata : Prenotazione, daIgnorare : Prenotazione) : void</text>
+        <rect codeLine="40" fill="#FEFECE" filter="url(#f1o4t4y4ftmk2h)" height="352.3906" id="RegistroPrenotazioni" style="stroke:#A80036;stroke-width:1.5;" width="644" x="933.62" y="959"/>
+        <ellipse cx="1191.37" cy="975" fill="#ADD1B2" rx="11" ry="11" style="stroke:#A80036;stroke-width:1.0;"/>
+        <path d="M1194.1356,970.875 Q1194.2919,970.6563 1194.4794,970.5469 Q1194.6669,970.4375 1194.8856,970.4375 Q1195.2606,970.4375 1195.495,970.6953 Q1195.7294,970.9531 1195.7294,971.5625 L1195.7294,973.0156 Q1195.7294,973.625 1195.495,973.8906 Q1195.2606,974.1563 1194.8856,974.1563 Q1194.5419,974.1563 1194.3388,973.9531 Q1194.1356,973.7656 1194.0263,973.25 Q1193.9794,972.8906 1193.7919,972.7031 Q1193.4638,972.3281 1192.8544,972.1094 Q1192.245,971.8906 1191.62,971.8906 Q1190.8544,971.8906 1190.2216,972.2188 Q1189.5888,972.5469 1189.0966,973.2969 Q1188.6044,974.0469 1188.6044,975.0781 L1188.6044,976.1719 Q1188.6044,977.4063 1189.495,978.2266 Q1190.3856,979.0469 1191.9794,979.0469 Q1192.9169,979.0469 1193.5731,978.7969 Q1193.9638,978.6406 1194.3856,978.2031 Q1194.6513,977.9375 1194.7997,977.8594 Q1194.9481,977.7813 1195.1513,977.7813 Q1195.4794,977.7813 1195.7372,978.0391 Q1195.995,978.2969 1195.995,978.6406 Q1195.995,978.9844 1195.6513,979.3906 Q1195.1513,979.9688 1194.3544,980.2969 Q1193.2763,980.75 1191.9794,980.75 Q1190.4638,980.75 1189.2606,980.125 Q1188.2763,979.625 1187.5888,978.5547 Q1186.9013,977.4844 1186.9013,976.2031 L1186.9013,975.0469 Q1186.9013,973.7188 1187.5184,972.5703 Q1188.1356,971.4219 1189.2294,970.8047 Q1190.3231,970.1875 1191.5575,970.1875 Q1192.2919,970.1875 1192.9403,970.3516 Q1193.5888,970.5156 1194.1356,970.875 Z " fill="#000000"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="120" x="1211.87" y="980.3193">RegistroPrenotazioni</text>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="934.62" x2="1576.62" y1="991" y2="991"/>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="941.62" y="999"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="134" x="953.62" y="1006.4189">registro: Set&lt;Prenotazione&gt;</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="941.62" y="1012.8359"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="243" x="953.62" y="1020.2549">validatorePrenotazione : Validatore&lt;Prenotazione&gt;</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="941.62" y="1026.6719"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="190" x="953.62" y="1034.0908">archivio : Archivio&lt;Set&lt;Prenotazione&gt;&gt;</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="941.62" y="1040.5078"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="60" x="953.62" y="1047.9268">clock : Clock</text>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="934.62" x2="1576.62" y1="1054.3438" y2="1054.3438"/>
+        <ellipse cx="944.62" cy="1065.3438" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="618" x="953.62" y="1069.7627">RegistroPrenotazioni(validatorePrenotazione : Validatore&lt;Prenotazione&gt; , archivio : Archivio&lt;Set&lt;Prenotazione&gt;&gt;, clock : Clock )</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="956.62" y="1083.5986"/>
+        <ellipse cx="944.62" cy="1093.0156" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="218" x="953.62" y="1097.4346">aggiungiPrenotazione(p : Prenotazione) : void</text>
+        <ellipse cx="944.62" cy="1106.8516" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="337" x="953.62" y="1111.2705">modifica(pAggiornata : Prenotazione , pOriginale : Prenotazione ): void</text>
+        <ellipse cx="944.62" cy="1120.6875" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="282" x="953.62" y="1125.1064">rimuoviPrenotazioneSingola(p : PrenotazioneSingola) : void</text>
+        <ellipse cx="944.62" cy="1134.5234" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="412" x="953.62" y="1138.9424">rimuoviPrenotazioneOccorrenza(p : Prenotazione, dataOccorrenza : LocalDate) : void</text>
+        <ellipse cx="944.62" cy="1148.3594" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="315" x="953.62" y="1152.7783">rimuoviOccorrenzeNonPassate(p : PrenotazioneRicorrente) : void</text>
+        <ellipse cx="944.62" cy="1162.1953" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="256" x="953.62" y="1166.6143">getElencoPrenotazioniOrdinate() : List&lt;Prenotazione&gt;</text>
+        <ellipse cx="944.62" cy="1176.0313" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="206" x="953.62" y="1180.4502">cerca(filtro : Filtrabile) : List&lt;Prenotazione&gt;</text>
+        <ellipse cx="944.62" cy="1189.8672" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="243" x="953.62" y="1194.2861">haPrenotazioniAttivePerAula(aula : Aula) : boolean</text>
+        <ellipse cx="944.62" cy="1203.7031" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="298" x="953.62" y="1208.1221">haPrenotazioniAttivePerDocente(docente : Docente) : boolean</text>
+        <ellipse cx="944.62" cy="1217.5391" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="406" x="953.62" y="1221.958">haPrenotazioniNonPassateFuoriPeriodo(inizio : LocalDate, fine : LocalDate) : boolean</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="956.62" y="1235.7939"/>
+        <ellipse cx="944.62" cy="1245.2109" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="438" x="953.62" y="1249.6299">isCompatibile(inizio : LocalDate, fine : LocalDate, festivita : Collection&lt;LocalDate&gt;) : boolean</text>
+        <ellipse cx="944.62" cy="1259.0469" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="219" x="953.62" y="1263.4658">rimuoviPrenotazioniPerAula(aula : Aula) : void</text>
+        <ellipse cx="944.62" cy="1272.8828" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="274" x="953.62" y="1277.3018">rimuoviPrenotazioniPerDocente(docente : Docente) : void</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="956.62" y="1291.1377"/>
+        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="941.62" y="1297.5547"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="357" x="953.62" y="1304.9736">verificaConflitti(candidata : Prenotazione, daIgnorare : Prenotazione) : void</text>
         <!--MD5=[e0c12cff53760892606b47284866660f]
 class Notificatore-->
-        <rect codeLine="24" fill="#FEFECE" filter="url(#f15upu1yi4udi6)" height="61.8359" id="Notificatore" style="stroke:#A80036;stroke-width:1.5;" width="268" x="401.43" y="1104"/>
-        <ellipse cx="498.18" cy="1120" fill="#B4A7E5" rx="11" ry="11" style="stroke:#A80036;stroke-width:1.0;"/>
-        <path d="M499.1331,1116.6406 L499.1331,1123.2969 L500.8519,1123.2969 Q501.4613,1123.2969 501.7269,1123.5313 Q501.9925,1123.7656 501.9925,1124.1563 Q501.9925,1124.5313 501.7269,1124.7656 Q501.4613,1125 500.8519,1125 L495.7113,1125 Q495.1019,1125 494.8363,1124.7656 Q494.5706,1124.5313 494.5706,1124.1406 Q494.5706,1123.7656 494.8363,1123.5313 Q495.1019,1123.2969 495.7113,1123.2969 L497.43,1123.2969 L497.43,1116.6406 L495.7113,1116.6406 Q495.1019,1116.6406 494.8363,1116.4063 Q494.5706,1116.1719 494.5706,1115.7813 Q494.5706,1115.4063 494.8363,1115.1719 Q495.1019,1114.9375 495.7113,1114.9375 L500.8519,1114.9375 Q501.4613,1114.9375 501.7269,1115.1719 Q501.9925,1115.4063 501.9925,1115.7813 Q501.9925,1116.1719 501.7269,1116.4063 Q501.4613,1116.6406 500.8519,1116.6406 L499.1331,1116.6406 Z " fill="#000000"/>
-        <text fill="#000000" font-family="sans-serif" font-size="13" font-style="italic" lengthAdjust="spacing" textLength="66" x="518.68" y="1125.3193">Notificatore</text>
-        <line style="stroke:#A80036;stroke-width:1.5;" x1="402.43" x2="668.43" y1="1136" y2="1136"/>
-        <line style="stroke:#A80036;stroke-width:1.5;" x1="402.43" x2="668.43" y1="1144" y2="1144"/>
-        <ellipse cx="412.43" cy="1155" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="242" x="421.43" y="1159.4189">inviaRicevuta(p : Prenotazione, msg : String) : void</text>
+        <rect codeLine="24" fill="#FEFECE" filter="url(#f1o4t4y4ftmk2h)" height="61.8359" id="Notificatore" style="stroke:#A80036;stroke-width:1.5;" width="268" x="518.62" y="1104"/>
+        <ellipse cx="615.37" cy="1120" fill="#B4A7E5" rx="11" ry="11" style="stroke:#A80036;stroke-width:1.0;"/>
+        <path d="M616.3231,1116.6406 L616.3231,1123.2969 L618.0419,1123.2969 Q618.6513,1123.2969 618.9169,1123.5313 Q619.1825,1123.7656 619.1825,1124.1563 Q619.1825,1124.5313 618.9169,1124.7656 Q618.6513,1125 618.0419,1125 L612.9013,1125 Q612.2919,1125 612.0263,1124.7656 Q611.7606,1124.5313 611.7606,1124.1406 Q611.7606,1123.7656 612.0263,1123.5313 Q612.2919,1123.2969 612.9013,1123.2969 L614.62,1123.2969 L614.62,1116.6406 L612.9013,1116.6406 Q612.2919,1116.6406 612.0263,1116.4063 Q611.7606,1116.1719 611.7606,1115.7813 Q611.7606,1115.4063 612.0263,1115.1719 Q612.2919,1114.9375 612.9013,1114.9375 L618.0419,1114.9375 Q618.6513,1114.9375 618.9169,1115.1719 Q619.1825,1115.4063 619.1825,1115.7813 Q619.1825,1116.1719 618.9169,1116.4063 Q618.6513,1116.6406 618.0419,1116.6406 L616.3231,1116.6406 Z " fill="#000000"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" font-style="italic" lengthAdjust="spacing" textLength="66" x="635.87" y="1125.3193">Notificatore</text>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="519.62" x2="785.62" y1="1136" y2="1136"/>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="519.62" x2="785.62" y1="1144" y2="1144"/>
+        <ellipse cx="529.62" cy="1155" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="242" x="538.62" y="1159.4189">inviaRicevuta(p : Prenotazione, msg : String) : void</text>
+        <!--MD5=[8db12685db69a82902b5c492ca48c46b]
+class NotificatoreAsincrono-->
+        <rect codeLine="62" fill="#FEFECE" filter="url(#f1o4t4y4ftmk2h)" height="103.3438" id="NotificatoreAsincrono" style="stroke:#A80036;stroke-width:1.5;" width="297" x="172.12" y="1391"/>
+        <ellipse cx="254.87" cy="1407" fill="#ADD1B2" rx="11" ry="11" style="stroke:#A80036;stroke-width:1.0;"/>
+        <path d="M257.6356,1402.875 Q257.7919,1402.6563 257.9794,1402.5469 Q258.1669,1402.4375 258.3856,1402.4375 Q258.7606,1402.4375 258.995,1402.6953 Q259.2294,1402.9531 259.2294,1403.5625 L259.2294,1405.0156 Q259.2294,1405.625 258.995,1405.8906 Q258.7606,1406.1563 258.3856,1406.1563 Q258.0419,1406.1563 257.8388,1405.9531 Q257.6356,1405.7656 257.5263,1405.25 Q257.4794,1404.8906 257.2919,1404.7031 Q256.9638,1404.3281 256.3544,1404.1094 Q255.745,1403.8906 255.12,1403.8906 Q254.3544,1403.8906 253.7216,1404.2188 Q253.0888,1404.5469 252.5966,1405.2969 Q252.1044,1406.0469 252.1044,1407.0781 L252.1044,1408.1719 Q252.1044,1409.4063 252.995,1410.2266 Q253.8856,1411.0469 255.4794,1411.0469 Q256.4169,1411.0469 257.0731,1410.7969 Q257.4638,1410.6406 257.8856,1410.2031 Q258.1513,1409.9375 258.2997,1409.8594 Q258.4481,1409.7813 258.6513,1409.7813 Q258.9794,1409.7813 259.2372,1410.0391 Q259.495,1410.2969 259.495,1410.6406 Q259.495,1410.9844 259.1513,1411.3906 Q258.6513,1411.9688 257.8544,1412.2969 Q256.7763,1412.75 255.4794,1412.75 Q253.9638,1412.75 252.7606,1412.125 Q251.7763,1411.625 251.0888,1410.5547 Q250.4013,1409.4844 250.4013,1408.2031 L250.4013,1407.0469 Q250.4013,1405.7188 251.0184,1404.5703 Q251.6356,1403.4219 252.7294,1402.8047 Q253.8231,1402.1875 255.0575,1402.1875 Q255.7919,1402.1875 256.4403,1402.3516 Q257.0888,1402.5156 257.6356,1402.875 Z " fill="#000000"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="123" x="275.37" y="1412.3193">NotificatoreAsincrono</text>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="173.12" x2="468.12" y1="1423" y2="1423"/>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="180.12" y="1431"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="118" x="192.12" y="1438.4189">notificatore : Notificatore</text>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="173.12" x2="468.12" y1="1444.8359" y2="1444.8359"/>
+        <ellipse cx="183.12" cy="1455.8359" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="231" x="192.12" y="1460.2549">NotificatoreAsincrono(notificatore : Notificatore)</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="195.12" y="1474.0908"/>
+        <ellipse cx="183.12" cy="1483.5078" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="271" x="192.12" y="1487.9268">inviaRicevuta(p :Prenotazione, messaggio : String) : void</text>
+        <!--MD5=[46d1511c9c97e922cb429ffe74610bd6]
+class NotificatoreDisabilitato-->
+        <rect codeLine="71" fill="#FEFECE" filter="url(#f1o4t4y4ftmk2h)" height="61.8359" id="NotificatoreDisabilitato" style="stroke:#A80036;stroke-width:1.5;" width="297" x="504.12" y="1411.5"/>
+        <ellipse cx="583.87" cy="1427.5" fill="#ADD1B2" rx="11" ry="11" style="stroke:#A80036;stroke-width:1.0;"/>
+        <path d="M586.6356,1423.375 Q586.7919,1423.1563 586.9794,1423.0469 Q587.1669,1422.9375 587.3856,1422.9375 Q587.7606,1422.9375 587.995,1423.1953 Q588.2294,1423.4531 588.2294,1424.0625 L588.2294,1425.5156 Q588.2294,1426.125 587.995,1426.3906 Q587.7606,1426.6563 587.3856,1426.6563 Q587.0419,1426.6563 586.8388,1426.4531 Q586.6356,1426.2656 586.5263,1425.75 Q586.4794,1425.3906 586.2919,1425.2031 Q585.9638,1424.8281 585.3544,1424.6094 Q584.745,1424.3906 584.12,1424.3906 Q583.3544,1424.3906 582.7216,1424.7188 Q582.0888,1425.0469 581.5966,1425.7969 Q581.1044,1426.5469 581.1044,1427.5781 L581.1044,1428.6719 Q581.1044,1429.9063 581.995,1430.7266 Q582.8856,1431.5469 584.4794,1431.5469 Q585.4169,1431.5469 586.0731,1431.2969 Q586.4638,1431.1406 586.8856,1430.7031 Q587.1513,1430.4375 587.2997,1430.3594 Q587.4481,1430.2813 587.6513,1430.2813 Q587.9794,1430.2813 588.2372,1430.5391 Q588.495,1430.7969 588.495,1431.1406 Q588.495,1431.4844 588.1513,1431.8906 Q587.6513,1432.4688 586.8544,1432.7969 Q585.7763,1433.25 584.4794,1433.25 Q582.9638,1433.25 581.7606,1432.625 Q580.7763,1432.125 580.0888,1431.0547 Q579.4013,1429.9844 579.4013,1428.7031 L579.4013,1427.5469 Q579.4013,1426.2188 580.0184,1425.0703 Q580.6356,1423.9219 581.7294,1423.3047 Q582.8231,1422.6875 584.0575,1422.6875 Q584.7919,1422.6875 585.4403,1422.8516 Q586.0888,1423.0156 586.6356,1423.375 Z " fill="#000000"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="129" x="604.37" y="1432.8193">NotificatoreDisabilitato</text>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="505.12" x2="800.12" y1="1443.5" y2="1443.5"/>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="505.12" x2="800.12" y1="1451.5" y2="1451.5"/>
+        <ellipse cx="515.12" cy="1462.5" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="271" x="524.12" y="1466.9189">inviaRicevuta(p :Prenotazione, messaggio : String) : void</text>
+        <!--MD5=[296aeb9b724a543e2690594be21f351f]
+class ServiceInvioEmail-->
+        <rect codeLine="76" fill="#FEFECE" filter="url(#f1o4t4y4ftmk2h)" height="131.0156" id="ServiceInvioEmail" style="stroke:#A80036;stroke-width:1.5;" width="411" x="427.12" y="1555"/>
+        <ellipse cx="578.37" cy="1571" fill="#ADD1B2" rx="11" ry="11" style="stroke:#A80036;stroke-width:1.0;"/>
+        <path d="M581.1356,1566.875 Q581.2919,1566.6563 581.4794,1566.5469 Q581.6669,1566.4375 581.8856,1566.4375 Q582.2606,1566.4375 582.495,1566.6953 Q582.7294,1566.9531 582.7294,1567.5625 L582.7294,1569.0156 Q582.7294,1569.625 582.495,1569.8906 Q582.2606,1570.1563 581.8856,1570.1563 Q581.5419,1570.1563 581.3388,1569.9531 Q581.1356,1569.7656 581.0263,1569.25 Q580.9794,1568.8906 580.7919,1568.7031 Q580.4638,1568.3281 579.8544,1568.1094 Q579.245,1567.8906 578.62,1567.8906 Q577.8544,1567.8906 577.2216,1568.2188 Q576.5888,1568.5469 576.0966,1569.2969 Q575.6044,1570.0469 575.6044,1571.0781 L575.6044,1572.1719 Q575.6044,1573.4063 576.495,1574.2266 Q577.3856,1575.0469 578.9794,1575.0469 Q579.9169,1575.0469 580.5731,1574.7969 Q580.9638,1574.6406 581.3856,1574.2031 Q581.6513,1573.9375 581.7997,1573.8594 Q581.9481,1573.7813 582.1513,1573.7813 Q582.4794,1573.7813 582.7372,1574.0391 Q582.995,1574.2969 582.995,1574.6406 Q582.995,1574.9844 582.6513,1575.3906 Q582.1513,1575.9688 581.3544,1576.2969 Q580.2763,1576.75 578.9794,1576.75 Q577.4638,1576.75 576.2606,1576.125 Q575.2763,1575.625 574.5888,1574.5547 Q573.9013,1573.4844 573.9013,1572.2031 L573.9013,1571.0469 Q573.9013,1569.7188 574.5184,1568.5703 Q575.1356,1567.4219 576.2294,1566.8047 Q577.3231,1566.1875 578.5575,1566.1875 Q579.2919,1566.1875 579.9403,1566.3516 Q580.5888,1566.5156 581.1356,1566.875 Z " fill="#000000"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="100" x="598.87" y="1576.3193">ServiceInvioEmail</text>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="428.12" x2="837.12" y1="1587" y2="1587"/>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="435.12" y="1595"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="118" x="447.12" y="1602.4189">notificatore : Notificatore</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="435.12" y="1608.8359"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="135" x="447.12" y="1616.2549">prenotazione : Prenotazione</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="435.12" y="1622.6719"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="89" x="447.12" y="1630.0908">messaggio : String</text>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="428.12" x2="837.12" y1="1636.5078" y2="1636.5078"/>
+        <ellipse cx="438.12" cy="1647.5078" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="385" x="447.12" y="1651.9268">ServiceInvioEmail(notificatore : Notificatore, p :Prenotazione, messaggio : String)</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="450.12" y="1665.7627"/>
+        <polygon fill="#FFFF44" points="438.12,1670.1797,442.12,1674.1797,438.12,1678.1797,434.12,1674.1797" style="stroke:#B38D22;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="177" x="447.12" y="1679.5986">protected createTask() : Task&lt;Void&gt;</text>
+        <!--MD5=[fa2d385926ee455cecf3294de02b3bb9]
+class TaskInvioEmail-->
+        <rect codeLine="87" fill="#FEFECE" filter="url(#f1o4t4y4ftmk2h)" height="131.0156" id="TaskInvioEmail" style="stroke:#A80036;stroke-width:1.5;" width="397" x="456.12" y="1764"/>
+        <ellipse cx="607.37" cy="1780" fill="#ADD1B2" rx="11" ry="11" style="stroke:#A80036;stroke-width:1.0;"/>
+        <path d="M610.1356,1775.875 Q610.2919,1775.6563 610.4794,1775.5469 Q610.6669,1775.4375 610.8856,1775.4375 Q611.2606,1775.4375 611.495,1775.6953 Q611.7294,1775.9531 611.7294,1776.5625 L611.7294,1778.0156 Q611.7294,1778.625 611.495,1778.8906 Q611.2606,1779.1563 610.8856,1779.1563 Q610.5419,1779.1563 610.3388,1778.9531 Q610.1356,1778.7656 610.0263,1778.25 Q609.9794,1777.8906 609.7919,1777.7031 Q609.4638,1777.3281 608.8544,1777.1094 Q608.245,1776.8906 607.62,1776.8906 Q606.8544,1776.8906 606.2216,1777.2188 Q605.5888,1777.5469 605.0966,1778.2969 Q604.6044,1779.0469 604.6044,1780.0781 L604.6044,1781.1719 Q604.6044,1782.4063 605.495,1783.2266 Q606.3856,1784.0469 607.9794,1784.0469 Q608.9169,1784.0469 609.5731,1783.7969 Q609.9638,1783.6406 610.3856,1783.2031 Q610.6513,1782.9375 610.7997,1782.8594 Q610.9481,1782.7813 611.1513,1782.7813 Q611.4794,1782.7813 611.7372,1783.0391 Q611.995,1783.2969 611.995,1783.6406 Q611.995,1783.9844 611.6513,1784.3906 Q611.1513,1784.9688 610.3544,1785.2969 Q609.2763,1785.75 607.9794,1785.75 Q606.4638,1785.75 605.2606,1785.125 Q604.2763,1784.625 603.5888,1783.5547 Q602.9013,1782.4844 602.9013,1781.2031 L602.9013,1780.0469 Q602.9013,1778.7188 603.5184,1777.5703 Q604.1356,1776.4219 605.2294,1775.8047 Q606.3231,1775.1875 607.5575,1775.1875 Q608.2919,1775.1875 608.9403,1775.3516 Q609.5888,1775.5156 610.1356,1775.875 Z " fill="#000000"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="86" x="627.87" y="1785.3193">TaskInvioEmail</text>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="457.12" x2="852.12" y1="1796" y2="1796"/>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="464.12" y="1804"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="118" x="476.12" y="1811.4189">notificatore : Notificatore</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="464.12" y="1817.8359"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="135" x="476.12" y="1825.2549">prenotazione : Prenotazione</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="464.12" y="1831.6719"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="89" x="476.12" y="1839.0908">messaggio : String</text>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="457.12" x2="852.12" y1="1845.5078" y2="1845.5078"/>
+        <ellipse cx="467.12" cy="1856.5078" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="371" x="476.12" y="1860.9268">TaskInvioEmail(notificatore : Notificatore, p :Prenotazione, messaggio : String)</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="479.12" y="1874.7627"/>
+        <polygon fill="#FFFF44" points="467.12,1879.1797,471.12,1883.1797,467.12,1887.1797,463.12,1883.1797" style="stroke:#B38D22;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="102" x="476.12" y="1888.5986">protected call() : void</text>
         <!--MD5=[9d9beff242ea0249bd4a300b4443054f]
 class FormPrenotazioneController-->
-        <rect codeLine="52" fill="#FEFECE" filter="url(#f15upu1yi4udi6)" height="352.3906" id="FormPrenotazioneController" style="stroke:#A80036;stroke-width:1.5;" width="892" x="279.43" y="507"/>
-        <ellipse cx="640.68" cy="523" fill="#ADD1B2" rx="11" ry="11" style="stroke:#A80036;stroke-width:1.0;"/>
-        <path d="M643.4456,518.875 Q643.6019,518.6563 643.7894,518.5469 Q643.9769,518.4375 644.1956,518.4375 Q644.5706,518.4375 644.805,518.6953 Q645.0394,518.9531 645.0394,519.5625 L645.0394,521.0156 Q645.0394,521.625 644.805,521.8906 Q644.5706,522.1563 644.1956,522.1563 Q643.8519,522.1563 643.6488,521.9531 Q643.4456,521.7656 643.3363,521.25 Q643.2894,520.8906 643.1019,520.7031 Q642.7738,520.3281 642.1644,520.1094 Q641.555,519.8906 640.93,519.8906 Q640.1644,519.8906 639.5316,520.2188 Q638.8988,520.5469 638.4066,521.2969 Q637.9144,522.0469 637.9144,523.0781 L637.9144,524.1719 Q637.9144,525.4063 638.805,526.2266 Q639.6956,527.0469 641.2894,527.0469 Q642.2269,527.0469 642.8831,526.7969 Q643.2738,526.6406 643.6956,526.2031 Q643.9613,525.9375 644.1097,525.8594 Q644.2581,525.7813 644.4613,525.7813 Q644.7894,525.7813 645.0472,526.0391 Q645.305,526.2969 645.305,526.6406 Q645.305,526.9844 644.9613,527.3906 Q644.4613,527.9688 643.6644,528.2969 Q642.5863,528.75 641.2894,528.75 Q639.7738,528.75 638.5706,528.125 Q637.5863,527.625 636.8988,526.5547 Q636.2113,525.4844 636.2113,524.2031 L636.2113,523.0469 Q636.2113,521.7188 636.8284,520.5703 Q637.4456,519.4219 638.5394,518.8047 Q639.6331,518.1875 640.8675,518.1875 Q641.6019,518.1875 642.2503,518.3516 Q642.8988,518.5156 643.4456,518.875 Z " fill="#000000"/>
-        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="161" x="661.18" y="528.3193">FormPrenotazioneController</text>
-        <line style="stroke:#A80036;stroke-width:1.5;" x1="280.43" x2="1170.43" y1="539" y2="539"/>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="287.43" y="547"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="146" x="299.43" y="554.4189">view : FormPrenotazioneView</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="287.43" y="560.8359"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="136" x="299.43" y="568.2549">model : RegistroPrenotazioni</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="287.43" y="574.6719"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="91" x="299.43" y="582.0908">aule : ArchivioAule</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="287.43" y="588.5078"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="120" x="299.43" y="595.9268">docenti : ArchivioDocenti</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="287.43" y="602.3438"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="118" x="299.43" y="609.7627">notificatore : Notificatore</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="287.43" y="616.1797"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="102" x="299.43" y="623.5986">onSalvato : Runnable</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="302.43" y="637.4346"/>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="287.43" y="643.8516"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="134" x="299.43" y="651.2705">daModificare : Prenotazione</text>
-        <line style="stroke:#A80036;stroke-width:1.5;" x1="280.43" x2="1170.43" y1="657.6875" y2="657.6875"/>
-        <ellipse cx="290.43" cy="668.6875" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="866" x="299.43" y="673.1064">FormPrenotazioneController(view: FormPrenotazioneView, model: RegistroPrenotazioni, aule: ArchivioAule, docenti: ArchivioDocenti, notificatore: Notificatore, onSalvato: Runnable)</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="302.43" y="686.9424"/>
-        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="287.43" y="693.3594"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="97" x="299.43" y="700.7783">startBindings(): void</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="302.43" y="714.6143"/>
-        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="287.43" y="721.0313"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="98" x="299.43" y="728.4502">setBehaviors(): void</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="302.43" y="742.2861"/>
-        <ellipse cx="290.43" cy="751.7031" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="208" x="299.43" y="756.1221">avviaModifica(riga: RigaPrenotazione): void</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="302.43" y="769.958"/>
-        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="287.43" y="776.375"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="187" x="299.43" y="783.7939">costruisciPrenotazione(): Prenotazione</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="302.43" y="797.6299"/>
-        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="287.43" y="804.0469"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="265" x="299.43" y="811.4658">inviaRicevuta(p: Prenotazione, messaggio: String): void</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="302.43" y="825.3018"/>
-        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="287.43" y="831.7188"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="73" x="299.43" y="839.1377">onSalva(): void</text>
-        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="287.43" y="845.5547"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="82" x="299.43" y="852.9736">onAnnulla(): void</text>
+        <rect codeLine="52" fill="#FEFECE" filter="url(#f1o4t4y4ftmk2h)" height="352.3906" id="FormPrenotazioneController" style="stroke:#A80036;stroke-width:1.5;" width="892" x="295.62" y="507"/>
+        <ellipse cx="656.87" cy="523" fill="#ADD1B2" rx="11" ry="11" style="stroke:#A80036;stroke-width:1.0;"/>
+        <path d="M659.6356,518.875 Q659.7919,518.6563 659.9794,518.5469 Q660.1669,518.4375 660.3856,518.4375 Q660.7606,518.4375 660.995,518.6953 Q661.2294,518.9531 661.2294,519.5625 L661.2294,521.0156 Q661.2294,521.625 660.995,521.8906 Q660.7606,522.1563 660.3856,522.1563 Q660.0419,522.1563 659.8388,521.9531 Q659.6356,521.7656 659.5263,521.25 Q659.4794,520.8906 659.2919,520.7031 Q658.9638,520.3281 658.3544,520.1094 Q657.745,519.8906 657.12,519.8906 Q656.3544,519.8906 655.7216,520.2188 Q655.0888,520.5469 654.5966,521.2969 Q654.1044,522.0469 654.1044,523.0781 L654.1044,524.1719 Q654.1044,525.4063 654.995,526.2266 Q655.8856,527.0469 657.4794,527.0469 Q658.4169,527.0469 659.0731,526.7969 Q659.4638,526.6406 659.8856,526.2031 Q660.1513,525.9375 660.2997,525.8594 Q660.4481,525.7813 660.6513,525.7813 Q660.9794,525.7813 661.2372,526.0391 Q661.495,526.2969 661.495,526.6406 Q661.495,526.9844 661.1513,527.3906 Q660.6513,527.9688 659.8544,528.2969 Q658.7763,528.75 657.4794,528.75 Q655.9638,528.75 654.7606,528.125 Q653.7763,527.625 653.0888,526.5547 Q652.4013,525.4844 652.4013,524.2031 L652.4013,523.0469 Q652.4013,521.7188 653.0184,520.5703 Q653.6356,519.4219 654.7294,518.8047 Q655.8231,518.1875 657.0575,518.1875 Q657.7919,518.1875 658.4403,518.3516 Q659.0888,518.5156 659.6356,518.875 Z " fill="#000000"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="161" x="677.37" y="528.3193">FormPrenotazioneController</text>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="296.62" x2="1186.62" y1="539" y2="539"/>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="303.62" y="547"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="146" x="315.62" y="554.4189">view : FormPrenotazioneView</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="303.62" y="560.8359"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="136" x="315.62" y="568.2549">model : RegistroPrenotazioni</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="303.62" y="574.6719"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="91" x="315.62" y="582.0908">aule : ArchivioAule</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="303.62" y="588.5078"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="120" x="315.62" y="595.9268">docenti : ArchivioDocenti</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="303.62" y="602.3438"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="118" x="315.62" y="609.7627">notificatore : Notificatore</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="303.62" y="616.1797"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="102" x="315.62" y="623.5986">onSalvato : Runnable</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="318.62" y="637.4346"/>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="303.62" y="643.8516"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="134" x="315.62" y="651.2705">daModificare : Prenotazione</text>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="296.62" x2="1186.62" y1="657.6875" y2="657.6875"/>
+        <ellipse cx="306.62" cy="668.6875" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="866" x="315.62" y="673.1064">FormPrenotazioneController(view: FormPrenotazioneView, model: RegistroPrenotazioni, aule: ArchivioAule, docenti: ArchivioDocenti, notificatore: Notificatore, onSalvato: Runnable)</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="318.62" y="686.9424"/>
+        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="303.62" y="693.3594"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="97" x="315.62" y="700.7783">startBindings(): void</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="318.62" y="714.6143"/>
+        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="303.62" y="721.0313"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="98" x="315.62" y="728.4502">setBehaviors(): void</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="318.62" y="742.2861"/>
+        <ellipse cx="306.62" cy="751.7031" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="208" x="315.62" y="756.1221">avviaModifica(riga: RigaPrenotazione): void</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="318.62" y="769.958"/>
+        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="303.62" y="776.375"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="187" x="315.62" y="783.7939">costruisciPrenotazione(): Prenotazione</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="318.62" y="797.6299"/>
+        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="303.62" y="804.0469"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="265" x="315.62" y="811.4658">inviaRicevuta(p: Prenotazione, messaggio: String): void</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="318.62" y="825.3018"/>
+        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="303.62" y="831.7188"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="73" x="315.62" y="839.1377">onSalva(): void</text>
+        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="303.62" y="845.5547"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="82" x="315.62" y="852.9736">onAnnulla(): void</text>
         <!--MD5=[93bb535f54fc981c4fb3af654b4b8820]
 class Dialoghi-->
-        <rect fill="#FEFECE" filter="url(#f15upu1yi4udi6)" height="48" id="Dialoghi" style="stroke:#A80036;stroke-width:1.5;" width="78" x="118.43" y="1111"/>
-        <ellipse cx="133.43" cy="1127" fill="#ADD1B2" rx="11" ry="11" style="stroke:#A80036;stroke-width:1.0;"/>
-        <path d="M136.1956,1122.875 Q136.3519,1122.6563 136.5394,1122.5469 Q136.7269,1122.4375 136.9456,1122.4375 Q137.3206,1122.4375 137.555,1122.6953 Q137.7894,1122.9531 137.7894,1123.5625 L137.7894,1125.0156 Q137.7894,1125.625 137.555,1125.8906 Q137.3206,1126.1563 136.9456,1126.1563 Q136.6019,1126.1563 136.3988,1125.9531 Q136.1956,1125.7656 136.0863,1125.25 Q136.0394,1124.8906 135.8519,1124.7031 Q135.5238,1124.3281 134.9144,1124.1094 Q134.305,1123.8906 133.68,1123.8906 Q132.9144,1123.8906 132.2816,1124.2188 Q131.6488,1124.5469 131.1566,1125.2969 Q130.6644,1126.0469 130.6644,1127.0781 L130.6644,1128.1719 Q130.6644,1129.4063 131.555,1130.2266 Q132.4456,1131.0469 134.0394,1131.0469 Q134.9769,1131.0469 135.6331,1130.7969 Q136.0238,1130.6406 136.4456,1130.2031 Q136.7113,1129.9375 136.8597,1129.8594 Q137.0081,1129.7813 137.2113,1129.7813 Q137.5394,1129.7813 137.7972,1130.0391 Q138.055,1130.2969 138.055,1130.6406 Q138.055,1130.9844 137.7113,1131.3906 Q137.2113,1131.9688 136.4144,1132.2969 Q135.3363,1132.75 134.0394,1132.75 Q132.5238,1132.75 131.3206,1132.125 Q130.3363,1131.625 129.6488,1130.5547 Q128.9613,1129.4844 128.9613,1128.2031 L128.9613,1127.0469 Q128.9613,1125.7188 129.5784,1124.5703 Q130.1956,1123.4219 131.2894,1122.8047 Q132.3831,1122.1875 133.6175,1122.1875 Q134.3519,1122.1875 135.0003,1122.3516 Q135.6488,1122.5156 136.1956,1122.875 Z " fill="#000000"/>
-        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="46" x="147.43" y="1132.3193">Dialoghi</text>
-        <line style="stroke:#A80036;stroke-width:1.5;" x1="119.43" x2="195.43" y1="1143" y2="1143"/>
-        <line style="stroke:#A80036;stroke-width:1.5;" x1="119.43" x2="195.43" y1="1151" y2="1151"/>
+        <rect fill="#FEFECE" filter="url(#f1o4t4y4ftmk2h)" height="48" id="Dialoghi" style="stroke:#A80036;stroke-width:1.5;" width="78" x="53.62" y="1111"/>
+        <ellipse cx="68.62" cy="1127" fill="#ADD1B2" rx="11" ry="11" style="stroke:#A80036;stroke-width:1.0;"/>
+        <path d="M71.3856,1122.875 Q71.5419,1122.6563 71.7294,1122.5469 Q71.9169,1122.4375 72.1356,1122.4375 Q72.5106,1122.4375 72.745,1122.6953 Q72.9794,1122.9531 72.9794,1123.5625 L72.9794,1125.0156 Q72.9794,1125.625 72.745,1125.8906 Q72.5106,1126.1563 72.1356,1126.1563 Q71.7919,1126.1563 71.5888,1125.9531 Q71.3856,1125.7656 71.2763,1125.25 Q71.2294,1124.8906 71.0419,1124.7031 Q70.7138,1124.3281 70.1044,1124.1094 Q69.495,1123.8906 68.87,1123.8906 Q68.1044,1123.8906 67.4716,1124.2188 Q66.8388,1124.5469 66.3466,1125.2969 Q65.8544,1126.0469 65.8544,1127.0781 L65.8544,1128.1719 Q65.8544,1129.4063 66.745,1130.2266 Q67.6356,1131.0469 69.2294,1131.0469 Q70.1669,1131.0469 70.8231,1130.7969 Q71.2138,1130.6406 71.6356,1130.2031 Q71.9013,1129.9375 72.0497,1129.8594 Q72.1981,1129.7813 72.4013,1129.7813 Q72.7294,1129.7813 72.9872,1130.0391 Q73.245,1130.2969 73.245,1130.6406 Q73.245,1130.9844 72.9013,1131.3906 Q72.4013,1131.9688 71.6044,1132.2969 Q70.5263,1132.75 69.2294,1132.75 Q67.7138,1132.75 66.5106,1132.125 Q65.5263,1131.625 64.8388,1130.5547 Q64.1513,1129.4844 64.1513,1128.2031 L64.1513,1127.0469 Q64.1513,1125.7188 64.7684,1124.5703 Q65.3856,1123.4219 66.4794,1122.8047 Q67.5731,1122.1875 68.8075,1122.1875 Q69.5419,1122.1875 70.1903,1122.3516 Q70.8388,1122.5156 71.3856,1122.875 Z " fill="#000000"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="46" x="82.62" y="1132.3193">Dialoghi</text>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="54.62" x2="130.62" y1="1143" y2="1143"/>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="54.62" x2="130.62" y1="1151" y2="1151"/>
         <!--MD5=[f79575ae731da3bac9d4a6f94ac33e11]
 class PrenotazioneController-->
-        <rect codeLine="51" fill="#FEFECE" filter="url(#f15upu1yi4udi6)" height="421.5703" id="PrenotazioneController" style="stroke:#A80036;stroke-width:1.5;" width="739" x="82.93" y="7"/>
-        <ellipse cx="382.68" cy="23" fill="#ADD1B2" rx="11" ry="11" style="stroke:#A80036;stroke-width:1.0;"/>
-        <path d="M385.4456,18.875 Q385.6019,18.6563 385.7894,18.5469 Q385.9769,18.4375 386.1956,18.4375 Q386.5706,18.4375 386.805,18.6953 Q387.0394,18.9531 387.0394,19.5625 L387.0394,21.0156 Q387.0394,21.625 386.805,21.8906 Q386.5706,22.1563 386.1956,22.1563 Q385.8519,22.1563 385.6488,21.9531 Q385.4456,21.7656 385.3363,21.25 Q385.2894,20.8906 385.1019,20.7031 Q384.7738,20.3281 384.1644,20.1094 Q383.555,19.8906 382.93,19.8906 Q382.1644,19.8906 381.5316,20.2188 Q380.8988,20.5469 380.4066,21.2969 Q379.9144,22.0469 379.9144,23.0781 L379.9144,24.1719 Q379.9144,25.4063 380.805,26.2266 Q381.6956,27.0469 383.2894,27.0469 Q384.2269,27.0469 384.8831,26.7969 Q385.2738,26.6406 385.6956,26.2031 Q385.9613,25.9375 386.1097,25.8594 Q386.2581,25.7813 386.4613,25.7813 Q386.7894,25.7813 387.0472,26.0391 Q387.305,26.2969 387.305,26.6406 Q387.305,26.9844 386.9613,27.3906 Q386.4613,27.9688 385.6644,28.2969 Q384.5863,28.75 383.2894,28.75 Q381.7738,28.75 380.5706,28.125 Q379.5863,27.625 378.8988,26.5547 Q378.2113,25.4844 378.2113,24.2031 L378.2113,23.0469 Q378.2113,21.7188 378.8284,20.5703 Q379.4456,19.4219 380.5394,18.8047 Q381.6331,18.1875 382.8675,18.1875 Q383.6019,18.1875 384.2503,18.3516 Q384.8988,18.5156 385.4456,18.875 Z " fill="#000000"/>
-        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="131" x="403.18" y="28.3193">PrenotazioneController</text>
-        <line style="stroke:#A80036;stroke-width:1.5;" x1="83.93" x2="820.93" y1="39" y2="39"/>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="90.93" y="47"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="145" x="102.93" y="54.4189">final view : PrenotazioneView</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="90.93" y="60.8359"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="159" x="102.93" y="68.2549">final model : RegistroPrenotazioni</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="90.93" y="74.6719"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="114" x="102.93" y="82.0908">final aule : ArchivioAule</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="90.93" y="88.5078"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="143" x="102.93" y="95.9268">final docenti : ArchivioDocenti</text>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="90.93" y="102.3438"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="141" x="102.93" y="109.7627">final notificatore : Notificatore</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="105.93" y="123.5986"/>
-        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="90.93" y="130.0156"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="225" x="102.93" y="137.4346">final righe : ObservableList&lt;RigaPrenotazione&gt;</text>
-        <line style="stroke:#A80036;stroke-width:1.5;" x1="83.93" x2="820.93" y1="143.8516" y2="143.8516"/>
-        <ellipse cx="93.93" cy="154.8516" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="713" x="102.93" y="159.2705">PrenotazioneController(view: PrenotazioneView, model: RegistroPrenotazioni, aule: ArchivioAule, docenti: ArchivioDocenti, notificatore: Notificatore)</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="105.93" y="173.1064"/>
-        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="90.93" y="179.5234"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="97" x="102.93" y="186.9424">startBindings(): void</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="105.93" y="200.7783"/>
-        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="90.93" y="207.1953"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="98" x="102.93" y="214.6143">setBehaviors(): void</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="105.93" y="228.4502"/>
-        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="90.93" y="234.8672"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="110" x="102.93" y="242.2861">aggiornaTabella(): void</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="105.93" y="256.1221"/>
-        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="90.93" y="262.5391"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="358" x="102.93" y="269.958">costruisciRighe(prenotazioni: List&lt;Prenotazione&gt;): List&lt;RigaPrenotazione&gt;</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="105.93" y="283.7939"/>
-        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="90.93" y="290.2109"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="123" x="102.93" y="297.6299">costruisciFiltro(): Filtrabile</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="105.93" y="311.4658"/>
-        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="90.93" y="317.8828"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="265" x="102.93" y="325.3018">inviaRicevuta(p: Prenotazione, messaggio: String): void</text>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="105.93" y="339.1377"/>
-        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="90.93" y="345.5547"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="75" x="102.93" y="352.9736">onCerca(): void</text>
-        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="90.93" y="359.3906"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="74" x="102.93" y="366.8096">onReset(): void</text>
-        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="90.93" y="373.2266"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="140" x="102.93" y="380.6455">onNuovaPrenotazione(): void</text>
-        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="90.93" y="387.0625"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="149" x="102.93" y="394.4814">onModificaPrenotazione(): void</text>
-        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="90.93" y="400.8984"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="146" x="102.93" y="408.3174">onRimuoviPrenotazione(): void</text>
-        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="90.93" y="414.7344"/>
-        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="141" x="102.93" y="422.1533">onRimuoviOccorrenza(): void</text>
+        <rect codeLine="51" fill="#FEFECE" filter="url(#f1o4t4y4ftmk2h)" height="421.5703" id="PrenotazioneController" style="stroke:#A80036;stroke-width:1.5;" width="739" x="99.12" y="7"/>
+        <ellipse cx="398.87" cy="23" fill="#ADD1B2" rx="11" ry="11" style="stroke:#A80036;stroke-width:1.0;"/>
+        <path d="M401.6356,18.875 Q401.7919,18.6563 401.9794,18.5469 Q402.1669,18.4375 402.3856,18.4375 Q402.7606,18.4375 402.995,18.6953 Q403.2294,18.9531 403.2294,19.5625 L403.2294,21.0156 Q403.2294,21.625 402.995,21.8906 Q402.7606,22.1563 402.3856,22.1563 Q402.0419,22.1563 401.8388,21.9531 Q401.6356,21.7656 401.5263,21.25 Q401.4794,20.8906 401.2919,20.7031 Q400.9638,20.3281 400.3544,20.1094 Q399.745,19.8906 399.12,19.8906 Q398.3544,19.8906 397.7216,20.2188 Q397.0888,20.5469 396.5966,21.2969 Q396.1044,22.0469 396.1044,23.0781 L396.1044,24.1719 Q396.1044,25.4063 396.995,26.2266 Q397.8856,27.0469 399.4794,27.0469 Q400.4169,27.0469 401.0731,26.7969 Q401.4638,26.6406 401.8856,26.2031 Q402.1513,25.9375 402.2997,25.8594 Q402.4481,25.7813 402.6513,25.7813 Q402.9794,25.7813 403.2372,26.0391 Q403.495,26.2969 403.495,26.6406 Q403.495,26.9844 403.1513,27.3906 Q402.6513,27.9688 401.8544,28.2969 Q400.7763,28.75 399.4794,28.75 Q397.9638,28.75 396.7606,28.125 Q395.7763,27.625 395.0888,26.5547 Q394.4013,25.4844 394.4013,24.2031 L394.4013,23.0469 Q394.4013,21.7188 395.0184,20.5703 Q395.6356,19.4219 396.7294,18.8047 Q397.8231,18.1875 399.0575,18.1875 Q399.7919,18.1875 400.4403,18.3516 Q401.0888,18.5156 401.6356,18.875 Z " fill="#000000"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="131" x="419.37" y="28.3193">PrenotazioneController</text>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="100.12" x2="837.12" y1="39" y2="39"/>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="107.12" y="47"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="145" x="119.12" y="54.4189">final view : PrenotazioneView</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="107.12" y="60.8359"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="159" x="119.12" y="68.2549">final model : RegistroPrenotazioni</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="107.12" y="74.6719"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="114" x="119.12" y="82.0908">final aule : ArchivioAule</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="107.12" y="88.5078"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="143" x="119.12" y="95.9268">final docenti : ArchivioDocenti</text>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="107.12" y="102.3438"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="141" x="119.12" y="109.7627">final notificatore : Notificatore</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="122.12" y="123.5986"/>
+        <rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="107.12" y="130.0156"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="225" x="119.12" y="137.4346">final righe : ObservableList&lt;RigaPrenotazione&gt;</text>
+        <line style="stroke:#A80036;stroke-width:1.5;" x1="100.12" x2="837.12" y1="143.8516" y2="143.8516"/>
+        <ellipse cx="110.12" cy="154.8516" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="713" x="119.12" y="159.2705">PrenotazioneController(view: PrenotazioneView, model: RegistroPrenotazioni, aule: ArchivioAule, docenti: ArchivioDocenti, notificatore: Notificatore)</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="122.12" y="173.1064"/>
+        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="107.12" y="179.5234"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="97" x="119.12" y="186.9424">startBindings(): void</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="122.12" y="200.7783"/>
+        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="107.12" y="207.1953"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="98" x="119.12" y="214.6143">setBehaviors(): void</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="122.12" y="228.4502"/>
+        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="107.12" y="234.8672"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="110" x="119.12" y="242.2861">aggiornaTabella(): void</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="122.12" y="256.1221"/>
+        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="107.12" y="262.5391"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="358" x="119.12" y="269.958">costruisciRighe(prenotazioni: List&lt;Prenotazione&gt;): List&lt;RigaPrenotazione&gt;</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="122.12" y="283.7939"/>
+        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="107.12" y="290.2109"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="123" x="119.12" y="297.6299">costruisciFiltro(): Filtrabile</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="122.12" y="311.4658"/>
+        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="107.12" y="317.8828"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="265" x="119.12" y="325.3018">inviaRicevuta(p: Prenotazione, messaggio: String): void</text>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="0" x="122.12" y="339.1377"/>
+        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="107.12" y="345.5547"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="75" x="119.12" y="352.9736">onCerca(): void</text>
+        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="107.12" y="359.3906"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="74" x="119.12" y="366.8096">onReset(): void</text>
+        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="107.12" y="373.2266"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="140" x="119.12" y="380.6455">onNuovaPrenotazione(): void</text>
+        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="107.12" y="387.0625"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="149" x="119.12" y="394.4814">onModificaPrenotazione(): void</text>
+        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="107.12" y="400.8984"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="146" x="119.12" y="408.3174">onRimuoviPrenotazione(): void</text>
+        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="107.12" y="414.7344"/>
+        <text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="141" x="119.12" y="422.1533">onRimuoviOccorrenza(): void</text>
+        <!--MD5=[490ced059fb6378f67070cbac33fdf23]
+reverse link Notificatore to NotificatoreAsincrono-->
+        <path codeLine="104" d="M604.51,1179.51 C558.44,1221.26 487.05,1286.18 425.62,1343 C408.83,1358.53 390.63,1375.54 374.17,1390.99 " fill="none" id="Notificatore-backto-NotificatoreAsincrono" style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/>
+        <polygon fill="none" points="599.88,1174.26,619.41,1166.02,609.28,1184.64,599.88,1174.26" style="stroke:#A80036;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="67" x="426.62" y="1357.4951">implementa</text>
+        <!--MD5=[2577506e19c402d135e50e389d942123]
+link NotificatoreAsincrono to Notificatore-->
+        <path codeLine="113" d="M464.6573,1384.9141 C464.6573,1384.9141 488.48,1369.5 498.62,1361 C560.16,1309.42 607.76,1227.41 632.87,1177.94 " fill="none" id="NotificatoreAsincrono-Notificatore" style="stroke:#A80036;stroke-width:1.0;"/>
+        <polygon fill="#A80036" points="638.77,1166.1,631.1766,1172.3722,636.5405,1170.5754,638.3373,1175.9393,638.77,1166.1" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="636.5405" x2="632.975" y1="1170.5754" y2="1177.74"/>
+        <polygon fill="#FFFFFF" points="454.28,1390.94,461.4773,1391.3861,464.6573,1384.9141,457.46,1384.4679,454.28,1390.94" style="stroke:#A80036;stroke-width:1.0;"/>
+        <!--MD5=[e146ae170a3a5f47a77d42dd10cbd2cc]
+reverse link Notificatore to NotificatoreDisabilitato-->
+        <path codeLine="105" d="M652.62,1186.35 C652.62,1250.3 652.62,1358.62 652.62,1411.15 " fill="none" id="Notificatore-backto-NotificatoreDisabilitato" style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/>
+        <polygon fill="none" points="645.62,1186.13,652.62,1166.13,659.62,1186.13,645.62,1186.13" style="stroke:#A80036;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="67" x="653.62" y="1357.4951">implementa</text>
+        <!--MD5=[05f12d5292acb232015ce29c37bdaab8]
+link NotificatoreAsincrono to ServiceInvioEmail-->
+        <path codeLine="114" d="M410.45,1494.17 C442.58,1512.3 479.31,1533.01 513.52,1552.32 " fill="none" id="NotificatoreAsincrono-to-ServiceInvioEmail" style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/>
+        <polygon fill="#A80036" points="518.12,1554.91,512.2566,1546.9967,513.7683,1552.4478,508.3171,1553.9595,518.12,1554.91" style="stroke:#A80036;stroke-width:1.0;"/>
+        <!--MD5=[752aca12d01bd73e3257d5ab42fd1ef0]
+link ServiceInvioEmail to Notificatore-->
+        <path codeLine="117" d="M774.0162,1547.2264 C774.0162,1547.2264 808,1513.98 818.62,1494 C878.7,1380.99 762.7,1242.28 695.61,1175.55 " fill="none" id="ServiceInvioEmail-Notificatore" style="stroke:#A80036;stroke-width:1.0;"/>
+        <polygon fill="#A80036" points="686.09,1166.24,689.7182,1175.3962,689.6611,1169.7396,695.3176,1169.6825,686.09,1166.24" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="689.6611" x2="695.385" y1="1169.7396" y2="1175.33"/>
+        <polygon fill="#FFFFFF" points="764.7,1554.79,771.8793,1554.1136,774.0162,1547.2264,766.8369,1547.9028,764.7,1554.79" style="stroke:#A80036;stroke-width:1.0;"/>
+        <!--MD5=[718498b2304ca8a76c31b1a5ecdbea6e]
+link ServiceInvioEmail to TaskInvioEmail-->
+        <path codeLine="119" d="M639.49,1686.14 C641.95,1709.29 644.74,1735.47 647.24,1759.01 " fill="none" id="ServiceInvioEmail-to-TaskInvioEmail" style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/>
+        <polygon fill="#A80036" points="647.77,1763.99,650.796,1754.6175,647.2414,1759.018,642.8409,1755.4633,647.77,1763.99" style="stroke:#A80036;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="25" x="644.62" y="1730.4951">crea</text>
+        <!--MD5=[119d8b1095d99592195a1b444eaf8202]
+link TaskInvioEmail to Notificatore-->
+        <path codeLine="121" d="M793.9514,1756.6321 C793.9514,1756.6321 841.49,1713.35 855.62,1686 C882.36,1634.28 859.15,1613.12 855.62,1555 C845.8,1393.24 837.07,1361.68 828.62,1343 C798.27,1275.9 739.48,1213.65 698.23,1175.29 " fill="none" id="TaskInvioEmail-Notificatore" style="stroke:#A80036;stroke-width:1.0;"/>
+        <polygon fill="#A80036" points="688.41,1166.3,692.3421,1175.3299,692.096,1169.6784,697.7475,1169.4323,688.41,1166.3" style="stroke:#A80036;stroke-width:1.0;"/>
+        <line style="stroke:#A80036;stroke-width:1.0;" x1="692.096" x2="697.995" y1="1169.6784" y2="1175.085"/>
+        <polygon fill="#FFFFFF" points="784.38,1763.87,791.5784,1763.4415,793.9514,1756.6321,786.7531,1757.0606,784.38,1763.87" style="stroke:#A80036;stroke-width:1.0;"/>
         <!--MD5=[fd621e81002ca4197ea6b9c172d0f8a6]
 link FormPrenotazioneController to RegistroPrenotazioni-->
-        <path codeLine="95" d="M888.63,859.27 C917.89,890.69 948.41,923.48 977.76,955 " fill="none" id="FormPrenotazioneController-to-RegistroPrenotazioni" style="stroke:#A80036;stroke-width:1.0;"/>
-        <polygon fill="#A80036" points="981.34,958.84,978.1415,949.525,977.9356,955.1781,972.2824,954.9721,981.34,958.84" style="stroke:#A80036;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="35" x="922.43" y="903.4951">model</text>
-        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="7" x="888.8664" y="881.114">1</text>
-        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="7" x="966.7914" y="947.9895">1</text>
+        <path codeLine="95" d="M941.82,859.27 C977.86,890.82 1015.46,923.74 1051.6,955.38 " fill="none" id="FormPrenotazioneController-to-RegistroPrenotazioni" style="stroke:#A80036;stroke-width:1.0;"/>
+        <polygon fill="#A80036" points="1055.55,958.84,1051.4276,949.8954,1051.7933,955.5404,1046.1483,955.9061,1055.55,958.84" style="stroke:#A80036;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="35" x="983.62" y="903.4951">model</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="7" x="943.733" y="881.114">1</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="7" x="1039.3257" y="947.9895">1</text>
         <!--MD5=[fd6c4f3196f04d97dca27fb2b1848ce8]
 link FormPrenotazioneController to Notificatore-->
-        <path codeLine="98" d="M651.43,859.27 C613.98,947.97 571.95,1047.51 550.22,1098.97 " fill="none" id="FormPrenotazioneController-to-Notificatore" style="stroke:#A80036;stroke-width:1.0;"/>
-        <polygon fill="#A80036" points="548.18,1103.8,555.3665,1097.0655,550.1254,1099.194,547.9969,1093.9528,548.18,1103.8" style="stroke:#A80036;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="63" x="636.43" y="903.4951">notificatore</text>
-        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="7" x="640.9183" y="881.114">1</text>
-        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="7" x="543.0878" y="1093.2633">1</text>
+        <path codeLine="98" d="M706.96,859.27 C689.45,947.79 669.81,1047.11 659.61,1098.66 " fill="none" id="FormPrenotazioneController-to-Notificatore" style="stroke:#A80036;stroke-width:1.0;"/>
+        <polygon fill="#A80036" points="658.6,1103.8,664.2512,1095.7338,659.5586,1098.8927,656.3996,1094.2001,658.6,1103.8" style="stroke:#A80036;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="63" x="700.62" y="903.4951">notificatore</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="7" x="698.2309" y="881.114">1</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="7" x="652.1115" y="1093.2633">1</text>
         <!--MD5=[8a6d6a385b3025e901e087e3904db22c]
 link FormPrenotazioneController to Dialoghi-->
-        <path codeLine="100" d="M458.25,859.16 C433.22,877.46 408.58,896.24 385.43,915 C306.79,978.73 223.12,1064.3 182.49,1107.17 " fill="none" id="FormPrenotazioneController-to-Dialoghi" style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/>
-        <polygon fill="#A80036" points="178.93,1110.93,188.019,1107.1365,182.3644,1107.2961,182.2048,1101.6415,178.93,1110.93" style="stroke:#A80036;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="35" x="413.43" y="903.4951">«usa»</text>
+        <path codeLine="100" d="M295.34,852.58 C219.63,882.74 162.77,907.14 155.62,915 C106.3,969.27 95.37,1059.76 93.1,1105.57 " fill="none" id="FormPrenotazioneController-to-Dialoghi" style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/>
+        <polygon fill="#A80036" points="92.87,1110.66,97.278,1101.8526,93.099,1105.6652,89.2864,1101.4863,92.87,1110.66" style="stroke:#A80036;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="35" x="204.62" y="903.4951">«usa»</text>
         <!--MD5=[cc9fa44fabaafc90d458d4a235382e94]
 link PrenotazioneController to RegistroPrenotazioni-->
-        <path codeLine="103" d="M822.22,273.48 C961.19,313.91 1105.67,384.34 1189.43,507 C1278.07,636.8 1252.73,819 1213.61,953.56 " fill="none" id="PrenotazioneController-to-RegistroPrenotazioni" style="stroke:#A80036;stroke-width:1.0;"/>
-        <polygon fill="#A80036" points="1212.09,958.73,1218.45,951.21,1213.49,953.93,1210.77,948.97,1212.09,958.73" style="stroke:#A80036;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="35" x="1249.43" y="688.4951">model</text>
-        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="7" x="829.8025" y="271.9475">1</text>
-        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="7" x="1207.9973" y="947.8745">1</text>
+        <path codeLine="103" d="M838.39,278.35 C975.17,319.5 1118.07,389.14 1205.62,507 C1299.89,633.9 1303.53,817.77 1288.9,953.61 " fill="none" id="PrenotazioneController-to-RegistroPrenotazioni" style="stroke:#A80036;stroke-width:1.0;"/>
+        <polygon fill="#A80036" points="1288.33,958.83,1293.2833,950.3174,1288.8728,953.8595,1285.3306,949.449,1288.33,958.83" style="stroke:#A80036;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="35" x="1295.62" y="688.4951">model</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="7" x="845.972" y="276.9164">1</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="7" x="1282.6536" y="947.979">1</text>
         <!--MD5=[a21b4f8244efe337840063a76fb5a185]
 link PrenotazioneController to Dialoghi-->
-        <path codeLine="108" d="M155.12,429.41 C135.49,453.46 118.41,479.36 105.43,507 C6,718.75 109.33,1015.03 145.76,1106.21 " fill="none" id="PrenotazioneController-to-Dialoghi" style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/>
-        <polygon fill="#A80036" points="147.65,1110.9,147.9848,1101.0568,145.7758,1106.2646,140.5681,1104.0556,147.65,1110.9" style="stroke:#A80036;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="35" x="106.43" y="688.4951">«usa»</text>
+        <path codeLine="108" d="M161.56,429.29 C141.22,453.33 123.39,479.27 109.62,507 C6,715.67 63.71,1013.5 85.46,1105.7 " fill="none" id="PrenotazioneController-to-Dialoghi" style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/>
+        <polygon fill="#A80036" points="86.66,1110.71,88.4718,1101.0292,85.5045,1105.8454,80.6883,1102.8781,86.66,1110.71" style="stroke:#A80036;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="35" x="110.62" y="688.4951">«usa»</text>
         <!--MD5=[11c85a2e2ab6775fbb5cb057d2d7a4eb]
 link PrenotazioneController to FormPrenotazioneController-->
-        <path codeLine="111" d="M576.35,429.16 C590.75,453.58 605.34,478.32 619.47,502.28 " fill="none" id="PrenotazioneController-to-FormPrenotazioneController" style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/>
-        <polygon fill="#A80036" points="622.1,506.75,620.9761,496.9655,619.5612,502.4425,614.0841,501.0276,622.1,506.75" style="stroke:#A80036;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="39" x="597.43" y="473.4951">«crea»</text>
+        <path codeLine="111" d="M592.54,429.16 C606.94,453.58 621.53,478.32 635.65,502.28 " fill="none" id="PrenotazioneController-to-FormPrenotazioneController" style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/>
+        <polygon fill="#A80036" points="638.29,506.75,637.1519,496.9671,635.7449,502.4462,630.2658,501.0393,638.29,506.75" style="stroke:#A80036;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="39" x="613.62" y="473.4951">«crea»</text>
         <!--MD5=[37e33c7211dce0275a125f2009ec7a10]
 link PrenotazioneController to Notificatore-->
-        <path codeLine="112" d="M237.19,429.08 C220.83,453.83 206.72,479.96 196.43,507 C140.84,653.23 129.14,717.77 196.43,859 C251.96,975.55 383.71,1058.76 465.64,1101.39 " fill="none" id="PrenotazioneController-to-Notificatore" style="stroke:#A80036;stroke-width:1.0;"/>
-        <polygon fill="#A80036" points="470.48,1103.89,464.3264,1096.2002,466.0397,1101.5913,460.6486,1103.3046,470.48,1103.89" style="stroke:#A80036;stroke-width:1.0;"/>
-        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="63" x="197.43" y="688.4951">notificatore</text>
-        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="7" x="223.0126" y="449.7765">1</text>
-        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="7" x="449.3622" y="1093.3719">1</text>
-        <text fill="#888888" font-family="sans-serif" font-size="10" lengthAdjust="spacing" textLength="160" x="0" y="1343.3809">Andrea Ubaldo Buscetto, cfr. SRS</text>
-        <!--MD5=[c7aaf465a6724b2330a94175584223f9]
+        <path codeLine="112" d="M254.21,429.16 C237.92,453.89 223.86,479.99 213.62,507 C150.6,673.24 119.23,758.92 217.62,907 C287.06,1011.5 420.59,1070.89 521.48,1102.49 " fill="none" id="PrenotazioneController-to-Notificatore" style="stroke:#A80036;stroke-width:1.0;"/>
+        <polygon fill="#A80036" points="526.26,1103.98,518.8506,1097.4915,521.4848,1102.4976,516.4787,1105.1317,526.26,1103.98" style="stroke:#A80036;stroke-width:1.0;"/>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="63" x="214.62" y="688.4951">notificatore</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="7" x="240.0598" y="449.8591">1</text>
+        <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="7" x="503.4333" y="1096.751">1</text>
+        <text fill="#888888" font-family="sans-serif" font-size="10" lengthAdjust="spacing" textLength="160" x="0" y="1927.3809">Andrea Ubaldo Buscetto, cfr. SRS</text>
+        <!--MD5=[d4972fef7e84308d657a158567ab1c40]
 @startuml
 
 'Stile e impostazioni generali
@@ -400,7 +500,7 @@ package "Prenotazione"
         + getStato(clock : Clock) : StatoPrenotazione 
         + getStato(data : LocalDate, clock : Clock) : StatoPrenotazione
 
-        + {abstract} siSovrappone(otherPrenotazione : Prenotazione) : boolean
+        + siSovrappone(otherPrenotazione : Prenotazione) : boolean
 
         + equals(obj : Object) : boolean 
         + hashCode() : int 
@@ -427,7 +527,6 @@ package "Prenotazione"
 
         + isRicorrente() : boolean 
         + getDateOccorrenze() : SortedSet<LocalDate>
-        + siSovrappone(Prenotazione p) : boolean
 
         + toString() : String
     }
@@ -439,7 +538,6 @@ package "Prenotazione"
 
         + isRicorrente() : boolean
         + getDateOccorrenze() : SortedSet<LocalDate>
-        + siSovrappone(Prenotazione p) : boolean
     }
 
     class FasciaOraria 
@@ -903,9 +1001,8 @@ package "Notifica"
         - mittente : String 
         - utente : String 
         - password : String 
-        - {static} fileConfigurazione : File
         
-        + {static} leggiConfigurazioneMail() : void
+        + ConfigurazioneMail(fileConfigurazione : File) 
 
         + getHost() : String 
         + getPorta() : int 
@@ -917,18 +1014,67 @@ package "Notifica"
 
     class ScriviConfigurazioneMail
     {
-        + {static} salvaConfigurazioneMail(host : String, porta : int, mittente : String, utente : String, password : String) : void
+        + {static} salvaConfigurazioneMail(file : File, host : String, porta : int, mittente : String, utente : String, password : String) : void
+    }
+    
+    class NotificatoreAsincrono
+    {
+        - notificatore : Notificatore
+
+        + NotificatoreAsincrono(notificatore : Notificatore)
+
+        + inviaRicevuta(p :Prenotazione, messaggio : String) : void
+    }
+
+    class NotificatoreDisabilitato
+    {
+        + inviaRicevuta(p :Prenotazione, messaggio : String) : void
+    }
+    
+    class ServiceInvioEmail
+    {
+        - notificatore : Notificatore 
+        - prenotazione : Prenotazione
+        - messaggio : String
+
+        + ServiceInvioEmail(notificatore : Notificatore, p :Prenotazione, messaggio : String)
+        
+        # protected createTask() : Task<Void>
+    }
+
+    class TaskInvioEmail
+    {
+        - notificatore : Notificatore 
+        - prenotazione : Prenotazione
+        - messaggio : String
+
+        + TaskInvioEmail(notificatore : Notificatore, p :Prenotazione, messaggio : String)
+        
+        # protected call() : void
     }
 }
 
 Notificatore <|.. NotificaEmail : implementa
 Notificatore ..> NotificaException : può sollevare
+Notificatore <|.. NotificatoreAsincrono : implementa
+Notificatore <|.. NotificatoreDisabilitato : implementa
 
 NotificaEmail ..> NotificaException : può sollevare
 NotificaEmail ..> Docente : dipende da
 NotificaEmail ..> Prenotazione : dipende da
 NotificaEmail ..> ScriviConfigurazioneMail: dipende da
 NotificaEmail - -> ConfigurazioneMail
+
+NotificatoreAsincrono o- -> Notificatore
+NotificatoreAsincrono ..> ServiceInvioEmail 
+NotificatoreAsincrono ..> Prenotazione : dipende da
+
+ServiceInvioEmail o- -> Notificatore
+ServiceInvioEmail ..> Prenotazione : dipende da
+ServiceInvioEmail ..> TaskInvioEmail : crea
+
+TaskInvioEmail o- -> Notificatore
+TaskInvioEmail ..> Prenotazione : dipende da
 
 skinparam classFontSize 13
 

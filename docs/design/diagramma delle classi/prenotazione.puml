@@ -47,7 +47,7 @@ package "Prenotazione"
         + getStato(data : LocalDate, clock : Clock) : StatoPrenotazione
 
         'Verifica se l'occorrenza corrente si sovrappone temporalmente (data e ora con un'altra occorrenza)
-        + {abstract} siSovrappone(otherPrenotazione : Prenotazione) : boolean
+        + siSovrappone(otherPrenotazione : Prenotazione) : boolean
 
         'Metodi di confronto basati sull'id:
         + equals(obj : Object) : boolean 
@@ -83,7 +83,6 @@ package "Prenotazione"
         'Override dei metodi della superclasse
         + isRicorrente() : boolean 
         + getDateOccorrenze() : SortedSet<LocalDate>
-        + siSovrappone(Prenotazione p) : boolean
 
         + toString() : String
     }
@@ -97,7 +96,6 @@ package "Prenotazione"
         'Override dei metodi della superclasse
         + isRicorrente() : boolean
         + getDateOccorrenze() : SortedSet<LocalDate>
-        + siSovrappone(Prenotazione p) : boolean
     }
 
     class FasciaOraria 
