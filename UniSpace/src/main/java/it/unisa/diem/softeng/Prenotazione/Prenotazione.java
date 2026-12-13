@@ -227,8 +227,36 @@ public abstract class Prenotazione implements Comparable<Prenotazione>
      * @post Lo stato dell'oggetto non viene modificato.
      * @return true se esiste almeno una data in comune tra le occorrenze delle due prenotazioni con fasce orarie sovrapposte, docenti in comune o aule in comune (NFC-2, NFC-3); false altrimenti.
      */
-    public abstract boolean siSovrappone(Prenotazione otherPrenotazione);
+    public boolean siSovrappone(Prenotazione otherPrenotazione) 
+    {
+        if (otherPrenotazione == null) throw new IllegalArgumentException("La prenotazione non può essere nulla!");
 
+        // Se le fasce orarie non si sovrappongono, non può esserci sovrapposizione
+        if (!this.getFasciaOraria().siSovrappone(otherPrenotazione.getFasciaOraria())) return false;
+        
+
+        boolean sovrapposizioneAule = this.getAula().equals(otherPrenotazione.getAula());
+        boolean sovrapposizioneDocenti = this.getDocente().equals(otherPrenotazione.getDocente());
+
+        // Se né l'aula né il docente coincidono, non c'è conflitto su alcuna data
+        if (!sovrapposizioneAule && !sovrapposizioneDocenti) return false;
+        
+
+        SortedSet<LocalDate> mieDate = this.getDateOccorrenze();
+        SortedSet<LocalDate> altreDate = otherPrenotazione.getDateOccorrenze();
+
+        if (mieDate == null || altreDate == null) return false;
+        
+
+        // Cerca almeno una data in comune
+        for (LocalDate data : mieDate) {
+            if (altreDate.contains(data)) {
+                return true;
+            }
+        }
+
+        return false;    
+    }
     /*
     ===========================================
     Metodi di confronto:

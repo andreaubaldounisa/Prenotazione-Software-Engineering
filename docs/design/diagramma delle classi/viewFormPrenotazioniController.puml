@@ -19,6 +19,7 @@ remove RegistroPrenotazioni members
 remove Notificatore members
 remove NotificaEmail
 remove ConfigurazioneMail
+remove ScriviConfigurazioneMail
 
 remove Prenotazione
 remove PrenotazioneRicorrente
@@ -44,6 +45,7 @@ remove DocenteNonValidoException
 remove ValidazioneException
 remove SovrapposizioneException
 remove PrenotazionePassataException
+remove ComparatorePrenotazioniCronologicamente
 
 '==================================================================
 'Controller per Nuova Prenotazione

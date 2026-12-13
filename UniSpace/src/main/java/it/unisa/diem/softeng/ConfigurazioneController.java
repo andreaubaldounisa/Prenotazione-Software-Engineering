@@ -3,6 +3,10 @@ package it.unisa.diem.softeng;
 import it.unisa.diem.softeng.Eccezioni.ArchivioException;
 import it.unisa.diem.softeng.Eccezioni.ConfigurazioneNonValidaException;
 import it.unisa.diem.softeng.Eccezioni.ValidazioneException;
+import it.unisa.diem.softeng.Notifica.ConfigurazioneMail;
+import it.unisa.diem.softeng.Notifica.ScriviConfigurazioneMail;
+import java.io.File;
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.Collections;
 import java.util.List;
@@ -29,6 +33,7 @@ public class ConfigurazioneController {
 
     private final ConfigurazioneView view;
     private final GestoreConfigurazione model;
+    private final File fileConfigurazioneMail;
 
     // ==================================================================
     // COSTRUTTORE
@@ -39,9 +44,11 @@ public class ConfigurazioneController {
      * @param model gestore della configurazione
      * @pre nessun parametro null
      */
-    public ConfigurazioneController(ConfigurazioneView view, GestoreConfigurazione model) {
+    public ConfigurazioneController(ConfigurazioneView view, GestoreConfigurazione model, File fileConfigurazioneMail)
+    {
         this.view = view;
         this.model = model;
+        this.fileConfigurazioneMail = fileConfigurazioneMail;
         bindings();
         setBehaviours();
     }
@@ -55,8 +62,28 @@ public class ConfigurazioneController {
         view.setPeriodo(configurazione.getInizioPeriodo(), configurazione.getFinePeriodo());
         view.setFestivita(configurazione.getFestivita());
         view.setDominio(configurazione.getDominioEmail());
+        
+        caricaConfigurazioneMail();
         aggiornaEtichette();
     }
+    
+    private void caricaConfigurazioneMail()
+    {
+        if (!fileConfigurazioneMail.exists()) return;
+
+        try
+        {
+            ConfigurazioneMail configurazioneMail = new ConfigurazioneMail(fileConfigurazioneMail);
+
+            view.setConfigurazioneMail(configurazioneMail.getHost(), configurazioneMail.getPorta(),
+                    configurazioneMail.getMittente(), configurazioneMail.getUtente());
+        }
+        catch (IOException ex)
+        {
+            Dialoghi.mostraErrore("Impossibile leggere la configurazione del server di posta.");
+        }
+    }
+
 
     // ==================================================================
     // SET BEHAVIOURS: AZIONI E DISABILITAZIONE DEI PULSANTI
@@ -76,6 +103,8 @@ public class ConfigurazioneController {
                 view.getTfDominioTextProperty()));
         view.btAggiungiFestivitaSetDisableProperty(view.getDpFestivitaValueProperty().isNull());
         view.btRimuoviFestivitaSetDisableProperty(view.getLvFestivitaSelectedItemProperty().isNull());
+        
+        view.btSalvaMailSetOnAction(e -> onSalvaMail());
     }
 
     // ==================================================================
@@ -148,6 +177,42 @@ public class ConfigurazioneController {
         } catch (ValidazioneException | ArchivioException e) {
             Dialoghi.mostraErrore(e.getMessage());
         } catch (RuntimeException e) {
+            Dialoghi.mostraErrore(MESSAGGIO_GENERICO);
+        }
+    }
+    
+    private void onSalvaMail()
+    {
+        try
+        {
+            String host = view.getTfHostMailTextProperty().get().trim();
+            String portaTesto = view.getTfPortaMailTextProperty().get().trim();
+            String mittente = view.getTfMittenteMailTextProperty().get().trim();
+            String utente = view.getTfUtenteMailTextProperty().get().trim();
+            String password = view.getPfPasswordMailTextProperty().get();
+
+            int porta = Integer.parseInt(portaTesto);
+
+            ScriviConfigurazioneMail.salvaConfigurazioneMail(fileConfigurazioneMail, host, porta, mittente, utente, password);
+
+            view.setConfigurazioneMail(host, porta, mittente, utente);
+
+            Dialoghi.mostraInfo("Configurazione del server di posta salvata");
+        }
+        catch (NumberFormatException ex)
+        {
+            Dialoghi.mostraErrore("La porta deve essere un numero intero.");
+        }
+        catch (IllegalArgumentException ex)
+        {
+            Dialoghi.mostraErrore(ex.getMessage());
+        }
+        catch (IOException ex)
+        {
+            Dialoghi.mostraErrore("Impossibile salvare la configurazione del server di posta.");
+        }
+        catch (RuntimeException ex)
+        {
             Dialoghi.mostraErrore(MESSAGGIO_GENERICO);
         }
     }

@@ -22,6 +22,8 @@ package "Filtri"
 
     class FiltroAula
     {
+        - aula : Aula
+
         'Costruttore:
         + FiltroAula(aula: Aula)
 
@@ -31,6 +33,8 @@ package "Filtri"
 
     class FiltroDocente
     {
+        - docente : Docente
+
         'Costruttore:
         + FiltroDocente(docente : Docente)
 
@@ -40,6 +44,8 @@ package "Filtri"
 
     class FiltroTipoAttivita
     {
+        - tipoAttivita : TipoAttivita
+
         'Costruttore:
         + FiltroTipoAttivita(tipoAttivita : TipoAttivita)
 
@@ -49,8 +55,10 @@ package "Filtri"
 
     class FiltroFasciaOraria
     {
+        - fasciaOraria : FasciaOraria
+
         'Costruttore:
-        + FiltroFasciaOraria(fasciaOraria : FasciaOraria )
+        + FiltroFasciaOraria(fasciaOraria : FasciaOraria)
 
         'Override:
         + checkFilter(p : Prenotazione) : boolean 
@@ -58,6 +66,8 @@ package "Filtri"
 
     class FiltroDataInizio
     {
+        - dataInizio : LocalDate
+
         'Costruttore:
         + FiltroDataInizio(dataInizio : LocalDate)
 

@@ -20,25 +20,7 @@ class PrenotazioneView
 {
     'Attributi d'istanza private: contenitori principali
     - root : BorderPane
-    - sidebar : VBox
     - centralPane : ScrollPane
-
-    'Sidebar:
-    - hboxLogo : HBox
-    - logo : ImageView
-    - lbUniSpace : Label
-
-    - separatore : Separator
-    - lbGestionePrenotazioni : Label
-    - lbAnagrafiche : Label
-    - btDashBoardView : Button
-    - btPrenotazioniView : Button
-    - btAuleView : Button
-    - btDocentiView : Button
-    - spaziatoreSideBar : Region
-
-    - hboxStato : HBox
-    - lbStato : Label
 
     'CentralPane
     - centralVbox : VBox
@@ -66,12 +48,14 @@ class PrenotazioneView
     - secondRowVBox3 : VBox
     - lbFiltraAula : Label
     - tfCodiceAula : TextField
+    - secondRowVBox4 : VBox
     - lbFiltraDocente : Label
     - tfEmailDocente : TextField
-    - secondRowVBox4 : VBox
+    - secondRowVBox5 : VBox
     - lbTipoAttivita : Label
     - cbTipoAttivita : ComboBox<TipoAttivita>
-
+    
+    - spaziatoreSecondRow : Region
     - btCerca : Button
     - btReset : Button
 
@@ -97,6 +81,7 @@ class PrenotazioneView
     'Metodi:
     + PrenotazioneView()
     - layout() : void 
+    - applicaStili() : void
     + getRoot() : Parent
     
     'Getter delle Property (campi di input e selezione)
@@ -124,16 +109,10 @@ class PrenotazioneView
     + btRimuoviPrenotazioneSetDisableProperty(booleanObservable: ObservableValue<Boolean>): void
     + btRimuoviOccorrenzaSetDisableProperty(booleanObservable: ObservableValue<Boolean>): void
     
-    'Setter dei comportamenti dei pulsanti della sidebar
-    + btDashBoardViewSetOnAction(e: EventHandler<ActionEvent>): void
-    + btPrenotazioniViewSetOnAction(e: EventHandler<ActionEvent>): void
-    + btAuleViewSetOnAction(e: EventHandler<ActionEvent>): void
-    + btDocentiViewSetOnAction(e: EventHandler<ActionEvent>): void
-
+    - configuraColonne() : void
     'Altro:
     ' Colora le righe in base al tipo di attivita'
     - impostaColoriRighe(): void
-    + resetFiltri(): void
 }
 
 class RigaPrenotazione 

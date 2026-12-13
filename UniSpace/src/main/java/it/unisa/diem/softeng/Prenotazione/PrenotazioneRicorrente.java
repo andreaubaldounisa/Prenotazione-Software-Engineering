@@ -181,43 +181,6 @@ public class PrenotazioneRicorrente extends Prenotazione
     }
     
     /**
-     * @brief Verifica se la prenotazione corrente si sovrappone temporalmente (data e ora) con un'altra.
-     * @param[in] otherPrenotazione Prenotazione con la quale verificare la sovrapposizione.
-     * @pre otherPrenotazione != null.
-     * @post Lo stato dell'oggetto non viene modificato.
-     * @return true se esiste almeno una data in comune tra le occorrenze delle due prenotazioni con fasce orarie sovrapposte (NFC-2, NFC-3); false altrimenti.
-     */
-    @Override
-    public boolean siSovrappone(Prenotazione otherPrenotazione) 
-    {
-        // Se le fasce orarie non si sovrappongono, non può esserci sovrapposizione
-        if (!this.getFasciaOraria().siSovrappone(otherPrenotazione.getFasciaOraria())) return false;
-        
-
-        boolean sovrapposizioneAule = this.getAula().equals(otherPrenotazione.getAula());
-        boolean sovrapposizioneDocenti = this.getDocente().equals(otherPrenotazione.getDocente());
-
-        // Se né l'aula né il docente coincidono, non c'è conflitto su alcuna data
-        if (!sovrapposizioneAule && !sovrapposizioneDocenti) return false;
-        
-
-        SortedSet<LocalDate> mieDate = this.getDateOccorrenze();
-        SortedSet<LocalDate> altreDate = otherPrenotazione.getDateOccorrenze();
-
-        if (mieDate == null || altreDate == null) return false;
-        
-
-        // Cerca almeno una data in comune
-        for (LocalDate data : mieDate) {
-            if (altreDate.contains(data)) {
-                return true;
-            }
-        }
-
-        return false;    
-    }
-    
-    /**
      * @brief Override della toString della super classe
      */
     @Override

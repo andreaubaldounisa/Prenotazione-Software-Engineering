@@ -4,8 +4,6 @@ import it.unisa.diem.softeng.Eccezioni.*;
 import it.unisa.diem.softeng.Prenotazione.*;
 import java.io.IOException;
 import java.util.Properties;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.mail.Authenticator;
 import javax.mail.Message;
 import javax.mail.MessagingException;
@@ -32,8 +30,8 @@ public class NotificaEmail implements Notificatore
      * @brief Attributi d'istanza.
      * Sono private in accordo con il principio di information-hiding.
      */
-    private ConfigurazioneMail configurazione;
-    private Session sessione;
+    private final ConfigurazioneMail configurazione;
+    private final Session sessione;
     
     /**
      * @brief Costruttore con parametro per inizializzare la configurazione e-mail.
@@ -44,33 +42,23 @@ public class NotificaEmail implements Notificatore
      */
     public NotificaEmail(ConfigurazioneMail configurazione) throws NotificaException
     {
-        if(configurazione == null) throw new IllegalArgumentException("La configurazione non pu� essere nulla!");
+        if(configurazione == null) throw new IllegalArgumentException("La configurazione non può essere nulla!");
         
         this.configurazione = configurazione;
-        try 
-        {
-            this.configurazione.leggiConfigurazioneMail();
-        } 
-        catch (IOException ex) {
-            throw new NotificaException("Si è verificato un errore durante la lettura del file di configurazione!");
-        }
         
         //Configurazione del server
         Properties proprieta = new Properties();
 
         proprieta.put("mail.smtp.host", configurazione.getHost());
-        proprieta.put("mail.smtp.port", configurazione.getPorta());
-        proprieta.put("mail.smtp.auth", "true");
-        proprieta.put("mail.smtp.starttls.enable", "true");
+        proprieta.put("mail.smtp.port", String.valueOf(configurazione.getPorta()));
 
         //Cifratura:
-        proprieta.put("mail.smtp.starttls.required", "true");
+        proprieta.put("mail.smtp.auth", "true");
+        proprieta.put("mail.smtp.starttls.enable", "true");
         proprieta.put("mail.smtp.ssl.checkserveridentity", "true");
         proprieta.put("mail.smtp.connectiontimeout", "10000");
         proprieta.put("mail.smtp.timeout", "10000");
         proprieta.put("mail.smtp.writetimeout", "10000");
-        proprieta.put("mail.smtp.auth", "true");
-        proprieta.put("mail.smtp.starttls.enable", "true");
 
         //Autenticazione
         sessione = Session.getInstance(proprieta,
