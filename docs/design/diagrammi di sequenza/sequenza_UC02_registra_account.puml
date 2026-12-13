@@ -1,0 +1,87 @@
+@startuml
+title UC-02 – Registra account (primo avvio e amministratore)
+
+skin rose
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 8
+skinparam ParticipantPadding 12
+hide footbox
+
+'==================================================================
+'PARTECIPANTI
+'==================================================================
+actor "Segretario Amministratore\n(o primo utente)" as A
+
+box "View" #FFF0F5
+    boundary "__:RegistrazioneView__" as V
+    boundary "Dialoghi" as D
+end box
+
+box "Controller" #FFFDE7
+    control "__:RegistrazioneController__" as C
+end box
+
+box "Model" #FFF8E1
+    entity "__:GestoreAccount__" as G
+    entity "__:ArchivioAccountFile__" as AR
+end box
+
+control "__:Main__" as M
+
+'==================================================================
+'CREAZIONE DELLA SCENA
+'Primo avvio: Main la mostra a tutta finestra (NFC-18).
+'Amministratore: Main la mostra nella Home, da «+ Nuovo account» (apriRegistrazione).
+'==================================================================
+create V
+M -> V ++ : <<create>> RegistrazioneView()
+return
+create C
+M -> C ++ : <<create>> RegistrazioneController(vista, gestoreAccount, alTermine)
+C -> G ++ : isPrimoAvvio()
+return primoAvvio
+C -> V ++ : setModalitaPrimoAvvio(primoAvvio)
+return
+C -> G ++ : getRequisitiPassword()
+return requisiti (DF-18.1)
+C -> V ++ : setRequisitiPassword(requisiti)
+return
+deactivate C
+
+'==================================================================
+'SCENARIO
+'==================================================================
+A -> V : digita nome utente, password e conferma (NFC-23)
+A -> V : preme «Crea account»
+V -> C ++ : onRegistra()
+C -> G ++ : registra(nomeUtente, password, conferma)
+
+alt dati validi
+    G -> G : controlla privilegi (NFC-24), nome, password (DF-18.1),\nconferma (UI-8) e unicità (DF-18.3)
+    G -> G : ruolo = primo avvio ? SEGRETARIO_AMMINISTRATORE : SEGRETARIO (A-7)
+    G -> AR ++ : salva(elenco con il nuovo account)
+    return
+    note right of G : l'elenco in memoria cambia solo\ndopo il salvataggio (NFC-16, NFC-17)
+    return account creato
+    C -> D ++ : mostraInfo("Account «…» creato con ruolo …")
+    return
+    C -> M ++ : alTermine.run()
+    note right of M
+      primo avvio: mostraAccesso() (poi UC-01)
+      amministratore: home.mostraSezione(ACCOUNT)
+    end note
+    return
+else UC-02 3a/3b/4a: dati non validi, nome già usato o salvataggio fallito
+    G -->> C : AccountNonValidoException / ArchivioException
+    deactivate G
+    C -> V ++ : pulisciPassword()
+    return
+    C -> D ++ : mostraErrore(messaggio del vincolo violato)
+    return
+    note right of C : l'archivio resta invariato
+end
+deactivate C
+
+@enduml
