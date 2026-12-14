@@ -30,6 +30,7 @@ package "Validazione"
 
     class ValidatorePrenotazione 
     {
+        - {static} FORMATO_DATA : DateTimeFormatter 
         - configurazione : Configurazione
         - clock : Clock
 

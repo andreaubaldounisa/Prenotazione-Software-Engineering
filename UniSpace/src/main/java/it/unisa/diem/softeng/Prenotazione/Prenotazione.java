@@ -4,6 +4,8 @@ import it.unisa.diem.softeng.Esterno.Aula;
 import it.unisa.diem.softeng.Esterno.Docente;
 import java.time.Clock;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.SortedSet;
 import java.util.UUID;
 
@@ -20,7 +22,7 @@ import java.util.UUID;
  * @see NFC-4
  * @author Andrea Ubaldo Buscetto
  */
-public abstract class Prenotazione
+public abstract class Prenotazione implements Comparable<Prenotazione>
 {
     /**
      * @brief Attributi d'istanza.
@@ -48,8 +50,20 @@ public abstract class Prenotazione
      */
     public Prenotazione(Aula aula, Docente docente, TipoAttivita tipoAttivita, String denominazioneAttivita, FasciaOraria fasciaOraria, LocalDate dataInizio) throws IllegalArgumentException //E' una scelta di stile specificare la throws per le unchecked exception
     {
+        this(UUID.randomUUID(), aula, docente, tipoAttivita, denominazioneAttivita, fasciaOraria, dataInizio);
+        
+    }
+    
+    /**
+     * @brief Costruttore con identificatore già assegnato, serve per mantenere coerenza con le operazioni di lettura/scrittura 
+     * su archivi.
+     * @pre Tutti gli argomenti sono valorizzati e denominazioneAttivita non è vuota.
+     * @throws IllegalArgumentException Se le precondizioni non sono verificate.
+     */
+    public Prenotazione(UUID id, Aula aula, Docente docente, TipoAttivita tipoAttivita, String denominazioneAttivita, FasciaOraria fasciaOraria, LocalDate dataInizio) throws IllegalArgumentException //E' una scelta di stile specificare la throws per le unchecked exception
+    {
         //Verifica dei parametri: (trim su una stringa elimina gli spazi)
-        if(aula == null || docente == null || tipoAttivita == null || denominazioneAttivita == null || denominazioneAttivita.trim().isEmpty() || fasciaOraria == null || dataInizio == null) throw new IllegalArgumentException("Tutti gli argomenti forniti devono essere valorizzati != null!");
+        if(id == null || aula == null || docente == null || tipoAttivita == null || denominazioneAttivita == null || denominazioneAttivita.trim().isEmpty() || fasciaOraria == null || dataInizio == null) throw new IllegalArgumentException("Tutti gli argomenti forniti devono essere valorizzati != null!");
         
         this.aula = aula;
         this.docente = docente;
@@ -58,7 +72,7 @@ public abstract class Prenotazione
         this.fasciaOraria = fasciaOraria;
         this.dataInizio = dataInizio;
         
-        this.id = UUID.randomUUID();
+        this.id = id;
     }
 
     /*
@@ -175,17 +189,74 @@ public abstract class Prenotazione
      * @post Lo stato dell'oggetto non viene modificato.
      * @return Stato complessivo della prenotazione.
      */
-    public abstract StatoPrenotazione getStato(Clock clock);
+    public StatoPrenotazione getStato(Clock clock)
+    {
+        SortedSet<LocalDate> occorrenze = this.getDateOccorrenze();
+        if(occorrenze.isEmpty())  return StatoPrenotazione.PASSATA; //Se non ci sono occorrenze, considera la prenotazione come passata
+        
+        if(this.getStato(occorrenze.first(),clock) == StatoPrenotazione.FUTURA) return StatoPrenotazione.FUTURA; //Se la prima occorrenza non è ancora passata
+        else if(this.getStato(occorrenze.last(),clock) == StatoPrenotazione.PASSATA) return StatoPrenotazione.PASSATA; //Se l'ultima occorrenza è passata
+        return StatoPrenotazione.IN_CORSO; 
+
+    }
+    
+    /**
+     * @brief Determina lo stato di una occorrenza che si svolge nella data specificata.
+     * @param[in] data Data dell'occorrenza da valutare.
+     * @param[in] clock Orologio di riferimento per la valutazione temporale (NFC-04).
+     * @pre data != null && clock != null && data è una data contenuta in getDateOccorrenze().
+     * @post Lo stato dell'oggetto non viene modificato.
+     * @return Stato dell'occorrenza.
+     * @throws IllegalArgumentException Se le precondizioni non sono soddisfatte.
+     */
+    public StatoPrenotazione getStato(LocalDate data, Clock clock)
+    {
+        //Se la data non identifica alcuna occorrenza
+        if(!this.getDateOccorrenze().contains(data) || data == null) throw new IllegalArgumentException("La data indicata non indica alcuna occorrenza della prenotazione");
+        if(clock == null) throw new IllegalArgumentException("L'orologio deve essere valorizzato!");
+        
+        if(data.atTime(fasciaOraria.getOraInizio()).isAfter(LocalDateTime.now(clock))) return StatoPrenotazione.FUTURA; //Se l'ora di inizio > ora -> futura
+        if(data.atTime(fasciaOraria.getOraFine()).isAfter(LocalDateTime.now(clock))) return StatoPrenotazione.IN_CORSO; //Se l'ora di fine > ora -> In corso
+        return StatoPrenotazione.PASSATA;
+    }
     
     /**
      * @brief Verifica se la prenotazione corrente si sovrappone temporalmente (data e ora) con un'altra.
      * @param[in] otherPrenotazione Prenotazione con la quale verificare la sovrapposizione.
      * @pre otherPrenotazione != null.
      * @post Lo stato dell'oggetto non viene modificato.
-     * @return true se esiste almeno una data in comune tra le occorrenze delle due prenotazioni con fasce orarie sovrapposte (NFC-2, NFC-3); false altrimenti.
+     * @return true se esiste almeno una data in comune tra le occorrenze delle due prenotazioni con fasce orarie sovrapposte, docenti in comune o aule in comune (NFC-2, NFC-3); false altrimenti.
      */
-    public abstract boolean siSovrappone(Prenotazione otherPrenotazione);
+    public boolean siSovrappone(Prenotazione otherPrenotazione) 
+    {
+        if (otherPrenotazione == null) throw new IllegalArgumentException("La prenotazione non può essere nulla!");
 
+        // Se le fasce orarie non si sovrappongono, non può esserci sovrapposizione
+        if (!this.getFasciaOraria().siSovrappone(otherPrenotazione.getFasciaOraria())) return false;
+        
+
+        boolean sovrapposizioneAule = this.getAula().equals(otherPrenotazione.getAula());
+        boolean sovrapposizioneDocenti = this.getDocente().equals(otherPrenotazione.getDocente());
+
+        // Se né l'aula né il docente coincidono, non c'è conflitto su alcuna data
+        if (!sovrapposizioneAule && !sovrapposizioneDocenti) return false;
+        
+
+        SortedSet<LocalDate> mieDate = this.getDateOccorrenze();
+        SortedSet<LocalDate> altreDate = otherPrenotazione.getDateOccorrenze();
+
+        if (mieDate == null || altreDate == null) return false;
+        
+
+        // Cerca almeno una data in comune
+        for (LocalDate data : mieDate) {
+            if (altreDate.contains(data)) {
+                return true;
+            }
+        }
+
+        return false;    
+    }
     /*
     ===========================================
     Metodi di confronto:
@@ -225,6 +296,15 @@ public abstract class Prenotazione
         return hash;
     }
 
+    /**
+     * @brief Confronta per id.
+     * @return Esito del confronto
+     */
+    @Override
+    public int compareTo(Prenotazione b)
+    {
+        return this.getId().compareTo(b.getId());
+    }
     /*
     ===========================================
     toString:

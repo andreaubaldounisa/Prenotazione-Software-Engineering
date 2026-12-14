@@ -2,12 +2,10 @@ package it.unisa.diem.softeng.Prenotazione;
 
 import it.unisa.diem.softeng.Esterno.Aula;
 import it.unisa.diem.softeng.Esterno.Docente;
-import java.time.Clock;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.Month;
 import java.util.SortedSet;
 import java.util.TreeSet;
+import java.util.UUID;
 
 /**
  * @brief Specializzazione di Prenotazione: rappresenta una prenotazione valida una tantum (IF-3.1 e DF-13).
@@ -34,6 +32,11 @@ public class PrenotazioneSingola extends Prenotazione
     public PrenotazioneSingola(Aula aula, Docente docente, TipoAttivita tipoAttivita, String denominazioneAttivita, FasciaOraria fasciaOraria, LocalDate dataInizio)
     {
         super(aula, docente, tipoAttivita, denominazioneAttivita, fasciaOraria, dataInizio);
+    }
+
+    public PrenotazioneSingola(UUID id, Aula aula, Docente docente, TipoAttivita tipoAttivita, String denominazioneAttivita, FasciaOraria fasciaOraria, LocalDate dataInizio)
+    {
+        super(id, aula, docente, tipoAttivita, denominazioneAttivita, fasciaOraria, dataInizio);
     }
 
     /*
@@ -66,38 +69,5 @@ public class PrenotazioneSingola extends Prenotazione
         SortedSet<LocalDate> setOccorrenze = new TreeSet<>();
         setOccorrenze.add(this.getDataInizio());
         return setOccorrenze;
-    }
-
-    @Override
-    /**
-     * @brief Determina lo stato della prenotazione intesa nel suo complesso.
-     * @param[in] clock Orologio di riferimento per la valutazione temporale (NFC-04).
-     * @pre clock != null.
-     * @post Lo stato dell'oggetto non viene modificato.
-     * @return Stato complessivo della prenotazione.
-     */
-    public StatoPrenotazione getStato(Clock clock) 
-    {
-        LocalDateTime ora = LocalDateTime.now(clock);
-        LocalDateTime tempoPrenotazioneInizio = LocalDateTime.of(this.getDataInizio().getYear(), this.getDataInizio().getMonth(), this.getDataInizio().getDayOfMonth(), this.getFasciaOraria().getOraInizio().getHour(), this.getFasciaOraria().getOraInizio().getMinute());
-        LocalDateTime tempoPrenotazioneFine = LocalDateTime.of(this.getDataInizio().getYear(), this.getDataInizio().getMonth(), this.getDataInizio().getDayOfMonth(), this.getFasciaOraria().getOraFine().getHour(), this.getFasciaOraria().getOraFine().getMinute());
-        
-        if(tempoPrenotazioneInizio.isAfter(ora)) return StatoPrenotazione.FUTURA;
-        else if((tempoPrenotazioneInizio.isBefore(ora) || tempoPrenotazioneInizio.isEqual(ora)) && tempoPrenotazioneFine.isAfter(ora)) return StatoPrenotazione.IN_CORSO;
-        else return StatoPrenotazione.PASSATA;
-    }
-
-    @Override
-    /**
-     * @brief Verifica se la prenotazione corrente si sovrappone temporalmente (data e ora) con un'altra.
-     * @param[in] otherPrenotazione Prenotazione con la quale verificare la sovrapposizione.
-     * @pre otherPrenotazione != null.
-     * @post Lo stato dell'oggetto non viene modificato.
-     * @return true se la data  è in comune tra le due prenotazioni  e le fascie orarie sono sovrapposte (NFC-2, NFC-3); false altrimenti.
-     */
-    public boolean siSovrappone(Prenotazione otherPrenotazione)
-    {
-        //Se le due prenotazioni riguardano la stessa data e le ora si sovrappongono -> true
-        return (this.getDataInizio().equals(otherPrenotazione.getDataInizio()) && this.getFasciaOraria().siSovrappone(otherPrenotazione.getFasciaOraria()));
     }
 }

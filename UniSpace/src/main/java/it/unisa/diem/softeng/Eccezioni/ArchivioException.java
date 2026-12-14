@@ -2,9 +2,12 @@ package it.unisa.diem.softeng.Eccezioni;
 
 /**
  * @brief Eccezione legata ad anomalie durante le operazioni di persistenza e archivio (cfr. DF-17).
+ * Il messaggio è in italiano e privo di dettagli tecnici: il Controller lo mostra così com'è con Dialoghi.mostraErrore().
  * @see DF-17
  * @see NFC-17
  * @see NFC-19
+ * @see NFC-5
+ * @see NFC-6
  * @author Andrea Ubaldo Buscetto
  */
 public class ArchivioException extends Exception //è un'eccezione controllata
@@ -28,5 +31,15 @@ public class ArchivioException extends Exception //è un'eccezione controllata
     public ArchivioException(String msg)
     {
         super(msg);
+    }
+    
+    /**
+     * @brief Costruttore che conserva l'errore originale.
+     * @param[in] msg Messaggio per l'utente.
+     * @param[in] causa Eccezione che ha provocato l'errore.
+     */
+    public ArchivioException(String msg, Throwable causa)
+    {
+        super(msg, causa);
     }
 }

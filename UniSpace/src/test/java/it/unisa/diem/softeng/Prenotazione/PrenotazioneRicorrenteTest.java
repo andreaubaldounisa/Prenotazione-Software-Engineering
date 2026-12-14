@@ -7,17 +7,13 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.time.Month;
 import java.time.ZoneId;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.SortedSet;
 import java.util.TreeSet;
 import java.util.UUID;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -550,4 +546,19 @@ public class PrenotazioneRicorrenteTest
 
         assertFalse(prenotazione.siSovrappone(altraPrenotazione));
     }
+    
+    /**
+     * @brief Test del metodo siSovrappone
+     * @post Il test è di successo se non viene rilevata una sovrapposizione
+     */
+    @Test
+    public void testSiSovrappone8() 
+    {
+        System.out.println("Test di siSovrappone: docenti e aula diversi");
+        
+        PrenotazioneRicorrente pr = new PrenotazioneRicorrente(new Aula("Codice","Nome","Edificio",1,120),new Docente("Federico","Cavallini","f.cavallini@unisa.it"),tipoAttivita,denominazioneAttivita,new FasciaOraria(LocalTime.of(9,00), LocalTime.of(10,00)),dataInizio, dataTermine);
+        boolean result = prenotazione.siSovrappone(pr);
+        assertFalse(result);
+    }
+
 }

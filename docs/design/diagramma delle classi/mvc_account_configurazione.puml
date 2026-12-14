@@ -1,5 +1,5 @@
 @startuml
-title UniSpace - MVC della parte Account e Configurazione
+title UniSpace - MVC della parte Account e Configurazione (con accesso e Home)
 
 skinparam backgroundColor #FEFEFE
 skinparam shadowing false
@@ -15,10 +15,14 @@ skinparam rectangle {
     RoundCorner 18
 }
 
-rectangle "**Controller**\nAccountController\nConfigurazioneController" as C
-rectangle "**View**\nAccountView\nConfigurazioneView" as V
+rectangle "**Controller**\nAccountController, ConfigurazioneController\nLoginController, RegistrazioneController\nHomeController" as C
+rectangle "**View**\nAccountView, ConfigurazioneView\nLoginView, RegistrazioneView, HomeView" as V
 rectangle "**Model**\nGestoreAccount, Account, Ruolo\nGestoreConfigurazione, Configurazione\n(persistenza dietro Archivio<T>)" as M
 
+rectangle "**Main**\ncrea gestori, View e Controller;\ncambia scena osservando\naccountCorrenteProperty()" as MA
+
+MA -down-> C : crea
+MA .down.> M : osserva
 C -down-> V : collega azioni e binding
 C -down-> M : invoca le operazioni
 V -right-> M : mostra i dati\n(Account, Ruolo)

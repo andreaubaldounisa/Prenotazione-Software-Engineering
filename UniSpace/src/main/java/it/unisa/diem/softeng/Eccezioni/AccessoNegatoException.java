@@ -2,7 +2,10 @@ package it.unisa.diem.softeng.Eccezioni;
 
 /**
  * @brief Eccezione sollevata quando le credenziali sono errate o l'utente connesso non ha i privilegi per l'operazione richiesta.
+ * Il messaggio è in italiano e privo di dettagli tecnici: il Controller lo mostra così com'è con Dialoghi.mostraErrore().
  * @see NFC-24
+ * @see NFC-5
+ * @see NFC-6
  * @author miriam
  */
 public class AccessoNegatoException extends RuntimeException //Non controllata

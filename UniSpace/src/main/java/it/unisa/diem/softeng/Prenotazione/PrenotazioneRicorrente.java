@@ -1,18 +1,20 @@
 package it.unisa.diem.softeng.Prenotazione;
 
-import Esterno.*;
-import Esterno.Aula;
-import Esterno.Docente;
+import it.unisa.diem.softeng.Esterno.Aula;
+import it.unisa.diem.softeng.Esterno.Docente;
 import java.time.LocalDate;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.Set;
 import java.util.SortedSet;
+import java.util.TreeSet;
 import java.util.UUID;
 
 /**
  * @brief Specializzazione di Prenotazione: rappresenta una serie di prenotazioni con cadenza settimanale.
  * Ha occorrenze dalla dataInizio fino alla dataTermine inclusa; sono gestite le dateEscluse e l'identificativo
  * di serie idSerie per il versionamento delle modifiche (cfr. Glossario, DF-15.2, IF-3.2 - IF-3.4).
- * @invariant idSerie != null && dataTermine != null && dateEscluse != null && !dataTermine.isBefore(getDataInizio())
+ * @invariant idSerie != null && dataTermine != null && dateEscluse != null && dataTermine.isAfter(getDataInizio())
  * @see DF-13
  * @see DF-14
  * @see DF-15.2
@@ -31,7 +33,7 @@ public class PrenotazioneRicorrente extends Prenotazione
      */
     private final UUID idSerie;
     private LocalDate dataTermine;
-    private Set<LocalDate> dateEscluse;
+    private final Set<LocalDate> dateEscluse;
 
     /**
      * @brief Costruttore per una nuova serie ricorrente (genera un nuovo idSerie).
@@ -44,11 +46,15 @@ public class PrenotazioneRicorrente extends Prenotazione
      * @param[in] dataTermine Data limite superiore (inclusa) della serie.
      * @pre Valgono le precondizioni di Prenotazione e dataTermine != null && dataTermine.isAfter(dataInizio) (DF-14, DF-15.2).
      * @post È creata una nuova serie ricorrente con nuovo id e nuovo idSerie univoci e insieme dateEscluse vuoto.
+     * @throws IllegalArgumentException Se dataTermine == null || dataTermine < dataInizio.
      */
-    public PrenotazioneRicorrente(Aula aula, Docente docente, TipoAttivita tipoAttivita, String denominazioneAttivita, FasciaOraria fasciaOraria, LocalDate dataInizio, LocalDate dataTermine)
+    public PrenotazioneRicorrente(Aula aula, Docente docente, TipoAttivita tipoAttivita, String denominazioneAttivita, FasciaOraria fasciaOraria, LocalDate dataInizio, LocalDate dataTermine) throws IllegalArgumentException //E' una scelta di stile dichiarare le eccezioni non controllate
     {
         super(aula, docente, tipoAttivita, denominazioneAttivita, fasciaOraria, dataInizio);
+        if(dataTermine == null || !dataTermine.isAfter(dataInizio)) throw new IllegalArgumentException("Tutti gli argomenti (inclusa la data di termine) devono essere valorizzati. La data di termine deve seguire quella di inizio!");
+        this.dataTermine = dataTermine;
         this.idSerie = UUID.randomUUID();
+        this.dateEscluse = new HashSet<>();
     }
 
     /**
@@ -61,13 +67,26 @@ public class PrenotazioneRicorrente extends Prenotazione
      * @param[in] dataInizio Data di riferimento della cadenza settimanale.
      * @param[in] dataTermine Data di termine della versione.
      * @param[in] idSerie Identificativo logico comune alle versioni della stessa serie.
-     * @pre Valgono le precondizioni di Prenotazione e dataTermine != null && idSerie != null.
+     * @pre Valgono le precondizioni di Prenotazione e dataTermine != null && dataTermine.isAfter(getDataInizio()) && idSerie != null. 
      * @post È creata una nuova versione con proprio id univoco, idSerie assegnato e insieme dateEscluse inizializzato.
+     * @throws IllegalArgumentException Se dataTermine == null || dataTermine < dataInizio.
      */
     public PrenotazioneRicorrente(Aula aula, Docente docente, TipoAttivita tipoAttivita, String denominazioneAttivita, FasciaOraria fasciaOraria, LocalDate dataInizio, LocalDate dataTermine, UUID idSerie)
     {
         super(aula, docente, tipoAttivita, denominazioneAttivita, fasciaOraria, dataInizio);
+        if(dataTermine == null || !dataTermine.isAfter(dataInizio) || idSerie == null) throw new IllegalArgumentException("Tutti gli argomenti devono essere valorizzati. La data di termine deve seguirequella di inizio!");
+        this.dataTermine = dataTermine;
         this.idSerie = idSerie;
+        this.dateEscluse = new HashSet<>();
+    }
+
+    public PrenotazioneRicorrente(UUID id, UUID idSerie, Aula aula, Docente docente, TipoAttivita tipoAttivita, String denominazioneAttivita, FasciaOraria fasciaOraria, LocalDate dataInizio, LocalDate dataTermine, Set<LocalDate> dateEscluse) 
+    {
+        super(id, aula, docente, tipoAttivita, denominazioneAttivita, fasciaOraria, dataInizio);
+        if(dataTermine == null || !dataTermine.isAfter(dataInizio) || idSerie == null) throw new IllegalArgumentException("Tutti gli argomenti devono essere valorizzati. La data di termine deve seguirequella di inizio!");
+        this.dataTermine = dataTermine;
+        this.idSerie = idSerie;
+        this.dateEscluse = dateEscluse == null ? new HashSet<>() : new HashSet<>(dateEscluse);
     }
 
     /*
@@ -83,18 +102,18 @@ public class PrenotazioneRicorrente extends Prenotazione
      */
     public LocalDate getDataTermine()
     {
-        
+        return this.dataTermine;
     }
 
     /**
      * @brief Getter dell'insieme delle date escluse dalla serie.
      * @pre Nessuna.
      * @post Lo stato dell'oggetto non viene modificato.
-     * @return Insieme (non necessariamente ordinato) delle date cancellate/escluse.
+     * @return Insieme non modificabile dall'esterno (non necessariamente ordinato) delle date cancellate/escluse.
      */
     public Set<LocalDate> getDateEscluse()
     {
-        
+        return Collections.unmodifiableSet(dateEscluse);
     }
 
     /**
@@ -105,18 +124,20 @@ public class PrenotazioneRicorrente extends Prenotazione
      */
     public UUID getIdSerie()
     {
-        
+        return this.idSerie;
     }
 
     /**
      * @brief Aggiunge una data all'insieme delle occorrenze escluse dalla serie.
      * @param[in] dataEsclusa Data dell'occorrenza da escludere.
-     * @pre dataEsclusa != null && getDateEscluse() != null.
+     * @pre dataEsclusa != null.
      * @post dataEsclusa è presente in dateEscluse.
+     * @throws IllegalArgumentException Se dataEsclusa == null
      */
     public void addDataEsclusa(LocalDate dataEsclusa)
     {
-        
+        if(dataEsclusa != null) this.dateEscluse.add(dataEsclusa);
+        else throw new IllegalArgumentException("La data esclusa deve essere valorizzata!");
     }
 
     /*
@@ -133,7 +154,7 @@ public class PrenotazioneRicorrente extends Prenotazione
     @Override
     public boolean isRicorrente()
     {
-        
+        return true;
     }
 
     /**
@@ -146,6 +167,25 @@ public class PrenotazioneRicorrente extends Prenotazione
     @Override
     public SortedSet<LocalDate> getDateOccorrenze()
     {
+        SortedSet<LocalDate> occorrenze = new TreeSet<>();
         
+        //Dalla data di inizio, salta di una settimana finché non raggiungi la data di termine
+        for(int i = 0; !(this.getDataInizio().plusWeeks(i)).isAfter(this.getDataTermine()); i++)
+        {
+            occorrenze.add(this.getDataInizio().plusWeeks(i));
+        }
+        
+        //Rimuovi le date escluse
+        occorrenze.removeAll(dateEscluse);
+        return occorrenze;
+    }
+    
+    /**
+     * @brief Override della toString della super classe
+     */
+    @Override
+    public String toString()
+    {
+        return super.toString() + "Id serie: " + this.getIdSerie().toString() + "\n" + "Data termine: " + this.getDataTermine().toString() + "\nDate escluse: " + this.dateEscluse.toString();
     }
 }

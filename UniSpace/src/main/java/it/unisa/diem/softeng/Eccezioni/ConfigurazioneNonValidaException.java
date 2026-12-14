@@ -2,9 +2,12 @@ package it.unisa.diem.softeng.Eccezioni;
 
 /**
  * @brief Eccezione legata alla validazione dei dati della configurazione (periodo, festività, dominio e-mail).
+ * Il messaggio è in italiano e privo di dettagli tecnici: il Controller lo mostra così com'è con Dialoghi.mostraErrore().
  * @see ValidazioneException
  * @see DF-19
  * @see NFC-16
+ * @see NFC-5
+ * @see NFC-6
  * @author miriam
  */
 public class ConfigurazioneNonValidaException extends ValidazioneException //Non controllata

@@ -4,13 +4,15 @@
  * and open the template in the editor.
  */
 package  it.unisa.diem.softeng.Esterno;
+
 import java.util.Objects;
 
 /**
  * @class Aula
  * @brief Rappresenta uno spazio didattico del dipartimento universitario (DF-7).
  */
-public class Aula  {
+public class Aula
+{
     /** @brief Codice identificativo univoco dell'aula assegnato dal dipartimento (DF-9). */
     private String codice;
 

@@ -19,6 +19,7 @@ import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
+import javafx.scene.control.PasswordField;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
@@ -79,6 +80,16 @@ public class ConfigurazioneView {
     private final Button btSalvaDominio;
 
     // ==================================================================
+    // CONFIGURAZIONE SERVER DI POSTA (SMTP)
+    // ==================================================================
+    private final TextField tfHostMail;
+    private final TextField tfPortaMail;
+    private final TextField tfMittenteMail;
+    private final TextField tfUtenteMail;
+    private final PasswordField pfPasswordMail;
+    private final Button btSalvaMail;
+
+    // ==================================================================
     // COSTRUTTORE: ISTANZIAZIONE E INIZIALIZZAZIONE
     // ==================================================================
 
@@ -109,6 +120,24 @@ public class ConfigurazioneView {
         tfDominio.setPromptText("es. unisa.it");
         btSalvaDominio = new Button("Salva dominio");
 
+        // configurazione server di posta
+        tfHostMail = new TextField();
+        tfHostMail.setPromptText("es. smtp.example.com");
+
+        tfPortaMail = new TextField();
+        tfPortaMail.setPromptText("es. 587");
+
+        tfMittenteMail = new TextField();
+        tfMittenteMail.setPromptText("es. prenotazioni@example.com");
+
+        tfUtenteMail = new TextField();
+        tfUtenteMail.setPromptText("Nome utente SMTP");
+
+        pfPasswordMail = new PasswordField();
+        pfPasswordMail.setPromptText("Password SMTP");
+
+        btSalvaMail = new Button("Salva configurazione");
+        
         configuraFormatoDate();
         applicaClassiDiStile();
         layout();
@@ -150,19 +179,22 @@ public class ConfigurazioneView {
         }
         lvFestivita.setPrefHeight(170);
         lvFestivita.setMinHeight(110);
+        
+        btSalvaMail.getStyleClass().add("pulsante-primario");
     }
 
     // dispongo i controlli nella scena: intestazione e due schede (periodo e festività, dominio e-mail)
     private void layout() {
         Label titolo = new Label("Configurazione");
         titolo.getStyleClass().add("titolo-pagina");
-        Label sottotitolo = new Label("Impostazioni valide per tutti gli utenti. Solo l'amministratore può modificarle.");
+        Label sottotitolo = new Label("Impostazioni valide per tutti gli utenti.");
         sottotitolo.getStyleClass().add("sottotitolo-pagina");
         VBox intestazione = new VBox(2, titolo, sottotitolo);
 
         TabPane schede = new TabPane(
                 creaScheda("Periodo e festività", paginaPeriodo()),
-                creaScheda("Dominio e-mail", paginaDominio()));
+                creaScheda("Dominio e-mail", paginaDominio()),
+                creaScheda("Mail server", paginaServerPosta()));
         schede.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
         schede.getStyleClass().add("schede-pagina");
         VBox.setVgrow(schede, Priority.ALWAYS);
@@ -213,6 +245,56 @@ public class ConfigurazioneView {
         return pagina(schedaDominio, salvataggio);
     }
 
+    // pagina «Server di posta»: configurazione SMTP
+    private Node paginaServerPosta() 
+    {
+        Label lbTitolo = new Label("Parametri del server SMTP");
+        lbTitolo.getStyleClass().add("titolo-scheda");
+
+        Label lbHost = new Label("Host SMTP");
+        Label lbPorta = new Label("Porta");
+        Label lbMittente = new Label("Indirizzo mittente");
+        Label lbUtente = new Label("Nome utente");
+        Label lbPassword = new Label("Password");
+
+        for (Label etichetta : new Label[]{lbHost, lbPorta, lbMittente, lbUtente, lbPassword}) 
+        {
+            etichetta.getStyleClass().add("etichetta-campo");
+        }
+
+        GridPane campi = new GridPane();
+        campi.setHgap(16);
+        campi.setVgap(10);
+
+        campi.add(lbHost, 0, 0);
+        campi.add(tfHostMail, 0, 1);
+
+        campi.add(lbPorta, 1, 0);
+        campi.add(tfPortaMail, 1, 1);
+
+        campi.add(lbMittente, 0, 2);
+        campi.add(tfMittenteMail, 0, 3);
+
+        campi.add(lbUtente, 1, 2);
+        campi.add(tfUtenteMail, 1, 3);
+
+        campi.add(lbPassword, 0, 4);
+        campi.add(pfPasswordMail, 0, 5);
+
+        ColumnConstraints colonna = new ColumnConstraints();
+        colonna.setPercentWidth(50);
+        campi.getColumnConstraints().addAll(colonna, colonna);
+
+        Label nota = notaTesto("La password non viene mostrata quando si riapre questa scheda. "
+                + "Lascia il campo vuoto per mantenere quella già salvata.");
+
+        VBox schedaMail = scheda(lbTitolo, campi, nota);
+
+        HBox salvataggio = new HBox(btSalvaMail);
+        salvataggio.setAlignment(Pos.CENTER_RIGHT);
+
+        return pagina(schedaMail, salvataggio);
+    }
     // ==================================================================
     // METODI DI UTILITÀ PER IL LAYOUT
     // ==================================================================
@@ -309,6 +391,31 @@ public class ConfigurazioneView {
         return lvFestivita.getSelectionModel().selectedItemProperty();
     }
 
+    public StringProperty getTfHostMailTextProperty() 
+    {
+        return tfHostMail.textProperty();
+    }
+
+    public StringProperty getTfPortaMailTextProperty() 
+    {
+        return tfPortaMail.textProperty();
+    }
+
+    public StringProperty getTfMittenteMailTextProperty() 
+    {
+        return tfMittenteMail.textProperty();
+    }
+
+    public StringProperty getTfUtenteMailTextProperty() 
+    {
+        return tfUtenteMail.textProperty();
+    }
+
+    public StringProperty getPfPasswordMailTextProperty()
+    {
+        return pfPasswordMail.textProperty();
+    }
+
     // ==================================================================
     // PRECOMPILAZIONE DEI CAMPI
     // ==================================================================
@@ -331,6 +438,16 @@ public class ConfigurazioneView {
         tfDominio.setText(dominio);
     }
 
+    public void setConfigurazioneMail(String host,int porta,String mittente,String utente) 
+    {
+        tfHostMail.setText(host);
+        tfPortaMail.setText(String.valueOf(porta));
+        tfMittenteMail.setText(mittente);
+        tfUtenteMail.setText(utente);
+
+        // Non mostriamo la password precedentemente salvata.
+        pfPasswordMail.clear();
+    }
     // ==================================================================
     // SETTER DEI COMPORTAMENTI DEI PULSANTI
     // ==================================================================
@@ -373,5 +490,10 @@ public class ConfigurazioneView {
     /** @param booleanObservable condizione che disabilita «Salva dominio» */
     public void btSalvaDominioSetDisableProperty(ObservableValue<Boolean> booleanObservable) {
         btSalvaDominio.disableProperty().bind(booleanObservable);
+    }
+ 
+    public void btSalvaMailSetOnAction(EventHandler<ActionEvent> e) 
+    {
+        btSalvaMail.setOnAction(e); 
     }
 }

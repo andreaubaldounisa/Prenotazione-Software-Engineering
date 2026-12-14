@@ -22,9 +22,9 @@ import java.util.List;
  *
  * Scrittura sicura: le righe vanno in un file .tmp; se la scrittura riesce, la versione
  * precedente si copia nel file .bak e il .tmp sostituisce l'originale. Un errore in
- * qualunque passo lascia l'originale intatto. Classe di utilità visibile solo nel package.
+ * qualunque passo lascia l'originale intatto.
  */
-final class SupportoFile {
+public final class SupportoFile {
 
     // classe di utilità: non si istanzia
     private SupportoFile() {
@@ -39,7 +39,7 @@ final class SupportoFile {
      * @return le righe del file, lette in UTF-8 (NFC-21)
      * @throws ArchivioException se il file non è leggibile; il messaggio indica il file (NFC-19)
      */
-    static List<String> leggi(File file) throws ArchivioException {
+    public static List<String> leggi(File file) throws ArchivioException {
         List<String> righe = new ArrayList<>();
         try (BufferedReader lettore = new BufferedReader(
                 new InputStreamReader(new FileInputStream(file), StandardCharsets.UTF_8))) {
@@ -61,7 +61,7 @@ final class SupportoFile {
      * @throws ArchivioException se un passo fallisce; il file resta nella versione precedente (NFC-17)
      * @post se il file esisteva, la sua versione precedente è in file.bak (NFC-20)
      */
-    static void scriviInSicurezza(File file, List<String> righe) throws ArchivioException {
+    public static void scriviInSicurezza(File file, List<String> righe) throws ArchivioException {
         File cartella = file.getAbsoluteFile().getParentFile();
         if (cartella != null && !cartella.isDirectory() && !cartella.mkdirs()) {
             throw new ArchivioException("Impossibile creare la cartella " + cartella.getPath());
@@ -102,7 +102,7 @@ final class SupportoFile {
      * @param motivo descrizione del problema
      * @return l'eccezione da lanciare, con un messaggio che indica il file (NFC-19)
      */
-    static ArchivioException nonConforme(File file, String motivo) {
+    public static ArchivioException nonConforme(File file, String motivo) {
         return new ArchivioException("Il file " + file.getPath() + " non è conforme al formato atteso: " + motivo);
     }
 }

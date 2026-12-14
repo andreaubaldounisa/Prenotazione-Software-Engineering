@@ -82,7 +82,7 @@ public class Configurazione {
      * @post festività senza duplicati e in ordine crescente
      * @throws IllegalArgumentException se una precondizione è violata (anche per festività null)
      */
-    void impostaPeriodo(LocalDate inizio, LocalDate fine, Collection<LocalDate> nuoveFestivita) {
+    public void impostaPeriodo(LocalDate inizio, LocalDate fine, Collection<LocalDate> nuoveFestivita) {
         if (inizio == null || fine == null || !fine.isAfter(inizio)) {
             throw new IllegalArgumentException("La fine del periodo deve essere successiva all'inizio");
         }
@@ -101,7 +101,7 @@ public class Configurazione {
      * @pre dominio valido secondo isDominioValido()
      * @throws IllegalArgumentException se il dominio non è valido
      */
-    void impostaDominioEmail(String dominio) {
+    public void impostaDominioEmail(String dominio) {
         if (!isDominioValido(dominio)) {
             throw new IllegalArgumentException("Dominio e-mail non valido");
         }
@@ -135,7 +135,8 @@ public class Configurazione {
      * @return true se data è lunedì-sabato, nel periodo e non festiva (DF-15.2);
      *         false se il periodo non è impostato
      */
-    public boolean isGiornoPrenotabile(LocalDate data) {
+    public boolean isGiornoPrenotabile(LocalDate data) 
+    {
         return isNelPeriodo(data) && data.getDayOfWeek() != DayOfWeek.SUNDAY && !isFestivo(data);
     }
 

@@ -1,15 +1,13 @@
 package it.unisa.diem.softeng.PrenotazioneView;
 
-import it.unisa.diem.softeng.Esterno.*;
+import it.unisa.diem.softeng.Formati;
 import it.unisa.diem.softeng.Prenotazione.*;
 import it.unisa.diem.softeng.Prenotazione.TipoAttivita;
 import it.unisa.diem.softeng.Stile;
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
-import java.util.List;
-import java.util.Objects;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.ReadOnlyObjectProperty;
+import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.beans.property.StringProperty;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
@@ -51,28 +49,8 @@ public class PrenotazioneView
      * Sono private in accordo con quanto richiesto dal principio di information-hiding.
      */
     private BorderPane root;
-    private VBox sidebar;
     private ScrollPane centralPane;
-
-    /**
-     * @brief Attributi d'istanza: componenti grafici della sidebar di navigazione.
-     */
-    private HBox hboxLogo;
-    private ImageView logo;
-    private Label lbUniSpace;
-
-    private Separator separatore;
-    private Label lbGestionePrenotazioni;
-    private Label lbAnagrafiche;
-    private Button btDashBoardView;
-    private Button btPrenotazioniView;
-    private Button btAuleView;
-    private Button btDocentiView;
-    private Region spaziatoreSideBar;
-
-    private HBox hboxStato;
-    private Label lbStato;
-
+    
     /**
      * @brief Attributi d'istanza: contenitori dell'area centrale.
      */
@@ -153,34 +131,9 @@ public class PrenotazioneView
     public PrenotazioneView() 
     {                
         this.root = new BorderPane();
-        this.sidebar =  new VBox();
-        this.sidebar.setPadding(new Insets(14));
-        this.sidebar.setSpacing(8);
         this.centralPane = new ScrollPane();
         this.centralPane.setFitToWidth(true); //Fa estendere il contenuto centrale in larghezza
 
-        this.hboxLogo = new HBox();
-        this.hboxLogo.setSpacing(8);
-        this.hboxLogo.setAlignment(Pos.CENTER_LEFT);
-        this.logo = new ImageView();
-        this.logo.setImage(new Image("testdarimuovere/logo.jpg"));
-        this.logo.setPreserveRatio(true);
-        this.logo.setFitHeight(64);
-        this.lbUniSpace = new Label("UniSpace");
-        
-        this.separatore = new Separator();
-        this.lbGestionePrenotazioni = new Label("GESTIONE PRENOTAZIONI");
-        this.lbAnagrafiche = new Label("ANAGRAFICHE");
-        this.btDashBoardView = new Button("Dashboard Home");
-        this.btPrenotazioniView = new Button("Gestione Prenotazioni");
-        this.btAuleView = new Button("Gestione Aule");
-        this.btDocentiView = new Button("Gestione Docenti");
-        this.spaziatoreSideBar = new Region();
-        
-        this.hboxStato = new HBox();
-        this.hboxStato.setAlignment(Pos.CENTER_LEFT);
-        this.lbStato = new Label("Stato: ");
-        
         this.centralVbox = new VBox();
         this.centralVbox.setFillWidth(true);
         this.centralVbox.setPadding(new Insets(18));
@@ -209,6 +162,8 @@ public class PrenotazioneView
         this.lbDataRicerca = new Label("Data Ricerca");
         this.datePicker = new DatePicker();
         this.datePicker.setPrefWidth(135);
+        this.datePicker.setPromptText("gg-mm-aaaa");
+        this.datePicker.setConverter(Formati.convertitoreData()); //DF-19
         this.secondRowVBox2 = new VBox();
         this.secondRowVBox2.setSpacing(4);
         this.lbFasciaOraria = new Label("Fascia oraria (Dalle-Alle)");
@@ -216,18 +171,22 @@ public class PrenotazioneView
         this.innerHBox2Row.setSpacing(6);
         this.tfStartHour = new TextField();         
         this.tfStartHour.setPrefWidth(68);
+        this.tfStartHour.setPromptText("08:00");
         this.tfEndHour = new TextField();        
         this.tfEndHour.setPrefWidth(68);
+        this.tfEndHour.setPromptText("10:00");
         this.secondRowVBox3 = new VBox();        
         this.secondRowVBox3.setSpacing(4);
         this.lbFiltraAula = new Label("Filtra per Aula");
         this.tfCodiceAula = new TextField();         
         this.tfCodiceAula.setPrefWidth(110);
+        this.tfCodiceAula.setPromptText("Codice");
         this.secondRowVBox4 = new VBox();        
         this.secondRowVBox4.setSpacing(4);
         this.lbFiltraDocente = new Label("Filtra per Docente");
         this.tfEmailDocente = new TextField();        
         this.tfEmailDocente.setPrefWidth(150);
+        this.tfEmailDocente.setPromptText("E-mail");
         this.secondRowVBox5 = new VBox();         
         this.secondRowVBox5.setSpacing(4);
         this.lbTipoAttivita = new Label("Tipo Attività");
@@ -242,12 +201,21 @@ public class PrenotazioneView
         this.btReset.setMinWidth(Button.USE_PREF_SIZE);
         
         this.tcData = new TableColumn<>("Data");
+        this.tcData.setSortable(false);
         this.tcOrario = new TableColumn<>("Orario");
+        this.tcOrario.setSortable(false);
         this.tcAula = new TableColumn<>("Aula");
+        this.tcAula.setSortable(false);
         this.tcDocente = new TableColumn<>("Docente");
+        this.tcDocente.setSortable(false);
         this.tcTipologiaAttivita = new TableColumn<>("Tipologia attività");
+        this.tcTipologiaAttivita.setSortable(false);
         this.tcInsegnamentoAScelta = new TableColumn<>("Insegnamento");
+        this.tcInsegnamentoAScelta.setSortable(false);
         this.tcRicorrenza = new TableColumn<>("Ricorrenza");
+        this.tcRicorrenza.setSortable(false);
+        tabella.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        tabella.setPlaceholder(new Label("Nessuna prenotazione"));
         
         this.lbLegendaColori = new Label("Legenda colori:");
         this.lbLezione = new Label("Lezione");
@@ -261,9 +229,11 @@ public class PrenotazioneView
         this.btRimuoviPrenotazione.setMinWidth(Button.USE_PREF_SIZE);
         this.btRimuoviOccorrenza = new Button("Rimuovi Occorrenza");        
         this.btRimuoviOccorrenza.setMinWidth(Button.USE_PREF_SIZE);
-    
+        
         layout();
         applicaStili();
+        configuraColonne();
+        impostaColoriRighe();
     }
 
     /**
@@ -276,15 +246,9 @@ public class PrenotazioneView
         HBox.setHgrow(spaziatoreFirstRow, Priority.ALWAYS);
         HBox.setHgrow(spaziatoreSecondRow, Priority.ALWAYS);
         HBox.setHgrow(spaziatoreLastRow, Priority.ALWAYS);
-        VBox.setVgrow(spaziatoreSideBar, Priority.ALWAYS);
 
-        root.setLeft(sidebar); //Sinistra
         root.setCenter(centralPane);
 
-        sidebar.getChildren().addAll(hboxLogo, separatore, lbGestionePrenotazioni, lbAnagrafiche, btDashBoardView, btPrenotazioniView, btAuleView, btDocentiView, spaziatoreSideBar, hboxStato);
-        hboxLogo.getChildren().addAll(logo, lbUniSpace);
-        hboxStato.getChildren().addAll(lbStato);
-        
         centralPane.setContent(centralVbox);
         centralVbox.getChildren().addAll(firstRow, secondRow, tabella, lastRow);
         
@@ -314,14 +278,13 @@ public class PrenotazioneView
         this.lbDescrizioneView.getStyleClass().add("prenotazioni-sottotitolo");
         this.secondRow.getStyleClass().add("barra-filtri");
         this.tabella.getStyleClass().add("tabella-prenotazioni");
-        this.hboxStato.getStyleClass().add("stato-sistema-attivo");
 
         this.lbDataRicerca.getStyleClass().add("filtro-etichetta");
         this.lbFasciaOraria.getStyleClass().add("filtro-etichetta");
         this.lbFiltraAula.getStyleClass().add("filtro-etichetta");
         this.lbFiltraDocente.getStyleClass().add("filtro-etichetta");
         this.lbTipoAttivita.getStyleClass().add("filtro-etichetta");
-
+        
         this.btNuovaPrenotazione.getStyleClass().add("btn-nuova-prenotazione");
         this.btCerca.getStyleClass().add("btn-cerca");
         this.btReset.getStyleClass().add("btn-reset");
@@ -560,61 +523,28 @@ public class PrenotazioneView
     {
         btRimuoviOccorrenza.disableProperty().bind(booleanObservable);
     }
-
-    /*
-    ===================================================
-    Setter dei comportamenti dei pulsanti della sidebar:
-    ===================================================
-    */
-    /**
-     * @brief Associa un handler all'evento di click sul pulsante btDashboardView.
-     * @param[in] e Handler dell'evento ActionEvent.
-     * @pre e != null.
-     * @post Il comportamento specificato viene associato al pulsante btDashBoardView.
-     */
-    public void btDashBoardViewSetOnAction(EventHandler<ActionEvent> e)
-    {
-        btDashBoardView.setOnAction(e);
-    }
-
-    /**
-     * @brief Associa un handler all'evento di click sul pulsante btPrenotazioniView.
-     * @param[in] e Handler dell'evento ActionEvent.
-     * @pre e != null.
-     * @post Il comportamento specificato viene associato al pulsante btPrenotazioniView.
-     */
-    public void btPrenotazioniViewSetOnAction(EventHandler<ActionEvent> e)
-    {
-        btPrenotazioniView.setOnAction(e);
-    }
-
-    /**
-     * @brief Associa un handler all'evento di click sul pulsante btAuleView.
-     * @param[in] e Handler dell'evento ActionEvent.
-     * @pre e != null.
-     * @post Il comportamento specificato viene associato al pulsante btAuleView.
-     */
-    public void btAuleViewSetOnAction(EventHandler<ActionEvent> e)
-    {
-        btAuleView.setOnAction(e);
-    }
-
-    /**
-     * @brief Associa un handler all'evento di click sul pulsante btDocentiView.
-     * @param[in] e Handler dell'evento ActionEvent.
-     * @pre e != null.
-     * @post Il comportamento specificato viene associato al pulsante btDocentiView.
-     */
-    public void btDocentiViewSetOnAction(EventHandler<ActionEvent> e)
-    {
-        btDocentiView.setOnAction(e);
-    }
-
+    
     /*
     ===========================================
     Metodi di utilità:
     ===========================================
     */
+    
+    /**
+     * @brief Associa a ogni colonna il valore appropriato della riga. L'ordine è cronologico e fisso (UI-3).
+     * @pre Le colonne sono istanziate.
+     */
+    private void configuraColonne()
+    {
+        tcData.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getData()));
+        tcOrario.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getOrario()));
+        tcAula.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getAula()));
+        tcDocente.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getDocente()));
+        tcTipologiaAttivita.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getTipologia()));
+        tcInsegnamentoAScelta.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getDenominazione()));
+        tcRicorrenza.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getRicorrenza()));
+    }
+    
     /**
      * @brief Configura la RowFactory della tabella per colorare le righe in base alla tipologia di attività.
      * @pre tabella != null.
@@ -622,9 +552,38 @@ public class PrenotazioneView
      */
     private void impostaColoriRighe()
     {
-        
+        tabella.setRowFactory(t -> {
+            TableRow<RigaPrenotazione> riga = new TableRow<RigaPrenotazione>()
+            {
+                @Override
+                protected void updateItem(RigaPrenotazione item, boolean vuota)
+                {
+                    super.updateItem(item, vuota);
+                    colora(this); //Associa un colore ad ogni riga
+                }
+            };
+            riga.selectedProperty().addListener((o, prima, dopo) -> colora(riga)); //Ser per forza il listener?
+            return riga;
+        });   
     }
     
+    private static void colora(TableRow<RigaPrenotazione> riga)
+    {
+        RigaPrenotazione item = riga.getItem();
+        if (item == null || riga.isEmpty() || riga.isSelected())
+        {
+            riga.setStyle("");
+            return;
+        }
+        String colore = "#fef9c3";
+        if(item.getPrenotazione().getTipoAttivita() == TipoAttivita.LEZIONE) colore = "#dbeafe";
+        else if(item.getPrenotazione().getTipoAttivita() == TipoAttivita.ESAME) colore = "#fef3c7";
+        else if(item.getPrenotazione().getTipoAttivita() == TipoAttivita.SEMINARIO) colore = "#f3e8ff";
+        else if(item.getPrenotazione().getTipoAttivita() == TipoAttivita.ALTRO) colore = "#ffe4e6";
+        
+        riga.setStyle("-fx-background-color: " + colore + ";");
+    }
+     
     /**
      * @brief Classe innestata che rappresenta una voce nella TableView
      * @see DF-19
@@ -695,7 +654,7 @@ public class PrenotazioneView
          */
         public String getData()
         {
-            return this.dataOccorrenza.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+            return Formati.formatta(this.dataOccorrenza);
         }
 
         /**

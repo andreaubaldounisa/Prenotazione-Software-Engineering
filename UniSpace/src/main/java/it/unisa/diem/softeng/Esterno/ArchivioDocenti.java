@@ -1,6 +1,10 @@
 package it.unisa.diem.softeng.Esterno;
 
 import it.unisa.diem.softeng.CriterioOrdinamento;
+import it.unisa.diem.softeng.Configurazione;
+import it.unisa.diem.softeng.SupportoFile;
+import it.unisa.diem.softeng.Eccezioni.ArchivioException;
+import java.io.File;
 import it.unisa.diem.softeng.Eccezioni.DocenteNonValidoException;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -17,6 +21,73 @@ public class ArchivioDocenti {
 
     /** @brief Mappa dei docenti indicizzati per e-mail istituzionale normalizzata (DF-3). */
     private final Map<String, Docente> docente = new HashMap<>();
+
+    /** @brief File di persistenza (DF-17); null per un archivio solo in memoria (test). */
+    private final File file;
+    /** @brief Configurazione per il controllo del dominio istituzionale (DF-5); può essere null. */
+    private final Configurazione configurazione;
+
+    /** @brief Crea un archivio solo in memoria. */
+    public ArchivioDocenti() {
+        this.file = null;
+        this.configurazione = null;
+    }
+
+    /**
+     * @brief Crea un archivio su file; i dati si leggono con caricaDaFile().
+     * @param file File dei docenti.
+     * @param configurazione Configurazione con il dominio istituzionale.
+     * @pre file != null && configurazione != null.
+     */
+    public ArchivioDocenti(File file, Configurazione configurazione) {
+        if (file == null || configurazione == null) {
+            throw new IllegalArgumentException("File e configurazione sono obbligatori.");
+        }
+        this.file = file;
+        this.configurazione = configurazione;
+    }
+
+    /**
+     * @brief Carica i docenti dal file (formato: numero N, poi nome, cognome, e-mail per ognuno).
+     * @throws ArchivioException Se il file è illeggibile o non conforme (NFC-19).
+     */
+    public void caricaDaFile() throws ArchivioException {
+        if (file == null || !file.exists()) {
+            return;
+        }
+        List<String> righe = SupportoFile.leggi(file);
+        Map<String, Docente> letti = new HashMap<>();
+        try {
+            int n = Integer.parseInt(righe.get(0).trim());
+            if (n < 0 || righe.size() != 1L + 3L * n) {
+                throw new ArchivioException("Il file " + file.getPath() + " non è conforme al formato atteso.");
+            }
+            for (int i = 0; i < n; i++) {
+                Docente d = new Docente(righe.get(1 + 3 * i), righe.get(2 + 3 * i), righe.get(3 + 3 * i));
+                if (normalizzaEmail(d.getEmail()).isEmpty() || letti.put(normalizzaEmail(d.getEmail()), d) != null) {
+                    throw new ArchivioException("Il file " + file.getPath() + " contiene e-mail vuote o ripetute.");
+                }
+            }
+        } catch (NumberFormatException | IndexOutOfBoundsException e) {
+            throw new ArchivioException("Il file " + file.getPath() + " non è conforme al formato atteso.", e);
+        }
+        docente.clear();
+        docente.putAll(letti);
+    }
+
+    private void salvaSuFile() throws ArchivioException {
+        if (file == null) {
+            return;
+        }
+        List<String> righe = new ArrayList<>();
+        righe.add(String.valueOf(docente.size()));
+        for (Docente d : docente.values()) {
+            righe.add(d.getNome());
+            righe.add(d.getCognome());
+            righe.add(d.getEmail());
+        }
+        SupportoFile.scriviInSicurezza(file, righe);
+    }
 
     /**
      * @brief Normalizza l'e-mail rimuovendo spazi esterni e convertendo in minuscolo.
@@ -58,8 +129,16 @@ public class ArchivioDocenti {
             throw new DocenteNonValidoException("Il cognome del docente è obbligatorio.");
         }
         String emailNorm = normalizzaEmail(d.getEmail());
-        if (emailNorm == null || emailNorm.isEmpty() || !emailNorm.contains("@")) {
-            throw new DocenteNonValidoException("L'e-mail istituzionale non è valida.");
+        int chiocciola = emailNorm == null ? -1 : emailNorm.indexOf('@');
+        if (chiocciola <= 0 || chiocciola != emailNorm.lastIndexOf('@') || emailNorm.contains(" ")
+                || !Configurazione.isDominioValido(emailNorm.substring(chiocciola + 1))) {
+            throw new DocenteNonValidoException("L'e-mail non è valida.");
+        }
+        if (configurazione != null && !configurazione.isEmailIstituzionale(emailNorm)) {
+            throw new DocenteNonValidoException("L'e-mail non appartiene al dominio istituzionale.");
+        }
+        if ((d.getNome() + d.getCognome() + d.getEmail()).matches("(?s).*[\\r\\n].*")) {
+            throw new DocenteNonValidoException("I dati del docente non possono contenere a capo.");
         }
     }
 
@@ -68,7 +147,7 @@ public class ArchivioDocenti {
      * @param d Oggetto Docente da inserire nella mappa.
      * @throws DocenteNonValidoException Se i dati non sono validi o l'e-mail è già presente.
      */
-    public void aggiungiDocente(Docente d) throws DocenteNonValidoException {
+    public void aggiungiDocente(Docente d) throws DocenteNonValidoException, ArchivioException {
         validaDocente(d);
 
         String chiave = normalizzaEmail(d.getEmail());
@@ -80,6 +159,12 @@ public class ArchivioDocenti {
         d.setCognome(d.getCognome().trim());
         d.setEmail(d.getEmail().trim());
         docente.put(chiave, d);
+        try {
+            salvaSuFile();
+        } catch (ArchivioException e) {
+            docente.remove(chiave);
+            throw e;
+        }
     }
 
     /**
@@ -88,7 +173,7 @@ public class ArchivioDocenti {
      * @param nuoviDati Oggetto Docente contenente i dati aggiornati.
      * @throws DocenteNonValidoException Se il docente non esiste, i dati non sono validi o la nuova e-mail è già in uso.
      */
-    public void modificaDocente(String vecchiaEmail, Docente nuoviDati) throws DocenteNonValidoException {
+    public void modificaDocente(String vecchiaEmail, Docente nuoviDati) throws DocenteNonValidoException, ArchivioException {
         String vecchiaChiave = normalizzaEmail(vecchiaEmail);
         if (vecchiaChiave == null || !docente.containsKey(vecchiaChiave)) {
             throw new DocenteNonValidoException("Docente non trovato con e-mail: " + vecchiaEmail);
@@ -102,14 +187,23 @@ public class ArchivioDocenti {
         }
 
         Docente esistente = docente.get(vecchiaChiave);
-        esistente.setNome(nuoviDati.getNome().trim());
-        esistente.setCognome(nuoviDati.getCognome().trim());
-        esistente.setEmail(nuoviDati.getEmail().trim());
-
-        if (!vecchiaChiave.equals(nuovaChiave)) {
-            docente.remove(vecchiaChiave);
-            docente.put(nuovaChiave, esistente);
+        Docente precedente = new Docente(esistente.getNome(), esistente.getCognome(), esistente.getEmail());
+        aggiorna(esistente, nuoviDati);
+        try {
+            salvaSuFile();
+        } catch (ArchivioException e) {
+            aggiorna(esistente, precedente);
+            throw e;
         }
+    }
+
+    // modifica l'istanza condivisa con le prenotazioni (A-4) e riallinea la chiave
+    private void aggiorna(Docente esistente, Docente dati) {
+        docente.remove(normalizzaEmail(esistente.getEmail()));
+        esistente.setNome(dati.getNome().trim());
+        esistente.setCognome(dati.getCognome().trim());
+        esistente.setEmail(dati.getEmail().trim());
+        docente.put(normalizzaEmail(esistente.getEmail()), esistente);
     }
 
     /**
@@ -117,12 +211,18 @@ public class ArchivioDocenti {
      * @param email E-mail istituzionale del docente da rimuovere.
      * @throws DocenteNonValidoException Se l'e-mail non è presente in archivio.
      */
-    public void rimuoviDocente(String email) throws DocenteNonValidoException {
+    public void rimuoviDocente(String email) throws DocenteNonValidoException, ArchivioException {
         String chiave = normalizzaEmail(email);
         if (chiave == null || !docente.containsKey(chiave)) {
             throw new DocenteNonValidoException("Nessun docente trovato con e-mail: " + email);
         }
-        docente.remove(chiave);
+        Docente rimosso = docente.remove(chiave);
+        try {
+            salvaSuFile();
+        } catch (ArchivioException e) {
+            docente.put(chiave, rimosso);
+            throw e;
+        }
     }
 
     /**
