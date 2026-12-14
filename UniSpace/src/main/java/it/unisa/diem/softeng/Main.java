@@ -268,10 +268,7 @@ public class Main extends Application {
         controllerHome.registraSezione(Sezione.CONFIGURAZIONE, () -> creaSezioneConfigurazione());
         controllerHome.registraSezione(Sezione.PRENOTAZIONI, () -> creaSezionePrenotazioni());
         controllerHome.registraSezione(Sezione.AULE, () -> creaSezioneAule());
-
-        // DOCENTI: da registrare quando DocenteView non avrà più una barra laterale propria
-        // (nella Home comparirebbe doppia). Il metodo creaSezioneDocenti() è già pronto.
-        // controllerHome.registraSezione(Sezione.DOCENTI, () -> creaSezioneDocenti());
+        controllerHome.registraSezione(Sezione.DOCENTI, () -> creaSezioneDocenti());
     }
 
     // UI-9; UC-25 .. UC-28
