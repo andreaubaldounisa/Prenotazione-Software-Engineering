@@ -300,3 +300,4 @@ public class ArchivioAule {
             throw new AulaNonValidaException("La capienza deve essere almeno 1.");
         }
     }
+}
