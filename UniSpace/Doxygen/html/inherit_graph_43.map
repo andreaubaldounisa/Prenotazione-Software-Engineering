@@ -1,0 +1,7 @@
+<map id="Grafico della gerarchia delle classi" name="Grafico della gerarchia delle classi">
+<area shape="rect" id="Node000000" href="$a00400.html" title="Interfaccia generica per le operazioni fondamentali di persistenza (salvataggio e caricamento)." alt="" coords="5,39,225,81"/>
+<area shape="rect" id="Node000001" href="$a00476.html" title="Salva e carica gli account su un file locale (DF&#45;17, DF&#45;18)." alt="" coords="273,5,466,48"/>
+<area shape="poly" id="edge18_Node000000_Node000001" title=" " alt="" coords="240,41,275,39,270,40,241,46"/>
+<area shape="rect" id="Node000002" href="$a00264.html" title="Salva e carica la configurazione su un file locale (DF&#45;16, DF&#45;17)." alt="" coords="273,72,466,115"/>
+<area shape="poly" id="edge19_Node000000_Node000002" title=" " alt="" coords="240,74,275,81,270,81,240,79"/>
+</map>

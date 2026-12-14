@@ -1,0 +1,15 @@
+<map id="src/main/java/it/unisa/diem/softeng/Notifica/ConfigurazioneMail.java" name="src/main/java/it/unisa/diem/softeng/Notifica/ConfigurazioneMail.java">
+<area shape="rect" id="Node000001" title=" " alt="" coords="430,5,595,64"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,112,188,139"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="430,56,172,111,171,106,429,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="211,112,374,139"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="444,64,339,108,337,103,438,65"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="398,112,483,139"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="492,63,462,102,459,97,487,65"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="507,112,662,139"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="537,62,567,101,562,99,535,67"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="686,112,886,139"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="596,60,735,107,730,107,595,65"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="910,112,1046,139"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="595,49,899,108,894,109,595,54"/>
+</map>

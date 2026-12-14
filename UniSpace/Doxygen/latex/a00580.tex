@@ -1,0 +1,183 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Registrazione\+View}
+\hypertarget{a00580}{}\label{a00580}\index{it.unisa.diem.softeng.RegistrazioneView@{it.unisa.diem.softeng.RegistrazioneView}}
+
+
+Scena di registrazione di un account (UI-\/8; UC-\/02).  
+
+
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Registrazione\+View:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=264pt]{a00578}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00580_a40b7fb7ff988b12164f2e902dc46fbd2}{Registrazione\+View}} ()
+\begin{DoxyCompactList}\small\item\em Istanzia i controlli, li dispone nella scena e applica lo stile (modalità primo avvio). \end{DoxyCompactList}\item 
+Parent \doxymbox{\hyperlink{a00580_a84ac4914358d483f5afbc7cc51e55bf7}{get\+Root}} ()
+\item 
+String\+Property \doxymbox{\hyperlink{a00580_a9a8352a7cebf148b91f245ce25e85cba}{get\+Tf\+Nome\+Utente\+Text\+Property}} ()
+\item 
+String\+Property \doxymbox{\hyperlink{a00580_a77414db20a532951c02b1eac19480f20}{get\+Pf\+Password\+Text\+Property}} ()
+\item 
+String\+Property \doxymbox{\hyperlink{a00580_a49e809156c5484664c522166ba3c0860}{get\+Pf\+Conferma\+Text\+Property}} ()
+\item 
+void \doxymbox{\hyperlink{a00580_ae8057ca6f02d3bb3a3cc2c5d83bb7ea8}{set\+Modalita\+Primo\+Avvio}} (boolean primo\+Avvio)
+\begin{DoxyCompactList}\small\item\em Sceglie la modalità della scena. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00580_a4a87e3b2aa3a8905ece2904742b2af10}{set\+Requisiti\+Password}} (String requisiti)
+\item 
+void \doxymbox{\hyperlink{a00580_ab5b6e3b90108f1bdc6d605e56aa22b0a}{bt\+Registra\+Set\+On\+Action}} (Event\+Handler$<$ Action\+Event $>$ e)
+\item 
+void \doxymbox{\hyperlink{a00580_a25d3c160c03bb0d38da704a917d79c27}{bt\+Registra\+Set\+Disable\+Property}} (Observable\+Value$<$ Boolean $>$ boolean\+Observable)
+\item 
+void \doxymbox{\hyperlink{a00580_aafb9352a4cb7530661169f9b935dff81}{lnk\+Indietro\+Set\+On\+Action}} (Event\+Handler$<$ Action\+Event $>$ e)
+\item 
+void \doxymbox{\hyperlink{a00580_a46a93d9b4f0bd6f1e39888e8f7a39784}{pulisci\+Password}} ()
+\begin{DoxyCompactList}\small\item\em Svuota i due campi password dopo un errore, così l\textquotesingle{}utente li riscrive entrambi. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Scena di registrazione di un account (UI-\/8; UC-\/02). 
+
+Ha due modalità, scelte dal \doxylink{a00249}{Controller}:
+\begin{DoxyItemize}
+\item primo avvio (NFC-\/18, A-\/7): occupa tutta la finestra, con il pannello illustrativo a sinistra; il primo account creato sarà il Segretario Amministratore;
+\item amministratore connesso: è mostrata dentro la Home, senza pannello, con il collegamento per tornare a «\+Il mio account»; il nuovo account avrà ruolo Segretario.
+\end{DoxyItemize}
+
+Campi come da UI-\/8: nome utente e password scritta due volte, sempre mascherata (NFC-\/23). I campi del mock-\/up 08 non previsti dai requisiti (nome, cognome, e-\/mail, ruolo richiesto, informativa) non sono presenti: il ruolo lo assegna il sistema (DF-\/18.\+2). 
+
+\label{a00580_doc-constructors}
+\Hypertarget{a00580_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00580_a40b7fb7ff988b12164f2e902dc46fbd2}\index{it.unisa.diem.softeng.RegistrazioneView@{it.unisa.diem.softeng.RegistrazioneView}!RegistrazioneView@{RegistrazioneView}}
+\index{RegistrazioneView@{RegistrazioneView}!it.unisa.diem.softeng.RegistrazioneView@{it.unisa.diem.softeng.RegistrazioneView}}
+\doxysubsubsection{\texorpdfstring{RegistrazioneView()}{RegistrazioneView()}}
+{\footnotesize\ttfamily \label{a00580_a40b7fb7ff988b12164f2e902dc46fbd2} 
+it.\+unisa.\+diem.\+softeng.\+Registrazione\+View.\+Registrazione\+View (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Istanzia i controlli, li dispone nella scena e applica lo stile (modalità primo avvio). 
+
+
+
+\label{a00580_doc-func-members}
+\Hypertarget{a00580_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00580_a25d3c160c03bb0d38da704a917d79c27}\index{it.unisa.diem.softeng.RegistrazioneView@{it.unisa.diem.softeng.RegistrazioneView}!btRegistraSetDisableProperty@{btRegistraSetDisableProperty}}
+\index{btRegistraSetDisableProperty@{btRegistraSetDisableProperty}!it.unisa.diem.softeng.RegistrazioneView@{it.unisa.diem.softeng.RegistrazioneView}}
+\doxysubsubsection{\texorpdfstring{btRegistraSetDisableProperty()}{btRegistraSetDisableProperty()}}
+{\footnotesize\ttfamily \label{a00580_a25d3c160c03bb0d38da704a917d79c27} 
+void it.\+unisa.\+diem.\+softeng.\+Registrazione\+View.\+bt\+Registra\+Set\+Disable\+Property (\begin{DoxyParamCaption}\item[{Observable\+Value$<$ Boolean $>$}]{boolean\+Observable}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parametri}
+{\em boolean\+Observable} & condizione che disabilita «\+Crea account» \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00580_ab5b6e3b90108f1bdc6d605e56aa22b0a}\index{it.unisa.diem.softeng.RegistrazioneView@{it.unisa.diem.softeng.RegistrazioneView}!btRegistraSetOnAction@{btRegistraSetOnAction}}
+\index{btRegistraSetOnAction@{btRegistraSetOnAction}!it.unisa.diem.softeng.RegistrazioneView@{it.unisa.diem.softeng.RegistrazioneView}}
+\doxysubsubsection{\texorpdfstring{btRegistraSetOnAction()}{btRegistraSetOnAction()}}
+{\footnotesize\ttfamily \label{a00580_ab5b6e3b90108f1bdc6d605e56aa22b0a} 
+void it.\+unisa.\+diem.\+softeng.\+Registrazione\+View.\+bt\+Registra\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parametri}
+{\em e} & azione del pulsante «\+Crea account» (UC-\/02) \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00580_a49e809156c5484664c522166ba3c0860}\index{it.unisa.diem.softeng.RegistrazioneView@{it.unisa.diem.softeng.RegistrazioneView}!getPfConfermaTextProperty@{getPfConfermaTextProperty}}
+\index{getPfConfermaTextProperty@{getPfConfermaTextProperty}!it.unisa.diem.softeng.RegistrazioneView@{it.unisa.diem.softeng.RegistrazioneView}}
+\doxysubsubsection{\texorpdfstring{getPfConfermaTextProperty()}{getPfConfermaTextProperty()}}
+{\footnotesize\ttfamily \label{a00580_a49e809156c5484664c522166ba3c0860} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Registrazione\+View.\+get\+Pf\+Conferma\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+testo del campo «\+Conferma password» 
+\end{DoxyReturn}
+\Hypertarget{a00580_a77414db20a532951c02b1eac19480f20}\index{it.unisa.diem.softeng.RegistrazioneView@{it.unisa.diem.softeng.RegistrazioneView}!getPfPasswordTextProperty@{getPfPasswordTextProperty}}
+\index{getPfPasswordTextProperty@{getPfPasswordTextProperty}!it.unisa.diem.softeng.RegistrazioneView@{it.unisa.diem.softeng.RegistrazioneView}}
+\doxysubsubsection{\texorpdfstring{getPfPasswordTextProperty()}{getPfPasswordTextProperty()}}
+{\footnotesize\ttfamily \label{a00580_a77414db20a532951c02b1eac19480f20} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Registrazione\+View.\+get\+Pf\+Password\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+testo del campo «\+Password» 
+\end{DoxyReturn}
+\Hypertarget{a00580_a84ac4914358d483f5afbc7cc51e55bf7}\index{it.unisa.diem.softeng.RegistrazioneView@{it.unisa.diem.softeng.RegistrazioneView}!getRoot@{getRoot}}
+\index{getRoot@{getRoot}!it.unisa.diem.softeng.RegistrazioneView@{it.unisa.diem.softeng.RegistrazioneView}}
+\doxysubsubsection{\texorpdfstring{getRoot()}{getRoot()}}
+{\footnotesize\ttfamily \label{a00580_a84ac4914358d483f5afbc7cc51e55bf7} 
+Parent it.\+unisa.\+diem.\+softeng.\+Registrazione\+View.\+get\+Root (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+il nodo radice, da inserire nella finestra o nella Home (\doxylink{a00572}{Main}) 
+\end{DoxyReturn}
+\Hypertarget{a00580_a9a8352a7cebf148b91f245ce25e85cba}\index{it.unisa.diem.softeng.RegistrazioneView@{it.unisa.diem.softeng.RegistrazioneView}!getTfNomeUtenteTextProperty@{getTfNomeUtenteTextProperty}}
+\index{getTfNomeUtenteTextProperty@{getTfNomeUtenteTextProperty}!it.unisa.diem.softeng.RegistrazioneView@{it.unisa.diem.softeng.RegistrazioneView}}
+\doxysubsubsection{\texorpdfstring{getTfNomeUtenteTextProperty()}{getTfNomeUtenteTextProperty()}}
+{\footnotesize\ttfamily \label{a00580_a9a8352a7cebf148b91f245ce25e85cba} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Registrazione\+View.\+get\+Tf\+Nome\+Utente\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+testo del campo «\+Nome utente» 
+\end{DoxyReturn}
+\Hypertarget{a00580_aafb9352a4cb7530661169f9b935dff81}\index{it.unisa.diem.softeng.RegistrazioneView@{it.unisa.diem.softeng.RegistrazioneView}!lnkIndietroSetOnAction@{lnkIndietroSetOnAction}}
+\index{lnkIndietroSetOnAction@{lnkIndietroSetOnAction}!it.unisa.diem.softeng.RegistrazioneView@{it.unisa.diem.softeng.RegistrazioneView}}
+\doxysubsubsection{\texorpdfstring{lnkIndietroSetOnAction()}{lnkIndietroSetOnAction()}}
+{\footnotesize\ttfamily \label{a00580_aafb9352a4cb7530661169f9b935dff81} 
+void it.\+unisa.\+diem.\+softeng.\+Registrazione\+View.\+lnk\+Indietro\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parametri}
+{\em e} & azione del collegamento «\+Torna a Il mio account» \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00580_a46a93d9b4f0bd6f1e39888e8f7a39784}\index{it.unisa.diem.softeng.RegistrazioneView@{it.unisa.diem.softeng.RegistrazioneView}!pulisciPassword@{pulisciPassword}}
+\index{pulisciPassword@{pulisciPassword}!it.unisa.diem.softeng.RegistrazioneView@{it.unisa.diem.softeng.RegistrazioneView}}
+\doxysubsubsection{\texorpdfstring{pulisciPassword()}{pulisciPassword()}}
+{\footnotesize\ttfamily \label{a00580_a46a93d9b4f0bd6f1e39888e8f7a39784} 
+void it.\+unisa.\+diem.\+softeng.\+Registrazione\+View.\+pulisci\+Password (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Svuota i due campi password dopo un errore, così l\textquotesingle{}utente li riscrive entrambi. 
+
+\Hypertarget{a00580_ae8057ca6f02d3bb3a3cc2c5d83bb7ea8}\index{it.unisa.diem.softeng.RegistrazioneView@{it.unisa.diem.softeng.RegistrazioneView}!setModalitaPrimoAvvio@{setModalitaPrimoAvvio}}
+\index{setModalitaPrimoAvvio@{setModalitaPrimoAvvio}!it.unisa.diem.softeng.RegistrazioneView@{it.unisa.diem.softeng.RegistrazioneView}}
+\doxysubsubsection{\texorpdfstring{setModalitaPrimoAvvio()}{setModalitaPrimoAvvio()}}
+{\footnotesize\ttfamily \label{a00580_ae8057ca6f02d3bb3a3cc2c5d83bb7ea8} 
+void it.\+unisa.\+diem.\+softeng.\+Registrazione\+View.\+set\+Modalita\+Primo\+Avvio (\begin{DoxyParamCaption}\item[{boolean}]{primo\+Avvio}{}\end{DoxyParamCaption})}
+
+
+
+Sceglie la modalità della scena. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em primo\+Avvio} & true al primo avvio (pannello visibile, nessun «indietro»); false se la registrazione è chiesta dall\textquotesingle{}amministratore connesso \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00580_a4a87e3b2aa3a8905ece2904742b2af10}\index{it.unisa.diem.softeng.RegistrazioneView@{it.unisa.diem.softeng.RegistrazioneView}!setRequisitiPassword@{setRequisitiPassword}}
+\index{setRequisitiPassword@{setRequisitiPassword}!it.unisa.diem.softeng.RegistrazioneView@{it.unisa.diem.softeng.RegistrazioneView}}
+\doxysubsubsection{\texorpdfstring{setRequisitiPassword()}{setRequisitiPassword()}}
+{\footnotesize\ttfamily \label{a00580_a4a87e3b2aa3a8905ece2904742b2af10} 
+void it.\+unisa.\+diem.\+softeng.\+Registrazione\+View.\+set\+Requisiti\+Password (\begin{DoxyParamCaption}\item[{String}]{requisiti}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parametri}
+{\em requisiti} & descrizione delle regole della password (DF-\/18.\+1), fornita dal Model \\
+\hline
+\end{DoxyParams}
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\doxymbox{\hyperlink{a00221}{Registrazione\+View.\+java}}\end{DoxyCompactItemize}

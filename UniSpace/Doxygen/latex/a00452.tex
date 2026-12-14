@@ -1,0 +1,55 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Registrazione\+Controller}
+\hypertarget{a00452}{}\label{a00452}\index{it.unisa.diem.softeng.RegistrazioneController@{it.unisa.diem.softeng.RegistrazioneController}}
+
+
+Collega \doxylink{a00580}{Registrazione\+View} a \doxylink{a00544}{Gestore\+Account} (UC-\/02).  
+
+
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Registrazione\+Controller:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=242pt]{a00450}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00452_a84ea8c2a039cf397f25f4caa07ef4f5a}{Registrazione\+Controller}} (\doxymbox{\hyperlink{a00580}{Registrazione\+View}} view, \doxymbox{\hyperlink{a00544}{Gestore\+Account}} model, Runnable al\+Termine)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Collega \doxylink{a00580}{Registrazione\+View} a \doxylink{a00544}{Gestore\+Account} (UC-\/02). 
+
+La modalità della scena dipende dallo stato del Model alla creazione del \doxylink{a00249}{Controller}: se non esiste alcun account è il primo avvio (NFC-\/18, A-\/7), altrimenti la registrazione è chiesta dall\textquotesingle{}amministratore connesso. Le regole (password, unicità, privilegi) le controlla \doxylink{a00544_a642bfcb9d17c05d723cbeb781f998d3e}{Gestore\+Account.\+registra()}; il \doxylink{a00249}{Controller} mostra solo l\textquotesingle{}esito (UI-\/2). Al termine (registrazione riuscita o «indietro») esegue l\textquotesingle{}azione ricevuta da \doxylink{a00572}{Main}, che sceglie la scena successiva: l\textquotesingle{}accesso dopo il primo avvio, «\+Il mio account» per l\textquotesingle{}amministratore. 
+
+\label{a00452_doc-constructors}
+\Hypertarget{a00452_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00452_a84ea8c2a039cf397f25f4caa07ef4f5a}\index{it.unisa.diem.softeng.RegistrazioneController@{it.unisa.diem.softeng.RegistrazioneController}!RegistrazioneController@{RegistrazioneController}}
+\index{RegistrazioneController@{RegistrazioneController}!it.unisa.diem.softeng.RegistrazioneController@{it.unisa.diem.softeng.RegistrazioneController}}
+\doxysubsubsection{\texorpdfstring{RegistrazioneController()}{RegistrazioneController()}}
+{\footnotesize\ttfamily \label{a00452_a84ea8c2a039cf397f25f4caa07ef4f5a} 
+it.\+unisa.\+diem.\+softeng.\+Registrazione\+Controller.\+Registrazione\+Controller (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00580}{Registrazione\+View}}}]{view}{, }\item[{\doxymbox{\hyperlink{a00544}{Gestore\+Account}}}]{model}{, }\item[{Runnable}]{al\+Termine}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parametri}
+{\em view} & scena da collegare \\
+\hline
+{\em model} & gestore degli account \\
+\hline
+{\em al\+Termine} & azione di \doxylink{a00572}{Main} eseguita dopo una registrazione riuscita o con «indietro» \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+nessun parametro null 
+\end{DoxyPrecond}
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\doxymbox{\hyperlink{a00218}{Registrazione\+Controller.\+java}}\end{DoxyCompactItemize}

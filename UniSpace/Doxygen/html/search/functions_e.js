@@ -1,5 +1,19 @@
 var searchData=
 [
-  ['tabellaselecteditemproperty_0',['tabellaSelectedItemProperty',['../classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_view_1_1_prenotazione_view.html#a4c367badf4c83c44b7adf818def55c2b',1,'it::unisa::diem::softeng::PrenotazioneView::PrenotazioneView']]],
-  ['tostring_1',['toString',['../classit_1_1unisa_1_1diem_1_1softeng_1_1_account.html#ac2555aa3251f1321b99d58748e31476d',1,'it.unisa.diem.softeng.Account.toString()'],['../classit_1_1unisa_1_1diem_1_1softeng_1_1_aula.html#a582d15381a0290db0e8bb34496f62663',1,'it.unisa.diem.softeng.Aula.toString()'],['../classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione.html#a5c6eae2030ad117da64f38844b6e3a3e',1,'it.unisa.diem.softeng.Configurazione.toString()'],['../classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione.html#a5c44fcdf9ff5f1fa52da040e4b153ed7',1,'it.unisa.diem.softeng.Prenotazione.Prenotazione.toString()'],['../enumit_1_1unisa_1_1diem_1_1softeng_1_1_ruolo.html#aa714005cc864f1f180195554a3e57c18',1,'it.unisa.diem.softeng.Ruolo.toString()']]]
+  ['registra_0',['registra',['../a00544.html#a642bfcb9d17c05d723cbeb781f998d3e',1,'it::unisa::diem::softeng::GestoreAccount']]],
+  ['registrasezione_1',['registraSezione',['../a00552.html#a9e4bab4e9c696e1846c6aa2a0b2942b6',1,'it::unisa::diem::softeng::HomeController']]],
+  ['registrazionecontroller_2',['RegistrazioneController',['../a00452.html#a84ea8c2a039cf397f25f4caa07ef4f5a',1,'it::unisa::diem::softeng::RegistrazioneController']]],
+  ['registrazioneview_3',['RegistrazioneView',['../a00580.html#a40b7fb7ff988b12164f2e902dc46fbd2',1,'it::unisa::diem::softeng::RegistrazioneView']]],
+  ['registroprenotazioni_4',['RegistroPrenotazioni',['../a00412.html#a14070ca454b3ef8371b653ea09ef6030',1,'it::unisa::diem::softeng::Persistenza::RegistroPrenotazioni']]],
+  ['riepilogogiornata_5',['RiepilogoGiornata',['../a00584.html#aea2268d43f600bd2262cb0ba7869966a',1,'it::unisa::diem::softeng::RiepilogoGiornata']]],
+  ['rigaprenotazione_6',['RigaPrenotazione',['../a00448.html#aa8c56803ddb18187de4915ec1df3647e',1,'it::unisa::diem::softeng::PrenotazioneView::PrenotazioneView::RigaPrenotazione']]],
+  ['rimuovi_7',['rimuovi',['../a00544.html#a097ceeef5639aaea6eeb54d37a2e4b46',1,'it::unisa::diem::softeng::GestoreAccount']]],
+  ['rimuoviaula_8',['rimuoviAula',['../a00332.html#a3cebae9b0c5bbaed95241a179ed9ea4a',1,'it::unisa::diem::softeng::Esterno::ArchivioAule']]],
+  ['rimuovidocente_9',['rimuoviDocente',['../a00336.html#aa516ed562ddba743bc02392698821c5d',1,'it.unisa.diem.softeng.Esterno.ArchivioDocenti.rimuoviDocente()'],['../a00512.html#a524c2f44699fef0b4503cb5e7f2c8bd7',1,'it.unisa.diem.softeng.DocenteController.rimuoviDocente()']]],
+  ['rimuovioccorrenzenonpassate_10',['rimuoviOccorrenzeNonPassate',['../a00412.html#a1f607c54e6be7512304de668d15eacf9',1,'it::unisa::diem::softeng::Persistenza::RegistroPrenotazioni']]],
+  ['rimuoviprenotazioneoccorrenza_11',['rimuoviPrenotazioneOccorrenza',['../a00412.html#a6ade67057f8ecef413c27d2a377357b7',1,'it::unisa::diem::softeng::Persistenza::RegistroPrenotazioni']]],
+  ['rimuoviprenotazionesingola_12',['rimuoviPrenotazioneSingola',['../a00412.html#ae82de1009de7c3a7bdfd29a87c94e777',1,'it::unisa::diem::softeng::Persistenza::RegistroPrenotazioni']]],
+  ['rimuoviprenotazioniperaula_13',['rimuoviPrenotazioniPerAula',['../a00412.html#a351acd9b4f8e57e81feedf8791610881',1,'it::unisa::diem::softeng::Persistenza::RegistroPrenotazioni']]],
+  ['rimuoviprenotazioniperdocente_14',['rimuoviPrenotazioniPerDocente',['../a00412.html#ae9630750f32a8c671238952ada4b6b36',1,'it::unisa::diem::softeng::Persistenza::RegistroPrenotazioni']]],
+  ['ripristinapassword_15',['ripristinaPassword',['../a00544.html#a3dce47c8453dd10e02972d4a2a94ffef',1,'it::unisa::diem::softeng::GestoreAccount']]]
 ];

@@ -1,0 +1,89 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Dialoghi}
+\hypertarget{a00508}{}\label{a00508}\index{it.unisa.diem.softeng.Dialoghi@{it.unisa.diem.softeng.Dialoghi}}
+
+
+Finestre di messaggio e di conferma comuni a tutte le scene (UI-\/2, UI-\/10).  
+
+
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Dialoghi:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=217pt]{a00506}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici statici}
+\begin{DoxyCompactItemize}
+\item 
+static void \doxymbox{\hyperlink{a00508_ac05c40bf1d58bc70ef03abf54a131e7e}{mostra\+Info}} (String messaggio)
+\begin{DoxyCompactList}\small\item\em Mostra l\textquotesingle{}esito positivo di un\textquotesingle{}operazione (UI-\/2). \end{DoxyCompactList}\item 
+static void \doxymbox{\hyperlink{a00508_a17271950e1a66be4468d1a56c16ae538}{mostra\+Errore}} (String messaggio)
+\begin{DoxyCompactList}\small\item\em Mostra un errore senza dettagli tecnici (UI-\/2, NFC-\/6). \end{DoxyCompactList}\item 
+static boolean \doxymbox{\hyperlink{a00508_ae4e5e3d26e424d895c1fb15ddfccba26}{chiedi\+Conferma}} (String messaggio)
+\begin{DoxyCompactList}\small\item\em Chiede conferma prima di un\textquotesingle{}operazione irreversibile (UI-\/10, NFC-\/7). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Finestre di messaggio e di conferma comuni a tutte le scene (UI-\/2, UI-\/10). 
+
+Titoli e pulsanti sono in italiano qualunque sia la lingua del sistema operativo (NFC-\/5). 
+
+\label{a00508_doc-func-members}
+\Hypertarget{a00508_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00508_ae4e5e3d26e424d895c1fb15ddfccba26}\index{it.unisa.diem.softeng.Dialoghi@{it.unisa.diem.softeng.Dialoghi}!chiediConferma@{chiediConferma}}
+\index{chiediConferma@{chiediConferma}!it.unisa.diem.softeng.Dialoghi@{it.unisa.diem.softeng.Dialoghi}}
+\doxysubsubsection{\texorpdfstring{chiediConferma()}{chiediConferma()}}
+{\footnotesize\ttfamily \label{a00508_ae4e5e3d26e424d895c1fb15ddfccba26} 
+boolean it.\+unisa.\+diem.\+softeng.\+Dialoghi.\+chiedi\+Conferma (\begin{DoxyParamCaption}\item[{String}]{messaggio}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Chiede conferma prima di un\textquotesingle{}operazione irreversibile (UI-\/10, NFC-\/7). 
+
+
+\begin{DoxyParams}{Parametri}
+{\em messaggio} & riepilogo dell\textquotesingle{}operazione che sarà eseguita \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Restituisce}
+true se l\textquotesingle{}utente sceglie «\+Conferma»; false se sceglie «\+Annulla» o chiude la finestra 
+\end{DoxyReturn}
+\Hypertarget{a00508_a17271950e1a66be4468d1a56c16ae538}\index{it.unisa.diem.softeng.Dialoghi@{it.unisa.diem.softeng.Dialoghi}!mostraErrore@{mostraErrore}}
+\index{mostraErrore@{mostraErrore}!it.unisa.diem.softeng.Dialoghi@{it.unisa.diem.softeng.Dialoghi}}
+\doxysubsubsection{\texorpdfstring{mostraErrore()}{mostraErrore()}}
+{\footnotesize\ttfamily \label{a00508_a17271950e1a66be4468d1a56c16ae538} 
+void it.\+unisa.\+diem.\+softeng.\+Dialoghi.\+mostra\+Errore (\begin{DoxyParamCaption}\item[{String}]{messaggio}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Mostra un errore senza dettagli tecnici (UI-\/2, NFC-\/6). 
+
+
+\begin{DoxyParams}{Parametri}
+{\em messaggio} & testo da mostrare \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00508_ac05c40bf1d58bc70ef03abf54a131e7e}\index{it.unisa.diem.softeng.Dialoghi@{it.unisa.diem.softeng.Dialoghi}!mostraInfo@{mostraInfo}}
+\index{mostraInfo@{mostraInfo}!it.unisa.diem.softeng.Dialoghi@{it.unisa.diem.softeng.Dialoghi}}
+\doxysubsubsection{\texorpdfstring{mostraInfo()}{mostraInfo()}}
+{\footnotesize\ttfamily \label{a00508_ac05c40bf1d58bc70ef03abf54a131e7e} 
+void it.\+unisa.\+diem.\+softeng.\+Dialoghi.\+mostra\+Info (\begin{DoxyParamCaption}\item[{String}]{messaggio}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Mostra l\textquotesingle{}esito positivo di un\textquotesingle{}operazione (UI-\/2). 
+
+
+\begin{DoxyParams}{Parametri}
+{\em messaggio} & testo da mostrare \\
+\hline
+\end{DoxyParams}
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\doxymbox{\hyperlink{a00050}{Dialoghi.\+java}}\end{DoxyCompactItemize}

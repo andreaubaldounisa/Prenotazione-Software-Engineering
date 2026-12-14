@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['tipoattivita_0',['TipoAttivita',['../enumit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_tipo_attivita.html',1,'it::unisa::diem::softeng::Prenotazione']]]
+  ['operazione_0',['Operazione',['../a00280.html',1,'it::unisa::diem::softeng::Controller::PrenotazioneController']]]
 ];

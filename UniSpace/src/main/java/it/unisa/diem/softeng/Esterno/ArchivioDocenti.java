@@ -188,13 +188,29 @@ public class ArchivioDocenti {
 
         Docente esistente = docente.get(vecchiaChiave);
         Docente precedente = new Docente(esistente.getNome(), esistente.getCognome(), esistente.getEmail());
-        aggiorna(esistente, nuoviDati);
+
+        applicaDati(esistente, nuoviDati);
+        if (!vecchiaChiave.equals(nuovaChiave)) {
+            docente.remove(vecchiaChiave);
+            docente.put(nuovaChiave, esistente);
+        }
+
         try {
             salvaSuFile();
         } catch (ArchivioException e) {
-            aggiorna(esistente, precedente);
+            if (!vecchiaChiave.equals(nuovaChiave)) {
+                docente.remove(nuovaChiave);
+                docente.put(vecchiaChiave, esistente);
+            }
+            applicaDati(esistente, precedente);
             throw e;
         }
+    }
+
+    private void applicaDati(Docente target, Docente sorgente) {
+        target.setNome(sorgente.getNome().trim());
+        target.setCognome(sorgente.getCognome().trim());
+        target.setEmail(sorgente.getEmail().trim());
     }
 
     // modifica l'istanza condivisa con le prenotazioni (A-4) e riallinea la chiave

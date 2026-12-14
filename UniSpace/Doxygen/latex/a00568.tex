@@ -1,0 +1,148 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Login\+View}
+\hypertarget{a00568}{}\label{a00568}\index{it.unisa.diem.softeng.LoginView@{it.unisa.diem.softeng.LoginView}}
+
+
+Scena di accesso (UI-\/7; UC-\/01): nome utente, password e pulsante per il recupero della password.  
+
+
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Login\+View:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=238pt]{a00566}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00568_afca5493007fdbe71ec0e08d21ac66ff7}{Login\+View}} ()
+\begin{DoxyCompactList}\small\item\em Istanzia i controlli, li dispone nella scena e applica lo stile. \end{DoxyCompactList}\item 
+Parent \doxymbox{\hyperlink{a00568_a0419112245bb3a94f9c1f33ef66587a6}{get\+Root}} ()
+\item 
+String\+Property \doxymbox{\hyperlink{a00568_ac039774523af840131f564c4c087c616}{get\+Tf\+Nome\+Utente\+Text\+Property}} ()
+\item 
+String\+Property \doxymbox{\hyperlink{a00568_ab576548fd2bd194f191f208ed093f11a}{get\+Pf\+Password\+Text\+Property}} ()
+\item 
+void \doxymbox{\hyperlink{a00568_aae9e395855ff95aec816651dc3fd8948}{bt\+Accedi\+Set\+On\+Action}} (Event\+Handler$<$ Action\+Event $>$ e)
+\item 
+void \doxymbox{\hyperlink{a00568_a47563e7b1a73ec1fbb4e412c54fef250}{bt\+Accedi\+Set\+Disable\+Property}} (Observable\+Value$<$ Boolean $>$ boolean\+Observable)
+\item 
+void \doxymbox{\hyperlink{a00568_a5b354fb21775e0df68c5ef7e389f3029}{lnk\+Password\+Dimenticata\+Set\+On\+Action}} (Event\+Handler$<$ Action\+Event $>$ e)
+\item 
+void \doxymbox{\hyperlink{a00568_adb31098689cef485a830ad6803e71896}{pulisci\+Password}} ()
+\begin{DoxyCompactList}\small\item\em Svuota il campo password e vi porta il cursore, dopo un accesso non riuscito (UC-\/01 3a). \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00568_a140ad44b8808cbb8f566e121b811daa9}{attiva\+Nome\+Utente}} ()
+\begin{DoxyCompactList}\small\item\em Porta il cursore sul campo «\+Nome utente» quando la scena viene mostrata. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Scena di accesso (UI-\/7; UC-\/01): nome utente, password e pulsante per il recupero della password. 
+
+Contiene solo controlli grafici; li collega \doxylink{a00564}{Login\+Controller}. La password è digitata in un Password\+Field e non è mai mostrata in chiaro (NFC-\/23): per questo, a differenza del mock-\/up, non c\textquotesingle{}è il pulsante «mostra password». 
+
+\label{a00568_doc-constructors}
+\Hypertarget{a00568_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00568_afca5493007fdbe71ec0e08d21ac66ff7}\index{it.unisa.diem.softeng.LoginView@{it.unisa.diem.softeng.LoginView}!LoginView@{LoginView}}
+\index{LoginView@{LoginView}!it.unisa.diem.softeng.LoginView@{it.unisa.diem.softeng.LoginView}}
+\doxysubsubsection{\texorpdfstring{LoginView()}{LoginView()}}
+{\footnotesize\ttfamily \label{a00568_afca5493007fdbe71ec0e08d21ac66ff7} 
+it.\+unisa.\+diem.\+softeng.\+Login\+View.\+Login\+View (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Istanzia i controlli, li dispone nella scena e applica lo stile. 
+
+
+
+\label{a00568_doc-func-members}
+\Hypertarget{a00568_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00568_a140ad44b8808cbb8f566e121b811daa9}\index{it.unisa.diem.softeng.LoginView@{it.unisa.diem.softeng.LoginView}!attivaNomeUtente@{attivaNomeUtente}}
+\index{attivaNomeUtente@{attivaNomeUtente}!it.unisa.diem.softeng.LoginView@{it.unisa.diem.softeng.LoginView}}
+\doxysubsubsection{\texorpdfstring{attivaNomeUtente()}{attivaNomeUtente()}}
+{\footnotesize\ttfamily \label{a00568_a140ad44b8808cbb8f566e121b811daa9} 
+void it.\+unisa.\+diem.\+softeng.\+Login\+View.\+attiva\+Nome\+Utente (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Porta il cursore sul campo «\+Nome utente» quando la scena viene mostrata. 
+
+\Hypertarget{a00568_a47563e7b1a73ec1fbb4e412c54fef250}\index{it.unisa.diem.softeng.LoginView@{it.unisa.diem.softeng.LoginView}!btAccediSetDisableProperty@{btAccediSetDisableProperty}}
+\index{btAccediSetDisableProperty@{btAccediSetDisableProperty}!it.unisa.diem.softeng.LoginView@{it.unisa.diem.softeng.LoginView}}
+\doxysubsubsection{\texorpdfstring{btAccediSetDisableProperty()}{btAccediSetDisableProperty()}}
+{\footnotesize\ttfamily \label{a00568_a47563e7b1a73ec1fbb4e412c54fef250} 
+void it.\+unisa.\+diem.\+softeng.\+Login\+View.\+bt\+Accedi\+Set\+Disable\+Property (\begin{DoxyParamCaption}\item[{Observable\+Value$<$ Boolean $>$}]{boolean\+Observable}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parametri}
+{\em boolean\+Observable} & condizione che disabilita «\+Accedi» \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00568_aae9e395855ff95aec816651dc3fd8948}\index{it.unisa.diem.softeng.LoginView@{it.unisa.diem.softeng.LoginView}!btAccediSetOnAction@{btAccediSetOnAction}}
+\index{btAccediSetOnAction@{btAccediSetOnAction}!it.unisa.diem.softeng.LoginView@{it.unisa.diem.softeng.LoginView}}
+\doxysubsubsection{\texorpdfstring{btAccediSetOnAction()}{btAccediSetOnAction()}}
+{\footnotesize\ttfamily \label{a00568_aae9e395855ff95aec816651dc3fd8948} 
+void it.\+unisa.\+diem.\+softeng.\+Login\+View.\+bt\+Accedi\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parametri}
+{\em e} & azione del pulsante «\+Accedi» (UC-\/01) \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00568_ab576548fd2bd194f191f208ed093f11a}\index{it.unisa.diem.softeng.LoginView@{it.unisa.diem.softeng.LoginView}!getPfPasswordTextProperty@{getPfPasswordTextProperty}}
+\index{getPfPasswordTextProperty@{getPfPasswordTextProperty}!it.unisa.diem.softeng.LoginView@{it.unisa.diem.softeng.LoginView}}
+\doxysubsubsection{\texorpdfstring{getPfPasswordTextProperty()}{getPfPasswordTextProperty()}}
+{\footnotesize\ttfamily \label{a00568_ab576548fd2bd194f191f208ed093f11a} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Login\+View.\+get\+Pf\+Password\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+testo del campo «\+Password» 
+\end{DoxyReturn}
+\Hypertarget{a00568_a0419112245bb3a94f9c1f33ef66587a6}\index{it.unisa.diem.softeng.LoginView@{it.unisa.diem.softeng.LoginView}!getRoot@{getRoot}}
+\index{getRoot@{getRoot}!it.unisa.diem.softeng.LoginView@{it.unisa.diem.softeng.LoginView}}
+\doxysubsubsection{\texorpdfstring{getRoot()}{getRoot()}}
+{\footnotesize\ttfamily \label{a00568_a0419112245bb3a94f9c1f33ef66587a6} 
+Parent it.\+unisa.\+diem.\+softeng.\+Login\+View.\+get\+Root (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+il nodo radice, da inserire nella finestra (\doxylink{a00572}{Main}) 
+\end{DoxyReturn}
+\Hypertarget{a00568_ac039774523af840131f564c4c087c616}\index{it.unisa.diem.softeng.LoginView@{it.unisa.diem.softeng.LoginView}!getTfNomeUtenteTextProperty@{getTfNomeUtenteTextProperty}}
+\index{getTfNomeUtenteTextProperty@{getTfNomeUtenteTextProperty}!it.unisa.diem.softeng.LoginView@{it.unisa.diem.softeng.LoginView}}
+\doxysubsubsection{\texorpdfstring{getTfNomeUtenteTextProperty()}{getTfNomeUtenteTextProperty()}}
+{\footnotesize\ttfamily \label{a00568_ac039774523af840131f564c4c087c616} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Login\+View.\+get\+Tf\+Nome\+Utente\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+testo del campo «\+Nome utente» 
+\end{DoxyReturn}
+\Hypertarget{a00568_a5b354fb21775e0df68c5ef7e389f3029}\index{it.unisa.diem.softeng.LoginView@{it.unisa.diem.softeng.LoginView}!lnkPasswordDimenticataSetOnAction@{lnkPasswordDimenticataSetOnAction}}
+\index{lnkPasswordDimenticataSetOnAction@{lnkPasswordDimenticataSetOnAction}!it.unisa.diem.softeng.LoginView@{it.unisa.diem.softeng.LoginView}}
+\doxysubsubsection{\texorpdfstring{lnkPasswordDimenticataSetOnAction()}{lnkPasswordDimenticataSetOnAction()}}
+{\footnotesize\ttfamily \label{a00568_a5b354fb21775e0df68c5ef7e389f3029} 
+void it.\+unisa.\+diem.\+softeng.\+Login\+View.\+lnk\+Password\+Dimenticata\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parametri}
+{\em e} & azione del collegamento «\+Password dimenticata?» (UI-\/7) \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00568_adb31098689cef485a830ad6803e71896}\index{it.unisa.diem.softeng.LoginView@{it.unisa.diem.softeng.LoginView}!pulisciPassword@{pulisciPassword}}
+\index{pulisciPassword@{pulisciPassword}!it.unisa.diem.softeng.LoginView@{it.unisa.diem.softeng.LoginView}}
+\doxysubsubsection{\texorpdfstring{pulisciPassword()}{pulisciPassword()}}
+{\footnotesize\ttfamily \label{a00568_adb31098689cef485a830ad6803e71896} 
+void it.\+unisa.\+diem.\+softeng.\+Login\+View.\+pulisci\+Password (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Svuota il campo password e vi porta il cursore, dopo un accesso non riuscito (UC-\/01 3a). 
+
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\doxymbox{\hyperlink{a00149}{Login\+View.\+java}}\end{DoxyCompactItemize}

@@ -1,0 +1,9 @@
+<map id="src/main/java/it/unisa/diem/softeng/Filtri/FiltroAula.java" name="src/main/java/it/unisa/diem/softeng/Filtri/FiltroAula.java">
+<area shape="rect" id="Node000001" title=" " alt="" coords="232,5,448,48"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,96,206,123"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="282,49,158,93,156,88,277,49"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="230,96,451,123"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="342,47,342,82,338,79,338,51"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="475,96,706,123"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="405,46,540,91,534,91,404,51"/>
+</map>

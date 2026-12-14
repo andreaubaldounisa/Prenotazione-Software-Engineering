@@ -25,25 +25,35 @@
 var NAVTREE =
 [
   [ "UniSpace", "index.html", [
-    [ "Classes", "annotated.html", [
-      [ "Class List", "annotated.html", "annotated_dup" ],
-      [ "Class Index", "classes.html", null ],
-      [ "Class Hierarchy", "hierarchy.html", "hierarchy" ],
-      [ "Class Members", "functions.html", [
-        [ "All", "functions.html", "functions_dup" ],
-        [ "Functions", "functions_func.html", "functions_func" ],
-        [ "Variables", "functions_vars.html", null ]
+    [ "Package", "namespaces.html", [
+      [ "Package List", "namespaces.html", "namespaces_dup" ]
+    ] ],
+    [ "Classi", "annotated.html", [
+      [ "Elenco dei tipi composti", "annotated.html", "annotated_dup" ],
+      [ "Indice dei tipi composti", "classes.html", null ],
+      [ "Gerarchia delle classi", "hierarchy.html", "hierarchy" ],
+      [ "Membri dei composti", "functions.html", [
+        [ "Tutto", "functions.html", "functions_dup" ],
+        [ "Funzioni", "functions_func.html", "functions_func" ],
+        [ "Variabili", "functions_vars.html", null ]
       ] ]
+    ] ],
+    [ "File", "files.html", [
+      [ "Elenco dei file", "files.html", "files_dup" ]
     ] ]
   ] ]
 ];
 
 var NAVTREEINDEX =
 [
-"annotated.html",
-"classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione.html#ace6cebedb3863bc1c6fc6c14ccac37aa"
+"a00002.html",
+"a00348.html#add1839e8ecf26a45c525463dcae7548a",
+"a00440.html#a75ce05b30043fb1e6e893ac62a209db3",
+"a00492.html#aec9746056ecb33af5989ac3fedd17300",
+"a00556.html",
+"functions_o.html"
 ];
 
-const SYNCONMSG = 'click to disable panel synchronization';
-const SYNCOFFMSG = 'click to enable panel synchronization';
-const LISTOFALLMEMBERS = 'List of all members';
+const SYNCONMSG = 'cliccare per disabilitare la sincronizzazione del pannello';
+const SYNCOFFMSG = 'cliccare per abilitare la sincronizzazione del pannello';
+const LISTOFALLMEMBERS = 'Elenco di tutti i membri';

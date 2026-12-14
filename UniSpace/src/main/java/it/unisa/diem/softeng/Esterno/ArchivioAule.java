@@ -14,6 +14,20 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import it.unisa.diem.softeng.Eccezioni.AulaNonValidaException;
+import it.unisa.diem.softeng.Prenotazione.FasciaOraria;
+import it.unisa.diem.softeng.Prenotazione.Prenotazione;
+import java.io.BufferedWriter;
+import java.nio.file.StandardCopyOption;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Set;
+
+
 
 /**
  * @class ArchivioAule
@@ -48,6 +62,7 @@ public class ArchivioAule {
         }
         this.registroPrenotazioni = registro;
     }
+
 
     /**
      * @brief Carica in memoria le aule dal file UTF-8, verificandone l'integrità (NFC-19, NFC-21).

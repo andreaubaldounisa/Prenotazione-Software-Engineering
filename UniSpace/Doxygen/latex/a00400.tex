@@ -1,0 +1,120 @@
+\doxysection{Template per l\textquotesingle{}interfaccia it.\+unisa.\+diem.\+softeng.\+Persistenza.\+Archivio\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>}}
+\hypertarget{a00400}{}\label{a00400}\index{it.unisa.diem.softeng.Persistenza.Archivio$<$ T $>$@{it.unisa.diem.softeng.Persistenza.Archivio$<$ T $>$}}
+
+
+Interfaccia generica per le operazioni fondamentali di persistenza (salvataggio e caricamento).  
+
+
+
+
+Diagramma delle classi per it.\+unisa.\+diem.\+softeng.\+Persistenza.\+Archivio\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>}
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{a00399}
+\end{center}
+\end{figure}
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Persistenza.\+Archivio\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>}:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=237pt]{a00398}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{a00400_abaf8c38f478f51492d75b3aa5711a3fb}{salva}} (T dati)  throws \doxymbox{\hyperlink{a00296}{Archivio\+Exception}}
+\begin{DoxyCompactList}\small\item\em Salva persistentemente i dati ricevuti in input. \end{DoxyCompactList}\item 
+T \doxymbox{\hyperlink{a00400_ae21572dbe7ce5aa6cdd70d3e69b3605b}{carica}} ()  throws \doxymbox{\hyperlink{a00296}{Archivio\+Exception}}
+\begin{DoxyCompactList}\small\item\em Carica e restituisce i dati precedentemente salvati. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Interfaccia generica per le operazioni fondamentali di persistenza (salvataggio e caricamento). 
+
+Favorisce la riutilizzabilità e l\textquotesingle{}inversione delle dipendenze (cfr. DF-\/17). INTERFACCIA CONDIVISA: definita nel diagramma delle prenotazioni (package «\+Persistenza»). Ogni area ha la propria implementazione su file: \doxylink{a00404}{Archivio\+Prenotazioni\+File}, \doxylink{a00476}{Archivio\+Account\+File}, \doxylink{a00264}{Archivio\+Configurazione\+File}, ... Il Model non sa dove stanno i dati: dipende solo da questa interfaccia. 
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em T} & Tipo dei dati gestiti dall\textquotesingle{}archivio. \\
+\hline
+\end{DoxyParams}
+\begin{DoxySeeAlso}{Si veda anche}
+DF-\/17 
+
+NFC-\/16 
+
+NFC-\/17 
+
+NFC-\/19 
+\end{DoxySeeAlso}
+\begin{DoxyAuthor}{Autore}
+Andrea Ubaldo Buscetto 
+\end{DoxyAuthor}
+
+
+\label{a00400_doc-func-members}
+\Hypertarget{a00400_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00400_ae21572dbe7ce5aa6cdd70d3e69b3605b}\index{it.unisa.diem.softeng.Persistenza.Archivio$<$ T $>$@{it.unisa.diem.softeng.Persistenza.Archivio$<$ T $>$}!carica@{carica}}
+\index{carica@{carica}!it.unisa.diem.softeng.Persistenza.Archivio$<$ T $>$@{it.unisa.diem.softeng.Persistenza.Archivio$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{carica()}{carica()}}
+{\footnotesize\ttfamily \label{a00400_ae21572dbe7ce5aa6cdd70d3e69b3605b} 
+T \doxymbox{\hyperlink{a00400}{it.\+unisa.\+diem.\+softeng.\+Persistenza.\+Archivio}}$<$ T $>$.carica (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{a00296}{Archivio\+Exception}}}
+
+
+
+Carica e restituisce i dati precedentemente salvati. 
+
+\begin{DoxyPrecond}{Precondizione}
+L\textquotesingle{}archivio è inizializzato e accessibile. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Restituisce i dati caricati; in caso di errore solleva \doxylink{a00296}{Archivio\+Exception}. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+Dati recuperati dall\textquotesingle{}archivio. 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{a00296}{Archivio\+Exception}} & se il file è illeggibile o non conforme al formato atteso (NFC-\/19). \\
+\hline
+\end{DoxyExceptions}
+
+
+Implementato in \doxymbox{\hyperlink{a00476_afb10e3b7d32e3e3eadb2279762be6167}{it.\+unisa.\+diem.\+softeng.\+Archivio\+Account\+File}}, e \doxymbox{\hyperlink{a00264_a3463cc0652c99dff71e1e9d14467d75a}{it.\+unisa.\+diem.\+softeng.\+Archivio\+Configurazione\+File}}.
+
+\Hypertarget{a00400_abaf8c38f478f51492d75b3aa5711a3fb}\index{it.unisa.diem.softeng.Persistenza.Archivio$<$ T $>$@{it.unisa.diem.softeng.Persistenza.Archivio$<$ T $>$}!salva@{salva}}
+\index{salva@{salva}!it.unisa.diem.softeng.Persistenza.Archivio$<$ T $>$@{it.unisa.diem.softeng.Persistenza.Archivio$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{salva()}{salva()}}
+{\footnotesize\ttfamily \label{a00400_abaf8c38f478f51492d75b3aa5711a3fb} 
+void \doxymbox{\hyperlink{a00400}{it.\+unisa.\+diem.\+softeng.\+Persistenza.\+Archivio}}$<$ T $>$.salva (\begin{DoxyParamCaption}\item[{T}]{dati}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{a00296}{Archivio\+Exception}}}
+
+
+
+Salva persistentemente i dati ricevuti in input. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em dati} & Dati da memorizzare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+dati != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+In caso di successo i dati risultano salvati in modo persistente; in caso di errore l\textquotesingle{}archivio resta invariato e viene sollevata \doxylink{a00296}{Archivio\+Exception}. 
+\end{DoxyPostcond}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{a00296}{Archivio\+Exception}} & In caso di errore durante il salvataggio. \\
+\hline
+\end{DoxyExceptions}
+
+
+La documentazione per questa interfaccia è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\+\+Persistenza/\doxymbox{\hyperlink{a00182}{Archivio.\+java}}\end{DoxyCompactItemize}

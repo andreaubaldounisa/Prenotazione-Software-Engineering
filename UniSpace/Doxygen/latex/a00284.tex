@@ -1,0 +1,69 @@
+\doxysection{Riferimenti per l\textquotesingle{}interfaccia it.\+unisa.\+diem.\+softeng.\+Controllo\+Compatibilita\+Periodo}
+\hypertarget{a00284}{}\label{a00284}\index{it.unisa.diem.softeng.ControlloCompatibilitaPeriodo@{it.unisa.diem.softeng.ControlloCompatibilitaPeriodo}}
+
+
+Con cui la configurazione chiede alle prenotazioni se un nuovo periodo è accettabile (IF-\/4.\+1 b).  
+
+
+
+
+Diagramma delle classi per it.\+unisa.\+diem.\+softeng.\+Controllo\+Compatibilita\+Periodo
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=246pt]{a00283}
+\end{center}
+\end{figure}
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Controllo\+Compatibilita\+Periodo:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=221pt]{a00282}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+boolean \doxymbox{\hyperlink{a00284_a05949fe0e7476f62ac43b120d37dd257}{is\+Compatibile}} (Local\+Date inizio, Local\+Date fine, Collection$<$ Local\+Date $>$ festivita)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Con cui la configurazione chiede alle prenotazioni se un nuovo periodo è accettabile (IF-\/4.\+1 b). 
+
+Implementata da \doxylink{a00412}{Registro\+Prenotazioni}, così \doxylink{a00364}{Gestore\+Configurazione} non dipende dalla sua classe concreta (principio di inversione delle dipendenze). 
+
+\label{a00284_doc-func-members}
+\Hypertarget{a00284_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00284_a05949fe0e7476f62ac43b120d37dd257}\index{it.unisa.diem.softeng.ControlloCompatibilitaPeriodo@{it.unisa.diem.softeng.ControlloCompatibilitaPeriodo}!isCompatibile@{isCompatibile}}
+\index{isCompatibile@{isCompatibile}!it.unisa.diem.softeng.ControlloCompatibilitaPeriodo@{it.unisa.diem.softeng.ControlloCompatibilitaPeriodo}}
+\doxysubsubsection{\texorpdfstring{isCompatibile()}{isCompatibile()}}
+{\footnotesize\ttfamily \label{a00284_a05949fe0e7476f62ac43b120d37dd257} 
+boolean it.\+unisa.\+diem.\+softeng.\+Controllo\+Compatibilita\+Periodo.\+is\+Compatibile (\begin{DoxyParamCaption}\item[{Local\+Date}]{inizio}{, }\item[{Local\+Date}]{fine}{, }\item[{Collection$<$ Local\+Date $>$}]{festivita}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parametri}
+{\em inizio} & data di inizio del nuovo periodo \\
+\hline
+{\em fine} & data di fine del nuovo periodo \\
+\hline
+{\em festivita} & festività del nuovo periodo \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Restituisce}
+true se nessuna prenotazione non passata (futura o in corso) cade fuori dal periodo o in una festività (UC-\/24 4b) 
+\end{DoxyReturn}
+
+
+Implementato in \doxymbox{\hyperlink{a00412_a5ae43d849bfe92bad5bf0c44accd0e50}{it.\+unisa.\+diem.\+softeng.\+Persistenza.\+Registro\+Prenotazioni}}.
+
+
+
+La documentazione per questa interfaccia è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\doxymbox{\hyperlink{a00041}{Controllo\+Compatibilita\+Periodo.\+java}}\end{DoxyCompactItemize}

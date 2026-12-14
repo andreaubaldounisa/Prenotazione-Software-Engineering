@@ -1,0 +1,93 @@
+\doxysection{Riferimenti per l\textquotesingle{}interfaccia it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtrabile}
+\hypertarget{a00528}{}\label{a00528}\index{it.unisa.diem.softeng.Filtri.Filtrabile@{it.unisa.diem.softeng.Filtri.Filtrabile}}
+
+
+Interfaccia funzionale per le ricerche tramite filtro sulle prenotazioni.  
+
+
+
+
+Diagramma delle classi per it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtrabile
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{a00527}
+\end{center}
+\end{figure}
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtrabile:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=204pt]{a00526}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+boolean \doxymbox{\hyperlink{a00528_a4146962cab8db3e008e5260de6a8a3f6}{check\+Filter}} (\doxymbox{\hyperlink{a00255}{Prenotazione}} p)
+\begin{DoxyCompactList}\small\item\em Verifica se la prenotazione soddisfa il criterio definito dal filtro. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Interfaccia funzionale per le ricerche tramite filtro sulle prenotazioni. 
+
+Applica il principio di inversione delle dipendenze (cfr. IF-\/3.\+7, IF-\/3.\+8). \begin{DoxySeeAlso}{Si veda anche}
+\doxylink{a00532}{Filtro\+Aula} 
+
+\doxylink{a00352}{Filtro\+Docente} 
+
+\doxylink{a00360}{Filtro\+Tipo\+Attivita} 
+
+\doxylink{a00356}{Filtro\+Fascia\+Oraria} 
+
+\doxylink{a00348}{Filtro\+Data\+Inizio} 
+
+IF-\/3.\+7 
+
+IF-\/3.\+8 
+\end{DoxySeeAlso}
+\begin{DoxyAuthor}{Autore}
+Andrea Ubaldo Buscetto 
+\end{DoxyAuthor}
+
+
+\label{a00528_doc-func-members}
+\Hypertarget{a00528_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00528_a4146962cab8db3e008e5260de6a8a3f6}\index{it.unisa.diem.softeng.Filtri.Filtrabile@{it.unisa.diem.softeng.Filtri.Filtrabile}!checkFilter@{checkFilter}}
+\index{checkFilter@{checkFilter}!it.unisa.diem.softeng.Filtri.Filtrabile@{it.unisa.diem.softeng.Filtri.Filtrabile}}
+\doxysubsubsection{\texorpdfstring{checkFilter()}{checkFilter()}}
+{\footnotesize\ttfamily \label{a00528_a4146962cab8db3e008e5260de6a8a3f6} 
+boolean it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtrabile.\+check\+Filter (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00255}{Prenotazione}}}]{p}{}\end{DoxyParamCaption})}
+
+
+
+Verifica se la prenotazione soddisfa il criterio definito dal filtro. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em p} & \doxylink{a00255}{Prenotazione} da verificare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+p != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato dell\textquotesingle{}oggetto passato in input come parametro non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+true se il criterio è soddisfatto; false altrimenti. 
+\end{DoxyReturn}
+
+
+Implementato in \doxymbox{\hyperlink{a00532_ad0c3b520b3f7003e3be403623feab099}{it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtro\+Aula}}, \doxymbox{\hyperlink{a00348_add1839e8ecf26a45c525463dcae7548a}{it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtro\+Data\+Inizio}}, \doxymbox{\hyperlink{a00352_ae151440efcee7b6c7dd89ea5c38c4e84}{it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtro\+Docente}}, \doxymbox{\hyperlink{a00356_a584d41abdd75277befbc03dfc19d9e25}{it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtro\+Fascia\+Oraria}}, e \doxymbox{\hyperlink{a00360_a1780f612484ab43fde2cc9a1dcad16cb}{it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtro\+Tipo\+Attivita}}.
+
+
+
+La documentazione per questa interfaccia è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\+\+Filtri/\doxymbox{\hyperlink{a00104}{Filtrabile.\+java}}\end{DoxyCompactItemize}

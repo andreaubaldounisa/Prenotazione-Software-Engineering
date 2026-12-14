@@ -1,0 +1,207 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Esterno.\+Docente}
+\hypertarget{a00524}{}\label{a00524}\index{it.unisa.diem.softeng.Esterno.Docente@{it.unisa.diem.softeng.Esterno.Docente}}
+
+
+Rappresenta un docente del dipartimento associabile alle prenotazioni (DF-\/1).  
+
+
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Esterno.\+Docente:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=219pt]{a00522}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00524_ae190ac83454b8d002fd42188ea1fe7f9}{Docente}} (String nome, String cognome, String email)
+\begin{DoxyCompactList}\small\item\em Costruisce un nuovo oggetto \doxylink{a00524}{Docente}. \end{DoxyCompactList}\item 
+String \doxymbox{\hyperlink{a00524_a5ecaaeb571815780f1ea62997183b472}{get\+Nome}} ()
+\begin{DoxyCompactList}\small\item\em Restituisce il nome del docente. \end{DoxyCompactList}\item 
+String \doxymbox{\hyperlink{a00524_a69fc7d4baa7be9c2eb30633ac34d37f7}{get\+Cognome}} ()
+\begin{DoxyCompactList}\small\item\em Restituisce il cognome del docente. \end{DoxyCompactList}\item 
+String \doxymbox{\hyperlink{a00524_a0b27f904d74f31e62cca47cf159e58a6}{get\+Email}} ()
+\begin{DoxyCompactList}\small\item\em Restituisce l\textquotesingle{}e-\/mail istituzionale del docente. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00524_ab1dcea5622084d52e50ca1fc16346a65}{set\+Nome}} (String nome)
+\begin{DoxyCompactList}\small\item\em Imposta il nome del docente. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00524_aad5a30906c554ee822ab9b8e2ab9b64c}{set\+Cognome}} (String cognome)
+\begin{DoxyCompactList}\small\item\em Imposta il cognome del docente. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00524_a1e9260f78a8f8027bf39aee16ccf30ac}{set\+Email}} (String email)
+\begin{DoxyCompactList}\small\item\em Imposta l\textquotesingle{}e-\/mail istituzionale del docente. \end{DoxyCompactList}\item 
+boolean \doxymbox{\hyperlink{a00524_a5628b37a1f415724c239a151ecc82ba2}{equals}} (Object o)
+\begin{DoxyCompactList}\small\item\em Confronta questo docente con un altro oggetto in base all\textquotesingle{}e-\/mail istituzionale (DF-\/3, A-\/2). \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{a00524_ac1f6001e6ddd1834c9f84542599da8ea}{hash\+Code}} ()
+\begin{DoxyCompactList}\small\item\em Calcola il codice hash del docente coerentemente con \doxylink{a00524_a5628b37a1f415724c239a151ecc82ba2}{equals()}. \end{DoxyCompactList}\item 
+String \doxymbox{\hyperlink{a00524_a8aa9aed937a5c11118a5f027fd0e6d60}{to\+String}} ()
+\begin{DoxyCompactList}\small\item\em Override del metodo to\+String di Object. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Rappresenta un docente del dipartimento associabile alle prenotazioni (DF-\/1). 
+
+Un docente è identificato univocamente dalla propria e-\/mail istituzionale (DF-\/3). 
+
+\label{a00524_doc-constructors}
+\Hypertarget{a00524_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00524_ae190ac83454b8d002fd42188ea1fe7f9}\index{it.unisa.diem.softeng.Esterno.Docente@{it.unisa.diem.softeng.Esterno.Docente}!Docente@{Docente}}
+\index{Docente@{Docente}!it.unisa.diem.softeng.Esterno.Docente@{it.unisa.diem.softeng.Esterno.Docente}}
+\doxysubsubsection{\texorpdfstring{Docente()}{Docente()}}
+{\footnotesize\ttfamily \label{a00524_ae190ac83454b8d002fd42188ea1fe7f9} 
+it.\+unisa.\+diem.\+softeng.\+Esterno.\+Docente.\+Docente (\begin{DoxyParamCaption}\item[{String}]{nome}{, }\item[{String}]{cognome}{, }\item[{String}]{email}{}\end{DoxyParamCaption})}
+
+
+
+Costruisce un nuovo oggetto \doxylink{a00524}{Docente}. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em nome} & Nome del docente. \\
+\hline
+{\em cognome} & Cognome del docente. \\
+\hline
+{\em email} & E-\/mail istituzionale del docente. \\
+\hline
+\end{DoxyParams}
+
+
+\label{a00524_doc-func-members}
+\Hypertarget{a00524_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00524_a5628b37a1f415724c239a151ecc82ba2}\index{it.unisa.diem.softeng.Esterno.Docente@{it.unisa.diem.softeng.Esterno.Docente}!equals@{equals}}
+\index{equals@{equals}!it.unisa.diem.softeng.Esterno.Docente@{it.unisa.diem.softeng.Esterno.Docente}}
+\doxysubsubsection{\texorpdfstring{equals()}{equals()}}
+{\footnotesize\ttfamily \label{a00524_a5628b37a1f415724c239a151ecc82ba2} 
+boolean it.\+unisa.\+diem.\+softeng.\+Esterno.\+Docente.\+equals (\begin{DoxyParamCaption}\item[{Object}]{o}{}\end{DoxyParamCaption})}
+
+
+
+Confronta questo docente con un altro oggetto in base all\textquotesingle{}e-\/mail istituzionale (DF-\/3, A-\/2). 
+
+
+\begin{DoxyParams}{Parametri}
+{\em o} & Oggetto da confrontare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Restituisce}
+true se l\textquotesingle{}oggetto rappresenta lo stesso docente, false altrimenti. 
+\end{DoxyReturn}
+\Hypertarget{a00524_a69fc7d4baa7be9c2eb30633ac34d37f7}\index{it.unisa.diem.softeng.Esterno.Docente@{it.unisa.diem.softeng.Esterno.Docente}!getCognome@{getCognome}}
+\index{getCognome@{getCognome}!it.unisa.diem.softeng.Esterno.Docente@{it.unisa.diem.softeng.Esterno.Docente}}
+\doxysubsubsection{\texorpdfstring{getCognome()}{getCognome()}}
+{\footnotesize\ttfamily \label{a00524_a69fc7d4baa7be9c2eb30633ac34d37f7} 
+String it.\+unisa.\+diem.\+softeng.\+Esterno.\+Docente.\+get\+Cognome (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Restituisce il cognome del docente. 
+
+\begin{DoxyReturn}{Restituisce}
+Il cognome del docente. 
+\end{DoxyReturn}
+\Hypertarget{a00524_a0b27f904d74f31e62cca47cf159e58a6}\index{it.unisa.diem.softeng.Esterno.Docente@{it.unisa.diem.softeng.Esterno.Docente}!getEmail@{getEmail}}
+\index{getEmail@{getEmail}!it.unisa.diem.softeng.Esterno.Docente@{it.unisa.diem.softeng.Esterno.Docente}}
+\doxysubsubsection{\texorpdfstring{getEmail()}{getEmail()}}
+{\footnotesize\ttfamily \label{a00524_a0b27f904d74f31e62cca47cf159e58a6} 
+String it.\+unisa.\+diem.\+softeng.\+Esterno.\+Docente.\+get\+Email (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Restituisce l\textquotesingle{}e-\/mail istituzionale del docente. 
+
+\begin{DoxyReturn}{Restituisce}
+L\textquotesingle{}e-\/mail istituzionale del docente. 
+\end{DoxyReturn}
+\Hypertarget{a00524_a5ecaaeb571815780f1ea62997183b472}\index{it.unisa.diem.softeng.Esterno.Docente@{it.unisa.diem.softeng.Esterno.Docente}!getNome@{getNome}}
+\index{getNome@{getNome}!it.unisa.diem.softeng.Esterno.Docente@{it.unisa.diem.softeng.Esterno.Docente}}
+\doxysubsubsection{\texorpdfstring{getNome()}{getNome()}}
+{\footnotesize\ttfamily \label{a00524_a5ecaaeb571815780f1ea62997183b472} 
+String it.\+unisa.\+diem.\+softeng.\+Esterno.\+Docente.\+get\+Nome (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Restituisce il nome del docente. 
+
+\begin{DoxyReturn}{Restituisce}
+Il nome del docente. 
+\end{DoxyReturn}
+\Hypertarget{a00524_ac1f6001e6ddd1834c9f84542599da8ea}\index{it.unisa.diem.softeng.Esterno.Docente@{it.unisa.diem.softeng.Esterno.Docente}!hashCode@{hashCode}}
+\index{hashCode@{hashCode}!it.unisa.diem.softeng.Esterno.Docente@{it.unisa.diem.softeng.Esterno.Docente}}
+\doxysubsubsection{\texorpdfstring{hashCode()}{hashCode()}}
+{\footnotesize\ttfamily \label{a00524_ac1f6001e6ddd1834c9f84542599da8ea} 
+int it.\+unisa.\+diem.\+softeng.\+Esterno.\+Docente.\+hash\+Code (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Calcola il codice hash del docente coerentemente con \doxylink{a00524_a5628b37a1f415724c239a151ecc82ba2}{equals()}. 
+
+\begin{DoxyReturn}{Restituisce}
+Codice hash basato sull\textquotesingle{}e-\/mail normalizzata. 
+\end{DoxyReturn}
+\Hypertarget{a00524_aad5a30906c554ee822ab9b8e2ab9b64c}\index{it.unisa.diem.softeng.Esterno.Docente@{it.unisa.diem.softeng.Esterno.Docente}!setCognome@{setCognome}}
+\index{setCognome@{setCognome}!it.unisa.diem.softeng.Esterno.Docente@{it.unisa.diem.softeng.Esterno.Docente}}
+\doxysubsubsection{\texorpdfstring{setCognome()}{setCognome()}}
+{\footnotesize\ttfamily \label{a00524_aad5a30906c554ee822ab9b8e2ab9b64c} 
+void it.\+unisa.\+diem.\+softeng.\+Esterno.\+Docente.\+set\+Cognome (\begin{DoxyParamCaption}\item[{String}]{cognome}{}\end{DoxyParamCaption})}
+
+
+
+Imposta il cognome del docente. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em cognome} & Nuovo cognome del docente. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00524_a1e9260f78a8f8027bf39aee16ccf30ac}\index{it.unisa.diem.softeng.Esterno.Docente@{it.unisa.diem.softeng.Esterno.Docente}!setEmail@{setEmail}}
+\index{setEmail@{setEmail}!it.unisa.diem.softeng.Esterno.Docente@{it.unisa.diem.softeng.Esterno.Docente}}
+\doxysubsubsection{\texorpdfstring{setEmail()}{setEmail()}}
+{\footnotesize\ttfamily \label{a00524_a1e9260f78a8f8027bf39aee16ccf30ac} 
+void it.\+unisa.\+diem.\+softeng.\+Esterno.\+Docente.\+set\+Email (\begin{DoxyParamCaption}\item[{String}]{email}{}\end{DoxyParamCaption})}
+
+
+
+Imposta l\textquotesingle{}e-\/mail istituzionale del docente. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em email} & Nuova e-\/mail istituzionale del docente. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00524_ab1dcea5622084d52e50ca1fc16346a65}\index{it.unisa.diem.softeng.Esterno.Docente@{it.unisa.diem.softeng.Esterno.Docente}!setNome@{setNome}}
+\index{setNome@{setNome}!it.unisa.diem.softeng.Esterno.Docente@{it.unisa.diem.softeng.Esterno.Docente}}
+\doxysubsubsection{\texorpdfstring{setNome()}{setNome()}}
+{\footnotesize\ttfamily \label{a00524_ab1dcea5622084d52e50ca1fc16346a65} 
+void it.\+unisa.\+diem.\+softeng.\+Esterno.\+Docente.\+set\+Nome (\begin{DoxyParamCaption}\item[{String}]{nome}{}\end{DoxyParamCaption})}
+
+
+
+Imposta il nome del docente. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em nome} & Nuovo nome del docente. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00524_a8aa9aed937a5c11118a5f027fd0e6d60}\index{it.unisa.diem.softeng.Esterno.Docente@{it.unisa.diem.softeng.Esterno.Docente}!toString@{toString}}
+\index{toString@{toString}!it.unisa.diem.softeng.Esterno.Docente@{it.unisa.diem.softeng.Esterno.Docente}}
+\doxysubsubsection{\texorpdfstring{toString()}{toString()}}
+{\footnotesize\ttfamily \label{a00524_a8aa9aed937a5c11118a5f027fd0e6d60} 
+String it.\+unisa.\+diem.\+softeng.\+Esterno.\+Docente.\+to\+String (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Override del metodo to\+String di Object. 
+
+\begin{DoxyPostcond}{Postcondizione}
+Restituisce una rappresentazione testuale del docente. 
+\end{DoxyPostcond}
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\+\+Esterno/\doxymbox{\hyperlink{a00101}{Docente.\+java}}\end{DoxyCompactItemize}

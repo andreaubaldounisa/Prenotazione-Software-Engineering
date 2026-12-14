@@ -1,0 +1,273 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Esterno.\+Aula}
+\hypertarget{a00520}{}\label{a00520}\index{it.unisa.diem.softeng.Esterno.Aula@{it.unisa.diem.softeng.Esterno.Aula}}
+
+
+Rappresenta uno spazio didattico del dipartimento universitario (DF-\/7).  
+
+
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Esterno.\+Aula:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=238pt]{a00518}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00520_a3e8ccb09699122505f337406df33a849}{Aula}} (String codice, String nome, String edificio, int piano, int capienza)
+\begin{DoxyCompactList}\small\item\em Costruisce una nuova istanza di \doxylink{a00520}{Aula} con i relativi dati anagrafici (IF-\/1.\+1). \end{DoxyCompactList}\item 
+String \doxymbox{\hyperlink{a00520_ae6b372b1a543ac75c9c3c9b8dba1c910}{get\+Codice}} ()
+\begin{DoxyCompactList}\small\item\em Restituisce il codice identificativo dell\textquotesingle{}aula. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00520_a58f5de047865aa588fd81523414f4cbe}{set\+Codice}} (String codice)
+\begin{DoxyCompactList}\small\item\em Aggiorna il codice identificativo dell\textquotesingle{}aula (IF-\/1.\+2, A-\/4). \end{DoxyCompactList}\item 
+String \doxymbox{\hyperlink{a00520_a8256053b8e3a39316f1bf8c704e07ef1}{get\+Nome}} ()
+\begin{DoxyCompactList}\small\item\em Restituisce il nome dell\textquotesingle{}aula. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00520_a5d3f4dd95780ae8b8fbe4389ecdcd9ae}{set\+Nome}} (String nome)
+\begin{DoxyCompactList}\small\item\em Aggiorna il nome dell\textquotesingle{}aula (IF-\/1.\+2). \end{DoxyCompactList}\item 
+String \doxymbox{\hyperlink{a00520_a70d3cf25bbb5dc1dda206a9f60a59e9b}{get\+Edificio}} ()
+\begin{DoxyCompactList}\small\item\em Restituisce l\textquotesingle{}edificio in cui è ubicata l\textquotesingle{}aula. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00520_a6433f09d54d97ca90d4b6b4df87e132d}{set\+Edificio}} (String edificio)
+\begin{DoxyCompactList}\small\item\em Aggiorna l\textquotesingle{}edificio dell\textquotesingle{}aula (IF-\/1.\+2). \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{a00520_ac0986a6840ae200f0e6a330f8904bfa0}{get\+Piano}} ()
+\begin{DoxyCompactList}\small\item\em Restituisce il piano dell\textquotesingle{}aula. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00520_a406b2bdbc1ec9204e1b379b1a7bd8954}{set\+Piano}} (int piano)
+\begin{DoxyCompactList}\small\item\em Aggiorna il piano dell\textquotesingle{}aula (IF-\/1.\+2, DF-\/11). \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{a00520_ae35be4aa8515fd9de9dd33b162266eed}{get\+Capienza}} ()
+\begin{DoxyCompactList}\small\item\em Restituisce la capienza massima dell\textquotesingle{}aula. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00520_a1cdd95f22d89074296cccd147b0b495e}{set\+Capienza}} (int capienza)
+\begin{DoxyCompactList}\small\item\em Aggiorna la capienza massima dell\textquotesingle{}aula (IF-\/1.\+2, DF-\/10). \end{DoxyCompactList}\item 
+boolean \doxymbox{\hyperlink{a00520_a771ce5437bdac9397142e9990471667e}{equals}} (Object obj)
+\begin{DoxyCompactList}\small\item\em Verifica l\textquotesingle{}uguaglianza tra due aule confrontando il codice identificativo in modo case-\/insensitive e ignorando gli spazi esterni (A-\/2, DF-\/9). \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{a00520_aa0e994d29579be158653c7b47ccac5ce}{hash\+Code}} ()
+\begin{DoxyCompactList}\small\item\em Calcola il codice hash dell\textquotesingle{}aula basato sul codice identificativo normalizzato (A-\/2). \end{DoxyCompactList}\item 
+String \doxymbox{\hyperlink{a00520_a2aa45bd9ab59ba0794b10632707c1c40}{to\+String}} ()
+\begin{DoxyCompactList}\small\item\em Restituisce una rappresentazione testuale sintetica dell\textquotesingle{}aula per la GUI e le finestre di conferma (UI-\/10). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Rappresenta uno spazio didattico del dipartimento universitario (DF-\/7). 
+
+\label{a00520_doc-constructors}
+\Hypertarget{a00520_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00520_a3e8ccb09699122505f337406df33a849}\index{it.unisa.diem.softeng.Esterno.Aula@{it.unisa.diem.softeng.Esterno.Aula}!Aula@{Aula}}
+\index{Aula@{Aula}!it.unisa.diem.softeng.Esterno.Aula@{it.unisa.diem.softeng.Esterno.Aula}}
+\doxysubsubsection{\texorpdfstring{Aula()}{Aula()}}
+{\footnotesize\ttfamily \label{a00520_a3e8ccb09699122505f337406df33a849} 
+it.\+unisa.\+diem.\+softeng.\+Esterno.\+Aula.\+Aula (\begin{DoxyParamCaption}\item[{String}]{codice}{, }\item[{String}]{nome}{, }\item[{String}]{edificio}{, }\item[{int}]{piano}{, }\item[{int}]{capienza}{}\end{DoxyParamCaption})}
+
+
+
+Costruisce una nuova istanza di \doxylink{a00520}{Aula} con i relativi dati anagrafici (IF-\/1.\+1). 
+
+
+\begin{DoxyParams}{Parametri}
+{\em codice} & Codice identificativo univoco dell\textquotesingle{}aula. \\
+\hline
+{\em nome} & Nome dell\textquotesingle{}aula. \\
+\hline
+{\em edificio} & Edificio in cui si trova l\textquotesingle{}aula. \\
+\hline
+{\em piano} & Piano dell\textquotesingle{}edificio. \\
+\hline
+{\em capienza} & Capienza massima dell\textquotesingle{}aula. \\
+\hline
+\end{DoxyParams}
+
+
+\label{a00520_doc-func-members}
+\Hypertarget{a00520_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00520_a771ce5437bdac9397142e9990471667e}\index{it.unisa.diem.softeng.Esterno.Aula@{it.unisa.diem.softeng.Esterno.Aula}!equals@{equals}}
+\index{equals@{equals}!it.unisa.diem.softeng.Esterno.Aula@{it.unisa.diem.softeng.Esterno.Aula}}
+\doxysubsubsection{\texorpdfstring{equals()}{equals()}}
+{\footnotesize\ttfamily \label{a00520_a771ce5437bdac9397142e9990471667e} 
+boolean it.\+unisa.\+diem.\+softeng.\+Esterno.\+Aula.\+equals (\begin{DoxyParamCaption}\item[{Object}]{obj}{}\end{DoxyParamCaption})}
+
+
+
+Verifica l\textquotesingle{}uguaglianza tra due aule confrontando il codice identificativo in modo case-\/insensitive e ignorando gli spazi esterni (A-\/2, DF-\/9). 
+
+
+\begin{DoxyParams}{Parametri}
+{\em obj} & Oggetto da confrontare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Restituisce}
+true se le due aule hanno lo stesso codice normalizzato, false altrimenti. 
+\end{DoxyReturn}
+\Hypertarget{a00520_ae35be4aa8515fd9de9dd33b162266eed}\index{it.unisa.diem.softeng.Esterno.Aula@{it.unisa.diem.softeng.Esterno.Aula}!getCapienza@{getCapienza}}
+\index{getCapienza@{getCapienza}!it.unisa.diem.softeng.Esterno.Aula@{it.unisa.diem.softeng.Esterno.Aula}}
+\doxysubsubsection{\texorpdfstring{getCapienza()}{getCapienza()}}
+{\footnotesize\ttfamily \label{a00520_ae35be4aa8515fd9de9dd33b162266eed} 
+int it.\+unisa.\+diem.\+softeng.\+Esterno.\+Aula.\+get\+Capienza (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Restituisce la capienza massima dell\textquotesingle{}aula. 
+
+\begin{DoxyReturn}{Restituisce}
+Il numero massimo di posti. 
+\end{DoxyReturn}
+\Hypertarget{a00520_ae6b372b1a543ac75c9c3c9b8dba1c910}\index{it.unisa.diem.softeng.Esterno.Aula@{it.unisa.diem.softeng.Esterno.Aula}!getCodice@{getCodice}}
+\index{getCodice@{getCodice}!it.unisa.diem.softeng.Esterno.Aula@{it.unisa.diem.softeng.Esterno.Aula}}
+\doxysubsubsection{\texorpdfstring{getCodice()}{getCodice()}}
+{\footnotesize\ttfamily \label{a00520_ae6b372b1a543ac75c9c3c9b8dba1c910} 
+String it.\+unisa.\+diem.\+softeng.\+Esterno.\+Aula.\+get\+Codice (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Restituisce il codice identificativo dell\textquotesingle{}aula. 
+
+\begin{DoxyReturn}{Restituisce}
+Il codice identificativo univoco. 
+\end{DoxyReturn}
+\Hypertarget{a00520_a70d3cf25bbb5dc1dda206a9f60a59e9b}\index{it.unisa.diem.softeng.Esterno.Aula@{it.unisa.diem.softeng.Esterno.Aula}!getEdificio@{getEdificio}}
+\index{getEdificio@{getEdificio}!it.unisa.diem.softeng.Esterno.Aula@{it.unisa.diem.softeng.Esterno.Aula}}
+\doxysubsubsection{\texorpdfstring{getEdificio()}{getEdificio()}}
+{\footnotesize\ttfamily \label{a00520_a70d3cf25bbb5dc1dda206a9f60a59e9b} 
+String it.\+unisa.\+diem.\+softeng.\+Esterno.\+Aula.\+get\+Edificio (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Restituisce l\textquotesingle{}edificio in cui è ubicata l\textquotesingle{}aula. 
+
+\begin{DoxyReturn}{Restituisce}
+Il nome dell\textquotesingle{}edificio. 
+\end{DoxyReturn}
+\Hypertarget{a00520_a8256053b8e3a39316f1bf8c704e07ef1}\index{it.unisa.diem.softeng.Esterno.Aula@{it.unisa.diem.softeng.Esterno.Aula}!getNome@{getNome}}
+\index{getNome@{getNome}!it.unisa.diem.softeng.Esterno.Aula@{it.unisa.diem.softeng.Esterno.Aula}}
+\doxysubsubsection{\texorpdfstring{getNome()}{getNome()}}
+{\footnotesize\ttfamily \label{a00520_a8256053b8e3a39316f1bf8c704e07ef1} 
+String it.\+unisa.\+diem.\+softeng.\+Esterno.\+Aula.\+get\+Nome (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Restituisce il nome dell\textquotesingle{}aula. 
+
+\begin{DoxyReturn}{Restituisce}
+La denominazione dell\textquotesingle{}aula. 
+\end{DoxyReturn}
+\Hypertarget{a00520_ac0986a6840ae200f0e6a330f8904bfa0}\index{it.unisa.diem.softeng.Esterno.Aula@{it.unisa.diem.softeng.Esterno.Aula}!getPiano@{getPiano}}
+\index{getPiano@{getPiano}!it.unisa.diem.softeng.Esterno.Aula@{it.unisa.diem.softeng.Esterno.Aula}}
+\doxysubsubsection{\texorpdfstring{getPiano()}{getPiano()}}
+{\footnotesize\ttfamily \label{a00520_ac0986a6840ae200f0e6a330f8904bfa0} 
+int it.\+unisa.\+diem.\+softeng.\+Esterno.\+Aula.\+get\+Piano (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Restituisce il piano dell\textquotesingle{}aula. 
+
+\begin{DoxyReturn}{Restituisce}
+Il numero intero rappresentante il piano. 
+\end{DoxyReturn}
+\Hypertarget{a00520_aa0e994d29579be158653c7b47ccac5ce}\index{it.unisa.diem.softeng.Esterno.Aula@{it.unisa.diem.softeng.Esterno.Aula}!hashCode@{hashCode}}
+\index{hashCode@{hashCode}!it.unisa.diem.softeng.Esterno.Aula@{it.unisa.diem.softeng.Esterno.Aula}}
+\doxysubsubsection{\texorpdfstring{hashCode()}{hashCode()}}
+{\footnotesize\ttfamily \label{a00520_aa0e994d29579be158653c7b47ccac5ce} 
+int it.\+unisa.\+diem.\+softeng.\+Esterno.\+Aula.\+hash\+Code (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Calcola il codice hash dell\textquotesingle{}aula basato sul codice identificativo normalizzato (A-\/2). 
+
+\begin{DoxyReturn}{Restituisce}
+Valore intero di hash. 
+\end{DoxyReturn}
+\Hypertarget{a00520_a1cdd95f22d89074296cccd147b0b495e}\index{it.unisa.diem.softeng.Esterno.Aula@{it.unisa.diem.softeng.Esterno.Aula}!setCapienza@{setCapienza}}
+\index{setCapienza@{setCapienza}!it.unisa.diem.softeng.Esterno.Aula@{it.unisa.diem.softeng.Esterno.Aula}}
+\doxysubsubsection{\texorpdfstring{setCapienza()}{setCapienza()}}
+{\footnotesize\ttfamily \label{a00520_a1cdd95f22d89074296cccd147b0b495e} 
+void it.\+unisa.\+diem.\+softeng.\+Esterno.\+Aula.\+set\+Capienza (\begin{DoxyParamCaption}\item[{int}]{capienza}{}\end{DoxyParamCaption})}
+
+
+
+Aggiorna la capienza massima dell\textquotesingle{}aula (IF-\/1.\+2, DF-\/10). 
+
+
+\begin{DoxyParams}{Parametri}
+{\em capienza} & Nuova capienza (intero \texorpdfstring{$>$}{>}= 1). \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00520_a58f5de047865aa588fd81523414f4cbe}\index{it.unisa.diem.softeng.Esterno.Aula@{it.unisa.diem.softeng.Esterno.Aula}!setCodice@{setCodice}}
+\index{setCodice@{setCodice}!it.unisa.diem.softeng.Esterno.Aula@{it.unisa.diem.softeng.Esterno.Aula}}
+\doxysubsubsection{\texorpdfstring{setCodice()}{setCodice()}}
+{\footnotesize\ttfamily \label{a00520_a58f5de047865aa588fd81523414f4cbe} 
+void it.\+unisa.\+diem.\+softeng.\+Esterno.\+Aula.\+set\+Codice (\begin{DoxyParamCaption}\item[{String}]{codice}{}\end{DoxyParamCaption})}
+
+
+
+Aggiorna il codice identificativo dell\textquotesingle{}aula (IF-\/1.\+2, A-\/4). 
+
+
+\begin{DoxyParams}{Parametri}
+{\em codice} & Nuovo codice identificativo. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00520_a6433f09d54d97ca90d4b6b4df87e132d}\index{it.unisa.diem.softeng.Esterno.Aula@{it.unisa.diem.softeng.Esterno.Aula}!setEdificio@{setEdificio}}
+\index{setEdificio@{setEdificio}!it.unisa.diem.softeng.Esterno.Aula@{it.unisa.diem.softeng.Esterno.Aula}}
+\doxysubsubsection{\texorpdfstring{setEdificio()}{setEdificio()}}
+{\footnotesize\ttfamily \label{a00520_a6433f09d54d97ca90d4b6b4df87e132d} 
+void it.\+unisa.\+diem.\+softeng.\+Esterno.\+Aula.\+set\+Edificio (\begin{DoxyParamCaption}\item[{String}]{edificio}{}\end{DoxyParamCaption})}
+
+
+
+Aggiorna l\textquotesingle{}edificio dell\textquotesingle{}aula (IF-\/1.\+2). 
+
+
+\begin{DoxyParams}{Parametri}
+{\em edificio} & Nuovo edificio. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00520_a5d3f4dd95780ae8b8fbe4389ecdcd9ae}\index{it.unisa.diem.softeng.Esterno.Aula@{it.unisa.diem.softeng.Esterno.Aula}!setNome@{setNome}}
+\index{setNome@{setNome}!it.unisa.diem.softeng.Esterno.Aula@{it.unisa.diem.softeng.Esterno.Aula}}
+\doxysubsubsection{\texorpdfstring{setNome()}{setNome()}}
+{\footnotesize\ttfamily \label{a00520_a5d3f4dd95780ae8b8fbe4389ecdcd9ae} 
+void it.\+unisa.\+diem.\+softeng.\+Esterno.\+Aula.\+set\+Nome (\begin{DoxyParamCaption}\item[{String}]{nome}{}\end{DoxyParamCaption})}
+
+
+
+Aggiorna il nome dell\textquotesingle{}aula (IF-\/1.\+2). 
+
+
+\begin{DoxyParams}{Parametri}
+{\em nome} & Nuovo nome dell\textquotesingle{}aula. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00520_a406b2bdbc1ec9204e1b379b1a7bd8954}\index{it.unisa.diem.softeng.Esterno.Aula@{it.unisa.diem.softeng.Esterno.Aula}!setPiano@{setPiano}}
+\index{setPiano@{setPiano}!it.unisa.diem.softeng.Esterno.Aula@{it.unisa.diem.softeng.Esterno.Aula}}
+\doxysubsubsection{\texorpdfstring{setPiano()}{setPiano()}}
+{\footnotesize\ttfamily \label{a00520_a406b2bdbc1ec9204e1b379b1a7bd8954} 
+void it.\+unisa.\+diem.\+softeng.\+Esterno.\+Aula.\+set\+Piano (\begin{DoxyParamCaption}\item[{int}]{piano}{}\end{DoxyParamCaption})}
+
+
+
+Aggiorna il piano dell\textquotesingle{}aula (IF-\/1.\+2, DF-\/11). 
+
+
+\begin{DoxyParams}{Parametri}
+{\em piano} & Nuovo valore del piano. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00520_a2aa45bd9ab59ba0794b10632707c1c40}\index{it.unisa.diem.softeng.Esterno.Aula@{it.unisa.diem.softeng.Esterno.Aula}!toString@{toString}}
+\index{toString@{toString}!it.unisa.diem.softeng.Esterno.Aula@{it.unisa.diem.softeng.Esterno.Aula}}
+\doxysubsubsection{\texorpdfstring{toString()}{toString()}}
+{\footnotesize\ttfamily \label{a00520_a2aa45bd9ab59ba0794b10632707c1c40} 
+String it.\+unisa.\+diem.\+softeng.\+Esterno.\+Aula.\+to\+String (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Restituisce una rappresentazione testuale sintetica dell\textquotesingle{}aula per la GUI e le finestre di conferma (UI-\/10). 
+
+\begin{DoxyReturn}{Restituisce}
+Stringa descrittiva contenente codice, nome, edificio, piano e capienza. 
+\end{DoxyReturn}
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\+\+Esterno/\doxymbox{\hyperlink{a00098}{Aula.\+java}}\end{DoxyCompactItemize}

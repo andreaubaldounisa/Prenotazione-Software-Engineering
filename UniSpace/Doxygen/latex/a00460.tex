@@ -1,0 +1,135 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Validazione.\+Validatore\+Prenotazione}
+\hypertarget{a00460}{}\label{a00460}\index{it.unisa.diem.softeng.Validazione.ValidatorePrenotazione@{it.unisa.diem.softeng.Validazione.ValidatorePrenotazione}}
+
+
+Responsabile della validazione dei dati relativi alle prenotazioni.  
+
+
+
+
+Diagramma delle classi per it.\+unisa.\+diem.\+softeng.\+Validazione.\+Validatore\+Prenotazione
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=234pt]{a00459}
+\end{center}
+\end{figure}
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Validazione.\+Validatore\+Prenotazione:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=234pt]{a00458}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00460_a97d4fa264e3603c1e0413ff9131fa87a}{Validatore\+Prenotazione}} (\doxymbox{\hyperlink{a00492}{Configurazione}} configurazione, Clock clock)
+\begin{DoxyCompactList}\small\item\em Costruttore con parametri per inizializzare il validatore. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00460_a60b51d39923e32f857c4ab14a70e0fad}{valida}} (\doxymbox{\hyperlink{a00255}{Prenotazione}} p)  throws \doxymbox{\hyperlink{a00316}{Prenotazione\+Non\+Valida\+Exception}}     
+\begin{DoxyCompactList}\small\item\em Verifica che la prenotazione rispetti le condizioni previste dall\textquotesingle{}SRS e dalla configurazione. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Membri pubblici ereditati da \doxymbox{\hyperlink{a00456}{it.\+unisa.\+diem.\+softeng.\+Validazione.\+Validatore$<$ Prenotazione $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{a00456_a8e1e993959357f29e41004d279793eac}{valida}} (T elemento)  throws \doxymbox{\hyperlink{a00328}{Validazione\+Exception}}
+\begin{DoxyCompactList}\small\item\em Esegue la validazione dell\textquotesingle{}elemento passato in input. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Responsabile della validazione dei dati relativi alle prenotazioni. 
+
+\begin{DoxySeeAlso}{Si veda anche}
+DF-\/14 
+
+DF-\/15 
+
+DF-\/15.\+1 
+
+DF-\/15.\+2 
+
+DF-\/15.\+3 
+
+DF-\/16 
+
+DF-\/19 
+
+A-\/6 
+\end{DoxySeeAlso}
+\begin{DoxyAuthor}{Autore}
+Andrea Ubaldo Buscetto 
+\end{DoxyAuthor}
+
+
+\label{a00460_doc-constructors}
+\Hypertarget{a00460_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00460_a97d4fa264e3603c1e0413ff9131fa87a}\index{it.unisa.diem.softeng.Validazione.ValidatorePrenotazione@{it.unisa.diem.softeng.Validazione.ValidatorePrenotazione}!ValidatorePrenotazione@{ValidatorePrenotazione}}
+\index{ValidatorePrenotazione@{ValidatorePrenotazione}!it.unisa.diem.softeng.Validazione.ValidatorePrenotazione@{it.unisa.diem.softeng.Validazione.ValidatorePrenotazione}}
+\doxysubsubsection{\texorpdfstring{ValidatorePrenotazione()}{ValidatorePrenotazione()}}
+{\footnotesize\ttfamily \label{a00460_a97d4fa264e3603c1e0413ff9131fa87a} 
+it.\+unisa.\+diem.\+softeng.\+Validazione.\+Validatore\+Prenotazione.\+Validatore\+Prenotazione (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00492}{Configurazione}}}]{configurazione}{, }\item[{Clock}]{clock}{}\end{DoxyParamCaption})}
+
+
+
+Costruttore con parametri per inizializzare il validatore. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em configurazione} & \doxylink{a00492}{Configurazione} contenente periodo accademico, festività e regole. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em clock} & Orologio di riferimento per i controlli temporali. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+configurazione != null \&\& clock != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Viene creata e inizializzata un\textquotesingle{}istanza della classe. L\textquotesingle{}istanza è valorizzata con configurazione e clock forniti. 
+\end{DoxyPostcond}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em Illegal\+Argument\+Exception} & Viene sollevata se le precondizioni non sono soddisfatte. \\
+\hline
+\end{DoxyExceptions}
+
+
+\label{a00460_doc-func-members}
+\Hypertarget{a00460_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00460_a60b51d39923e32f857c4ab14a70e0fad}\index{it.unisa.diem.softeng.Validazione.ValidatorePrenotazione@{it.unisa.diem.softeng.Validazione.ValidatorePrenotazione}!valida@{valida}}
+\index{valida@{valida}!it.unisa.diem.softeng.Validazione.ValidatorePrenotazione@{it.unisa.diem.softeng.Validazione.ValidatorePrenotazione}}
+\doxysubsubsection{\texorpdfstring{valida()}{valida()}}
+{\footnotesize\ttfamily \label{a00460_a60b51d39923e32f857c4ab14a70e0fad} 
+void it.\+unisa.\+diem.\+softeng.\+Validazione.\+Validatore\+Prenotazione.\+valida (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00255}{Prenotazione}}}]{p}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{a00316}{Prenotazione\+Non\+Valida\+Exception}}}
+
+
+
+Verifica che la prenotazione rispetti le condizioni previste dall\textquotesingle{}SRS e dalla configurazione. 
+
+Per le serie ricorrenti valuta le occorrenze settimanali secondo A-\/6 (le sovrapposizioni sono invece gestite da \doxylink{a00412}{Registro\+Prenotazioni}). 
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em p} & \doxylink{a00255}{Prenotazione} da validare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+p != null \&\& this.\+configurazione != null \&\& this.\+clock != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Se p soddisfa DF-\/14, DF-\/15.\+1, DF-\/15.\+2, DF-\/15.\+3 e le regole del periodo accademico/\+festività/\+giorni lavorativi (Lunedì-\/\+Sabato) rispetto a clock (NFC-\/4), termina senza eccezioni; altrimenti solleva \doxylink{a00316}{Prenotazione\+Non\+Valida\+Exception}. 
+\end{DoxyPostcond}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{a00316}{Prenotazione\+Non\+Valida\+Exception}} & Se la prenotazione non è valida. \\
+\hline
+{\em Illegal\+Argument\+Exception} & Se p == null \\
+\hline
+\end{DoxyExceptions}
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\+\+Validazione/\doxymbox{\hyperlink{a00242}{Validatore\+Prenotazione.\+java}}\end{DoxyCompactItemize}

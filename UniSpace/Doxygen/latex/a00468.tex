@@ -1,0 +1,55 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Account\+Controller}
+\hypertarget{a00468}{}\label{a00468}\index{it.unisa.diem.softeng.AccountController@{it.unisa.diem.softeng.AccountController}}
+
+
+Collega \doxylink{a00472}{Account\+View} a \doxylink{a00544}{Gestore\+Account}.  
+
+
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Account\+Controller:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=218pt]{a00466}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00468_adb71c2c26b3cc10279b1b6905053018c}{Account\+Controller}} (\doxymbox{\hyperlink{a00472}{Account\+View}} view, \doxymbox{\hyperlink{a00544}{Gestore\+Account}} model, Runnable apri\+Registrazione)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Collega \doxylink{a00472}{Account\+View} a \doxylink{a00544}{Gestore\+Account}. 
+
+Non cambia scena: lo fa \doxylink{a00572}{Main} osservando account\+Corrente\+Property(), oppure eseguendo apri\+Registrazione, che \doxylink{a00572}{Main} fornisce al costruttore. Gli errori del Model arrivano come \doxylink{a00328}{Validazione\+Exception} (\doxylink{a00292}{Account\+Non\+Valido\+Exception}), \doxylink{a00288}{Accesso\+Negato\+Exception} o \doxylink{a00296}{Archivio\+Exception}: il loro messaggio si mostra con \doxylink{a00508_a17271950e1a66be4468d1a56c16ae538}{Dialoghi.\+mostra\+Errore()}; per ogni altra eccezione si mostra un messaggio generico e l\textquotesingle{}applicazione resta in esecuzione (NFC-\/6). 
+
+\label{a00468_doc-constructors}
+\Hypertarget{a00468_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00468_adb71c2c26b3cc10279b1b6905053018c}\index{it.unisa.diem.softeng.AccountController@{it.unisa.diem.softeng.AccountController}!AccountController@{AccountController}}
+\index{AccountController@{AccountController}!it.unisa.diem.softeng.AccountController@{it.unisa.diem.softeng.AccountController}}
+\doxysubsubsection{\texorpdfstring{AccountController()}{AccountController()}}
+{\footnotesize\ttfamily \label{a00468_adb71c2c26b3cc10279b1b6905053018c} 
+it.\+unisa.\+diem.\+softeng.\+Account\+Controller.\+Account\+Controller (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00472}{Account\+View}}}]{view}{, }\item[{\doxymbox{\hyperlink{a00544}{Gestore\+Account}}}]{model}{, }\item[{Runnable}]{apri\+Registrazione}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parametri}
+{\em view} & scena da collegare \\
+\hline
+{\em model} & gestore degli account \\
+\hline
+{\em apri\+Registrazione} & azione di \doxylink{a00572}{Main} che mostra la scena di registrazione (UI-\/8) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+nessun parametro null 
+\end{DoxyPrecond}
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\doxymbox{\hyperlink{a00005}{Account\+Controller.\+java}}\end{DoxyCompactItemize}

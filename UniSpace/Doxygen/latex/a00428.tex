@@ -1,0 +1,194 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Prenotazione.\+Prenotazione\+Singola}
+\hypertarget{a00428}{}\label{a00428}\index{it.unisa.diem.softeng.Prenotazione.PrenotazioneSingola@{it.unisa.diem.softeng.Prenotazione.PrenotazioneSingola}}
+
+
+Specializzazione di \doxylink{a00420}{Prenotazione}: rappresenta una prenotazione valida una tantum (IF-\/3.\+1 e DF-\/13).  
+
+
+
+
+Diagramma delle classi per it.\+unisa.\+diem.\+softeng.\+Prenotazione.\+Prenotazione\+Singola
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=242pt]{a00427}
+\end{center}
+\end{figure}
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Prenotazione.\+Prenotazione\+Singola:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=242pt]{a00426}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00428_a3e203a9695de89a00889a4da1f0310af}{Prenotazione\+Singola}} (\doxymbox{\hyperlink{a00520}{Aula}} aula, \doxymbox{\hyperlink{a00524}{Docente}} docente, \doxymbox{\hyperlink{a00436}{Tipo\+Attivita}} tipo\+Attivita, String denominazione\+Attivita, \doxymbox{\hyperlink{a00416}{Fascia\+Oraria}} fascia\+Oraria, Local\+Date data\+Inizio)
+\begin{DoxyCompactList}\small\item\em Costruttore con parametri per una prenotazione singola. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{a00428_a11c44b8cc9e62f8ad87485fb8ccd88ab}{Prenotazione\+Singola}} (UUID id, \doxymbox{\hyperlink{a00520}{Aula}} aula, \doxymbox{\hyperlink{a00524}{Docente}} docente, \doxymbox{\hyperlink{a00436}{Tipo\+Attivita}} tipo\+Attivita, String denominazione\+Attivita, \doxymbox{\hyperlink{a00416}{Fascia\+Oraria}} fascia\+Oraria, Local\+Date data\+Inizio)
+\item 
+boolean \doxymbox{\hyperlink{a00428_a7fe92079c0644e1b97c8af726f3cbfb8}{is\+Ricorrente}} ()
+\begin{DoxyCompactList}\small\item\em Indica se la prenotazione è ricorrente. \end{DoxyCompactList}\item 
+Sorted\+Set$<$ Local\+Date $>$ \doxymbox{\hyperlink{a00428_aa83de507a862e663ad9f0167970112fb}{get\+Date\+Occorrenze}} ()
+\begin{DoxyCompactList}\small\item\em Restituisce l\textquotesingle{}insieme ordinato contenente esclusivamente la data di inizio. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Membri pubblici ereditati da \doxymbox{\hyperlink{a00420}{it.\+unisa.\+diem.\+softeng.\+Prenotazione.\+Prenotazione}}}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00420_a5fe2c4299a951a20ec24bf1fdc74dde8}{Prenotazione}} (\doxymbox{\hyperlink{a00520}{Aula}} aula, \doxymbox{\hyperlink{a00524}{Docente}} docente, \doxymbox{\hyperlink{a00436}{Tipo\+Attivita}} tipo\+Attivita, String denominazione\+Attivita, \doxymbox{\hyperlink{a00416}{Fascia\+Oraria}} fascia\+Oraria, Local\+Date data\+Inizio)  throws Illegal\+Argument\+Exception      
+\begin{DoxyCompactList}\small\item\em Costruttore con parametri per inizializzare gli attributi comuni di una prenotazione. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{a00420_a014cb9bd791d3216a42ece612b604f66}{Prenotazione}} (UUID id, \doxymbox{\hyperlink{a00520}{Aula}} aula, \doxymbox{\hyperlink{a00524}{Docente}} docente, \doxymbox{\hyperlink{a00436}{Tipo\+Attivita}} tipo\+Attivita, String denominazione\+Attivita, \doxymbox{\hyperlink{a00416}{Fascia\+Oraria}} fascia\+Oraria, Local\+Date data\+Inizio)  throws Illegal\+Argument\+Exception      
+\begin{DoxyCompactList}\small\item\em Costruttore con identificatore già assegnato, serve per mantenere coerenza con le operazioni di lettura/\+scrittura su archivi. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{a00520}{Aula}} \doxymbox{\hyperlink{a00420_a17d9916476f8603e3743619686bbce65}{get\+Aula}} ()
+\begin{DoxyCompactList}\small\item\em Getter dell\textquotesingle{}aula associata alla prenotazione. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{a00524}{Docente}} \doxymbox{\hyperlink{a00420_a229aba206c7a1040b8ca472692f348ce}{get\+Docente}} ()
+\begin{DoxyCompactList}\small\item\em Getter del docente associato alla prenotazione. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{a00436}{Tipo\+Attivita}} \doxymbox{\hyperlink{a00420_aee2079be0136eccbfc10cdcee7582a38}{get\+Tipo\+Attivita}} ()
+\begin{DoxyCompactList}\small\item\em Getter del tipo di attività che verrà svolta. \end{DoxyCompactList}\item 
+String \doxymbox{\hyperlink{a00420_ace6cebedb3863bc1c6fc6c14ccac37aa}{get\+Denominazione\+Attivita}} ()
+\begin{DoxyCompactList}\small\item\em Getter della denominazione dell\textquotesingle{}attività. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{a00416}{Fascia\+Oraria}} \doxymbox{\hyperlink{a00420_a01940a1a79e9f1a878974ece3f410383}{get\+Fascia\+Oraria}} ()
+\begin{DoxyCompactList}\small\item\em Getter della fascia oraria. \end{DoxyCompactList}\item 
+Local\+Date \doxymbox{\hyperlink{a00420_a2750f695faf9dcdee55cd89455f6e514}{get\+Data\+Inizio}} ()
+\begin{DoxyCompactList}\small\item\em Getter della data di inizio prenotazione. \end{DoxyCompactList}\item 
+UUID \doxymbox{\hyperlink{a00420_ad9feab62d1b06290251d94c4f82652f5}{get\+Id}} ()
+\begin{DoxyCompactList}\small\item\em Getter dell\textquotesingle{}id associato alla prenotazione. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{a00432}{Stato\+Prenotazione}} \doxymbox{\hyperlink{a00420_a5f08ed4b34bcbece7752c324c08053f2}{get\+Stato}} (Clock clock)
+\begin{DoxyCompactList}\small\item\em Determina lo stato della prenotazione intesa nel suo complesso. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{a00432}{Stato\+Prenotazione}} \doxymbox{\hyperlink{a00420_a0f35780e2bdb681595bff34f3f16b987}{get\+Stato}} (Local\+Date data, Clock clock)
+\begin{DoxyCompactList}\small\item\em Determina lo stato di una occorrenza che si svolge nella data specificata. \end{DoxyCompactList}\item 
+boolean \doxymbox{\hyperlink{a00420_a8b7160f2c6cea28480b9ef99b7793a2f}{si\+Sovrappone}} (\doxymbox{\hyperlink{a00420_a5fe2c4299a951a20ec24bf1fdc74dde8}{Prenotazione}} other\+Prenotazione)
+\begin{DoxyCompactList}\small\item\em Verifica se la prenotazione corrente si sovrappone temporalmente (data e ora) con un\textquotesingle{}altra. \end{DoxyCompactList}\item 
+boolean \doxymbox{\hyperlink{a00420_afaf5343f79b77c76c587fbf7f3ae1c0d}{equals}} (Object obj)
+\begin{DoxyCompactList}\small\item\em Verifica se la prenotazione corrente è uguale, secondo l\textquotesingle{}id, con l\textquotesingle{}oggetto passato in input. \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{a00420_a6ec70b4bee37f88d0c72e12cbb3e1a9f}{hash\+Code}} ()
+\begin{DoxyCompactList}\small\item\em Restituisce l\textquotesingle{}hash code della prenotazione corrente basato sull\textquotesingle{}id. \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{a00420_aa196aee4daf156561e1fecd0a5c8b26e}{compare\+To}} (\doxymbox{\hyperlink{a00420_a5fe2c4299a951a20ec24bf1fdc74dde8}{Prenotazione}} b)
+\begin{DoxyCompactList}\small\item\em Confronta per id. \end{DoxyCompactList}\item 
+String \doxymbox{\hyperlink{a00420_a5c44fcdf9ff5f1fa52da040e4b153ed7}{to\+String}} ()
+\begin{DoxyCompactList}\small\item\em Produce una rappresentazione testuale della prenotazione. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Specializzazione di \doxylink{a00420}{Prenotazione}: rappresenta una prenotazione valida una tantum (IF-\/3.\+1 e DF-\/13). 
+
+\begin{DoxyInvariant}{Invariante}
+!is\+Ricorrente() \&\& \doxylink{a00428_aa83de507a862e663ad9f0167970112fb}{get\+Date\+Occorrenze()}.size() \texorpdfstring{$<$}{<}= 1 
+\end{DoxyInvariant}
+\begin{DoxySeeAlso}{Si veda anche}
+DF-\/13 
+
+DF-\/14 
+
+IF-\/3.\+1 
+
+IF-\/3.\+4 
+\end{DoxySeeAlso}
+\begin{DoxyAuthor}{Autore}
+Andrea Ubaldo Buscetto 
+\end{DoxyAuthor}
+
+
+\label{a00428_doc-constructors}
+\Hypertarget{a00428_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00428_a3e203a9695de89a00889a4da1f0310af}\index{it.unisa.diem.softeng.Prenotazione.PrenotazioneSingola@{it.unisa.diem.softeng.Prenotazione.PrenotazioneSingola}!PrenotazioneSingola@{PrenotazioneSingola}}
+\index{PrenotazioneSingola@{PrenotazioneSingola}!it.unisa.diem.softeng.Prenotazione.PrenotazioneSingola@{it.unisa.diem.softeng.Prenotazione.PrenotazioneSingola}}
+\doxysubsubsection{\texorpdfstring{PrenotazioneSingola()}{PrenotazioneSingola()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{a00428_a3e203a9695de89a00889a4da1f0310af} 
+it.\+unisa.\+diem.\+softeng.\+Prenotazione.\+Prenotazione\+Singola.\+Prenotazione\+Singola (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00520}{Aula}}}]{aula}{, }\item[{\doxymbox{\hyperlink{a00524}{Docente}}}]{docente}{, }\item[{\doxymbox{\hyperlink{a00436}{Tipo\+Attivita}}}]{tipo\+Attivita}{, }\item[{String}]{denominazione\+Attivita}{, }\item[{\doxymbox{\hyperlink{a00416}{Fascia\+Oraria}}}]{fascia\+Oraria}{, }\item[{Local\+Date}]{data\+Inizio}{}\end{DoxyParamCaption})}
+
+
+
+Costruttore con parametri per una prenotazione singola. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em aula} & \doxylink{a00520}{Aula} da prenotare. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em docente} & \doxylink{a00524}{Docente} richiedente la prenotazione. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em tipo\+Attivita} & Tipologia di attività svolta. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em denominazione\+Attivita} & Dettagli aggiuntivi sull\textquotesingle{}attività. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em fascia\+Oraria} & Fascia oraria della prenotazione. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em data\+Inizio} & Data di svolgimento della prenotazione. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+Valgono le precondizioni del costruttore di \doxylink{a00420}{Prenotazione} (DF-\/13, DF-\/14). 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+L\textquotesingle{}istanza di \doxylink{a00428}{Prenotazione\+Singola} è inizializzata con i dati forniti e un proprio id univoco. 
+\end{DoxyPostcond}
+\Hypertarget{a00428_a11c44b8cc9e62f8ad87485fb8ccd88ab}\index{it.unisa.diem.softeng.Prenotazione.PrenotazioneSingola@{it.unisa.diem.softeng.Prenotazione.PrenotazioneSingola}!PrenotazioneSingola@{PrenotazioneSingola}}
+\index{PrenotazioneSingola@{PrenotazioneSingola}!it.unisa.diem.softeng.Prenotazione.PrenotazioneSingola@{it.unisa.diem.softeng.Prenotazione.PrenotazioneSingola}}
+\doxysubsubsection{\texorpdfstring{PrenotazioneSingola()}{PrenotazioneSingola()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{a00428_a11c44b8cc9e62f8ad87485fb8ccd88ab} 
+it.\+unisa.\+diem.\+softeng.\+Prenotazione.\+Prenotazione\+Singola.\+Prenotazione\+Singola (\begin{DoxyParamCaption}\item[{UUID}]{id}{, }\item[{\doxymbox{\hyperlink{a00520}{Aula}}}]{aula}{, }\item[{\doxymbox{\hyperlink{a00524}{Docente}}}]{docente}{, }\item[{\doxymbox{\hyperlink{a00436}{Tipo\+Attivita}}}]{tipo\+Attivita}{, }\item[{String}]{denominazione\+Attivita}{, }\item[{\doxymbox{\hyperlink{a00416}{Fascia\+Oraria}}}]{fascia\+Oraria}{, }\item[{Local\+Date}]{data\+Inizio}{}\end{DoxyParamCaption})}
+
+
+
+\label{a00428_doc-func-members}
+\Hypertarget{a00428_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00428_aa83de507a862e663ad9f0167970112fb}\index{it.unisa.diem.softeng.Prenotazione.PrenotazioneSingola@{it.unisa.diem.softeng.Prenotazione.PrenotazioneSingola}!getDateOccorrenze@{getDateOccorrenze}}
+\index{getDateOccorrenze@{getDateOccorrenze}!it.unisa.diem.softeng.Prenotazione.PrenotazioneSingola@{it.unisa.diem.softeng.Prenotazione.PrenotazioneSingola}}
+\doxysubsubsection{\texorpdfstring{getDateOccorrenze()}{getDateOccorrenze()}}
+{\footnotesize\ttfamily \label{a00428_aa83de507a862e663ad9f0167970112fb} 
+Sorted\+Set$<$ Local\+Date $>$ it.\+unisa.\+diem.\+softeng.\+Prenotazione.\+Prenotazione\+Singola.\+get\+Date\+Occorrenze (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Restituisce l\textquotesingle{}insieme ordinato contenente esclusivamente la data di inizio. 
+
+E\textquotesingle{} l\textquotesingle{}override del metodo della superclasse. \begin{DoxyInvariant}{Invariante}
+get\+Date\+Occorrente().size() == 1 
+\end{DoxyInvariant}
+\begin{DoxyPrecond}{Precondizione}
+\doxylink{a00420_a2750f695faf9dcdee55cd89455f6e514}{get\+Data\+Inizio()} != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato dell\textquotesingle{}oggetto non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+Set ordinato con la sola data\+Inizio. 
+\end{DoxyReturn}
+
+
+Reimplementa \doxymbox{\hyperlink{a00420_a04ca2f605f1fa00eaf6a4900e87bc967}{it.\+unisa.\+diem.\+softeng.\+Prenotazione.\+Prenotazione}}.
+
+\Hypertarget{a00428_a7fe92079c0644e1b97c8af726f3cbfb8}\index{it.unisa.diem.softeng.Prenotazione.PrenotazioneSingola@{it.unisa.diem.softeng.Prenotazione.PrenotazioneSingola}!isRicorrente@{isRicorrente}}
+\index{isRicorrente@{isRicorrente}!it.unisa.diem.softeng.Prenotazione.PrenotazioneSingola@{it.unisa.diem.softeng.Prenotazione.PrenotazioneSingola}}
+\doxysubsubsection{\texorpdfstring{isRicorrente()}{isRicorrente()}}
+{\footnotesize\ttfamily \label{a00428_a7fe92079c0644e1b97c8af726f3cbfb8} 
+boolean it.\+unisa.\+diem.\+softeng.\+Prenotazione.\+Prenotazione\+Singola.\+is\+Ricorrente (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Indica se la prenotazione è ricorrente. 
+
+E\textquotesingle{} l\textquotesingle{}override del metodo della superclasse. \begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato dell\textquotesingle{}oggetto non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+false. 
+\end{DoxyReturn}
+
+
+Reimplementa \doxymbox{\hyperlink{a00420_a35e7c26abd3330bd90b449cc6199c085}{it.\+unisa.\+diem.\+softeng.\+Prenotazione.\+Prenotazione}}.
+
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\+\+Prenotazione/\doxymbox{\hyperlink{a00203}{Prenotazione\+Singola.\+java}}\end{DoxyCompactItemize}

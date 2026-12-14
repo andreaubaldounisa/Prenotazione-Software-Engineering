@@ -1,0 +1,120 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Archivio\+Configurazione\+File}
+\hypertarget{a00264}{}\label{a00264}\index{it.unisa.diem.softeng.ArchivioConfigurazioneFile@{it.unisa.diem.softeng.ArchivioConfigurazioneFile}}
+
+
+Salva e carica la configurazione su un file locale (DF-\/16, DF-\/17).  
+
+
+
+
+Diagramma delle classi per it.\+unisa.\+diem.\+softeng.\+Archivio\+Configurazione\+File
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=237pt]{a00263}
+\end{center}
+\end{figure}
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Archivio\+Configurazione\+File:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=237pt]{a00262}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00264_a0ec65e0274315b80563b7899d2720a9b}{Archivio\+Configurazione\+File}} (File file\+Archivio)
+\item 
+void \doxymbox{\hyperlink{a00264_ace698f475de79ffd8f9d25518fe68a67}{salva}} (\doxymbox{\hyperlink{a00492}{Configurazione}} dati)  throws \doxymbox{\hyperlink{a00296}{Archivio\+Exception}} 
+\begin{DoxyCompactList}\small\item\em Sovrascrive il file con periodo, festività e dominio. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{a00492}{Configurazione}} \doxymbox{\hyperlink{a00264_a3463cc0652c99dff71e1e9d14467d75a}{carica}} ()  throws \doxymbox{\hyperlink{a00296}{Archivio\+Exception}} 
+\end{DoxyCompactItemize}
+\doxysubsection*{Membri pubblici ereditati da \doxymbox{\hyperlink{a00400}{it.\+unisa.\+diem.\+softeng.\+Persistenza.\+Archivio$<$ T $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{a00400_abaf8c38f478f51492d75b3aa5711a3fb}{salva}} (T dati)  throws \doxymbox{\hyperlink{a00296}{Archivio\+Exception}}
+\begin{DoxyCompactList}\small\item\em Salva persistentemente i dati ricevuti in input. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Salva e carica la configurazione su un file locale (DF-\/16, DF-\/17). 
+
+Valgono le regole comuni dei file dell\textquotesingle{}archivio descritte in \doxylink{a00476}{Archivio\+Account\+File} (NFC-\/14, NFC-\/17, NFC-\/20, NFC-\/21). Per ricostruire la configurazione usa i metodi imposta\texorpdfstring{$\ast$}{*}() di \doxylink{a00492}{Configurazione}, visibili nel package: per questo la classe deve stare nello stesso package di \doxylink{a00492}{Configurazione}.
+
+Formato (date ISO aaaa-\/mm-\/gg; riga vuota per un valore non impostato): riga 1 inizio del periodo, riga 2 fine del periodo, riga 3 dominio e-\/mail, riga 4 numero N di festività, seguite da N righe con le festività. 
+
+\label{a00264_doc-constructors}
+\Hypertarget{a00264_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00264_a0ec65e0274315b80563b7899d2720a9b}\index{it.unisa.diem.softeng.ArchivioConfigurazioneFile@{it.unisa.diem.softeng.ArchivioConfigurazioneFile}!ArchivioConfigurazioneFile@{ArchivioConfigurazioneFile}}
+\index{ArchivioConfigurazioneFile@{ArchivioConfigurazioneFile}!it.unisa.diem.softeng.ArchivioConfigurazioneFile@{it.unisa.diem.softeng.ArchivioConfigurazioneFile}}
+\doxysubsubsection{\texorpdfstring{ArchivioConfigurazioneFile()}{ArchivioConfigurazioneFile()}}
+{\footnotesize\ttfamily \label{a00264_a0ec65e0274315b80563b7899d2720a9b} 
+it.\+unisa.\+diem.\+softeng.\+Archivio\+Configurazione\+File.\+Archivio\+Configurazione\+File (\begin{DoxyParamCaption}\item[{File}]{file\+Archivio}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parametri}
+{\em file\+Archivio} & file della configurazione \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+file\+Archivio non null 
+\end{DoxyPrecond}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em Illegal\+Argument\+Exception} & se file\+Archivio è null \\
+\hline
+\end{DoxyExceptions}
+
+
+\label{a00264_doc-func-members}
+\Hypertarget{a00264_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00264_a3463cc0652c99dff71e1e9d14467d75a}\index{it.unisa.diem.softeng.ArchivioConfigurazioneFile@{it.unisa.diem.softeng.ArchivioConfigurazioneFile}!carica@{carica}}
+\index{carica@{carica}!it.unisa.diem.softeng.ArchivioConfigurazioneFile@{it.unisa.diem.softeng.ArchivioConfigurazioneFile}}
+\doxysubsubsection{\texorpdfstring{carica()}{carica()}}
+{\footnotesize\ttfamily \label{a00264_a3463cc0652c99dff71e1e9d14467d75a} 
+\doxymbox{\hyperlink{a00492}{Configurazione}} it.\+unisa.\+diem.\+softeng.\+Archivio\+Configurazione\+File.\+carica (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{a00296}{Archivio\+Exception}}}
+
+\begin{DoxyReturn}{Restituisce}
+la configurazione salvata; se il file non esiste, una configurazione con periodo e dominio non impostati (primo avvio, NFC-\/18) 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{a00296}{Archivio\+Exception}} & se il file è illeggibile o non conforme (NFC-\/19): date inesistenti, fine non successiva all\textquotesingle{}inizio (DF-\/16.\+1), un solo estremo del periodo, festività senza periodo, dominio non valido, righe mancanti o in eccesso \\
+\hline
+\end{DoxyExceptions}
+
+
+Implementa \doxymbox{\hyperlink{a00400_ae21572dbe7ce5aa6cdd70d3e69b3605b}{it.\+unisa.\+diem.\+softeng.\+Persistenza.\+Archivio$<$ T $>$}}.
+
+\Hypertarget{a00264_ace698f475de79ffd8f9d25518fe68a67}\index{it.unisa.diem.softeng.ArchivioConfigurazioneFile@{it.unisa.diem.softeng.ArchivioConfigurazioneFile}!salva@{salva}}
+\index{salva@{salva}!it.unisa.diem.softeng.ArchivioConfigurazioneFile@{it.unisa.diem.softeng.ArchivioConfigurazioneFile}}
+\doxysubsubsection{\texorpdfstring{salva()}{salva()}}
+{\footnotesize\ttfamily \label{a00264_ace698f475de79ffd8f9d25518fe68a67} 
+void it.\+unisa.\+diem.\+softeng.\+Archivio\+Configurazione\+File.\+salva (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00492}{Configurazione}}}]{dati}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{a00296}{Archivio\+Exception}}}
+
+
+
+Sovrascrive il file con periodo, festività e dominio. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em dati} & configurazione da salvare \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{a00296}{Archivio\+Exception}} & se la scrittura fallisce; il file resta nella versione precedente (NFC-\/17) \\
+\hline
+\end{DoxyExceptions}
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\doxymbox{\hyperlink{a00014}{Archivio\+Configurazione\+File.\+java}}\end{DoxyCompactItemize}

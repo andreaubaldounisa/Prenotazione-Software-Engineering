@@ -1,0 +1,119 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Eccezioni.\+Archivio\+Exception}
+\hypertarget{a00296}{}\label{a00296}\index{it.unisa.diem.softeng.Eccezioni.ArchivioException@{it.unisa.diem.softeng.Eccezioni.ArchivioException}}
+
+
+Eccezione legata ad anomalie durante le operazioni di persistenza e archivio (cfr.  
+
+
+
+
+Diagramma delle classi per it.\+unisa.\+diem.\+softeng.\+Eccezioni.\+Archivio\+Exception
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=228pt]{a00295}
+\end{center}
+\end{figure}
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Eccezioni.\+Archivio\+Exception:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=228pt]{a00294}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00296_aba948315bb22f637d965dedfe65fe3b0}{Archivio\+Exception}} ()
+\begin{DoxyCompactList}\small\item\em Costruttore dell\textquotesingle{}eccezione. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{a00296_aa092d730edc818fa22f5fce2d9006b46}{Archivio\+Exception}} (String msg)
+\begin{DoxyCompactList}\small\item\em Costruttore con messaggio descrittivo. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{a00296_ae0520587767772f6dd93c66c9b0fcf82}{Archivio\+Exception}} (String msg, Throwable causa)
+\begin{DoxyCompactList}\small\item\em Costruttore che conserva l\textquotesingle{}errore originale. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Eccezione legata ad anomalie durante le operazioni di persistenza e archivio (cfr. 
+
+DF-\/17). Il messaggio è in italiano e privo di dettagli tecnici: il \doxylink{a00249}{Controller} lo mostra così com\textquotesingle{}è con \doxylink{a00508_a17271950e1a66be4468d1a56c16ae538}{Dialoghi.\+mostra\+Errore()}. \begin{DoxySeeAlso}{Si veda anche}
+DF-\/17 
+
+NFC-\/17 
+
+NFC-\/19 
+
+NFC-\/5 
+
+NFC-\/6 
+\end{DoxySeeAlso}
+\begin{DoxyAuthor}{Autore}
+Andrea Ubaldo Buscetto 
+\end{DoxyAuthor}
+
+
+\label{a00296_doc-constructors}
+\Hypertarget{a00296_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00296_aba948315bb22f637d965dedfe65fe3b0}\index{it.unisa.diem.softeng.Eccezioni.ArchivioException@{it.unisa.diem.softeng.Eccezioni.ArchivioException}!ArchivioException@{ArchivioException}}
+\index{ArchivioException@{ArchivioException}!it.unisa.diem.softeng.Eccezioni.ArchivioException@{it.unisa.diem.softeng.Eccezioni.ArchivioException}}
+\doxysubsubsection{\texorpdfstring{ArchivioException()}{ArchivioException()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
+{\footnotesize\ttfamily \label{a00296_aba948315bb22f637d965dedfe65fe3b0} 
+it.\+unisa.\+diem.\+softeng.\+Eccezioni.\+Archivio\+Exception.\+Archivio\+Exception (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Costruttore dell\textquotesingle{}eccezione. 
+
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Crea un\textquotesingle{}istanza della classe senza messaggio descrittivo. 
+\end{DoxyPostcond}
+\Hypertarget{a00296_aa092d730edc818fa22f5fce2d9006b46}\index{it.unisa.diem.softeng.Eccezioni.ArchivioException@{it.unisa.diem.softeng.Eccezioni.ArchivioException}!ArchivioException@{ArchivioException}}
+\index{ArchivioException@{ArchivioException}!it.unisa.diem.softeng.Eccezioni.ArchivioException@{it.unisa.diem.softeng.Eccezioni.ArchivioException}}
+\doxysubsubsection{\texorpdfstring{ArchivioException()}{ArchivioException()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+{\footnotesize\ttfamily \label{a00296_aa092d730edc818fa22f5fce2d9006b46} 
+it.\+unisa.\+diem.\+softeng.\+Eccezioni.\+Archivio\+Exception.\+Archivio\+Exception (\begin{DoxyParamCaption}\item[{String}]{msg}{}\end{DoxyParamCaption})}
+
+
+
+Costruttore con messaggio descrittivo. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em msg} & Messaggio di errore. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Crea un\textquotesingle{}istanza della classe con un messaggio di errore associato. 
+\end{DoxyPostcond}
+\Hypertarget{a00296_ae0520587767772f6dd93c66c9b0fcf82}\index{it.unisa.diem.softeng.Eccezioni.ArchivioException@{it.unisa.diem.softeng.Eccezioni.ArchivioException}!ArchivioException@{ArchivioException}}
+\index{ArchivioException@{ArchivioException}!it.unisa.diem.softeng.Eccezioni.ArchivioException@{it.unisa.diem.softeng.Eccezioni.ArchivioException}}
+\doxysubsubsection{\texorpdfstring{ArchivioException()}{ArchivioException()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily \label{a00296_ae0520587767772f6dd93c66c9b0fcf82} 
+it.\+unisa.\+diem.\+softeng.\+Eccezioni.\+Archivio\+Exception.\+Archivio\+Exception (\begin{DoxyParamCaption}\item[{String}]{msg}{, }\item[{Throwable}]{causa}{}\end{DoxyParamCaption})}
+
+
+
+Costruttore che conserva l\textquotesingle{}errore originale. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em msg} & Messaggio per l\textquotesingle{}utente. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em causa} & Eccezione che ha provocato l\textquotesingle{}errore. \\
+\hline
+\end{DoxyParams}
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\+\+Eccezioni/\doxymbox{\hyperlink{a00065}{Archivio\+Exception.\+java}}\end{DoxyCompactItemize}

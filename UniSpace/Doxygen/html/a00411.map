@@ -1,0 +1,5 @@
+<map id="it.unisa.diem.softeng.Persistenza.RegistroPrenotazioni" name="it.unisa.diem.softeng.Persistenza.RegistroPrenotazioni">
+<area shape="rect" id="Node000001" title="Gestisce centralmente le prenotazioni in memoria e coordina validazione, sovrapposizioni e persistenz..." alt="" coords="5,139,226,480"/>
+<area shape="rect" id="Node000002" href="$a00284.html" title="Con cui la configurazione chiede alle prenotazioni se un nuovo periodo è accettabile (IF&#45;4...." alt="" coords="22,5,210,91"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,103,118,139,113,139,115,108"/>
+</map>
