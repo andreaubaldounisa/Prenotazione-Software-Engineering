@@ -12,6 +12,7 @@ import java.io.File;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Disabled;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -82,9 +83,10 @@ public class NotificaEmailTest
     }
     
     /**
-     * @brief Verifica id inviaRicevuta().
-     * @post Il test ha successo se viene sollevata un'eccezione.
+     * @brief Verifica di inviaRicevuta().
+     * @post Il test ha successo se viene inviata l'e-mail.
      */
+    @Disabled("Richiede la password SMTP reale, che non è nel repository (NFC-28)")
     @Test
     void inviaRicevuta2() 
     {
