@@ -6,6 +6,7 @@
 package  it.unisa.diem.softeng;
 
 import java.util.List;
+import javafx.scene.Parent;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
@@ -54,11 +55,17 @@ public class DocenteView extends BorderPane {
      */
     public DocenteView() {
         setStyle("-fx-background-color: #f8fafc; -fx-font-family: 'Segoe UI', 'Inter', sans-serif;");
-       // setLeft(buildSidebar());
         setCenter(buildMainContent());
-        setBottom(buildBottomStatusBar());
         configureTable();
         bindViewActions();
+    }
+    
+    /**
+     * @brief Restituisce il nodo radice della vista da collegare alla Scene nel main.
+     * @return Il nodo radice di tipo Parent (questa stessa istanza di BorderPane).
+     */
+    public Parent getRoot() {
+        return this;
     }
 
     /**
@@ -114,112 +121,6 @@ public class DocenteView extends BorderPane {
      */
     public void mostraStato(String messaggio) {
         lblStatusPill.setText(messaggio);
-    }
-
-    private ImageView createUniSpaceLogoView() {
-        if (UNISPACE_LOGO_URL == null || UNISPACE_LOGO_URL.trim().isEmpty()) {
-            return null;
-        }
-        try {
-            Image img = new Image(UNISPACE_LOGO_URL, 34, 34, true, true, true);
-            ImageView logoView = new ImageView(img);
-            logoView.setFitWidth(34);
-            logoView.setFitHeight(34);
-            logoView.setPreserveRatio(true);
-            return logoView;
-        } catch (Exception ex) {
-            return null;
-        }
-    }
-
-    private VBox buildSidebar() {
-        VBox sidebar = new VBox(12);
-        sidebar.setPrefWidth(220);
-        sidebar.setPadding(new Insets(18, 14, 18, 14));
-        sidebar.setStyle("-fx-background-color: #ffffff; -fx-border-color: #e5e7eb; -fx-border-width: 0 1 0 0;");
-
-        HBox brandBox = new HBox(10);
-        brandBox.setAlignment(Pos.CENTER_LEFT);
-
-        ImageView logoImg = createUniSpaceLogoView();
-        if (logoImg != null) {
-            brandBox.getChildren().add(logoImg);
-        } else {
-            StackPane fallbackBadge = new StackPane();
-            fallbackBadge.setPrefSize(34, 34);
-            fallbackBadge.setStyle("-fx-background-color: #1d4ed8; -fx-background-radius: 8;");
-            Label badgeText = new Label("US");
-            badgeText.setStyle("-fx-text-fill: #ffffff; -fx-font-weight: bold;");
-            fallbackBadge.getChildren().add(badgeText);
-            brandBox.getChildren().add(fallbackBadge);
-        }
-
-        Label brandName = new Label("UniSpace");
-        brandName.setStyle("-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #0f172a;");
-        brandBox.getChildren().add(brandName);
-
-        Button btnDashboard = createNavButton("◦  Dashboard Home", false);
-        Label lblPrenotazioni = createSectionLabel("GESTIONE PRENOTAZIONI");
-        Button btnPrenotazioni = createNavButton("🗓  Prenotazioni e Disponibilità", false);
-        Label lblAnagrafiche = createSectionLabel("ANAGRAFICHE");
-        Button btnAule = createNavButton("⊞  Gestione Aule", false);
-        Button btnDocenti = createNavButton("👤  Gestione Docenti", true);
-
-        Region spacer = new Region();
-        VBox.setVgrow(spacer, Priority.ALWAYS);
-
-        Label lblLocalData = new Label("●  Sistema Attivo (Dati locali)");
-        lblLocalData.setMaxWidth(Double.MAX_VALUE);
-        lblLocalData.setPadding(new Insets(8, 10, 8, 10));
-        lblLocalData.setStyle(
-                "-fx-background-color: #ecfdf5; "
-                + "-fx-text-fill: #047857; "
-                + "-fx-font-size: 11px; "
-                + "-fx-font-weight: bold; "
-                + "-fx-background-radius: 6;"
-        );
-
-        sidebar.getChildren().addAll(
-                brandBox,
-                btnDashboard,
-                lblPrenotazioni,
-                btnPrenotazioni,
-                lblAnagrafiche,
-                btnAule,
-                btnDocenti,
-                spacer,
-                lblLocalData
-        );
-        return sidebar;
-    }
-
-    private Label createSectionLabel(String text) {
-        Label lbl = new Label(text);
-        lbl.setPadding(new Insets(10, 8, 2, 8));
-        lbl.setStyle("-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #94a3b8;");
-        return lbl;
-    }
-
-    private Button createNavButton(String text, boolean active) {
-        Button btn = new Button(text);
-        btn.setMaxWidth(Double.MAX_VALUE);
-        btn.setAlignment(Pos.CENTER_LEFT);
-        btn.setPadding(new Insets(9, 10, 9, 10));
-        if (active) {
-            btn.setStyle(
-                    "-fx-background-color: #eff6ff; "
-                    + "-fx-text-fill: #1d4ed8; "
-                    + "-fx-font-weight: bold; "
-                    + "-fx-background-radius: 6;"
-            );
-        } else {
-            btn.setStyle(
-                    "-fx-background-color: transparent; "
-                    + "-fx-text-fill: #475569; "
-                    + "-fx-background-radius: 6;"
-            );
-        }
-        return btn;
     }
 
     private VBox buildMainContent() {
@@ -413,21 +314,6 @@ public class DocenteView extends BorderPane {
                 + "-fx-background-radius: 6;"
         );
         return new VBox(5, lbl, field);
-    }
-
-    private StackPane buildBottomStatusBar() {
-        StackPane bar = new StackPane();
-        bar.setPadding(new Insets(6, 16, 12, 16));
-        lblStatusPill.setPadding(new Insets(6, 16, 6, 16));
-        lblStatusPill.setStyle(
-                "-fx-background-color: #1e293b; "
-                + "-fx-text-fill: #ffffff; "
-                + "-fx-font-size: 12px; "
-                + "-fx-font-weight: bold; "
-                + "-fx-background-radius: 20;"
-        );
-        bar.getChildren().add(lblStatusPill);
-        return bar;
     }
 
     private void bindViewActions() {

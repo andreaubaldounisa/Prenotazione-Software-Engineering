@@ -302,7 +302,7 @@ public class Main extends Application {
         // DocenteView è già un nodo (estende BorderPane); Dialoghi ha solo metodi statici, quindi null
         DocenteView vista = new DocenteView();
         new DocenteController(vista, archivioDocenti, archivioPrenotazioni, registroPrenotazioni, null);
-        return vista;
+        return vista.getRoot();
     }
     
     // UC-02 chiesto dall'amministratore: la registrazione si apre dentro la Home e, al termine,
