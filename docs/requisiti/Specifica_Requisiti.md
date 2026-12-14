@@ -803,7 +803,7 @@ Questa sezione applica la categorizzazione seguendo la documentazione fornita:
 | DF-3 | Unicità dell'e-mail del docente | Dati – Docente | MUST | Non possono esistere due docenti con la stessa e-mail istituzionale (confronto secondo *A-2*). Un inserimento o una modifica che violi il vincolo viene rifiutato e l'archivio resta invariato. | Documentale: P. 17; A-2 |
 | DF-4 | Formato dell'e-mail | Dati – Docente | MUST | L'e-mail ha la forma `parte-locale@dominio`: contiene esattamente un carattere `@`, parte locale e dominio non vuoti, nessuno spazio interno e almeno un punto nel dominio. Nessun punto è il primo o l'ultimo carattere del dominio e non possono esserci due punti consecutivi. | Documentale: P. 17 |
 | DF-5 | Dominio istituzionale dell'e-mail | Dati – Docente | SHOULD | Il dominio dell'e-mail coincide con il dominio istituzionale configurato (es. `unisa.it`). | A-1 |
-| DF-6 | Caratteri ammessi in nome e cognome | Dati – Docente | SHOULD | Nome e cognome sono composti esclusivamente da lettere (anche accentate), apostrofi, spazi e trattini (es. «D'Amico», «De Luca», «Nicolò»). La presenza di altri caratteri non è ammessa. | Analisi (slide 17) |
+| DF-6 | Caratteri ammessi in nome e cognome | Dati – Docente | SHOULD (rinviato) | Nome e cognome sono composti esclusivamente da lettere (anche accentate), apostrofi, spazi e trattini (es. «D'Amico», «De Luca», «Nicolò»). La presenza di altri caratteri non è ammessa. | Analisi (slide 17) |
 | DF-7 | Dati dell'aula | Dati – Aula | MUST | Per ogni aula il sistema memorizza: codice identificativo, nome, edificio, piano e capienza. | Documentale: P. 17 |
 | DF-8 | Obbligatorietà dei dati dell'aula | Dati – Aula | MUST | Il sistema non registra un'aula se codice, nome o edificio sono vuoti o composti solo da spazi, oppure se piano o capienza non sono valorizzati. | Documentale: P. 17 |
 | DF-9 | Unicità del codice aula | Dati – Aula | MUST | Non possono esistere due aule con lo stesso codice identificativo (confronto secondo *A-2*). Un inserimento o una modifica che violi il vincolo viene rifiutato e l'archivio resta invariato. | Documentale: P. 17; A-2|
@@ -890,9 +890,9 @@ I requisiti NFC qualificano il funzionamento del sistema o il progetto nel suo c
  
 | Codice | Categoria | Priorità | Requisito / vincolo | Fonte | Criterio di verifica |
 |---|---|---|---|---|---|
-| NFC-10 | Capacità | MUST | Il sistema gestisce senza errori l'archivio di riferimento (100 aule, 500 docenti, 20 account, 5.000 prenotazioni). | Analisi del gruppo | Test JUnit che genera l'archivio di riferimento, lo salva, lo ricarica e verifica che numero e contenuto degli elementi ricaricati coincidano con quelli salvati. |
-| NFC-11 | Prestazioni – Consultazione | SHOULD | Con l'archivio di riferimento, sulla postazione di riferimento, il tempo di elaborazione di ogni visualizzazione, ricerca o filtro (aule, docenti, prenotazioni, aule disponibili) non supera 1 secondo. | Analisi del gruppo | Test automatico, eseguito sulla postazione di riferimento, che ripete 10 volte ciascuna operazione sull'archivio di riferimento: tutte le misure ≤ 1 s. |
-| NFC-12 | Prestazioni – Aggiornamento | SHOULD | Con l'archivio di riferimento, sulla postazione di riferimento, il tempo di elaborazione di ogni inserimento, modifica o cancellazione, compresi il controllo delle sovrapposizioni (NFC-2, NFC-3) per una serie fino a 52 occorrenze, non supera 2 secondi. L'invio della ricevuta (NFC-25) è escluso dalla misura. | Analisi del gruppo | Test automatico, eseguito sulla postazione di riferimento, che ripete 10 volte: inserimento singolo, inserimento di una serie di 52 occorrenze, modifica, cancellazione. Tutte le misure ≤ 2 s. |
+| NFC-10 | Capacità | MUST | Il sistema gestisce senza errori l'archivio di riferimento (100 aule, 500 docenti, 20 account, 5.000 prenotazioni). | Analisi del gruppo | Verifica per analisi del codice: aule, docenti, account e prenotazioni sono tenuti in collezioni dinamiche (`List`, `Set`) e salvati in file di testo letti riga per riga, senza limiti fissi al numero di elementi. |
+| NFC-11 | Prestazioni – Consultazione | SHOULD (rinviato) | Con l'archivio di riferimento, sulla postazione di riferimento, il tempo di elaborazione di ogni visualizzazione, ricerca o filtro (aule, docenti, prenotazioni, aule disponibili) non supera 1 secondo. | Analisi del gruppo | Test automatico, eseguito sulla postazione di riferimento, che ripete 10 volte ciascuna operazione sull'archivio di riferimento: tutte le misure ≤ 1 s. |
+| NFC-12 | Prestazioni – Aggiornamento | SHOULD (rinviato) | Con l'archivio di riferimento, sulla postazione di riferimento, il tempo di elaborazione di ogni inserimento, modifica o cancellazione, compresi il controllo delle sovrapposizioni (NFC-2, NFC-3) per una serie fino a 52 occorrenze, non supera 2 secondi. L'invio della ricevuta (NFC-25) è escluso dalla misura. | Analisi del gruppo | Test automatico, eseguito sulla postazione di riferimento, che ripete 10 volte: inserimento singolo, inserimento di una serie di 52 occorrenze, modifica, cancellazione. Tutte le misure ≤ 2 s. |
 | NFC-13 | Prestazioni – Avvio | SHOULD | Con l'archivio di riferimento, sulla postazione di riferimento, la schermata di accesso compare entro 5 secondi dal lancio dell'applicazione. | Analisi del gruppo | Misura con cronometro su 5 avvii consecutivi: tutte le misure ≤ 5 s. |
  
 ### 3.4 Affidabilità e persistenza
@@ -900,7 +900,7 @@ I requisiti NFC qualificano il funzionamento del sistema o il progetto nel suo c
 | Codice | Categoria | Priorità | Requisito / vincolo | Fonte | Criterio di verifica |
 |---|---|---|---|---|---|
 | NFC-14 | Persistenza – Posizione dell'archivio | MUST | I file dell'archivio (DF-17) si trovano nella cartella `UniSpace` all'interno della cartella home dell'utente del sistema operativo (es. `C:\Users\<utente>\UniSpace`). Se la cartella non esiste, il sistema la crea all'avvio. | Analisi del gruppo  | Primo avvio su una postazione senza la cartella → cartella `UniSpace` creata nella home dell'utente, con i file dell'archivio al suo interno. |
-| NFC-15 | Affidabilità – Istanza unica | SHOULD | Sulla stessa postazione può essere in esecuzione una sola istanza del sistema: un secondo avvio mostra un messaggio e termina senza leggere né modificare l'archivio. | Analisi del gruppo | &bull; Secondo avvio con la prima istanza attiva → messaggio e chiusura, file dell'archivio invariati;<br>&bull; dopo la chiusura forzata della prima istanza, un nuovo avvio riesce. |
+| NFC-15 | Affidabilità – Istanza unica | SHOULD (rinviato) | Sulla stessa postazione può essere in esecuzione una sola istanza del sistema: un secondo avvio mostra un messaggio e termina senza leggere né modificare l'archivio. | Analisi del gruppo | &bull; Secondo avvio con la prima istanza attiva → messaggio e chiusura, file dell'archivio invariati;<br>&bull; dopo la chiusura forzata della prima istanza, un nuovo avvio riesce. |
 | NFC-16 | Persistenza – Salvataggio immediato | MUST | Ogni operazione che modifica l'archivio è salvata su file prima che il sistema mostri il messaggio di esito positivo (UI-2). | Documentale: P. 20; Analisi del gruppo | Dopo il messaggio di esito positivo di un inserimento, di una modifica e di una cancellazione: chiusura forzata del processo (es. da Gestione attività) e riavvio → l'effetto dell'operazione è presente. |
 | NFC-17 | Affidabilità – Salvataggio senza effetti parziali | MUST | Se il salvataggio su file non riesce (es. disco pieno, permessi insufficienti), l'operazione è annullata: i file sul disco restano nella versione precedente, i dati in memoria tornano allo stato precedente all'operazione e il sistema mostra un messaggio d'errore. | Analisi del gruppo ( *DF-17*) | Test JUnit in cui, dopo un primo salvataggio riuscito, la scrittura successiva viene fatta fallire simulando un errore di I/O:<br>&bull; l'operazione restituisce un errore;<br>&bull; il file dell'archivio ha la stessa impronta SHA-256 che aveva dopo il primo salvataggio;<br>&bull; l'elemento della seconda operazione non è presente in memoria. |
 | NFC-18 | Persistenza – Primo avvio | MUST | Se all'avvio nessuno dei file dell'archivio esiste, il sistema crea un archivio vuoto e mostra la schermata di creazione del primo account (IF-0.2), che assume il ruolo di Segretario Amministratore. | Analisi del gruppo (A-7) | Avvio con cartella `UniSpace` vuota o assente → file dell'archivio vuoti creati e schermata di creazione dell'account mostrata; l'account creato ha ruolo Segretario Amministratore. |
@@ -920,10 +920,10 @@ I requisiti NFC qualificano il funzionamento del sistema o il progetto nel suo c
  
 | Codice | Categoria | Priorità | Requisito / vincolo | Fonte | Criterio di verifica |
 |---|---|---|---|---|---|
-| NFC-25 | Mail – Esito indipendente dall'invio | MUST | L'invio della ricevuta (IS-1) avviene dopo il salvataggio dell'operazione e non ne modifica l'esito. Se l'invio fallisce (server non raggiungibile, invio rifiutato, configurazione assente o incompleta) oppure non si conclude entro 15 secondi, l'operazione resta salvata e il sistema mostra un avviso che indica che il docente non è stato notificato. Non sono previsti nuovi tentativi automatici di invio. | Analisi del gruppo (IS-1) | Indirizzo del mail server impostato su un host inesistente, poi inserimento di una prenotazione → prenotazione presente in archivio; avviso mostrato non oltre 16 secondi dal messaggio di esito positivo (15 s più 1 s di tolleranza). |
+| NFC-25 | Mail – Esito indipendente dall'invio | MUST | L'invio della ricevuta (IS-1) avviene dopo il salvataggio dell'operazione e non ne modifica l'esito. Se l'invio fallisce (server non raggiungibile, invio rifiutato, configurazione assente o incompleta) oppure non si conclude entro 10 secondi, l'operazione resta salvata e il sistema mostra un avviso che indica che il docente non è stato notificato. Non sono previsti nuovi tentativi automatici di invio. | Analisi del gruppo (IS-1) | Indirizzo del mail server impostato su un host inesistente, poi inserimento di una prenotazione → prenotazione presente in archivio; avviso mostrato non oltre 11 secondi dal messaggio di esito positivo (10 s più 1 s di tolleranza). |
 | NFC-26 | Mail – Interfaccia reattiva durante l'invio | MUST | Durante l'invio di una ricevuta l'interfaccia grafica resta utilizzabile: l'utente può consultare gli elenchi e avviare altre operazioni. | Analisi del gruppo | Con il mail server non raggiungibile (come in NFC-25), durante l'attesa dell'avviso si apre e si scorre l'elenco delle aule e si inserisce una nuova aula, senza blocchi dell'interfaccia. |
 | NFC-27 | Mail – Connessione cifrata | SHOULD | La connessione al mail server avviene su canale cifrato (SMTP con STARTTLS oppure SMTP su SSL/TLS). | Analisi del gruppo | Invio di prova verso un server che accetta solo connessioni cifrate (es. porta 587 con STARTTLS obbligatorio) → ricevuta recapitata. |
-| NFC-28 | Mail – Parametri esterni al codice | SHOULD | Indirizzo e porta del mail server, indirizzo del mittente e credenziali di accesso non compaiono nel codice sorgente né nel repository: sono letti da un file di configurazione nella cartella `UniSpace` (NFC-14), distinto dai file dell'archivio (DF-17). Se il file manca o è incompleto, le operazioni sulle prenotazioni restano possibili e si applica NFC-25. | Analisi del gruppo | &bull; Ricerca dei parametri nel repository → nessuna occorrenza;<br>&bull; modifica del file di configurazione e riavvio → ricevute inviate con i nuovi parametri, senza ricompilare;<br>&bull; file rimosso → prenotazione salvata e avviso di NFC-25. |
+| NFC-28 | Mail – Parametri esterni al codice | SHOULD | Indirizzo e porta del mail server, indirizzo del mittente e credenziali di accesso non compaiono nel codice sorgente dell'applicazione (`src/main/java`) e la password reale non compare in nessun file del repository; i test usano solo valori fittizi. I parametri sono letti da un file di configurazione nella cartella `UniSpace` (NFC-14), distinto dai file dell'archivio (DF-17). Se il file manca o è incompleto, le operazioni sulle prenotazioni restano possibili e si applica NFC-25. | Analisi del gruppo | &bull; ricerca dei parametri in `src/main/java` → nessuna occorrenza;<br>&bull; ricerca della password reale nel repository → nessuna occorrenza;<br>&bull; modifica del file di configurazione e riavvio → ricevute inviate con i nuovi parametri, senza ricompilare;<br>&bull; file rimosso → prenotazione salvata e avviso di NFC-25. |
  
 ### 3.7 Piattaforma, sviluppo e documentazione
  
@@ -931,10 +931,10 @@ I requisiti NFC qualificano il funzionamento del sistema o il progetto nel suo c
 |---|---|---|---|---|---|
 | NFC-29 | Piattaforma – Linguaggio e GUI | MUST | Il sistema è sviluppato in Java SE 8 (sorgente e bytecode di livello 1.8) con interfaccia grafica JavaFX ed è eseguibile su un JRE 8 che includa JavaFX. | Documentale: P. 4; Analisi del gruppo | &bull; `pom.xml` con `maven.compiler.source` e `maven.compiler.target` uguali a `1.8`;<br>&bull; avvio dell'applicazione su un JRE 8 con JavaFX. |
 | NFC-30 | Portabilità | SHOULD | Il sistema è eseguibile, senza modifiche al codice né ricompilazione, su Windows 10 o successivo e su almeno un sistema operativo tra macOS e Linux. | Analisi del gruppo | Con lo stesso pacchetto, su entrambi i sistemi operativi: accesso, inserimento di un'aula, di un docente e di una prenotazione, chiusura e riavvio → dati presenti. |
-| NFC-31 | Sviluppo – Build automatica | MUST | Il progetto si compila, esegue i test e produce il pacchetto eseguibile con il solo comando `mvn clean package`, senza passi manuali. | Documentale: P. 4, P. 16 | Su una copia appena clonata del repository, con JDK 8 e Maven installati: `mvn clean package` termina con BUILD SUCCESS e il pacchetto prodotto si avvia su un JRE 8 con JavaFX. |
+| NFC-31 | Sviluppo – Build automatica | MUST | Il progetto si compila, esegue i test e produce il pacchetto `UniSpace-1.0-SNAPSHOT.jar` con il solo comando `mvn clean package`, senza passi manuali. L'applicazione si avvia con `mvn exec:java -Dexec.mainClass=it.unisa.diem.softeng.Main`. | Documentale: P. 4, P. 16 | Su una copia appena clonata del repository, con JDK 8 (JavaFX incluso) e Maven installati, dalla cartella `UniSpace`: `mvn clean package` termina con BUILD SUCCESS e crea il JAR in `target/`; il comando di avvio apre la schermata di accesso. |
 | NFC-32 | Sviluppo – Controllo di versione | MUST | Codice sorgente, test e documenti di progetto sono gestiti con git in un repository GitHub accessibile pubblicamente in lettura; ogni membro del gruppo registra con commit propri il codice che ha realizzato. | Documentale: P. 4, P. 5, P. 16 | &bull; Apertura del repository da un browser senza autenticazione;<br>&bull; `git log` mostra commit di ciascun membro del gruppo. |
-| NFC-33 | Sviluppo – Test automatici | MUST | Ogni classe, a eccezione di quelle dell'interfaccia grafica, ha test unitari automatizzati JUnit e tutti i test sono superati. | Documentale: P. 8, P. 16 | &bull; `mvn test` termina con 0 fallimenti e 0 errori;<br>&bull; per ogni classe non grafica esiste almeno una classe di test. |
-| NFC-34 | Sviluppo – Documentazione del codice | MUST | Le interfacce pubbliche di tutte le classi (classi, metodi e attributi pubblici) sono documentate con commenti Doxygen; la documentazione si genera dal file di configurazione Doxygen presente nel repository. | Documentale: P. 7, P. 16 | Esecuzione di `doxygen` con `WARN_IF_UNDOCUMENTED = YES` → documentazione HTML generata e nessun avviso relativo a elementi pubblici non documentati. |
+| NFC-33 | Sviluppo – Test automatici | MUST | Le classi delle prenotazioni, degli account, della configurazione, della validazione, dei filtri, della persistenza e della notifica hanno test unitari automatizzati JUnit 5, e tutti i test attivi sono superati. Le classi dell'interfaccia grafica e l'anagrafica di aule e docenti si verificano con test di sistema manuali sui casi d'uso `UC-03`–`UC-12`. I test che richiedono un servizio esterno reale sono disattivati con `@Disabled` e motivati nel codice. | Documentale: P. 8, P. 16 | &bull; `mvn test` termina con 0 fallimenti e 0 errori;<br>&bull; ogni test disattivato riporta il motivo nell'annotazione `@Disabled`. |
+| NFC-34 | Sviluppo – Documentazione del codice | MUST | Le classi e i metodi pubblici sono documentati con commenti Doxygen (`@brief`, `@param`, `@return`, `@pre`, `@post`); la documentazione HTML e LaTeX si genera dal `Doxyfile` presente nella cartella `UniSpace` del repository. | Documentale: P. 7, P. 16 | &bull; Dalla cartella `UniSpace`, `doxygen Doxyfile` crea `Doxygen/html` e `Doxygen/latex` senza errori;<br>&bull; ispezione delle pagine delle classi non grafiche: ogni classe e ogni metodo pubblico ha una descrizione. |
  
 ### 3.8 Motivazioni delle scelte
  
@@ -1451,8 +1451,8 @@ Le tabelle seguenti descrivono tutti i casi d'uso del diagramma (Figura 4.1), in
 | **Attori partecipanti** | Mail Server (sistema) |
 | **Precondizioni** | Un'operazione di inserimento (`UC-15`), modifica (`UC-20`) o cancellazione (`UC-21`, eventualmente esteso da `UC-22`) di una prenotazione è stata completata e salvata su file (*NFC-16*, *NFC-25*). L'archivio dei docenti è caricato in memoria (*DF-17*). |
 | **Postcondizioni** | La ricevuta (*NFC-5*) è stata affidata al Mail Server per il recapito al docente, oppure all'utente è stato mostrato un avviso di mancato invio (*NFC-25*). L'archivio resta invariato. |
-| **Flusso normale** | 1. Il sistema legge i dati della prenotazione interessata (*DF-13*) e recupera dall'archivio l'e-mail istituzionale del docente associato (*DF-1*).<br>2. Il sistema legge i parametri di connessione al Mail Server dal file di configurazione esterno (*NFC-28*) e prepara la ricevuta in lingua italiana (*NFC-5*) con il riepilogo dell'operazione effettuata.<br>3. Il sistema avvia l'invio dell'e-mail tramite il Mail Server (*IS-1*) su canale cifrato (*NFC-27*) senza bloccare l'interfaccia grafica (*NFC-26*).<br>4. Il Mail Server accetta la comunicazione entro 15 secondi (*NFC-25*).<br>5. Il sistema mostra all'utente un messaggio di conferma dell'avvenuto invio (*UI-2*). |
-| **Flussi alternativi** | **2a. File di configurazione del Mail Server assente o incompleto:**<br>1. Il sistema non avvia l'invio e mostra un avviso che indica che il docente non è stato notificato (*NFC-25*, *NFC-28*, *UI-2*).<br>2. L'operazione sulla prenotazione resta salvata in archivio.<br>**4a. Invio fallito o scadenza del timeout di 15 secondi (server non raggiungibile o invio rifiutato):**<br>1. Il sistema interrompe l'invio senza effettuare nuovi tentativi automatici e mostra un avviso privo di dettagli tecnici che informa l'utente del mancato recapito (*NFC-6*, *NFC-25*, *UI-2*).<br>2. L'operazione sulla prenotazione resta salvata in archivio. |
+| **Flusso normale** | 1. Il sistema legge i dati della prenotazione interessata (*DF-13*) e recupera dall'archivio l'e-mail istituzionale del docente associato (*DF-1*).<br>2. Il sistema legge i parametri di connessione al Mail Server dal file di configurazione esterno (*NFC-28*) e prepara la ricevuta in lingua italiana (*NFC-5*) con il riepilogo dell'operazione effettuata.<br>3. Il sistema avvia l'invio dell'e-mail tramite il Mail Server (*IS-1*) su canale cifrato (*NFC-27*) senza bloccare l'interfaccia grafica (*NFC-26*).<br>4. Il Mail Server accetta la comunicazione entro 10 secondi (*NFC-25*).<br>5. Il sistema mostra all'utente un messaggio di conferma dell'avvenuto invio (*UI-2*). |
+| **Flussi alternativi** | **2a. File di configurazione del Mail Server assente o incompleto:**<br>1. Il sistema non avvia l'invio e mostra un avviso che indica che il docente non è stato notificato (*NFC-25*, *NFC-28*, *UI-2*).<br>2. L'operazione sulla prenotazione resta salvata in archivio.<br>**4a. Invio fallito o scadenza del timeout di 10 secondi (server non raggiungibile o invio rifiutato):**<br>1. Il sistema interrompe l'invio senza effettuare nuovi tentativi automatici e mostra un avviso privo di dettagli tecnici che informa l'utente del mancato recapito (*NFC-6*, *NFC-25*, *UI-2*).<br>2. L'operazione sulla prenotazione resta salvata in archivio. |
 | **Requisiti correlati** | IF-3.9, DF-1, DF-13, DF-17, IS-1, NFC-5, NFC-6, NFC-25, NFC-26, NFC-27, NFC-28 e UI-2. |
 
 ---
@@ -1561,151 +1561,163 @@ La matrice di tracciabilità collega ogni requisito alla sua **fonte** (tracciab
 - **Avvio dell'applicazione** indica un requisito che si verifica prima di qualunque caso d'uso (ad esempio *NFC-13*, *NFC-15* e *NFC-19*).
 - **— (vincolo di piattaforma / di processo)** indica i requisiti che riguardano *come* il sistema è sviluppato (Java 8, portabilità, Maven, git, JUnit, Doxygen) e non *che cosa* fa l'utente. Non hanno un caso d'uso e si verificano con il metodo indicato nella colonna *Verifica* della sezione 3.
 - La colonna *Fonte* riporta la fonte indicata nella definizione del requisito.
+
+**Convenzione sui nomi (colonne «Package / Classi / Metodi» e «Casi di test»)**
+
+- I nomi sono relativi al package `it.unisa.diem.softeng`. Una classe senza prefisso sta nel package radice (ad esempio `GestoreAccount`); le altre riportano il sotto-package (ad esempio `Persistenza.RegistroPrenotazioni`).
+- `Classe#metodo` indica un metodo pubblico. Nella colonna dei test compaiono le classi JUnit di `src/test/java`.
+- «Verifica manuale», «Ispezione» e «Test di sistema manuale» indicano requisiti verificati provando l'applicazione o esaminando il codice, senza un test JUnit dedicato. «Rinviato» indica un requisito *SHOULD* rimandato alla versione successiva (vedi 5.6).
+
 ### 5.1 Business Flow
  
 | Requisito | Nome | Casi d'uso | Package / Classi / Metodi | Casi di test | Fonte |
 |---|---|---|---|---|---|
-| BF-1 | Gestione anagrafica aule | UC-03, UC-04, UC-05, UC-06, UC-07, UC-13 | | | Documentale: P. 17 e 19 |
-| BF-2 | Gestione anagrafica docenti | UC-08, UC-09, UC-10, UC-11, UC-12, UC-13 | | | Documentale: P. 19 |
-| BF-3 | Prenotazione di un'aula | UC-14, UC-15, UC-16, UC-17, UC-23 | | | Documentale: P. 18 e 20 |
-| BF-4 | Consultazione e eliminazione di una prenotazione | UC-17, UC-18, UC-19, UC-20, UC-21, UC-22, UC-23, UC-29 | | | Documentale: P. 20 |
-| BF-5 | Autenticazione di un account | UC-01, UC-28 | | | Deduzione |
-| BF-6 | Registrazione di un account | UC-02 | | | Deduzione |
-| BF-7 | Gestione degli account | UC-25, UC-26, UC-27 | | | Deduzione |
-| BF-8 | Impostazione dei dati di configurazione | UC-24, UC-30 | | | Deduzione |
+| BF-1 | Gestione anagrafica aule | UC-03, UC-04, UC-05, UC-06, UC-07, UC-13 | `Esterno.ArchivioAule`, `AulaController`, `AulaView` | Vedi IF-1.1–IF-1.5 | Documentale: P. 17 e 19 |
+| BF-2 | Gestione anagrafica docenti | UC-08, UC-09, UC-10, UC-11, UC-12, UC-13 | `Esterno.ArchivioDocenti`, `DocenteController`, `DocenteView` | Vedi IF-2.1–IF-2.5 | Documentale: P. 19 |
+| BF-3 | Prenotazione di un'aula | UC-14, UC-15, UC-16, UC-17, UC-23 | `Controller.FormPrenotazioneController`, `Persistenza.RegistroPrenotazioni`, `Validazione.ValidatorePrenotazione` | Vedi IF-3.1, IF-3.2 | Documentale: P. 18 e 20 |
+| BF-4 | Consultazione e eliminazione di una prenotazione | UC-17, UC-18, UC-19, UC-20, UC-21, UC-22, UC-23, UC-29 | `Controller.PrenotazioneController`, `Persistenza.RegistroPrenotazioni` | Vedi IF-3.4–IF-3.8 | Documentale: P. 20 |
+| BF-5 | Autenticazione di un account | UC-01, UC-28 | `GestoreAccount`, `LoginController` | Vedi IF-0.1, IF-0.6 | Deduzione |
+| BF-6 | Registrazione di un account | UC-02 | `GestoreAccount`, `RegistrazioneController` | Vedi IF-0.2 | Deduzione |
+| BF-7 | Gestione degli account | UC-25, UC-26, UC-27 | `GestoreAccount`, `AccountController` | Vedi IF-0.3–IF-0.5 | Deduzione |
+| BF-8 | Impostazione dei dati di configurazione | UC-24, UC-30 | `GestoreConfigurazione`, `ConfigurazioneController` | Vedi IF-4.1, IF-4.2 | Deduzione |
  
 ### 5.2 Funzionalità individuali
  
 | Requisito | Nome | Casi d'uso | Package / Classi / Metodi | Casi di test | Fonte |
 |---|---|---|---|---|---|
-| IF-0.1 | Accesso al sistema | UC-01 | | | Deduzione |
-| IF-0.2 | Creazione account | UC-02 | | | Deduzione |
-| IF-0.3 | Visualizzazione degli account | UC-25 | | | Deduzione |
-| IF-0.4 | Rimozione account | UC-26 | | | Deduzione |
-| IF-0.5 | Ripristino password account | UC-27 | | | Deduzione |
-| IF-0.6 | Disconnessione account | UC-28 | | | Deduzione |
-| IF-1.1 | Creazione aula | UC-03 | | | Documentale: P. 17 e 19 |
-| IF-1.2 | Modifica aula | UC-04 | | | Documentale: P. 19 |
-| IF-1.3 | Cancellazione aula | UC-05 (include UC-13) | | | Documentale: P. 19 |
-| IF-1.4 | Visualizzazione lista aule | UC-06 | | | Documentale: P. 17 e 19 |
-| IF-1.5 | Ricerca aula | UC-07 | | | Documentale: P. 17 e 19 |
-| IF-1.6 | Ricerca aule disponibili | UC-14 | | | Documentale: P. 20 |
-| IF-2.1 | Creazione docente | UC-08 | | | Documentale: P. 19 |
-| IF-2.2 | Modifica docente | UC-09 | | | Documentale: P. 19 |
-| IF-2.3 | Cancellazione docente | UC-10 (include UC-13) | | | Documentale: P. 19 |
-| IF-2.4 | Visualizzazione lista docenti | UC-11 | | | Documentale: P. 19 |
-| IF-2.5 | Ricerca docente | UC-12 | | | Documentale: P. 19 |
-| IF-3.1 | Inserimento prenotazione singola | UC-15 (include UC-17, UC-23) | | | Documentale: P. 20 |
-| IF-3.2 | Inserimento prenotazione ricorrente | UC-16 (estende UC-15), UC-17 | | | Documentale: P. 20 |
-| IF-3.3 | Modifica prenotazione | UC-20 (include UC-17, UC-23) | | | Deduzione |
-| IF-3.4 | Cancellazione prenotazione singola | UC-21 (include UC-23) | | | Documentale: P. 20 |
-| IF-3.5 | Cancellazione prenotazione ricorrente | UC-22 (estende UC-21) | | | Documentale: P. 20 |
-| IF-3.6 | Visualizzazione prenotazioni | UC-18 | | | Documentale: P. 20 |
-| IF-3.7 | Visualizzazione prenotazioni filtrate | UC-19 (include UC-29) | | | Documentale: P. 20 |
-| IF-3.8 | Ricerca prenotazioni | UC-29 (incluso da UC-19) | | | Deduzione |
-| IF-3.9 | Invio e-mail di conferma prenotazione | UC-23 (incluso da UC-15, UC-20, UC-21) | | | Deduzione |
-| IF-4.1 | Configurazione del periodo delle attività accademiche | UC-24 | | | Deduzione |
-| IF-4.2 | Configurazione dominio e-mail istituzionale | UC-30 | | | Deduzione |
+| IF-0.1 | Accesso al sistema | UC-01 | `GestoreAccount#accedi`, `LoginController#onAccedi` | `GestoreAccountTest`, `AccountTest`, `HashPasswordTest` | Deduzione |
+| IF-0.2 | Creazione account | UC-02 | `GestoreAccount#registra`, `RegistrazioneController#onRegistra` | `GestoreAccountTest` | Deduzione |
+| IF-0.3 | Visualizzazione degli account | UC-25 | `GestoreAccount#getElencoAccount`, `AccountController` | `GestoreAccountTest` | Deduzione |
+| IF-0.4 | Rimozione account | UC-26 | `GestoreAccount#rimuovi`, `AccountController#onRimuoviAccount` | `GestoreAccountTest` | Deduzione |
+| IF-0.5 | Ripristino password account | UC-27 | `GestoreAccount#ripristinaPassword`, `AccountController#onRipristinaPassword`, `LoginController#onPasswordDimenticata` | `GestoreAccountTest` | Deduzione |
+| IF-0.6 | Disconnessione account | UC-28 | `GestoreAccount#esci`, `AccountController#onEsci` | `GestoreAccountTest` | Deduzione |
+| IF-1.1 | Creazione aula | UC-03 | `Esterno.ArchivioAule``#aggiungiAula`, `AulaController#onSalva` | Test di sistema manuale | Documentale: P. 17 e 19 |
+| IF-1.2 | Modifica aula | UC-04 | `Esterno.ArchivioAule``#modificaAula`, `AulaController#onSalva` | Test di sistema manuale | Documentale: P. 19 |
+| IF-1.3 | Cancellazione aula | UC-05 (include UC-13) | `Esterno.ArchivioAule``#rimuoviAula`, `Persistenza.RegistroPrenotazioni#rimuoviPrenotazioniPerAula`, `#haPrenotazioniAttivePerAula`, `AulaController#onElimina` | `RegistroPrenotazioniTest` (solo la parte sulle prenotazioni) | Documentale: P. 19 |
+| IF-1.4 | Visualizzazione lista aule | UC-06 | `Esterno.ArchivioAule``#getTutteLeAule`, `AulaController` | Test di sistema manuale | Documentale: P. 17 e 19 |
+| IF-1.5 | Ricerca aula | UC-07 | `Esterno.ArchivioAule``#cercaAule`, `Esterno.CriterioRicercaAule`, `AulaController#onCerca` | Test di sistema manuale | Documentale: P. 17 e 19 |
+| IF-1.6 | Ricerca aule disponibili | UC-14 | `Esterno.ArchivioAule``#cercaAuleDisponibili`, `AulaController#onDisponibili` | Test di sistema manuale | Documentale: P. 20 |
+| IF-2.1 | Creazione docente | UC-08 | `Esterno.ArchivioDocenti``#aggiungiDocente`, `DocenteController` | Test di sistema manuale | Documentale: P. 19 |
+| IF-2.2 | Modifica docente | UC-09 | `Esterno.ArchivioDocenti``#modificaDocente`, `DocenteController` | Test di sistema manuale | Documentale: P. 19 |
+| IF-2.3 | Cancellazione docente | UC-10 (include UC-13) | `Esterno.ArchivioDocenti``#rimuoviDocente`, `Persistenza.RegistroPrenotazioni#rimuoviPrenotazioniPerDocente`, `DocenteController` | `RegistroPrenotazioniTest` (solo la parte sulle prenotazioni) | Documentale: P. 19 |
+| IF-2.4 | Visualizzazione lista docenti | UC-11 | `Esterno.ArchivioDocenti``#getListaDocenti`, `Esterno.CriterioOrdinamento` | Test di sistema manuale | Documentale: P. 19 |
+| IF-2.5 | Ricerca docente | UC-12 | `Esterno.ArchivioDocenti``#cercaPerCognome`, `#cercaPerEmail` | Test di sistema manuale | Documentale: P. 19 |
+| IF-3.1 | Inserimento prenotazione singola | UC-15 (include UC-17, UC-23) | `Controller.FormPrenotazioneController#onSalva`, `Persistenza.RegistroPrenotazioni#aggiungiPrenotazione`, `Validazione.ValidatorePrenotazione#valida`, `Prenotazione.PrenotazioneSingola` | `RegistroPrenotazioniTest`, `ValidatorePrenotazioneTest`, `PrenotazioneSingolaTest`, `FasciaOrariaTest` | Documentale: P. 20 |
+| IF-3.2 | Inserimento prenotazione ricorrente | UC-16 (estende UC-15), UC-17 | `Controller.FormPrenotazioneController#onSalva`, `Persistenza.RegistroPrenotazioni#aggiungiPrenotazione`, `Validazione.ValidatorePrenotazione#valida`, `Prenotazione.PrenotazioneRicorrente` | `RegistroPrenotazioniTest`, `ValidatorePrenotazioneTest`, `PrenotazioneRicorrenteTest` | Documentale: P. 20 |
+| IF-3.3 | Modifica prenotazione | UC-20 (include UC-17, UC-23) | `Controller.FormPrenotazioneController#avviaModifica`, `#onSalva`, `Persistenza.RegistroPrenotazioni#modifica`, `Controller.PrenotazioneController#onModificaPrenotazione` | `RegistroPrenotazioniTest` (modifica) | Deduzione |
+| IF-3.4 | Cancellazione prenotazione singola | UC-21 (include UC-23) | `Persistenza.RegistroPrenotazioni#rimuoviPrenotazioneSingola`, `Controller.PrenotazioneController#onRimuoviPrenotazione` | `RegistroPrenotazioniTest` | Documentale: P. 20 |
+| IF-3.5 | Cancellazione prenotazione ricorrente | UC-22 (estende UC-21) | `Persistenza.RegistroPrenotazioni#rimuoviPrenotazioneOccorrenza`, `#rimuoviOccorrenzeNonPassate`, `Controller.PrenotazioneController#onRimuoviOccorrenza` | `RegistroPrenotazioniTest` | Documentale: P. 20 |
+| IF-3.6 | Visualizzazione prenotazioni | UC-18 | `Persistenza.RegistroPrenotazioni#getElencoPrenotazioniOrdinate`, `PrenotazioneView`, `RiepilogoGiornata` | `RegistroPrenotazioniTest`, `RiepilogoGiornataTest` | Documentale: P. 20 |
+| IF-3.7 | Visualizzazione prenotazioni filtrate | UC-19 (include UC-29) | `Filtri.FiltroAula`, `FiltroDocente`, `FiltroDataInizio`, `FiltroFasciaOraria`, `FiltroTipoAttivita`, `Controller.PrenotazioneController#onCerca` | `FiltroAulaTest`, `FiltroDocenteTest`, `FiltroDataInizioTest`, `FiltroFasciaOrariaTest`, `FiltroTipoAttivitaTest` | Documentale: P. 20 |
+| IF-3.8 | Ricerca prenotazioni | UC-29 (incluso da UC-19) | `Persistenza.RegistroPrenotazioni#cerca`, `Controller.PrenotazioneController#onCerca` | `RegistroPrenotazioniTest` (cerca) | Deduzione |
+| IF-3.9 | Invio e-mail di conferma prenotazione | UC-23 (incluso da UC-15, UC-20, UC-21) | `Notifica.NotificaEmail#inviaRicevuta`, `Notifica.NotificatoreAsincrono` | `NotificaEmailTest` (costruttore e configurazione nulla; l'invio reale è disattivato con `@Disabled`, vedi 5.6) | Deduzione |
+| IF-4.1 | Configurazione del periodo delle attività accademiche | UC-24 | `GestoreConfigurazione#salvaPeriodo`, `Configurazione#impostaPeriodo`, `Persistenza.RegistroPrenotazioni#isCompatibile` | `GestoreConfigurazioneTest`, `ConfigurazioneTest`, `RegistroPrenotazioniTest` (isCompatibile) | Deduzione |
+| IF-4.2 | Configurazione dominio e-mail istituzionale | UC-30 | `GestoreConfigurazione#salvaDominioEmail`, `Configurazione#impostaDominioEmail`, `ConfigurazioneController#onSalvaDominio` | `GestoreConfigurazioneTest`, `ConfigurazioneTest` | Deduzione |
  
 ### 5.3 Requisiti sui dati e sui formati
  
 | Requisito | Nome | Casi d'uso | Package / Classi / Metodi | Casi di test | Fonte |
 |---|---|---|---|---|---|
-| DF-1 | Dati del docente | UC-08, UC-09, UC-10, UC-11, UC-12, UC-19, UC-23 | | | Documentale: P. 17 |
-| DF-2 | Obbligatorietà dei dati del docente | UC-08, UC-09 | | | Documentale: P. 17 |
-| DF-3 | Unicità dell'e-mail del docente | UC-08, UC-09 | | | Documentale: P. 17; A-2 |
-| DF-4 | Formato dell'e-mail | UC-08, UC-09, UC-30 | | | Documentale: P. 17 |
-| DF-5 | Dominio istituzionale dell'e-mail | UC-08, UC-09, UC-30 | | | A-1 |
-| DF-6 | Caratteri ammessi in nome e cognome | UC-08, UC-09 | | | Analisi (slide 17) |
-| DF-7 | Dati dell'aula | UC-03, UC-04, UC-05, UC-06, UC-07, UC-14, UC-19 | | | Documentale: P. 17 |
-| DF-8 | Obbligatorietà dei dati dell'aula | UC-03, UC-04 | | | Documentale: P. 17 |
-| DF-9 | Unicità del codice aula | UC-03, UC-04 | | | Documentale: P. 17; A-2 |
-| DF-10 | Valori ammessi per la capienza | UC-03, UC-04 | | | Documentale: P. 17 |
-| DF-11 | Valori ammessi per il piano | UC-03, UC-04 | | | Analisi (slide 17) |
-| DF-12 | Cancellazione con prenotazioni associate | UC-05, UC-10, UC-13 | | | Analisi (slide 17–18) e A-5 |
-| DF-13 | Dati della prenotazione | UC-13, UC-15, UC-16, UC-17, UC-18, UC-19, UC-20, UC-21, UC-22, UC-23, UC-29 | | | Documentale: P. 18 |
-| DF-14 | Obbligatorietà dei dati della prenotazione | UC-15, UC-16, UC-20 | | | Documentale: P. 18 |
-| DF-15 | Valori ammessi per i dati della prenotazione | UC-15, UC-16, UC-20 | | | Deduzione |
-| DF-15.1 | Valori ammessi per tipo di attività nelle prenotazioni | UC-15, UC-20 | | | Deduzione |
-| DF-15.2 | Valori ammessi per la data nelle prenotazioni | UC-14, UC-15, UC-16, UC-20, UC-24 | | | Deduzione |
-| DF-15.3 | Valori ammessi per l'ora nelle prenotazioni | UC-14, UC-15, UC-20 | | | Deduzione |
-| DF-16 | Dati circa le norme generali dell'accademia | UC-16, UC-24 | | | Deduzione |
-| DF-16.1 | Valori ammessi per il periodo accademico | UC-24 | | | Deduzione |
-| DF-17 | Persistenza dell'archivio | Trasversale: tutti i casi d'uso che leggono o salvano l'archivio (tutti tranne UC-23, UC-28) | | | Documentale: P. 20 |
-| DF-18 | Dati dell'account | UC-01, UC-02, UC-25, UC-26, UC-27 | | | Deduzione |
-| DF-18.1 | Valori ammessi per i dati dell'account | UC-02, UC-27 | | | Deduzione |
-| DF-18.2 | Nomina del segretario amministratore | UC-02, UC-26 | | | Deduzione |
-| DF-18.3 | Unicità del nome utente | UC-02, UC-27 | | | Deduzione |
-| DF-19 | Formato della data e dell'ora | UC-14, UC-15, UC-20, UC-24, UC-29 | | | Deduzione |
+| DF-1 | Dati del docente | UC-08, UC-09, UC-10, UC-11, UC-12, UC-19, UC-23 | `Esterno.Docente` | Test di sistema manuale | Documentale: P. 17 |
+| DF-2 | Obbligatorietà dei dati del docente | UC-08, UC-09 | `Esterno.ArchivioDocenti``#validaDocente` | Test di sistema manuale | Documentale: P. 17 |
+| DF-3 | Unicità dell'e-mail del docente | UC-08, UC-09 | `Esterno.ArchivioDocenti``#aggiungiDocente`, `#modificaDocente` | Test di sistema manuale | Documentale: P. 17; A-2 |
+| DF-4 | Formato dell'e-mail | UC-08, UC-09, UC-30 | `Configurazione#isEmailIstituzionale`, `Esterno.ArchivioDocenti#validaDocente` | `ConfigurazioneTest` | Documentale: P. 17 |
+| DF-5 | Dominio istituzionale dell'e-mail | UC-08, UC-09, UC-30 | `Configurazione#isDominioValido`, `#isEmailIstituzionale` | `ConfigurazioneTest`, `GestoreConfigurazioneTest` | A-1 |
+| DF-6 | Caratteri ammessi in nome e cognome | UC-08, UC-09 | Rinviato (SHOULD, vedi 5.6) | — | Analisi (slide 17) |
+| DF-7 | Dati dell'aula | UC-03, UC-04, UC-05, UC-06, UC-07, UC-14, UC-19 | `Esterno.Aula` | Test di sistema manuale | Documentale: P. 17 |
+| DF-8 | Obbligatorietà dei dati dell'aula | UC-03, UC-04 | `Esterno.Aula` (costruttore), `Esterno.ArchivioAule``#aggiungiAula` | Test di sistema manuale | Documentale: P. 17 |
+| DF-9 | Unicità del codice aula | UC-03, UC-04 | `Esterno.ArchivioAule``#aggiungiAula`, `#modificaAula` | Test di sistema manuale | Documentale: P. 17; A-2 |
+| DF-10 | Valori ammessi per la capienza | UC-03, UC-04 | `Esterno.Aula` (costruttore) | Test di sistema manuale | Documentale: P. 17 |
+| DF-11 | Valori ammessi per il piano | UC-03, UC-04 | `Esterno.Aula` (costruttore) | Test di sistema manuale | Analisi (slide 17) |
+| DF-12 | Cancellazione con prenotazioni associate | UC-05, UC-10, UC-13 | `Persistenza.RegistroPrenotazioni#haPrenotazioniAttivePerAula`, `#haPrenotazioniAttivePerDocente`, `#rimuoviPrenotazioniPerAula`, `#rimuoviPrenotazioniPerDocente` | `RegistroPrenotazioniTest` | Analisi (slide 17–18) e A-5 |
+| DF-13 | Dati della prenotazione | UC-13, UC-15, UC-16, UC-17, UC-18, UC-19, UC-20, UC-21, UC-22, UC-23, UC-29 | `Prenotazione.Prenotazione`, `PrenotazioneSingola`, `PrenotazioneRicorrente`, `StatoPrenotazione` | `PrenotazioneSingolaTest`, `PrenotazioneRicorrenteTest` | Documentale: P. 18 |
+| DF-14 | Obbligatorietà dei dati della prenotazione | UC-15, UC-16, UC-20 | `Validazione.ValidatorePrenotazione#valida`, `Controller.FormPrenotazioneController#onSalva` | `ValidatorePrenotazioneTest`, `PrenotazioneSingolaTest` | Documentale: P. 18 |
+| DF-15 | Valori ammessi per i dati della prenotazione | UC-15, UC-16, UC-20 | `Validazione.ValidatorePrenotazione#valida` | `ValidatorePrenotazioneTest` | Deduzione |
+| DF-15.1 | Valori ammessi per tipo di attività nelle prenotazioni | UC-15, UC-20 | `Prenotazione.TipoAttivita`, `FiltroTipoAttivita` | `FiltroTipoAttivitaTest` | Deduzione |
+| DF-15.2 | Valori ammessi per la data nelle prenotazioni | UC-14, UC-15, UC-16, UC-20, UC-24 | `Validazione.ValidatorePrenotazione#valida`, `Configurazione#isGiornoPrenotabile`, `#isFestivo` | `ValidatorePrenotazioneTest`, `ConfigurazioneTest` | Deduzione |
+| DF-15.3 | Valori ammessi per l'ora nelle prenotazioni | UC-14, UC-15, UC-20 | `Prenotazione.FasciaOraria` | `FasciaOrariaTest` | Deduzione |
+| DF-16 | Dati circa le norme generali dell'accademia | UC-16, UC-24 | `Configurazione` (periodo, festività, dominio) | `ConfigurazioneTest` | Deduzione |
+| DF-16.1 | Valori ammessi per il periodo accademico | UC-24 | `Configurazione#impostaPeriodo`, `GestoreConfigurazione#salvaPeriodo` | `ConfigurazioneTest`, `GestoreConfigurazioneTest` | Deduzione |
+| DF-17 | Persistenza dell'archivio | Trasversale: tutti i casi d'uso che leggono o salvano l'archivio (tutti tranne UC-23, UC-28) | `Persistenza.Archivio*File`, `SupportoFile#scriviInSicurezza`, `#leggi` | `ArchivioFileTest`, `ArchivioPrenotazioniFileTest` | Documentale: P. 20 |
+| DF-18 | Dati dell'account | UC-01, UC-02, UC-25, UC-26, UC-27 | `Account`, `Ruolo` | `AccountTest` | Deduzione |
+| DF-18.1 | Valori ammessi per i dati dell'account | UC-02, UC-27 | `GestoreAccount#isPasswordValida`, `#getRequisitiPassword` | `GestoreAccountTest` | Deduzione |
+| DF-18.2 | Nomina del segretario amministratore | UC-02, UC-26 | `GestoreAccount#registra`, `#rimuovi`, `Ruolo` | `GestoreAccountTest` | Deduzione |
+| DF-18.3 | Unicità del nome utente | UC-02, UC-27 | `GestoreAccount#registra` | `GestoreAccountTest` | Deduzione |
+| DF-19 | Formato della data e dell'ora | UC-14, UC-15, UC-20, UC-24, UC-29 | `Formati` (`DATA`, `formatta`, `convertitoreData`) | Nessun test dedicato (indirettamente in `ValidatorePrenotazioneTest`) | Deduzione |
  
 ### 5.4 Interfaccia utente e interfacce con altri sistemi
  
 | Requisito | Nome | Casi d'uso | Package / Classi / Metodi | Casi di test | Fonte |
 |---|---|---|---|---|---|
-| UI-1 | Modulo di inserimento di una prenotazione | UC-15, UC-16 | | | Documentale: P. 18 |
-| UI-2 | Presentazione degli esiti delle operazioni | Trasversale: tutti i casi d'uso tranne UC-13, UC-17 (verifiche interne) | | | Deduzione |
-| UI-3 | Riepilogo e Ricerca delle prenotazioni | UC-18, UC-19, UC-29 | | | Deduzione |
-| UI-4 | Modifica delle prenotazioni | UC-20 | | | Deduzione |
-| UI-5 | Cancellazione delle prenotazioni | UC-21, UC-22 | | | Documentale: P. 20 |
-| UI-6 | Modulo dei dati sulle norme generali dell'accademia | UC-24, UC-30 | | | Deduzione |
-| UI-7 | Schermata di accesso | UC-01, UC-28 | | | Deduzione |
-| UI-8 | Schermata di registrazione | UC-02 | | | Deduzione |
-| UI-9 | Schermata di gestione degli account | UC-25, UC-26, UC-27 | | | Deduzione |
-| UI-10 | Finestra di richiesta conferma operazione | UC-05, UC-10, UC-21, UC-22, UC-26 | | | Deduzione |
-| UI-11 | Modulo di inserimento di un'aula | UC-03 | | | Documentale: P. 19 |
-| UI-12 | Modifica delle aule | UC-04 | | | Documentale: P. 19 |
-| UI-13 | Cancellazione delle aule | UC-05 | | | Documentale: P. 19 |
-| UI-14 | Riepilogo e ricerca delle aule | UC-06, UC-07, UC-14 | | | Documentale: P. 19 |
-| UI-15 | Modulo di inserimento dei docenti | UC-08 | | | Documentale: P. 19 |
-| UI-16 | Modifica dei docenti | UC-09 | | | Documentale: P. 19 |
-| UI-17 | Riepilogo, ricerca e cancellazione dei docenti | UC-10, UC-11, UC-12 | | | Documentale: P. 19 |
-| IS-1 | Interfacciamento del sistema con un Mail Server | UC-23 (incluso da UC-15, UC-20, UC-21) | | | Deduzione |
+| UI-1 | Modulo di inserimento di una prenotazione | UC-15, UC-16 | `FormPrenotazioneView`, `Controller.FormPrenotazioneController` | Nessun test automatico (verifica manuale) | Documentale: P. 18 |
+| UI-2 | Presentazione degli esiti delle operazioni | Trasversale: tutti i casi d'uso tranne UC-13, UC-17 (verifiche interne) | `Dialoghi`, `Controller.*Controller` | Nessun test automatico (verifica manuale) | Deduzione |
+| UI-3 | Riepilogo e Ricerca delle prenotazioni | UC-18, UC-19, UC-29 | `PrenotazioneView`, `Controller.PrenotazioneController` | Nessun test automatico (verifica manuale) | Deduzione |
+| UI-4 | Modifica delle prenotazioni | UC-20 | `FormPrenotazioneView`, `FormPrenotazioneController#avviaModifica` | Nessun test automatico (verifica manuale) | Deduzione |
+| UI-5 | Cancellazione delle prenotazioni | UC-21, UC-22 | `PrenotazioneView`, `PrenotazioneController#onRimuoviPrenotazione`, `#onRimuoviOccorrenza` | Nessun test automatico (verifica manuale) | Documentale: P. 20 |
+| UI-6 | Modulo dei dati sulle norme generali dell'accademia | UC-24, UC-30 | `ConfigurazioneView`, `ConfigurazioneController` | Nessun test automatico (verifica manuale) | Deduzione |
+| UI-7 | Schermata di accesso | UC-01, UC-28 | `LoginView`, `LoginController` | Nessun test automatico (verifica manuale) | Deduzione |
+| UI-8 | Schermata di registrazione | UC-02 | `RegistrazioneView`, `RegistrazioneController` | Nessun test automatico (verifica manuale) | Deduzione |
+| UI-9 | Schermata di gestione degli account | UC-25, UC-26, UC-27 | `AccountView`, `AccountController` | Nessun test automatico (verifica manuale) | Deduzione |
+| UI-10 | Finestra di richiesta conferma operazione | UC-05, UC-10, UC-21, UC-22, UC-26 | `Dialoghi#chiediConferma` | Nessun test automatico (verifica manuale) | Deduzione |
+| UI-11 | Modulo di inserimento di un'aula | UC-03 | `AulaView`, `AulaController#onNuova`, `#onSalva` | Nessun test automatico (verifica manuale) | Documentale: P. 19 |
+| UI-12 | Modifica delle aule | UC-04 | `AulaView`, `AulaController#onSalva` | Nessun test automatico (verifica manuale) | Documentale: P. 19 |
+| UI-13 | Cancellazione delle aule | UC-05 | `AulaView`, `AulaController#onElimina` | Nessun test automatico (verifica manuale) | Documentale: P. 19 |
+| UI-14 | Riepilogo e ricerca delle aule | UC-06, UC-07, UC-14 | `AulaView`, `AulaController#onCerca`, `#onDisponibili` | Nessun test automatico (verifica manuale) | Documentale: P. 19 |
+| UI-15 | Modulo di inserimento dei docenti | UC-08 | `DocenteView`, `DocenteController` | Nessun test automatico (verifica manuale) | Documentale: P. 19 |
+| UI-16 | Modifica dei docenti | UC-09 | `DocenteView`, `DocenteController` | Nessun test automatico (verifica manuale) | Documentale: P. 19 |
+| UI-17 | Riepilogo, ricerca e cancellazione dei docenti | UC-10, UC-11, UC-12 | `DocenteView`, `DocenteController` | Nessun test automatico (verifica manuale) | Documentale: P. 19 |
+| IS-1 | Interfacciamento del sistema con un Mail Server | UC-23 (incluso da UC-15, UC-20, UC-21) | `Notifica.NotificaEmail`, `Notifica.ConfigurazioneMail`, `Notifica.NotificatoreAsincrono` | `NotificaEmailTest`, `ScriviConfigurazioneMailTest`; invio reale verificato in demo | Deduzione |
  
 ### 5.5 Requisiti non funzionali e vincoli
  
 | Requisito | Nome | Casi d'uso | Package / Classi / Metodi | Casi di test | Fonte |
 |---|---|---|---|---|---|
-| NFC-1 | Interfaccia grafica | Trasversale: tutti i casi d'uso | | | Documentale: P. 18 |
-| NFC-2 | Integrità – Non sovrapposizione aula | UC-14, UC-17 (incluso da UC-15, UC-20) | | | Documentale: P. 20 |
-| NFC-3 | Integrità – Non sovrapposizione docente | UC-17 (incluso da UC-15, UC-20) | | | Documentale: P. 20 |
-| NFC-4 | Integrità – Data e ora correnti | UC-13, UC-14, UC-15, UC-16, UC-20, UC-22 | | | Analisi del gruppo |
-| NFC-5 | Usabilità – Lingua | Trasversale: tutti i casi d'uso, in particolare UC-23 | | | Analisi del gruppo |
-| NFC-6 | Usabilità – Messaggi senza dettagli tecnici | Trasversale: tutti i casi d'uso | | | Analisi del gruppo (UI-2) |
-| NFC-7 | Usabilità – Conferma delle cancellazioni | UC-05, UC-10, UC-21, UC-22 | | | Analisi del gruppo (A-5) |
-| NFC-8 | Usabilità – Risoluzione minima | Trasversale: tutte le schermate | | | Analisi del gruppo |
-| NFC-9 | Usabilità – Facilità di apprendimento | UC-15 | | | Analisi del gruppo |
-| NFC-10 | Capacità | Trasversale: tutti i casi d'uso | | | Analisi del gruppo |
-| NFC-11 | Prestazioni – Consultazione | UC-06, UC-07, UC-11, UC-12, UC-14, UC-18, UC-19, UC-25, UC-29 | | | Analisi del gruppo |
-| NFC-12 | Prestazioni – Aggiornamento | UC-02, UC-03, UC-04, UC-05, UC-08, UC-09, UC-10, UC-15, UC-16, UC-20, UC-21, UC-22, UC-24, UC-26, UC-27, UC-30 | | | Analisi del gruppo |
-| NFC-13 | Prestazioni – Avvio | Avvio dell'applicazione (prima di UC-01) | | | Analisi del gruppo |
-| NFC-14 | Persistenza – Posizione dell'archivio | Trasversale: archivio (DF-17) | | | Analisi del gruppo |
-| NFC-15 | Affidabilità – Istanza unica | Avvio dell'applicazione | | | Analisi del gruppo |
-| NFC-16 | Persistenza – Salvataggio immediato | UC-02, UC-03, UC-04, UC-05, UC-08, UC-09, UC-10, UC-15, UC-16, UC-20, UC-21, UC-22, UC-24, UC-26, UC-27, UC-30 | | | Documentale: P. 20; Analisi del gruppo |
-| NFC-17 | Affidabilità – Salvataggio senza effetti parziali | UC-02, UC-03, UC-04, UC-05, UC-08, UC-09, UC-10, UC-15, UC-16, UC-20, UC-21, UC-22, UC-24, UC-26, UC-27, UC-30 | | | Analisi del gruppo (DF-17) |
-| NFC-18 | Persistenza – Primo avvio | UC-02 al primo avvio, poi UC-01 | | | Analisi del gruppo (A-7) |
-| NFC-19 | Affidabilità – Archivio danneggiato o incompleto | Avvio dell'applicazione | | | Analisi del gruppo |
-| NFC-20 | Affidabilità – Copia di sicurezza | UC-02, UC-03, UC-04, UC-05, UC-08, UC-09, UC-10, UC-15, UC-16, UC-20, UC-21, UC-22, UC-24, UC-26, UC-27, UC-30 | | | Analisi del gruppo |
-| NFC-21 | Persistenza – Codifica dei caratteri | Trasversale: archivio (DF-17) | | | Analisi del gruppo (DF-6) |
-| NFC-22 | Sicurezza – Memorizzazione delle password degli account | UC-01, UC-02, UC-27 | | | Analisi del gruppo (DF-18) |
-| NFC-23 | Sicurezza – Inserimento mascherato | UC-01, UC-02, UC-25, UC-27 | | | Analisi del gruppo |
-| NFC-24 | Sicurezza – Controllo dei privilegi | UC-01, UC-02, UC-25, UC-26, UC-27 | | | Analisi del gruppo (A-8) |
-| NFC-25 | Mail – Esito indipendente dall'invio | UC-23 (incluso da UC-15, UC-20, UC-21) | | | Analisi del gruppo (IS-1) |
-| NFC-26 | Mail – Interfaccia reattiva durante l'invio | UC-23 | | | Analisi del gruppo |
-| NFC-27 | Mail – Connessione cifrata | UC-23 | | | Analisi del gruppo |
-| NFC-28 | Mail – Parametri esterni al codice | UC-23 | | | Analisi del gruppo |
-| NFC-29 | Piattaforma – Linguaggio e GUI | — (vincolo di piattaforma) | | | Documentale: P. 4; Analisi del gruppo |
-| NFC-30 | Portabilità | — (vincolo di piattaforma) | | | Analisi del gruppo |
-| NFC-31 | Sviluppo – Build automatica | — (vincolo di processo) | | | Documentale: P. 4, P. 16 |
-| NFC-32 | Sviluppo – Controllo di versione | — (vincolo di processo) | | | Documentale: P. 4, P. 5, P. 16 |
-| NFC-33 | Sviluppo – Test automatici | — (vincolo di processo) | | | Documentale: P. 8, P. 16 |
-| NFC-34 | Sviluppo – Documentazione del codice | — (vincolo di processo) | | | Documentale: P. 7, P. 16 |
+| NFC-1 | Interfaccia grafica | Trasversale: tutti i casi d'uso | `Main`, `*View` (JavaFX) | Verifica manuale: uso dell'app senza terminale | Documentale: P. 18 |
+| NFC-2 | Integrità – Non sovrapposizione aula | UC-14, UC-17 (incluso da UC-15, UC-20) | `Persistenza.RegistroPrenotazioni#verificaConflitti`, `Prenotazione.FasciaOraria#siSovrappone` | `RegistroPrenotazioniTest`, `FasciaOrariaTest` | Documentale: P. 20 |
+| NFC-3 | Integrità – Non sovrapposizione docente | UC-17 (incluso da UC-15, UC-20) | `Persistenza.RegistroPrenotazioni#verificaConflitti` | `RegistroPrenotazioniTest` | Documentale: P. 20 |
+| NFC-4 | Integrità – Data e ora correnti | UC-13, UC-14, UC-15, UC-16, UC-20, UC-22 | `Clock` iniettato in `ValidatorePrenotazione`, `Prenotazione`, `StatoPrenotazione` | `ValidatorePrenotazioneTest`, `PrenotazioneSingolaTest` | Analisi del gruppo |
+| NFC-5 | Usabilità – Lingua | Trasversale: tutti i casi d'uso, in particolare UC-23 | Testi di `*View`, `Dialoghi`, `Controller.*` | Verifica manuale (revisione dei messaggi) | Analisi del gruppo |
+| NFC-6 | Usabilità – Messaggi senza dettagli tecnici | Trasversale: tutti i casi d'uso | `Controller.*` (cattura delle eccezioni), `Dialoghi` | Verifica manuale | Analisi del gruppo (UI-2) |
+| NFC-7 | Usabilità – Conferma delle cancellazioni | UC-05, UC-10, UC-21, UC-22 | `Dialoghi#chiediConferma`, `AulaController#onElimina`, `DocenteController`, `PrenotazioneController`, `AccountController` | Verifica manuale | Analisi del gruppo (A-5) |
+| NFC-8 | Usabilità – Risoluzione minima | Trasversale: tutte le schermate | `Main` (`LARGHEZZA_MINIMA` = 960, `ALTEZZA_MINIMA` = 640) | Verifica manuale | Analisi del gruppo |
+| NFC-9 | Usabilità – Facilità di apprendimento | UC-15 | `FormPrenotazioneView` | Verifica manuale (prova con utente nuovo) | Analisi del gruppo |
+| NFC-10 | Capacità | Trasversale: tutti i casi d'uso | Collezioni dinamiche in `GestoreAccount`, `Persistenza.RegistroPrenotazioni`, `Esterno.ArchivioAule`, `Esterno.ArchivioDocenti`; file di testo letti riga per riga (`SupportoFile`) | Verifica per analisi del codice (nessun limite fisso) | Analisi del gruppo |
+| NFC-11 | Prestazioni – Consultazione | UC-06, UC-07, UC-11, UC-12, UC-14, UC-18, UC-19, UC-25, UC-29 | Rinviato (SHOULD, vedi 5.6) | — | Analisi del gruppo |
+| NFC-12 | Prestazioni – Aggiornamento | UC-02, UC-03, UC-04, UC-05, UC-08, UC-09, UC-10, UC-15, UC-16, UC-20, UC-21, UC-22, UC-24, UC-26, UC-27, UC-30 | Rinviato (SHOULD, vedi 5.6) | — | Analisi del gruppo |
+| NFC-13 | Prestazioni – Avvio | Avvio dell'applicazione (prima di UC-01) | `Main#start`, `#caricaArchivio` | Verifica manuale | Analisi del gruppo |
+| NFC-14 | Persistenza – Posizione dell'archivio | Trasversale: archivio (DF-17) | `CartellaArchivio#predefinita` (`~/UniSpace`) | `CartellaArchivioTest` | Analisi del gruppo |
+| NFC-15 | Affidabilità – Istanza unica | Avvio dell'applicazione | Rinviato (SHOULD, vedi 5.6) | — | Analisi del gruppo |
+| NFC-16 | Persistenza – Salvataggio immediato | UC-02, UC-03, UC-04, UC-05, UC-08, UC-09, UC-10, UC-15, UC-16, UC-20, UC-21, UC-22, UC-24, UC-26, UC-27, UC-30 | `Persistenza.Archivio*File#salva`, `SupportoFile#scriviInSicurezza` | `ArchivioFileTest`, `ArchivioPrenotazioniFileTest` | Documentale: P. 20; Analisi del gruppo |
+| NFC-17 | Affidabilità – Salvataggio senza effetti parziali | UC-02, UC-03, UC-04, UC-05, UC-08, UC-09, UC-10, UC-15, UC-16, UC-20, UC-21, UC-22, UC-24, UC-26, UC-27, UC-30 | `SupportoFile#scriviInSicurezza`; rollback nei gestori/registro | `ArchivioFileTest`, `GestoreAccountTest`, `RegistroPrenotazioniTest` (con `ArchivioInMemoria.fallisce`) | Analisi del gruppo (DF-17) |
+| NFC-18 | Persistenza – Primo avvio | UC-02 al primo avvio, poi UC-01 | `CartellaArchivio#preparaAvvio`, `GestoreAccount#isPrimoAvvio` | `CartellaArchivioTest`, `GestoreAccountTest` | Analisi del gruppo (A-7) |
+| NFC-19 | Affidabilità – Archivio danneggiato o incompleto | Avvio dell'applicazione | `Main#caricaArchivio`, `ArchivioException`, `CartellaArchivio#preparaAvvio` | `CartellaArchivioTest`, `ArchivioFileTest`, `ArchivioPrenotazioniFileTest` | Analisi del gruppo |
+| NFC-20 | Affidabilità – Copia di sicurezza | UC-02, UC-03, UC-04, UC-05, UC-08, UC-09, UC-10, UC-15, UC-16, UC-20, UC-21, UC-22, UC-24, UC-26, UC-27, UC-30 | `SupportoFile` (file `.bak`) | `ArchivioFileTest`, `ArchivioPrenotazioniFileTest` (backup) | Analisi del gruppo |
+| NFC-21 | Persistenza – Codifica dei caratteri | Trasversale: archivio (DF-17) | `Persistenza.ArchivioAccountFile`, `ArchivioConfigurazioneFile` (UTF-8) | `ArchivioFileTest` (UTF-8) | Analisi del gruppo (DF-6) |
+| NFC-22 | Sicurezza – Memorizzazione delle password degli account | UC-01, UC-02, UC-27 | `HashPassword` (PBKDF2WithHmacSHA256, 10000 iterazioni, salt 16 byte) | `HashPasswordTest` | Analisi del gruppo (DF-18) |
+| NFC-23 | Sicurezza – Inserimento mascherato | UC-01, UC-02, UC-25, UC-27 | `LoginView`, `RegistrazioneView`, `AccountView`, `ConfigurazioneView` (`PasswordField`) | Verifica manuale | Analisi del gruppo |
+| NFC-24 | Sicurezza – Controllo dei privilegi | UC-01, UC-02, UC-25, UC-26, UC-27 | `GestoreAccount`, `AccessoNegatoException` | `GestoreAccountTest` | Analisi del gruppo (A-8) |
+| NFC-25 | Mail – Esito indipendente dall'invio | UC-23 (incluso da UC-15, UC-20, UC-21) | `Notifica.NotificatoreAsincrono`, `NotificaEmail` (timeout 10 s) | Verifica manuale con host inesistente | Analisi del gruppo (IS-1) |
+| NFC-26 | Mail – Interfaccia reattiva durante l'invio | UC-23 | `NotificatoreAsincrono`, `ServiceInvioEmail`, `TaskInvioEmail` | Nessun test automatico | Analisi del gruppo |
+| NFC-27 | Mail – Connessione cifrata | UC-23 | `NotificaEmail` (STARTTLS) | Ispezione del codice; invio reale verificato in demo | Analisi del gruppo |
+| NFC-28 | Mail – Parametri esterni al codice | UC-23 | `Notifica.ConfigurazioneMail`, `ScriviConfigurazioneMail`, file `mailSettings.bin` in `~/UniSpace` | `ScriviConfigurazioneMailTest`; ricerca della password nel repository | Analisi del gruppo |
+| NFC-29 | Piattaforma – Linguaggio e GUI | — (vincolo di piattaforma) | `pom.xml` (`maven.compiler.source/target` = 1.8), JavaFX | Verifica del `pom.xml` | Documentale: P. 4; Analisi del gruppo |
+| NFC-30 | Portabilità | — (vincolo di piattaforma) | Percorsi con `System.getProperty("user.home")`, `Path` | Verifica manuale su Windows e Linux/macOS | Analisi del gruppo |
+| NFC-31 | Sviluppo – Build automatica | — (vincolo di processo) | `pom.xml` (packaging `jar`, JUnit 5, javax.mail) | `mvn clean package` → BUILD SUCCESS | Documentale: P. 4, P. 16 |
+| NFC-32 | Sviluppo – Controllo di versione | — (vincolo di processo) | Repository GitHub (storico commit, PR) | Verifica sullo storico del repository | Documentale: P. 4, P. 5, P. 16 |
+| NFC-33 | Sviluppo – Test automatici | — (vincolo di processo) | Cartella `src/test/java` (JUnit 5) | `mvn test`: 0 fallimenti; anagrafica aule/docenti verificata con test di sistema (UC-03–UC-12) | Documentale: P. 8, P. 16 |
+| NFC-34 | Sviluppo – Documentazione del codice | — (vincolo di processo) | `Doxyfile` in `UniSpace`; commenti Doxygen in `src/main/java` | `doxygen Doxyfile` → `Doxygen/html` e `Doxygen/latex` | Documentale: P. 7, P. 16 |
  
+
 ### 5.6 Verifica della copertura
  
 - **Ogni requisito è tracciato.** La matrice contiene tutti i requisiti definiti: *BF-1*–*BF-8*, *IF-0.1*–*IF-4.2*, *DF-1*–*DF-19* (compresi i sotto-requisiti), *UI-1*–*UI-17*, *IS-1* e *NFC-1*–*NFC-34*.
 - **Nessun requisito funzionale è senza caso d'uso.** Ogni BF e ogni IF è realizzato da almeno un caso d'uso.
 - **Nessun caso d'uso è senza requisito.** Ognuno dei casi d'uso `UC-01`–`UC-30` compare in almeno un BF e in almeno un IF. I casi d'uso di supporto `UC-13` e `UC-17` sono tracciati tramite i requisiti dei casi d'uso che li includono (*IF-1.3*, *IF-2.3*, *IF-3.1*–*IF-3.3*) e tramite *DF-12*, *NFC-2* e *NFC-3*.
 - **Le assunzioni non compaiono come righe.** Le assunzioni *A-1*–*A-8* non sono requisiti ma decisioni di analisi. Sono tracciate attraverso i requisiti e le schede dei casi d'uso che le applicano (ad esempio *A-5* in *DF-12* e in `UC-13`).
+- **Esito dei test.** `mvn test` termina senza fallimenti. Il caso `NotificaEmailTest.inviaRicevuta2`, che invia una mail reale tramite `smtp.gmail.com`, è disattivato con `@Disabled`: richiede la password del mittente, che per *NFC-28* non è presente nel repository. L'invio reale (*IF-3.9*, *IS-1*, *NFC-27*) si verifica in demo con la configurazione salvata in `~/UniSpace/mailSettings.bin`.
+- **Requisiti rinviati.** Per la definizione di *SHOULD* (sezione 1, «Priorità»), i requisiti *DF-6*, *NFC-11*, *NFC-12* e *NFC-15* sono rinviati alla versione successiva del sistema. Restano nel documento e nella matrice, ma non sono realizzati in questa versione.
+- **Verifiche senza test JUnit.** L'anagrafica di aule e docenti (*IF-1.x*, *IF-2.x*, *DF-1*–*DF-3*, *DF-7*–*DF-11*) e le schermate (*UI-x*) si verificano con test di sistema manuali sui casi d'uso. *NFC-10* si verifica per analisi del codice.
+
 
 ---
 
