@@ -44,14 +44,20 @@ public class ArchivioAule {
     /**
      * @brief Inizializza l'archivio delle aule collegandolo ai file di persistenza e al registro prenotazioni.
      * @param fileArchivio File principale dell'archivio delle aule.
-     * @param registroPrenotazioni Riferimento al registro prenotazioni.
      */
-    public ArchivioAule(File fileArchivio, RegistroPrenotazioni registroPrenotazioni) {
-        aule = new ArrayList<>();
+    public ArchivioAule(File fileArchivio) {
+        this.aule = new ArrayList<>();
         this.fileArchivio = fileArchivio;
         this.fileBackup = new File(fileArchivio.getAbsolutePath() + ".bak");
+    }
+     /**
+     * @brief Inizializza del registro prenotazioni.
+     * @param registroPrenotazioni Riferimento al registro prenotazioni.
+     */
+    public void collega(RegistroPrenotazioni registroPrenotazioni) {
         this.registroPrenotazioni = registroPrenotazioni;
     }
+
 
     /**
      * @brief Carica in memoria le aule dal file locale codificato in UTF-8, verificandone l'integrità (NFC-19, NFC-21).
@@ -173,12 +179,27 @@ public class ArchivioAule {
             throw new AulaNonValidaException("Il codice " + aulaAggiornata.getCodice() + " è già utilizzato da un'altra aula.");
         }
 
-        Aula precedente = aule.get(indice);
-        aule.set(indice, aulaAggiornata);
+        Aula aulaEsistente = aule.get(indice);
+        String vecchioCodice = aulaEsistente.getCodice();
+        String vecchioNome = aulaEsistente.getNome();
+        String vecchioEdificio = aulaEsistente.getEdificio();
+        int vecchioPiano = aulaEsistente.getPiano();
+        int vecchiaCapienza = aulaEsistente.getCapienza();
+
+        aulaEsistente.setCodice(aulaAggiornata.getCodice());
+        aulaEsistente.setNome(aulaAggiornata.getNome());
+        aulaEsistente.setEdificio(aulaAggiornata.getEdificio());
+        aulaEsistente.setPiano(aulaAggiornata.getPiano());
+        aulaEsistente.setCapienza(aulaAggiornata.getCapienza());
+
         try {
             salvaSuFile();
         } catch (ArchivioException e) {
-            aule.set(indice, precedente);
+            aulaEsistente.setCodice(vecchioCodice);
+            aulaEsistente.setNome(vecchioNome);
+            aulaEsistente.setEdificio(vecchioEdificio);
+            aulaEsistente.setPiano(vecchioPiano);
+            aulaEsistente.setCapienza(vecchiaCapienza);
             throw e;
         }
     }
@@ -190,14 +211,17 @@ public class ArchivioAule {
      * @throws ArchivioException Se il salvataggio su file non riesce (NFC-17).
      */
     public void rimuoviAula(String codice) throws ValidazioneException, ArchivioException {
-                int indice = trovaIndicePerCodice(codice);
+        int indice = trovaIndicePerCodice(codice);
         if (indice == -1) {
             throw new AulaNonValidaException("Aula non trovata in archivio.");
         }
         Aula daRimuovere = aule.get(indice);
 
-        if (registroPrenotazioni != null && registroPrenotazioni.haPrenotazioniAttivePerAula(daRimuovere)) {
-            throw new AulaNonValidaException("Impossibile eliminare l'aula: esistono prenotazioni future o in corso associate.");
+        if (registroPrenotazioni != null) {
+            if (registroPrenotazioni.haPrenotazioniAttivePerAula(daRimuovere)) {
+                throw new AulaNonValidaException("Impossibile eliminare l'aula: esistono prenotazioni future o in corso associate.");
+            }
+            registroPrenotazioni.rimuoviPrenotazioniPerAula(daRimuovere);
         }
 
         aule.remove(indice);
