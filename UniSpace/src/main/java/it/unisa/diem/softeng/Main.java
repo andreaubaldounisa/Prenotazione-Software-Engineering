@@ -5,14 +5,11 @@ import it.unisa.diem.softeng.Eccezioni.ArchivioException;
 import it.unisa.diem.softeng.Eccezioni.NotificaException;
 import it.unisa.diem.softeng.Esterno.ArchivioAule;
 import it.unisa.diem.softeng.Esterno.ArchivioDocenti;
-import it.unisa.diem.softeng.Esterno.Aula;
-import it.unisa.diem.softeng.Esterno.Docente;
 import it.unisa.diem.softeng.Notifica.ConfigurazioneMail;
 import it.unisa.diem.softeng.Notifica.NotificaEmail;
 import it.unisa.diem.softeng.Notifica.Notificatore;
 import it.unisa.diem.softeng.Notifica.NotificatoreAsincrono;
 import it.unisa.diem.softeng.Notifica.NotificatoreDisabilitato;
-import it.unisa.diem.softeng.Notifica.ScriviConfigurazioneMail;
 import it.unisa.diem.softeng.Persistenza.ArchivioPrenotazioniFile;
 import it.unisa.diem.softeng.Persistenza.RegistroPrenotazioni;
 import it.unisa.diem.softeng.Prenotazione.Prenotazione;
@@ -24,7 +21,6 @@ import java.time.Clock;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
-import java.util.Collections;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.scene.Parent;
@@ -75,33 +71,6 @@ public class Main extends Application {
     private static final double LARGHEZZA_MINIMA = 960;
     private static final double ALTEZZA_MINIMA = 640;
 
-    /*
-     * PROVVISORIO, da sostituire durante l'integrazione con le prenotazioni.
-     * GestoreConfigurazione chiede alle prenotazioni se un nuovo periodo è compatibile (IF-4.1 b).
-     * Per il design questo controllo lo fornisce RegistroPrenotazioni, che deve implementare
-     * ControlloCompatibilitaPeriodo; finché non lo fa, nessuna prenotazione blocca il cambio di periodo.
-     
-     */
-    private static final ControlloCompatibilitaPeriodo CONTROLLO_PERIODO_PROVVISORIO =
-            (inizio, fine, festivita) -> true;
-
-    /*
-     * PROVVISORIO, da sostituire durante l'integrazione con le prenotazioni.
-     * La dashboard legge prenotazioni e numero di aule da RegistroPrenotazioni e ArchivioAule;
-     * finché non sono collegati mostra zero prenotazioni e zero aule.
-     */
-    private static final FonteDashboard FONTE_DASHBOARD_PROVVISORIA = new FonteDashboard() {
-        @Override
-        public Collection<? extends Prenotazione> getPrenotazioni() {
-            return Collections.emptyList();
-        }
-
-        @Override
-        public int getNumeroAule() {
-            return 0;
-        }
-    };
-
     // ==================================================================
     // ATTRIBUTI
     // ==================================================================
@@ -111,6 +80,7 @@ public class Main extends Application {
 
     // gestori condivisi da tutte le scene
     private GestoreAccount gestoreAccount;
+    private ArchivioConfigurazioneFile archivioConfigurazione;
     private GestoreConfigurazione gestoreConfigurazione;
     
     // dipendenze della sezione Prenotazioni
@@ -197,7 +167,7 @@ public class Main extends Application {
         fileArchivioPrenotazioni = cartella.file(FILE_ARCHIVIO_PRENOTAZIONI);
         
         ArchivioAccountFile archivioAccount = new ArchivioAccountFile(fileAccount);
-        ArchivioConfigurazioneFile archivioConfigurazione = new ArchivioConfigurazioneFile(fileConfigurazione);
+        archivioConfigurazione = new ArchivioConfigurazioneFile(fileConfigurazione);
 
         boolean primoAvvio = cartella.preparaAvvio(Arrays.asList(fileAccount, fileConfigurazione));
         if (primoAvvio) {
@@ -205,11 +175,10 @@ public class Main extends Application {
             archivioAccount.salva(new ArrayList<Account>());
             archivioConfigurazione.salva(new Configurazione());
         }
-
+  
         gestoreAccount = new GestoreAccount(archivioAccount.carica(), archivioAccount);
         
         this.configurazione = archivioConfigurazione.carica();
-        gestoreConfigurazione = new GestoreConfigurazione(configurazione, archivioConfigurazione, CONTROLLO_PERIODO_PROVVISORIO);
         this.archivioAule = new ArchivioAule(fileArchivioAule);
         this.archivioAule.caricaDaFile();
         this.archivioDocenti = new ArchivioDocenti(fileArchivioDocenti, configurazione);
@@ -233,6 +202,10 @@ public class Main extends Application {
         this.registroPrenotazioni = new RegistroPrenotazioni(validatorePrenotazione, archivioPrenotazioni, Clock.systemDefaultZone());
         
         this.archivioAule.collega(registroPrenotazioni);
+
+        // IF-4.1 b / UC-24 4b: il controllo sul periodo lo fa RegistroPrenotazioni, che implementa
+        // ControlloCompatibilitaPeriodo; per questo il gestore si crea dopo il registro
+        this.gestoreConfigurazione = new GestoreConfigurazione(configurazione, archivioConfigurazione, registroPrenotazioni);
     }
 
     // ==================================================================
@@ -248,20 +221,32 @@ public class Main extends Application {
         LoginView vista = new LoginView();
         new LoginController(vista, gestoreAccount);
         mostra(vista.getRoot(), "Accesso");
-        Platform.runLater(vista::attivaNomeUtente);
+        Platform.runLater(() -> vista.attivaNomeUtente());
     }
 
     // UI-8 al primo avvio (NFC-18): dopo la registrazione si accede con le nuove credenziali (UC-02, poi UC-01)
     private void mostraRegistrazionePrimoAvvio() {
         RegistrazioneView vista = new RegistrazioneView();
-        new RegistrazioneController(vista, gestoreAccount, this::mostraAccesso);
+        new RegistrazioneController(vista, gestoreAccount, () -> mostraAccesso());
         mostra(vista.getRoot(), "Registrazione");
     }
 
     // 01_home: cornice con barra laterale, aperta dopo un accesso riuscito (UC-01 passo 4)
     private void mostraHome() {
         HomeView vista = new HomeView();
-        home = new HomeController(vista, gestoreAccount, FONTE_DASHBOARD_PROVVISORIA, Clock.systemDefaultZone());
+        // la dashboard legge le prenotazioni dal registro e il numero di aule dall'archivio aule
+        FonteDashboard fonte = new FonteDashboard() {
+            @Override
+            public Collection<? extends Prenotazione> getPrenotazioni() {
+                return registroPrenotazioni.getElencoPrenotazioniOrdinate();
+            }
+
+            @Override
+            public int getNumeroAule() {
+                return archivioAule.getTutteLeAule().size();
+            }
+        };
+        home = new HomeController(vista, gestoreAccount, fonte, Clock.systemDefaultZone());
         registraSezioni(home);
         mostra(vista.getRoot(), null);
     }
@@ -275,19 +260,24 @@ public class Main extends Application {
     // SEZIONI DELLA HOME
     // ==================================================================
 
-    // Crea View e Controller quando l'utente la apre.
-    // Le sezioni Prenotazioni, Aule e Docenti si registrano qui quando le loro classi sono pronte
-    // finché non sono registrate la Home mostra un avviso.
+    // Ogni sezione si registra con il metodo che costruisce View e Controller:
+    // la Home lo chiama solo quando l'utente apre la sezione (Supplier<Parent>).
+    // Una sezione non registrata mostra nella Home un avviso.
     private void registraSezioni(HomeController controllerHome) {
-        controllerHome.registraSezione(Sezione.ACCOUNT, this::creaSezioneAccount);
-        controllerHome.registraSezione(Sezione.CONFIGURAZIONE, this::creaSezioneConfigurazione);
-        controllerHome.registraSezione(Sezione.PRENOTAZIONI, this::creaSezionePrenotazioni);
+        controllerHome.registraSezione(Sezione.ACCOUNT, () -> creaSezioneAccount());
+        controllerHome.registraSezione(Sezione.CONFIGURAZIONE, () -> creaSezioneConfigurazione());
+        controllerHome.registraSezione(Sezione.PRENOTAZIONI, () -> creaSezionePrenotazioni());
+        controllerHome.registraSezione(Sezione.AULE, () -> creaSezioneAule());
+
+        // DOCENTI: da registrare quando DocenteView non avrà più una barra laterale propria
+        // (nella Home comparirebbe doppia). Il metodo creaSezioneDocenti() è già pronto.
+        // controllerHome.registraSezione(Sezione.DOCENTI, () -> creaSezioneDocenti());
     }
 
     // UI-9; UC-25 .. UC-28
     private Parent creaSezioneAccount() {
         AccountView vista = new AccountView();
-        new AccountController(vista, gestoreAccount, this::apriRegistrazioneAmministratore);
+        new AccountController(vista, gestoreAccount, () -> apriRegistrazioneAmministratore());
         return vista.getRoot();
     }
 
@@ -303,6 +293,19 @@ public class Main extends Application {
         PrenotazioneView vista = new PrenotazioneView();
         new PrenotazioneController(vista, registroPrenotazioni, archivioAule, archivioDocenti, notificatoreAsincrono);
         return vista.getRoot();
+    }
+
+    private Parent creaSezioneAule() {
+        AulaView vista = new AulaView();
+        new AulaController(vista, archivioAule);
+        return vista.getRoot();
+    }
+
+    private Parent creaSezioneDocenti() {
+        // DocenteView è già un nodo (estende BorderPane); Dialoghi ha solo metodi statici, quindi null
+        DocenteView vista = new DocenteView();
+        new DocenteController(vista, archivioDocenti, archivioPrenotazioni, registroPrenotazioni, null);
+        return vista;
     }
     
     // UC-02 chiesto dall'amministratore: la registrazione si apre dentro la Home e, al termine,
