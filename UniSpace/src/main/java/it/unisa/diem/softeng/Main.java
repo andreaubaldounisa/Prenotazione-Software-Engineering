@@ -10,7 +10,6 @@ import it.unisa.diem.softeng.Notifica.NotificaEmail;
 import it.unisa.diem.softeng.Notifica.Notificatore;
 import it.unisa.diem.softeng.Notifica.NotificatoreAsincrono;
 import it.unisa.diem.softeng.Notifica.NotificatoreDisabilitato;
-import it.unisa.diem.softeng.Notifica.ScriviConfigurazioneMail;
 import it.unisa.diem.softeng.Persistenza.ArchivioPrenotazioniFile;
 import it.unisa.diem.softeng.Persistenza.RegistroPrenotazioni;
 import it.unisa.diem.softeng.Prenotazione.Prenotazione;
