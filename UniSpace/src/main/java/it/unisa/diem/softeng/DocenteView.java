@@ -54,7 +54,7 @@ public class DocenteView extends BorderPane {
      */
     public DocenteView() {
         setStyle("-fx-background-color: #f8fafc; -fx-font-family: 'Segoe UI', 'Inter', sans-serif;");
-        setLeft(buildSidebar());
+       // setLeft(buildSidebar());
         setCenter(buildMainContent());
         setBottom(buildBottomStatusBar());
         configureTable();
