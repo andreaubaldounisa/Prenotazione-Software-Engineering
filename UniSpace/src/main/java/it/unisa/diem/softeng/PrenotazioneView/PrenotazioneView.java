@@ -577,9 +577,9 @@ public class PrenotazioneView
         }
         String colore = "#fef9c3";
         if(item.getPrenotazione().getTipoAttivita() == TipoAttivita.LEZIONE) colore = "#dbeafe";
-        else if(item.getPrenotazione().getTipoAttivita() == TipoAttivita.ESAME) colore = "#fee2e2";
-        else if(item.getPrenotazione().getTipoAttivita() == TipoAttivita.SEMINARIO) colore = "#dcfce7";
-        else if(item.getPrenotazione().getTipoAttivita() == TipoAttivita.ALTRO) colore = "#fef9c3";
+        else if(item.getPrenotazione().getTipoAttivita() == TipoAttivita.ESAME) colore = "#fef3c7";
+        else if(item.getPrenotazione().getTipoAttivita() == TipoAttivita.SEMINARIO) colore = "#f3e8ff";
+        else if(item.getPrenotazione().getTipoAttivita() == TipoAttivita.ALTRO) colore = "#ffe4e6";
         
         riga.setStyle("-fx-background-color: " + colore + ";");
     }
