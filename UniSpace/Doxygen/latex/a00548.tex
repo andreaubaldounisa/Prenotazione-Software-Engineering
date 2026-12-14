@@ -1,0 +1,96 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Hash\+Password}
+\hypertarget{a00548}{}\label{a00548}\index{it.unisa.diem.softeng.HashPassword@{it.unisa.diem.softeng.HashPassword}}
+
+
+Calcolo e verifica dell\textquotesingle{}hash delle password (NFC-\/22).  
+
+
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Hash\+Password:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=205pt]{a00546}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici statici}
+\begin{DoxyCompactItemize}
+\item 
+static String \doxymbox{\hyperlink{a00548_aa4382cfb041e51edec7a5b0240106c5b}{genera\+Sale}} ()
+\item 
+static String \doxymbox{\hyperlink{a00548_a252d987f2ee1ac92485f08faaad50019}{calcola\+Hash}} (String password, String sale)
+\item 
+static boolean \doxymbox{\hyperlink{a00548_a6910def540d37851c21a919fd0e4f4e5}{verifica}} (String password, String sale, String hash\+Atteso)
+\begin{DoxyCompactList}\small\item\em Confronta gli hash con Message\+Digest.\+is\+Equal, che impiega lo stesso tempo qualunque sia il punto in cui differiscono. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Calcolo e verifica dell\textquotesingle{}hash delle password (NFC-\/22). 
+
+PBKDF2\+With\+Hmac\+SHA256 (incluso in Java 8), 10.\+000 iterazioni, chiave di 256 bit, sale casuale di 16 byte generato con Secure\+Random, diverso per ogni account. 
+
+\label{a00548_doc-func-members}
+\Hypertarget{a00548_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00548_a252d987f2ee1ac92485f08faaad50019}\index{it.unisa.diem.softeng.HashPassword@{it.unisa.diem.softeng.HashPassword}!calcolaHash@{calcolaHash}}
+\index{calcolaHash@{calcolaHash}!it.unisa.diem.softeng.HashPassword@{it.unisa.diem.softeng.HashPassword}}
+\doxysubsubsection{\texorpdfstring{calcolaHash()}{calcolaHash()}}
+{\footnotesize\ttfamily \label{a00548_a252d987f2ee1ac92485f08faaad50019} 
+String it.\+unisa.\+diem.\+softeng.\+Hash\+Password.\+calcola\+Hash (\begin{DoxyParamCaption}\item[{String}]{password}{, }\item[{String}]{sale}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+\begin{DoxyParams}{Parametri}
+{\em password} & password in chiaro \\
+\hline
+{\em sale} & sale in Base64 \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Restituisce}
+l\textquotesingle{}hash della password con quel sale, in Base64 
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondizione}
+password e sale non null; sale in Base64 valido 
+\end{DoxyPrecond}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em Illegal\+Argument\+Exception} & se una precondizione è violata \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{a00548_aa4382cfb041e51edec7a5b0240106c5b}\index{it.unisa.diem.softeng.HashPassword@{it.unisa.diem.softeng.HashPassword}!generaSale@{generaSale}}
+\index{generaSale@{generaSale}!it.unisa.diem.softeng.HashPassword@{it.unisa.diem.softeng.HashPassword}}
+\doxysubsubsection{\texorpdfstring{generaSale()}{generaSale()}}
+{\footnotesize\ttfamily \label{a00548_aa4382cfb041e51edec7a5b0240106c5b} 
+String it.\+unisa.\+diem.\+softeng.\+Hash\+Password.\+genera\+Sale (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\begin{DoxyReturn}{Restituisce}
+un nuovo sale casuale di 16 byte generato con Secure\+Random, in Base64 
+\end{DoxyReturn}
+\Hypertarget{a00548_a6910def540d37851c21a919fd0e4f4e5}\index{it.unisa.diem.softeng.HashPassword@{it.unisa.diem.softeng.HashPassword}!verifica@{verifica}}
+\index{verifica@{verifica}!it.unisa.diem.softeng.HashPassword@{it.unisa.diem.softeng.HashPassword}}
+\doxysubsubsection{\texorpdfstring{verifica()}{verifica()}}
+{\footnotesize\ttfamily \label{a00548_a6910def540d37851c21a919fd0e4f4e5} 
+boolean it.\+unisa.\+diem.\+softeng.\+Hash\+Password.\+verifica (\begin{DoxyParamCaption}\item[{String}]{password}{, }\item[{String}]{sale}{, }\item[{String}]{hash\+Atteso}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Confronta gli hash con Message\+Digest.\+is\+Equal, che impiega lo stesso tempo qualunque sia il punto in cui differiscono. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em password} & password in chiaro da verificare \\
+\hline
+{\em sale} & sale dell\textquotesingle{}account, in Base64 \\
+\hline
+{\em hash\+Atteso} & hash memorizzato, in Base64 \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Restituisce}
+true se l\textquotesingle{}hash di password con quel sale coincide con hash\+Atteso; false se non coincide, se un argomento è null o se sale e hash non sono in Base64 
+\end{DoxyReturn}
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\doxymbox{\hyperlink{a00134}{Hash\+Password.\+java}}\end{DoxyCompactItemize}

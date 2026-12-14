@@ -1,0 +1,5 @@
+<map id="it.unisa.diem.softeng.Main" name="it.unisa.diem.softeng.Main">
+<area shape="rect" id="Node000001" title="Punto di avvio di UniSpace: carica l&#39;archivio, crea i gestori e passa da una scena all&#39;altra." alt="" coords="5,123,169,213"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="50,5,124,75"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="88,87,90,124,85,122,86,92"/>
+</map>

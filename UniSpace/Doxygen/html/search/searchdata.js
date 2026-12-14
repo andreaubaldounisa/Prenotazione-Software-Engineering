@@ -1,24 +1,30 @@
 var indexSectionsWithContent =
 {
-  0: "abcdefghimnprstv",
-  1: "acdfghnprstv",
-  2: "abcdefghimnprstv",
-  3: "cdnps"
+  0: "abcdefghilmnoprstv",
+  1: "acdfghilmnoprstv",
+  2: "i",
+  3: "acdfghilmnprstv",
+  4: "abcdefghilmnoprstv",
+  5: "acdefghilnopst"
 };
 
 var indexSectionNames =
 {
   0: "all",
   1: "classes",
-  2: "functions",
-  3: "variables"
+  2: "namespaces",
+  3: "files",
+  4: "functions",
+  5: "variables"
 };
 
 var indexSectionLabels =
 {
-  0: "All",
-  1: "Classes",
-  2: "Functions",
-  3: "Variables"
+  0: "Tutto",
+  1: "Classi",
+  2: "Namespace",
+  3: "File",
+  4: "Funzioni",
+  5: "Variabili"
 };
 

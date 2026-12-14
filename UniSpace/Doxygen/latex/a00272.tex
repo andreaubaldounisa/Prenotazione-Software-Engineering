@@ -1,0 +1,121 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Controller.\+Form\+Prenotazione\+Controller}
+\hypertarget{a00272}{}\label{a00272}\index{it.unisa.diem.softeng.Controller.FormPrenotazioneController@{it.unisa.diem.softeng.Controller.FormPrenotazioneController}}
+
+
+\doxylink{a00249}{Controller} della vista per l\textquotesingle{}inserimento e la modifica di una prenotazione.  
+
+
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Controller.\+Form\+Prenotazione\+Controller:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=227pt]{a00270}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00272_a7eb3e8f33b2f10be8639ed7639e49e67}{Form\+Prenotazione\+Controller}} (\doxymbox{\hyperlink{a00440}{Form\+Prenotazione\+View}} view, \doxymbox{\hyperlink{a00412}{Registro\+Prenotazioni}} model, \doxymbox{\hyperlink{a00332}{Archivio\+Aule}} aule, \doxymbox{\hyperlink{a00336}{Archivio\+Docenti}} docenti, \doxymbox{\hyperlink{a00376}{Notificatore}} notificatore, Runnable on\+Salvato)
+\begin{DoxyCompactList}\small\item\em Costruttore con parametri. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00272_a770ea19d7fd625aa9decdebca7d687d4}{avvia\+Modifica}} (\doxymbox{\hyperlink{a00448}{Riga\+Prenotazione}} riga)
+\begin{DoxyCompactList}\small\item\em Precompila i campi del form (UI-\/4, IF-\/3.\+3). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+\doxylink{a00249}{Controller} della vista per l\textquotesingle{}inserimento e la modifica di una prenotazione. 
+
+Gestisce il popolamento dei campi, i binding di validazione UI, la creazione/\+modifica delle prenotazioni sul \doxylink{a00412}{Registro\+Prenotazioni} e l\textquotesingle{}invio della ricevuta (cfr. IF-\/3.\+1 -\/ IF-\/3.\+3, UI-\/1, UI-\/4, DF-\/14). \begin{DoxyInvariant}{Invariante}
+view != null \&\& model != null \&\& aule != null \&\& docenti != null \&\& notificatore != null \&\& on\+Salvato != null 
+\end{DoxyInvariant}
+\begin{DoxySeeAlso}{Si veda anche}
+IF-\/3.\+1 
+
+IF-\/3.\+2 
+
+IF-\/3.\+3 
+
+IF-\/3.\+9 
+
+DF-\/14 
+
+NFC-\/25 
+
+NFC-\/26 
+
+UI-\/1 
+
+UI-\/4 
+\end{DoxySeeAlso}
+\begin{DoxyAuthor}{Autore}
+Andrea Ubaldo Buscetto 
+\end{DoxyAuthor}
+
+
+\label{a00272_doc-constructors}
+\Hypertarget{a00272_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00272_a7eb3e8f33b2f10be8639ed7639e49e67}\index{it.unisa.diem.softeng.Controller.FormPrenotazioneController@{it.unisa.diem.softeng.Controller.FormPrenotazioneController}!FormPrenotazioneController@{FormPrenotazioneController}}
+\index{FormPrenotazioneController@{FormPrenotazioneController}!it.unisa.diem.softeng.Controller.FormPrenotazioneController@{it.unisa.diem.softeng.Controller.FormPrenotazioneController}}
+\doxysubsubsection{\texorpdfstring{FormPrenotazioneController()}{FormPrenotazioneController()}}
+{\footnotesize\ttfamily \label{a00272_a7eb3e8f33b2f10be8639ed7639e49e67} 
+it.\+unisa.\+diem.\+softeng.\+Controller.\+Form\+Prenotazione\+Controller.\+Form\+Prenotazione\+Controller (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00440}{Form\+Prenotazione\+View}}}]{view}{, }\item[{\doxymbox{\hyperlink{a00412}{Registro\+Prenotazioni}}}]{model}{, }\item[{\doxymbox{\hyperlink{a00332}{Archivio\+Aule}}}]{aule}{, }\item[{\doxymbox{\hyperlink{a00336}{Archivio\+Docenti}}}]{docenti}{, }\item[{\doxymbox{\hyperlink{a00376}{Notificatore}}}]{notificatore}{, }\item[{Runnable}]{on\+Salvato}{}\end{DoxyParamCaption})}
+
+
+
+Costruttore con parametri. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em view} & Vista di \doxylink{a00440}{Form\+Prenotazione\+View}. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em model} & \doxylink{a00400}{Archivio} delle prenotazioni. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em aule} & \doxylink{a00400}{Archivio} delle aule. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em docenti} & \doxylink{a00400}{Archivio} dei docenti. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em notificatore} & Per l\textquotesingle{}invio delle ricevute. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em on\+Salvato} & . \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+view != null \&\& model != null \&\& aule != null \&\& docenti != null \&\& notificatore != null \&\& on\+Salvato != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+L\textquotesingle{}istanza è inizializzata, i campi sono popolati e i binding sono attivi. 
+\end{DoxyPostcond}
+
+
+\label{a00272_doc-func-members}
+\Hypertarget{a00272_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00272_a770ea19d7fd625aa9decdebca7d687d4}\index{it.unisa.diem.softeng.Controller.FormPrenotazioneController@{it.unisa.diem.softeng.Controller.FormPrenotazioneController}!avviaModifica@{avviaModifica}}
+\index{avviaModifica@{avviaModifica}!it.unisa.diem.softeng.Controller.FormPrenotazioneController@{it.unisa.diem.softeng.Controller.FormPrenotazioneController}}
+\doxysubsubsection{\texorpdfstring{avviaModifica()}{avviaModifica()}}
+{\footnotesize\ttfamily \label{a00272_a770ea19d7fd625aa9decdebca7d687d4} 
+void it.\+unisa.\+diem.\+softeng.\+Controller.\+Form\+Prenotazione\+Controller.\+avvia\+Modifica (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00448}{Riga\+Prenotazione}}}]{riga}{}\end{DoxyParamCaption})}
+
+
+
+Precompila i campi del form (UI-\/4, IF-\/3.\+3). 
+
+Blocca la tipologia della prenotazione (singola/\+ricorrente) e, per una serie già iniziata, impedisce la modifica della data di inizio. 
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em riga} & Riga della tabella corrispondente alla prenotazione da modificare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+riga != null \&\& riga.\+get\+Prenotazione() != null \&\& view != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+da\+Modificare è valorizzato, i campi del form sono precompilati e i campi non modificabili sono bloccati. 
+\end{DoxyPostcond}
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\+\+Controller/\doxymbox{\hyperlink{a00035}{Form\+Prenotazione\+Controller.\+java}}\end{DoxyCompactItemize}

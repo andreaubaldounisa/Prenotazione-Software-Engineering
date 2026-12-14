@@ -1,0 +1,265 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+Riga\+Prenotazione}
+\hypertarget{a00448}{}\label{a00448}\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione}}
+
+
+Classe innestata che rappresenta una voce nella Table\+View.  
+
+
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+Riga\+Prenotazione:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=270pt]{a00446}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00448_aa8c56803ddb18187de4915ec1df3647e}{Riga\+Prenotazione}} (\doxymbox{\hyperlink{a00255}{Prenotazione}} prenotazione, Local\+Date data\+Occorrenza)
+\begin{DoxyCompactList}\small\item\em Costruttore per una riga della tabella delle prenotazioni. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{a00255}{Prenotazione}} \doxymbox{\hyperlink{a00448_a51cd9022c76d20dd20af9830cb62244e}{get\+Prenotazione}} ()
+\begin{DoxyCompactList}\small\item\em Getter della prenotazione associata alla riga. \end{DoxyCompactList}\item 
+Local\+Date \doxymbox{\hyperlink{a00448_ab2d6dc63cf2c8edba07723b777d73669}{get\+Data\+Occorrenza}} ()
+\begin{DoxyCompactList}\small\item\em Getter della data della occorrenza corrente. \end{DoxyCompactList}\item 
+String \doxymbox{\hyperlink{a00448_ae610983953fcfe0922f5aa02b995a223}{get\+Data}} ()
+\begin{DoxyCompactList}\small\item\em Restituisce la data dell\textquotesingle{}occorrenza. \end{DoxyCompactList}\item 
+String \doxymbox{\hyperlink{a00448_ab82c6b68677c50b7d8d20279a7771d1d}{get\+Orario}} ()
+\begin{DoxyCompactList}\small\item\em Restituisce la fascia oraria (come stringa) per la colonna Orario. \end{DoxyCompactList}\item 
+String \doxymbox{\hyperlink{a00448_a5b621d1009b1e856634fe50a06722839}{get\+Aula}} ()
+\begin{DoxyCompactList}\small\item\em Restituisce l\textquotesingle{}identificativo dell\textquotesingle{}aula per la colonna \doxylink{a00520}{Aula}. \end{DoxyCompactList}\item 
+String \doxymbox{\hyperlink{a00448_ac26878a45a390b8eae011347c0a60013}{get\+Docente}} ()
+\begin{DoxyCompactList}\small\item\em Restituisce il nominativo del docente per la colonna \doxylink{a00524}{Docente}. \end{DoxyCompactList}\item 
+String \doxymbox{\hyperlink{a00448_a15322e04f1e34de5f9e81d14c99606b3}{get\+Tipologia}} ()
+\begin{DoxyCompactList}\small\item\em Restituisce la tipologia di attività per la colonna Tipologia. \end{DoxyCompactList}\item 
+String \doxymbox{\hyperlink{a00448_a83ec8198f9cb29ca65b7c97f8707bc6f}{get\+Denominazione}} ()
+\begin{DoxyCompactList}\small\item\em Restituisce la denominazione dell\textquotesingle{}attività per la colonna Denominazione. \end{DoxyCompactList}\item 
+String \doxymbox{\hyperlink{a00448_a4c58de4da04e6406b7aac8245f7a9f76}{get\+Ricorrenza}} ()
+\begin{DoxyCompactList}\small\item\em Restituisce informazioni circa la ricorrenza della prenotazione per la colonna Ricorrenza. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Classe innestata che rappresenta una voce nella Table\+View. 
+
+\begin{DoxySeeAlso}{Si veda anche}
+DF-\/19 
+\end{DoxySeeAlso}
+\begin{DoxyAuthor}{Autore}
+Andrea Ubaldo Buscetto 
+\end{DoxyAuthor}
+
+
+\label{a00448_doc-constructors}
+\Hypertarget{a00448_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00448_aa8c56803ddb18187de4915ec1df3647e}\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione}!RigaPrenotazione@{RigaPrenotazione}}
+\index{RigaPrenotazione@{RigaPrenotazione}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione}}
+\doxysubsubsection{\texorpdfstring{RigaPrenotazione()}{RigaPrenotazione()}}
+{\footnotesize\ttfamily \label{a00448_aa8c56803ddb18187de4915ec1df3647e} 
+it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+Riga\+Prenotazione.\+Riga\+Prenotazione (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00255}{Prenotazione}}}]{prenotazione}{, }\item[{Local\+Date}]{data\+Occorrenza}{}\end{DoxyParamCaption})}
+
+
+
+Costruttore per una riga della tabella delle prenotazioni. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em prenotazione} & \doxylink{a00255}{Prenotazione} da inserire nella tabella \\
+\hline
+\doxymbox{\texttt{in}}  & {\em data\+Occorrenza} & Identifica l\textquotesingle{}occorrenza della prenotazione da inserire nella tabella \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+prenotazione != null \&\& data\+Occorrenza != null 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Viene creata ed inizializzata un\textquotesingle{}istanza della classe. La valorizzazione degli attributi segue i parametri forniti in input. 
+\end{DoxyPostcond}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em Illegal\+Argument\+Exception} & Viene sollevata se le precondizioni non sono verificate. \\
+\hline
+\end{DoxyExceptions}
+
+
+\label{a00448_doc-func-members}
+\Hypertarget{a00448_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00448_a5b621d1009b1e856634fe50a06722839}\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione}!getAula@{getAula}}
+\index{getAula@{getAula}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione}}
+\doxysubsubsection{\texorpdfstring{getAula()}{getAula()}}
+{\footnotesize\ttfamily \label{a00448_a5b621d1009b1e856634fe50a06722839} 
+String it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+Riga\+Prenotazione.\+get\+Aula (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Restituisce l\textquotesingle{}identificativo dell\textquotesingle{}aula per la colonna \doxylink{a00520}{Aula}. 
+
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato dell\textquotesingle{}oggetto non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+Rappresentazione testuale (String) dell\textquotesingle{}aula prenotata. 
+\end{DoxyReturn}
+\Hypertarget{a00448_ae610983953fcfe0922f5aa02b995a223}\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione}!getData@{getData}}
+\index{getData@{getData}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione}}
+\doxysubsubsection{\texorpdfstring{getData()}{getData()}}
+{\footnotesize\ttfamily \label{a00448_ae610983953fcfe0922f5aa02b995a223} 
+String it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+Riga\+Prenotazione.\+get\+Data (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Restituisce la data dell\textquotesingle{}occorrenza. 
+
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato dell\textquotesingle{}oggetto non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+Rappresentazione testuale (String) della data di occorrenza. 
+\end{DoxyReturn}
+\Hypertarget{a00448_ab2d6dc63cf2c8edba07723b777d73669}\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione}!getDataOccorrenza@{getDataOccorrenza}}
+\index{getDataOccorrenza@{getDataOccorrenza}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione}}
+\doxysubsubsection{\texorpdfstring{getDataOccorrenza()}{getDataOccorrenza()}}
+{\footnotesize\ttfamily \label{a00448_ab2d6dc63cf2c8edba07723b777d73669} 
+Local\+Date it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+Riga\+Prenotazione.\+get\+Data\+Occorrenza (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter della data della occorrenza corrente. 
+
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato dell\textquotesingle{}oggetto non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+Data dell\textquotesingle{}occorrenza. 
+\end{DoxyReturn}
+\Hypertarget{a00448_a83ec8198f9cb29ca65b7c97f8707bc6f}\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione}!getDenominazione@{getDenominazione}}
+\index{getDenominazione@{getDenominazione}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione}}
+\doxysubsubsection{\texorpdfstring{getDenominazione()}{getDenominazione()}}
+{\footnotesize\ttfamily \label{a00448_a83ec8198f9cb29ca65b7c97f8707bc6f} 
+String it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+Riga\+Prenotazione.\+get\+Denominazione (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Restituisce la denominazione dell\textquotesingle{}attività per la colonna Denominazione. 
+
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato dell\textquotesingle{}oggetto non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+Denominazione dell\textquotesingle{}attività svolta in aula per l\textquotesingle{}occorrenza corrente. 
+\end{DoxyReturn}
+\Hypertarget{a00448_ac26878a45a390b8eae011347c0a60013}\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione}!getDocente@{getDocente}}
+\index{getDocente@{getDocente}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione}}
+\doxysubsubsection{\texorpdfstring{getDocente()}{getDocente()}}
+{\footnotesize\ttfamily \label{a00448_ac26878a45a390b8eae011347c0a60013} 
+String it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+Riga\+Prenotazione.\+get\+Docente (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Restituisce il nominativo del docente per la colonna \doxylink{a00524}{Docente}. 
+
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato dell\textquotesingle{}oggetto non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+Rappresentazione testuale del docente associato. 
+\end{DoxyReturn}
+\Hypertarget{a00448_ab82c6b68677c50b7d8d20279a7771d1d}\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione}!getOrario@{getOrario}}
+\index{getOrario@{getOrario}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione}}
+\doxysubsubsection{\texorpdfstring{getOrario()}{getOrario()}}
+{\footnotesize\ttfamily \label{a00448_ab82c6b68677c50b7d8d20279a7771d1d} 
+String it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+Riga\+Prenotazione.\+get\+Orario (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Restituisce la fascia oraria (come stringa) per la colonna Orario. 
+
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato dell\textquotesingle{}oggetto non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+Rappresentazione testuale (Stringa) della fascia oraria. 
+\end{DoxyReturn}
+\Hypertarget{a00448_a51cd9022c76d20dd20af9830cb62244e}\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione}!getPrenotazione@{getPrenotazione}}
+\index{getPrenotazione@{getPrenotazione}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione}}
+\doxysubsubsection{\texorpdfstring{getPrenotazione()}{getPrenotazione()}}
+{\footnotesize\ttfamily \label{a00448_a51cd9022c76d20dd20af9830cb62244e} 
+\doxymbox{\hyperlink{a00255}{Prenotazione}} it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+Riga\+Prenotazione.\+get\+Prenotazione (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter della prenotazione associata alla riga. 
+
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato dell\textquotesingle{}oggetto non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+\doxylink{a00255}{Prenotazione} associata alla riga. 
+\end{DoxyReturn}
+\Hypertarget{a00448_a4c58de4da04e6406b7aac8245f7a9f76}\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione}!getRicorrenza@{getRicorrenza}}
+\index{getRicorrenza@{getRicorrenza}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione}}
+\doxysubsubsection{\texorpdfstring{getRicorrenza()}{getRicorrenza()}}
+{\footnotesize\ttfamily \label{a00448_a4c58de4da04e6406b7aac8245f7a9f76} 
+String it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+Riga\+Prenotazione.\+get\+Ricorrenza (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Restituisce informazioni circa la ricorrenza della prenotazione per la colonna Ricorrenza. 
+
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato dell\textquotesingle{}oggetto non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+Descrizione testuale della ricorrenza (es. "{}\+Ricorrente"{} o "{}\+Singola"{}). 
+\end{DoxyReturn}
+\Hypertarget{a00448_a15322e04f1e34de5f9e81d14c99606b3}\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione}!getTipologia@{getTipologia}}
+\index{getTipologia@{getTipologia}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView.RigaPrenotazione}}
+\doxysubsubsection{\texorpdfstring{getTipologia()}{getTipologia()}}
+{\footnotesize\ttfamily \label{a00448_a15322e04f1e34de5f9e81d14c99606b3} 
+String it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+Riga\+Prenotazione.\+get\+Tipologia (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Restituisce la tipologia di attività per la colonna Tipologia. 
+
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato dell\textquotesingle{}oggetto non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+Rappresentazione testuale (String) del tipo di attività associata all\textquotesingle{}occorrenza. 
+\end{DoxyReturn}
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\+\+Prenotazione\+View/\doxymbox{\hyperlink{a00215}{Prenotazione\+View.\+java}}\end{DoxyCompactItemize}

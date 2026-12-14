@@ -1,0 +1,171 @@
+\doxysection{Riferimenti per il tipo enumerato it.\+unisa.\+diem.\+softeng.\+Sezione}
+\hypertarget{a00592}{}\label{a00592}\index{it.unisa.diem.softeng.Sezione@{it.unisa.diem.softeng.Sezione}}
+
+
+Sezioni dell\textquotesingle{}applicazione raggiungibili dalla barra laterale della Home (01\+\_\+home).  
+
+
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Sezione:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=217pt]{a00590}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Composti}
+\begin{DoxyCompactItemize}
+\item 
+enum \doxymbox{\hyperlink{a00596}{Gruppo}}
+\begin{DoxyCompactList}\small\item\em Intestazioni sotto cui sono raccolte le voci della barra laterale. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+String \doxymbox{\hyperlink{a00592_adee7a4e8c78e09ab8cf9872b6ba379d1}{get\+Titolo}} ()
+\item 
+\doxymbox{\hyperlink{a00596}{Gruppo}} \doxymbox{\hyperlink{a00592_aa61c52dc55f0d17212a92adfea9cc021}{get\+Gruppo}} ()
+\item 
+String \doxymbox{\hyperlink{a00592_a610d2169395a016f5ccaa50ab5ab3df7}{get\+Descrizione}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Attributi pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00592_ab63d7664647c4a71994c31575445831b}{PRENOTAZIONI}}
+\begin{DoxyCompactList}\small\item\em Prenotazioni e ricerca delle aule disponibili (UC-\/14 . \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{a00592_a6e88fe05cbf6562c2b47960c2022efeb}{AULE}}
+\begin{DoxyCompactList}\small\item\em Anagrafica delle aule (UC-\/03 . \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{a00592_a6223876435623df3475fb56bfa4747c8}{DOCENTI}}
+\begin{DoxyCompactList}\small\item\em Anagrafica dei docenti (UC-\/08 . \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{a00592_a8248af82d497beb6a8670fa11c8dc249}{CONFIGURAZIONE}}
+\begin{DoxyCompactList}\small\item\em Periodo accademico, festività e dominio e-\/mail (UC-\/24, UC-\/30). \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{a00592_ad3df3330f310508b604732dbbe56a9b8}{ACCOUNT}}
+\begin{DoxyCompactList}\small\item\em \doxylink{a00464}{Account} connesso e, per l\textquotesingle{}amministratore, gestione degli account (UC-\/25 . \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Sezioni dell\textquotesingle{}applicazione raggiungibili dalla barra laterale della Home (01\+\_\+home). 
+
+Ogni sezione ha il titolo mostrato nel menu, il gruppo sotto cui compare e una breve descrizione, mostrata quando la sezione non è ancora disponibile. L\textquotesingle{}ordine dei valori è l\textquotesingle{}ordine del menu. Le sezioni sono le stesse per Segretario e Segretario Amministratore: le funzioni riservate all\textquotesingle{}amministratore (gestione degli account) stanno dentro la sezione ACCOUNT e sono protette da \doxylink{a00472}{Account\+View} e \doxylink{a00544}{Gestore\+Account} (NFC-\/24). 
+
+\label{a00592_doc-func-members}
+\Hypertarget{a00592_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00592_a610d2169395a016f5ccaa50ab5ab3df7}\index{it.unisa.diem.softeng.Sezione@{it.unisa.diem.softeng.Sezione}!getDescrizione@{getDescrizione}}
+\index{getDescrizione@{getDescrizione}!it.unisa.diem.softeng.Sezione@{it.unisa.diem.softeng.Sezione}}
+\doxysubsubsection{\texorpdfstring{getDescrizione()}{getDescrizione()}}
+{\footnotesize\ttfamily \label{a00592_a610d2169395a016f5ccaa50ab5ab3df7} 
+String it.\+unisa.\+diem.\+softeng.\+Sezione.\+get\+Descrizione (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+la frase che descrive la sezione 
+\end{DoxyReturn}
+\Hypertarget{a00592_aa61c52dc55f0d17212a92adfea9cc021}\index{it.unisa.diem.softeng.Sezione@{it.unisa.diem.softeng.Sezione}!getGruppo@{getGruppo}}
+\index{getGruppo@{getGruppo}!it.unisa.diem.softeng.Sezione@{it.unisa.diem.softeng.Sezione}}
+\doxysubsubsection{\texorpdfstring{getGruppo()}{getGruppo()}}
+{\footnotesize\ttfamily \label{a00592_aa61c52dc55f0d17212a92adfea9cc021} 
+\doxymbox{\hyperlink{a00596}{Gruppo}} it.\+unisa.\+diem.\+softeng.\+Sezione.\+get\+Gruppo (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+il gruppo del menu a cui appartiene la sezione 
+\end{DoxyReturn}
+\Hypertarget{a00592_adee7a4e8c78e09ab8cf9872b6ba379d1}\index{it.unisa.diem.softeng.Sezione@{it.unisa.diem.softeng.Sezione}!getTitolo@{getTitolo}}
+\index{getTitolo@{getTitolo}!it.unisa.diem.softeng.Sezione@{it.unisa.diem.softeng.Sezione}}
+\doxysubsubsection{\texorpdfstring{getTitolo()}{getTitolo()}}
+{\footnotesize\ttfamily \label{a00592_adee7a4e8c78e09ab8cf9872b6ba379d1} 
+String it.\+unisa.\+diem.\+softeng.\+Sezione.\+get\+Titolo (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+il testo della voce di menu e del titolo della pagina 
+\end{DoxyReturn}
+
+
+\label{a00592_doc-variable-members}
+\Hypertarget{a00592_doc-variable-members}
+\doxysubsection{Documentazione dei membri dato}
+\Hypertarget{a00592_ad3df3330f310508b604732dbbe56a9b8}\index{it.unisa.diem.softeng.Sezione@{it.unisa.diem.softeng.Sezione}!ACCOUNT@{ACCOUNT}}
+\index{ACCOUNT@{ACCOUNT}!it.unisa.diem.softeng.Sezione@{it.unisa.diem.softeng.Sezione}}
+\doxysubsubsection{\texorpdfstring{ACCOUNT}{ACCOUNT}}
+{\footnotesize\ttfamily \label{a00592_ad3df3330f310508b604732dbbe56a9b8} 
+it.\+unisa.\+diem.\+softeng.\+Sezione.\+ACCOUNT}
+
+{\bfseries Valore iniziale:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=(\textcolor{stringliteral}{"{}Il\ mio\ account"{}},\ \doxymbox{\hyperlink{a00596}{Gruppo}}.\doxymbox{\hyperlink{a00596_a8c48af2d446073589eb152faa8d53afb}{SISTEMA}},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}Vedi\ i\ dati\ del\ tuo\ account;\ l'amministratore\ gestisce\ qui\ gli\ account\ dei\ segretari."{}})}
+
+\end{DoxyCode}
+
+
+\doxylink{a00464}{Account} connesso e, per l\textquotesingle{}amministratore, gestione degli account (UC-\/25 . 
+
+. UC-\/28). \Hypertarget{a00592_a6e88fe05cbf6562c2b47960c2022efeb}\index{it.unisa.diem.softeng.Sezione@{it.unisa.diem.softeng.Sezione}!AULE@{AULE}}
+\index{AULE@{AULE}!it.unisa.diem.softeng.Sezione@{it.unisa.diem.softeng.Sezione}}
+\doxysubsubsection{\texorpdfstring{AULE}{AULE}}
+{\footnotesize\ttfamily \label{a00592_a6e88fe05cbf6562c2b47960c2022efeb} 
+it.\+unisa.\+diem.\+softeng.\+Sezione.\+AULE}
+
+{\bfseries Valore iniziale:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=(\textcolor{stringliteral}{"{}Gestione\ Aule"{}},\ \doxymbox{\hyperlink{a00596}{Gruppo}}.\doxymbox{\hyperlink{a00596_af866c540a50df2004b3c3d88156e79fa}{ANAGRAFICHE}},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}Inserisci,\ modifica,\ cerca\ e\ cancella\ le\ aule\ del\ dipartimento."{}})}
+
+\end{DoxyCode}
+
+
+Anagrafica delle aule (UC-\/03 . 
+
+. UC-\/07). \Hypertarget{a00592_a8248af82d497beb6a8670fa11c8dc249}\index{it.unisa.diem.softeng.Sezione@{it.unisa.diem.softeng.Sezione}!CONFIGURAZIONE@{CONFIGURAZIONE}}
+\index{CONFIGURAZIONE@{CONFIGURAZIONE}!it.unisa.diem.softeng.Sezione@{it.unisa.diem.softeng.Sezione}}
+\doxysubsubsection{\texorpdfstring{CONFIGURAZIONE}{CONFIGURAZIONE}}
+{\footnotesize\ttfamily \label{a00592_a8248af82d497beb6a8670fa11c8dc249} 
+it.\+unisa.\+diem.\+softeng.\+Sezione.\+CONFIGURAZIONE}
+
+{\bfseries Valore iniziale:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=(\textcolor{stringliteral}{"{}Configurazione"{}},\ \doxymbox{\hyperlink{a00596}{Gruppo}}.\doxymbox{\hyperlink{a00596_a8c48af2d446073589eb152faa8d53afb}{SISTEMA}},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}Imposta\ il\ periodo\ accademico,\ le\ festività\ e\ il\ dominio\ e-\/mail\ istituzionale."{}})}
+
+\end{DoxyCode}
+
+
+Periodo accademico, festività e dominio e-\/mail (UC-\/24, UC-\/30). 
+
+\Hypertarget{a00592_a6223876435623df3475fb56bfa4747c8}\index{it.unisa.diem.softeng.Sezione@{it.unisa.diem.softeng.Sezione}!DOCENTI@{DOCENTI}}
+\index{DOCENTI@{DOCENTI}!it.unisa.diem.softeng.Sezione@{it.unisa.diem.softeng.Sezione}}
+\doxysubsubsection{\texorpdfstring{DOCENTI}{DOCENTI}}
+{\footnotesize\ttfamily \label{a00592_a6223876435623df3475fb56bfa4747c8} 
+it.\+unisa.\+diem.\+softeng.\+Sezione.\+DOCENTI}
+
+{\bfseries Valore iniziale:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=(\textcolor{stringliteral}{"{}Gestione\ Docenti"{}},\ \doxymbox{\hyperlink{a00596}{Gruppo}}.\doxymbox{\hyperlink{a00596_af866c540a50df2004b3c3d88156e79fa}{ANAGRAFICHE}},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}Inserisci,\ modifica,\ cerca\ e\ cancella\ i\ docenti."{}})}
+
+\end{DoxyCode}
+
+
+Anagrafica dei docenti (UC-\/08 . 
+
+. UC-\/12). \Hypertarget{a00592_ab63d7664647c4a71994c31575445831b}\index{it.unisa.diem.softeng.Sezione@{it.unisa.diem.softeng.Sezione}!PRENOTAZIONI@{PRENOTAZIONI}}
+\index{PRENOTAZIONI@{PRENOTAZIONI}!it.unisa.diem.softeng.Sezione@{it.unisa.diem.softeng.Sezione}}
+\doxysubsubsection{\texorpdfstring{PRENOTAZIONI}{PRENOTAZIONI}}
+{\footnotesize\ttfamily \label{a00592_ab63d7664647c4a71994c31575445831b} 
+it.\+unisa.\+diem.\+softeng.\+Sezione.\+PRENOTAZIONI}
+
+{\bfseries Valore iniziale:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=(\textcolor{stringliteral}{"{}Prenotazioni\ e\ Disponibilità"{}},\ \doxymbox{\hyperlink{a00596}{Gruppo}}.\doxymbox{\hyperlink{a00596_ad2628f60ad07f801f957d2e7d4fb2890}{GESTIONE}},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}Cerca\ le\ aule\ libere,\ inserisci,\ modifica\ e\ cancella\ le\ prenotazioni."{}})}
+
+\end{DoxyCode}
+
+
+Prenotazioni e ricerca delle aule disponibili (UC-\/14 . 
+
+. UC-\/23, UC-\/29). 
+
+La documentazione per questo tipo enumerato è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\doxymbox{\hyperlink{a00230}{Sezione.\+java}}\end{DoxyCompactItemize}

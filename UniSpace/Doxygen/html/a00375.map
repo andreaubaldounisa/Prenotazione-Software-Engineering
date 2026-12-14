@@ -1,0 +1,9 @@
+<map id="it.unisa.diem.softeng.Notifica.Notificatore" name="it.unisa.diem.softeng.Notifica.Notificatore">
+<area shape="rect" id="Node000001" title="Interfaccia funzionale per l&#39;invio al docente di una ricevuta relativa a una prenotazione (cfr." alt="" coords="215,5,399,91"/>
+<area shape="rect" id="Node000002" href="$a00372.html" title="Implementa l&#39;invio di una ricevuta al docente tramite e&#45;mail (cfr." alt="" coords="5,139,190,245"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="236,97,176,141,173,137,231,100"/>
+<area shape="rect" id="Node000003" href="$a00380.html" title="Invia le notifiche e&#45;mail in maniera asincrona." alt="" coords="215,139,399,245"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="309,104,309,140,305,138,305,108"/>
+<area shape="rect" id="Node000004" href="$a00384.html" title="Classe da usare quando la configurazione del mail server non è completa." alt="" coords="424,149,609,235"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="381,96,458,149,452,149,380,102"/>
+</map>

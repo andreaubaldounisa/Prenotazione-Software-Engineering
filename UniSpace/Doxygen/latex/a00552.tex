@@ -1,0 +1,162 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Home\+Controller}
+\hypertarget{a00552}{}\label{a00552}\index{it.unisa.diem.softeng.HomeController@{it.unisa.diem.softeng.HomeController}}
+
+
+Gestisce la Home, coordinando \doxylink{a00556}{Home\+View}, \doxylink{a00544}{Gestore\+Account}, \doxylink{a00536}{Fonte\+Dashboard} e la navigazione tra le sezioni dell\textquotesingle{}applicazione.  
+
+
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Home\+Controller:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=208pt]{a00550}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00552_aeb8eb3b9c9caecd17ed693ddeb18a8ed}{Home\+Controller}} (\doxymbox{\hyperlink{a00556}{Home\+View}} view, \doxymbox{\hyperlink{a00544}{Gestore\+Account}} model, \doxymbox{\hyperlink{a00536}{Fonte\+Dashboard}} fonte, Clock orologio)
+\item 
+void \doxymbox{\hyperlink{a00552_aac34c1e371d4a6866309f386b77e8e37}{ferma}} ()
+\begin{DoxyCompactList}\small\item\em Ferma l\textquotesingle{}aggiornamento automatico; da chiamare quando la Home non è più mostrata. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00552_a9e4bab4e9c696e1846c6aa2a0b2942b6}{registra\+Sezione}} (\doxymbox{\hyperlink{a00592}{Sezione}} sezione, Supplier$<$ Parent $>$ fabbrica)
+\begin{DoxyCompactList}\small\item\em Registra la scena di una sezione; sostituisce un\textquotesingle{}eventuale registrazione precedente. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00552_aa64efed9e31e5698bd68233f4cca45c0}{mostra\+Dashboard}} ()
+\begin{DoxyCompactList}\small\item\em Mostra la dashboard con i dati aggiornati. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00552_a0d46ca4124e76d472da7a13cb0e4537c}{mostra\+Sezione}} (\doxymbox{\hyperlink{a00592}{Sezione}} sezione)
+\begin{DoxyCompactList}\small\item\em Crea e mostra la scena della sezione; se non è registrata mostra un avviso. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00552_a0f8f455d891360ca8b6b0eafc430d50a}{mostra\+Pagina}} (Parent pagina, \doxymbox{\hyperlink{a00592}{Sezione}} sezione)
+\begin{DoxyCompactList}\small\item\em Mostra una scena già creata dentro la Home (es. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Gestisce la Home, coordinando \doxylink{a00556}{Home\+View}, \doxylink{a00544}{Gestore\+Account}, \doxylink{a00536}{Fonte\+Dashboard} e la navigazione tra le sezioni dell\textquotesingle{}applicazione. 
+
+La navigazione avviene mediante factory (Supplier) registrate da \doxylink{a00572}{Main}, che consentono di creare le sezioni senza introdurre dipendenze dirette dai rispettivi controller e viste.
+
+Questa soluzione rispetta i principi Open/\+\+Closed (OCP) e Dependency Inversion (DIP), favorendo l\textquotesingle{}estensibilità e riducendo l\textquotesingle{}accoppiamento tra i componenti.
+
+La dashboard viene aggiornata all\textquotesingle{}apertura, su richiesta dell\textquotesingle{}utente e automaticamente ogni 30 secondi. L\textquotesingle{}aggiornamento periodico viene interrotto tramite \doxylink{a00552_aac34c1e371d4a6866309f386b77e8e37}{ferma()} quando si abbandona la Home. 
+
+\label{a00552_doc-constructors}
+\Hypertarget{a00552_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00552_aeb8eb3b9c9caecd17ed693ddeb18a8ed}\index{it.unisa.diem.softeng.HomeController@{it.unisa.diem.softeng.HomeController}!HomeController@{HomeController}}
+\index{HomeController@{HomeController}!it.unisa.diem.softeng.HomeController@{it.unisa.diem.softeng.HomeController}}
+\doxysubsubsection{\texorpdfstring{HomeController()}{HomeController()}}
+{\footnotesize\ttfamily \label{a00552_aeb8eb3b9c9caecd17ed693ddeb18a8ed} 
+it.\+unisa.\+diem.\+softeng.\+Home\+Controller.\+Home\+Controller (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00556}{Home\+View}}}]{view}{, }\item[{\doxymbox{\hyperlink{a00544}{Gestore\+Account}}}]{model}{, }\item[{\doxymbox{\hyperlink{a00536}{Fonte\+Dashboard}}}]{fonte}{, }\item[{Clock}]{orologio}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parametri}
+{\em view} & scena da collegare \\
+\hline
+{\em model} & gestore degli account (per i dati dell\textquotesingle{}utente connesso) \\
+\hline
+{\em fonte} & dati della dashboard (prenotazioni e numero di aule) \\
+\hline
+{\em orologio} & orologio da cui leggere data e ora \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+nessun parametro null 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+la dashboard è mostrata con i dati aggiornati e l\textquotesingle{}aggiornamento automatico è attivo 
+\end{DoxyPostcond}
+
+
+\label{a00552_doc-func-members}
+\Hypertarget{a00552_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00552_aac34c1e371d4a6866309f386b77e8e37}\index{it.unisa.diem.softeng.HomeController@{it.unisa.diem.softeng.HomeController}!ferma@{ferma}}
+\index{ferma@{ferma}!it.unisa.diem.softeng.HomeController@{it.unisa.diem.softeng.HomeController}}
+\doxysubsubsection{\texorpdfstring{ferma()}{ferma()}}
+{\footnotesize\ttfamily \label{a00552_aac34c1e371d4a6866309f386b77e8e37} 
+void it.\+unisa.\+diem.\+softeng.\+Home\+Controller.\+ferma (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Ferma l\textquotesingle{}aggiornamento automatico; da chiamare quando la Home non è più mostrata. 
+
+\Hypertarget{a00552_aa64efed9e31e5698bd68233f4cca45c0}\index{it.unisa.diem.softeng.HomeController@{it.unisa.diem.softeng.HomeController}!mostraDashboard@{mostraDashboard}}
+\index{mostraDashboard@{mostraDashboard}!it.unisa.diem.softeng.HomeController@{it.unisa.diem.softeng.HomeController}}
+\doxysubsubsection{\texorpdfstring{mostraDashboard()}{mostraDashboard()}}
+{\footnotesize\ttfamily \label{a00552_aa64efed9e31e5698bd68233f4cca45c0} 
+void it.\+unisa.\+diem.\+softeng.\+Home\+Controller.\+mostra\+Dashboard (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Mostra la dashboard con i dati aggiornati. 
+
+\Hypertarget{a00552_a0f8f455d891360ca8b6b0eafc430d50a}\index{it.unisa.diem.softeng.HomeController@{it.unisa.diem.softeng.HomeController}!mostraPagina@{mostraPagina}}
+\index{mostraPagina@{mostraPagina}!it.unisa.diem.softeng.HomeController@{it.unisa.diem.softeng.HomeController}}
+\doxysubsubsection{\texorpdfstring{mostraPagina()}{mostraPagina()}}
+{\footnotesize\ttfamily \label{a00552_a0f8f455d891360ca8b6b0eafc430d50a} 
+void it.\+unisa.\+diem.\+softeng.\+Home\+Controller.\+mostra\+Pagina (\begin{DoxyParamCaption}\item[{Parent}]{pagina}{, }\item[{\doxymbox{\hyperlink{a00592}{Sezione}}}]{sezione}{}\end{DoxyParamCaption})}
+
+
+
+Mostra una scena già creata dentro la Home (es. 
+
+la registrazione chiesta dall\textquotesingle{}amministratore). 
+\begin{DoxyParams}{Parametri}
+{\em pagina} & nodo radice da mostrare \\
+\hline
+{\em sezione} & sezione da evidenziare nel menu \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+pagina != null \&\& sezione != null 
+\end{DoxyPrecond}
+\Hypertarget{a00552_a0d46ca4124e76d472da7a13cb0e4537c}\index{it.unisa.diem.softeng.HomeController@{it.unisa.diem.softeng.HomeController}!mostraSezione@{mostraSezione}}
+\index{mostraSezione@{mostraSezione}!it.unisa.diem.softeng.HomeController@{it.unisa.diem.softeng.HomeController}}
+\doxysubsubsection{\texorpdfstring{mostraSezione()}{mostraSezione()}}
+{\footnotesize\ttfamily \label{a00552_a0d46ca4124e76d472da7a13cb0e4537c} 
+void it.\+unisa.\+diem.\+softeng.\+Home\+Controller.\+mostra\+Sezione (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00592}{Sezione}}}]{sezione}{}\end{DoxyParamCaption})}
+
+
+
+Crea e mostra la scena della sezione; se non è registrata mostra un avviso. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em sezione} & sezione da aprire \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+sezione != null 
+\end{DoxyPrecond}
+\Hypertarget{a00552_a9e4bab4e9c696e1846c6aa2a0b2942b6}\index{it.unisa.diem.softeng.HomeController@{it.unisa.diem.softeng.HomeController}!registraSezione@{registraSezione}}
+\index{registraSezione@{registraSezione}!it.unisa.diem.softeng.HomeController@{it.unisa.diem.softeng.HomeController}}
+\doxysubsubsection{\texorpdfstring{registraSezione()}{registraSezione()}}
+{\footnotesize\ttfamily \label{a00552_a9e4bab4e9c696e1846c6aa2a0b2942b6} 
+void it.\+unisa.\+diem.\+softeng.\+Home\+Controller.\+registra\+Sezione (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00592}{Sezione}}}]{sezione}{, }\item[{Supplier$<$ Parent $>$}]{fabbrica}{}\end{DoxyParamCaption})}
+
+
+
+Registra la scena di una sezione; sostituisce un\textquotesingle{}eventuale registrazione precedente. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em sezione} & sezione del menu \\
+\hline
+{\em fabbrica} & crea la scena e il suo \doxylink{a00249}{Controller} e ne restituisce il nodo radice \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+sezione != null \&\& fabbrica != null 
+\end{DoxyPrecond}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em Illegal\+Argument\+Exception} & se una precondizione è violata \\
+\hline
+\end{DoxyExceptions}
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\doxymbox{\hyperlink{a00137}{Home\+Controller.\+java}}\end{DoxyCompactItemize}

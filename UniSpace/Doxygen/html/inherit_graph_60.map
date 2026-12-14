@@ -1,0 +1,23 @@
+<map id="Grafico della gerarchia delle classi" name="Grafico della gerarchia delle classi">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,147,134,173"/>
+<area shape="rect" id="Node000001" href="$a00288.html" title="Eccezione sollevata quando le credenziali sono errate o l&#39;utente connesso non ha i privilegi per l&#39;op..." alt="" coords="182,5,389,48"/>
+<area shape="poly" id="edge21_Node000000_Node000001" title=" " alt="" coords="91,133,130,94,180,58,207,47,204,50,183,62,134,98,95,136"/>
+<area shape="rect" id="Node000002" href="$a00312.html" title="Eccezione legata ad anomalie durante l&#39;invio delle notifiche (IF&#45;3.9, IS&#45;1, NFC&#45;25)." alt="" coords="182,72,389,115"/>
+<area shape="poly" id="edge22_Node000000_Node000002" title=" " alt="" coords="128,139,216,113,212,117,131,144"/>
+<area shape="rect" id="Node000003" href="$a00320.html" title="Eccezione sollevata quando si tenta di modificare o cancellare prenotazioni già passate." alt="" coords="182,139,389,181"/>
+<area shape="poly" id="edge23_Node000000_Node000003" title=" " alt="" coords="148,158,184,158,179,162,150,162"/>
+<area shape="rect" id="Node000004" href="$a00324.html" title="Eccezione legata alla presenza di una sovrapposizione tra prenotazioni (NFC&#45;2 e NFC&#45;3)." alt="" coords="182,205,389,248"/>
+<area shape="poly" id="edge24_Node000000_Node000004" title=" " alt="" coords="129,176,216,203,212,206,130,181"/>
+<area shape="rect" id="Node000005" href="$a00328.html" title="Eccezione per violazioni dei vincoli di validazione dei dati." alt="" coords="182,272,389,315"/>
+<area shape="poly" id="edge25_Node000000_Node000005" title=" " alt="" coords="93,183,134,222,183,258,208,271,203,272,180,262,130,226,93,188"/>
+<area shape="rect" id="Node000006" href="$a00292.html" title="Eccezione legata alla validazione dei dati di un account (nome utente e password)." alt="" coords="446,139,653,181"/>
+<area shape="poly" id="edge26_Node000005_Node000006" title=" " alt="" coords="381,262,387,258,403,242,411,225,419,208,435,191,459,181,454,183,439,195,423,211,415,228,407,245,391,262,384,267"/>
+<area shape="rect" id="Node000007" href="$a00300.html" title="Eccezione legata alla validazione dei dati di un&#39;aula." alt="" coords="446,205,653,248"/>
+<area shape="poly" id="edge27_Node000005_Node000007" title=" " alt="" coords="387,265,465,248,460,250,388,270"/>
+<area shape="rect" id="Node000008" href="$a00304.html" title="Eccezione legata alla validazione dei dati della configurazione (periodo, festività,..." alt="" coords="437,272,662,315"/>
+<area shape="poly" id="edge28_Node000005_Node000008" title=" " alt="" coords="404,291,439,293,434,294,405,296"/>
+<area shape="rect" id="Node000009" href="$a00308.html" title="Eccezione legata alla validazione dei dati di un docente." alt="" coords="446,339,653,381"/>
+<area shape="poly" id="edge29_Node000005_Node000009" title=" " alt="" coords="388,316,465,338,460,338,387,322"/>
+<area shape="rect" id="Node000010" href="$a00316.html" title="Eccezione legata alla presenza di dati non validi in una prenotazione." alt="" coords="442,405,657,448"/>
+<area shape="poly" id="edge30_Node000005_Node000010" title=" " alt="" coords="327,322,379,358,438,391,468,405,463,404,436,396,376,362,325,327"/>
+</map>

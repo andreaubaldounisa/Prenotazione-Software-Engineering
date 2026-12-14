@@ -1,0 +1,227 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Aula\+View}
+\hypertarget{a00484}{}\label{a00484}\index{it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}}
+
+
+View per a gestione delle aule.  
+
+
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Aula\+View:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=223pt]{a00482}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00484_af95f314d2b508fac9957157f47b53d9d}{Aula\+View}} ()
+\item 
+Parent \doxymbox{\hyperlink{a00484_ad7cc9d75805d937c827e46c5bbb81b6a}{get\+Root}} ()
+\item 
+Object\+Property$<$ \doxymbox{\hyperlink{a00344}{Criterio\+Ricerca\+Aule}} $>$ \doxymbox{\hyperlink{a00484_ad5721a21b7ba5f71aba648ea96e6ec02}{get\+Cb\+Criterio\+Value\+Property}} ()
+\item 
+String\+Property \doxymbox{\hyperlink{a00484_a980291af3bde16ea2a85bfec3151b64d}{get\+Tf\+Valore\+Text\+Property}} ()
+\item 
+Object\+Property$<$ Local\+Date $>$ \doxymbox{\hyperlink{a00484_a6d7529d52581c881232e74129b5787c8}{get\+Dp\+Data\+Value\+Property}} ()
+\item 
+String\+Property \doxymbox{\hyperlink{a00484_a2cf3390024c3fd092f0811ecdbe6caab}{get\+Tf\+Ora\+Inizio\+Text\+Property}} ()
+\item 
+String\+Property \doxymbox{\hyperlink{a00484_a1cf3a64b704727cf198b6fc7126b728c}{get\+Tf\+Ora\+Fine\+Text\+Property}} ()
+\item 
+String\+Property \doxymbox{\hyperlink{a00484_af81357b64f780bac534f8abfa612e2ef}{get\+Tf\+Codice\+Text\+Property}} ()
+\item 
+String\+Property \doxymbox{\hyperlink{a00484_a7db00022d9bfdbecc4bc150ccb41c23e}{get\+Tf\+Nome\+Text\+Property}} ()
+\item 
+String\+Property \doxymbox{\hyperlink{a00484_a14640e959077e7ff59b6b1440d01692c}{get\+Tf\+Edificio\+Text\+Property}} ()
+\item 
+String\+Property \doxymbox{\hyperlink{a00484_a38ab809f6faf6d521d3aae9ca4e019b1}{get\+Tf\+Piano\+Text\+Property}} ()
+\item 
+String\+Property \doxymbox{\hyperlink{a00484_a29ed266d427ebda191d59fac1adb34a7}{get\+Tf\+Capienza\+Text\+Property}} ()
+\item 
+void \doxymbox{\hyperlink{a00484_ab208645f01a1f769e39a1c328e4266f4}{set\+Aule}} (Observable\+List$<$ \doxymbox{\hyperlink{a00520}{Aula}} $>$ aule)
+\item 
+\doxymbox{\hyperlink{a00520}{Aula}} \doxymbox{\hyperlink{a00484_ae878dbf564c72bf126e46752341d2269}{get\+Aula\+Selezionata}} ()
+\item 
+Read\+Only\+Object\+Property$<$ \doxymbox{\hyperlink{a00520}{Aula}} $>$ \doxymbox{\hyperlink{a00484_afd602b7521f712b9ed07631aef00602f}{get\+Tabella\+Selected\+Item\+Property}} ()
+\item 
+void \doxymbox{\hyperlink{a00484_a60b59e5f46d5345955721c4cf48a5763}{deseleziona}} ()
+\item 
+void \doxymbox{\hyperlink{a00484_ac8abbcb4b78f9a8161cf93d5728231e1}{bt\+Cerca\+Set\+On\+Action}} (Event\+Handler$<$ Action\+Event $>$ e)
+\item 
+void \doxymbox{\hyperlink{a00484_af97149e9766a95bb4c9890b5867a0836}{bt\+Mostra\+Tutte\+Set\+On\+Action}} (Event\+Handler$<$ Action\+Event $>$ e)
+\item 
+void \doxymbox{\hyperlink{a00484_ae6d602186d5b47cc82878bbaacc844bf}{bt\+Disponibili\+Set\+On\+Action}} (Event\+Handler$<$ Action\+Event $>$ e)
+\item 
+void \doxymbox{\hyperlink{a00484_a9b345dc78980db0e48e2befbb71662fe}{bt\+Nuova\+Set\+On\+Action}} (Event\+Handler$<$ Action\+Event $>$ e)
+\item 
+void \doxymbox{\hyperlink{a00484_a261a8261c7dc164593de29840dad2011}{bt\+Salva\+Set\+On\+Action}} (Event\+Handler$<$ Action\+Event $>$ e)
+\item 
+void \doxymbox{\hyperlink{a00484_a973dec28a6d20102e9124afb798529c5}{bt\+Elimina\+Set\+On\+Action}} (Event\+Handler$<$ Action\+Event $>$ e)
+\item 
+void \doxymbox{\hyperlink{a00484_a040e2b6021f8170288f9e634fa3ae63d}{bt\+Elimina\+Set\+Disable\+Property}} (Observable\+Value$<$ Boolean $>$ condizione)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+View per a gestione delle aule. 
+
+\begin{DoxyAuthor}{Autore}
+Andrea Ubaldo Buscetto 
+\end{DoxyAuthor}
+
+
+\label{a00484_doc-constructors}
+\Hypertarget{a00484_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00484_af95f314d2b508fac9957157f47b53d9d}\index{it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}!AulaView@{AulaView}}
+\index{AulaView@{AulaView}!it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}}
+\doxysubsubsection{\texorpdfstring{AulaView()}{AulaView()}}
+{\footnotesize\ttfamily \label{a00484_af95f314d2b508fac9957157f47b53d9d} 
+it.\+unisa.\+diem.\+softeng.\+Aula\+View.\+Aula\+View (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+\label{a00484_doc-func-members}
+\Hypertarget{a00484_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00484_ac8abbcb4b78f9a8161cf93d5728231e1}\index{it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}!btCercaSetOnAction@{btCercaSetOnAction}}
+\index{btCercaSetOnAction@{btCercaSetOnAction}!it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}}
+\doxysubsubsection{\texorpdfstring{btCercaSetOnAction()}{btCercaSetOnAction()}}
+{\footnotesize\ttfamily \label{a00484_ac8abbcb4b78f9a8161cf93d5728231e1} 
+void it.\+unisa.\+diem.\+softeng.\+Aula\+View.\+bt\+Cerca\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+\Hypertarget{a00484_ae6d602186d5b47cc82878bbaacc844bf}\index{it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}!btDisponibiliSetOnAction@{btDisponibiliSetOnAction}}
+\index{btDisponibiliSetOnAction@{btDisponibiliSetOnAction}!it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}}
+\doxysubsubsection{\texorpdfstring{btDisponibiliSetOnAction()}{btDisponibiliSetOnAction()}}
+{\footnotesize\ttfamily \label{a00484_ae6d602186d5b47cc82878bbaacc844bf} 
+void it.\+unisa.\+diem.\+softeng.\+Aula\+View.\+bt\+Disponibili\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+\Hypertarget{a00484_a040e2b6021f8170288f9e634fa3ae63d}\index{it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}!btEliminaSetDisableProperty@{btEliminaSetDisableProperty}}
+\index{btEliminaSetDisableProperty@{btEliminaSetDisableProperty}!it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}}
+\doxysubsubsection{\texorpdfstring{btEliminaSetDisableProperty()}{btEliminaSetDisableProperty()}}
+{\footnotesize\ttfamily \label{a00484_a040e2b6021f8170288f9e634fa3ae63d} 
+void it.\+unisa.\+diem.\+softeng.\+Aula\+View.\+bt\+Elimina\+Set\+Disable\+Property (\begin{DoxyParamCaption}\item[{Observable\+Value$<$ Boolean $>$}]{condizione}{}\end{DoxyParamCaption})}
+
+\Hypertarget{a00484_a973dec28a6d20102e9124afb798529c5}\index{it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}!btEliminaSetOnAction@{btEliminaSetOnAction}}
+\index{btEliminaSetOnAction@{btEliminaSetOnAction}!it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}}
+\doxysubsubsection{\texorpdfstring{btEliminaSetOnAction()}{btEliminaSetOnAction()}}
+{\footnotesize\ttfamily \label{a00484_a973dec28a6d20102e9124afb798529c5} 
+void it.\+unisa.\+diem.\+softeng.\+Aula\+View.\+bt\+Elimina\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+\Hypertarget{a00484_af97149e9766a95bb4c9890b5867a0836}\index{it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}!btMostraTutteSetOnAction@{btMostraTutteSetOnAction}}
+\index{btMostraTutteSetOnAction@{btMostraTutteSetOnAction}!it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}}
+\doxysubsubsection{\texorpdfstring{btMostraTutteSetOnAction()}{btMostraTutteSetOnAction()}}
+{\footnotesize\ttfamily \label{a00484_af97149e9766a95bb4c9890b5867a0836} 
+void it.\+unisa.\+diem.\+softeng.\+Aula\+View.\+bt\+Mostra\+Tutte\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+\Hypertarget{a00484_a9b345dc78980db0e48e2befbb71662fe}\index{it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}!btNuovaSetOnAction@{btNuovaSetOnAction}}
+\index{btNuovaSetOnAction@{btNuovaSetOnAction}!it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}}
+\doxysubsubsection{\texorpdfstring{btNuovaSetOnAction()}{btNuovaSetOnAction()}}
+{\footnotesize\ttfamily \label{a00484_a9b345dc78980db0e48e2befbb71662fe} 
+void it.\+unisa.\+diem.\+softeng.\+Aula\+View.\+bt\+Nuova\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+\Hypertarget{a00484_a261a8261c7dc164593de29840dad2011}\index{it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}!btSalvaSetOnAction@{btSalvaSetOnAction}}
+\index{btSalvaSetOnAction@{btSalvaSetOnAction}!it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}}
+\doxysubsubsection{\texorpdfstring{btSalvaSetOnAction()}{btSalvaSetOnAction()}}
+{\footnotesize\ttfamily \label{a00484_a261a8261c7dc164593de29840dad2011} 
+void it.\+unisa.\+diem.\+softeng.\+Aula\+View.\+bt\+Salva\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+\Hypertarget{a00484_a60b59e5f46d5345955721c4cf48a5763}\index{it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}!deseleziona@{deseleziona}}
+\index{deseleziona@{deseleziona}!it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}}
+\doxysubsubsection{\texorpdfstring{deseleziona()}{deseleziona()}}
+{\footnotesize\ttfamily \label{a00484_a60b59e5f46d5345955721c4cf48a5763} 
+void it.\+unisa.\+diem.\+softeng.\+Aula\+View.\+deseleziona (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{a00484_ae878dbf564c72bf126e46752341d2269}\index{it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}!getAulaSelezionata@{getAulaSelezionata}}
+\index{getAulaSelezionata@{getAulaSelezionata}!it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}}
+\doxysubsubsection{\texorpdfstring{getAulaSelezionata()}{getAulaSelezionata()}}
+{\footnotesize\ttfamily \label{a00484_ae878dbf564c72bf126e46752341d2269} 
+\doxymbox{\hyperlink{a00520}{Aula}} it.\+unisa.\+diem.\+softeng.\+Aula\+View.\+get\+Aula\+Selezionata (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{a00484_ad5721a21b7ba5f71aba648ea96e6ec02}\index{it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}!getCbCriterioValueProperty@{getCbCriterioValueProperty}}
+\index{getCbCriterioValueProperty@{getCbCriterioValueProperty}!it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}}
+\doxysubsubsection{\texorpdfstring{getCbCriterioValueProperty()}{getCbCriterioValueProperty()}}
+{\footnotesize\ttfamily \label{a00484_ad5721a21b7ba5f71aba648ea96e6ec02} 
+Object\+Property$<$ \doxymbox{\hyperlink{a00344}{Criterio\+Ricerca\+Aule}} $>$ it.\+unisa.\+diem.\+softeng.\+Aula\+View.\+get\+Cb\+Criterio\+Value\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{a00484_a6d7529d52581c881232e74129b5787c8}\index{it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}!getDpDataValueProperty@{getDpDataValueProperty}}
+\index{getDpDataValueProperty@{getDpDataValueProperty}!it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}}
+\doxysubsubsection{\texorpdfstring{getDpDataValueProperty()}{getDpDataValueProperty()}}
+{\footnotesize\ttfamily \label{a00484_a6d7529d52581c881232e74129b5787c8} 
+Object\+Property$<$ Local\+Date $>$ it.\+unisa.\+diem.\+softeng.\+Aula\+View.\+get\+Dp\+Data\+Value\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{a00484_ad7cc9d75805d937c827e46c5bbb81b6a}\index{it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}!getRoot@{getRoot}}
+\index{getRoot@{getRoot}!it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}}
+\doxysubsubsection{\texorpdfstring{getRoot()}{getRoot()}}
+{\footnotesize\ttfamily \label{a00484_ad7cc9d75805d937c827e46c5bbb81b6a} 
+Parent it.\+unisa.\+diem.\+softeng.\+Aula\+View.\+get\+Root (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{a00484_afd602b7521f712b9ed07631aef00602f}\index{it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}!getTabellaSelectedItemProperty@{getTabellaSelectedItemProperty}}
+\index{getTabellaSelectedItemProperty@{getTabellaSelectedItemProperty}!it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}}
+\doxysubsubsection{\texorpdfstring{getTabellaSelectedItemProperty()}{getTabellaSelectedItemProperty()}}
+{\footnotesize\ttfamily \label{a00484_afd602b7521f712b9ed07631aef00602f} 
+Read\+Only\+Object\+Property$<$ \doxymbox{\hyperlink{a00520}{Aula}} $>$ it.\+unisa.\+diem.\+softeng.\+Aula\+View.\+get\+Tabella\+Selected\+Item\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{a00484_a29ed266d427ebda191d59fac1adb34a7}\index{it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}!getTfCapienzaTextProperty@{getTfCapienzaTextProperty}}
+\index{getTfCapienzaTextProperty@{getTfCapienzaTextProperty}!it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}}
+\doxysubsubsection{\texorpdfstring{getTfCapienzaTextProperty()}{getTfCapienzaTextProperty()}}
+{\footnotesize\ttfamily \label{a00484_a29ed266d427ebda191d59fac1adb34a7} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Aula\+View.\+get\+Tf\+Capienza\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{a00484_af81357b64f780bac534f8abfa612e2ef}\index{it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}!getTfCodiceTextProperty@{getTfCodiceTextProperty}}
+\index{getTfCodiceTextProperty@{getTfCodiceTextProperty}!it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}}
+\doxysubsubsection{\texorpdfstring{getTfCodiceTextProperty()}{getTfCodiceTextProperty()}}
+{\footnotesize\ttfamily \label{a00484_af81357b64f780bac534f8abfa612e2ef} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Aula\+View.\+get\+Tf\+Codice\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{a00484_a14640e959077e7ff59b6b1440d01692c}\index{it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}!getTfEdificioTextProperty@{getTfEdificioTextProperty}}
+\index{getTfEdificioTextProperty@{getTfEdificioTextProperty}!it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}}
+\doxysubsubsection{\texorpdfstring{getTfEdificioTextProperty()}{getTfEdificioTextProperty()}}
+{\footnotesize\ttfamily \label{a00484_a14640e959077e7ff59b6b1440d01692c} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Aula\+View.\+get\+Tf\+Edificio\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{a00484_a7db00022d9bfdbecc4bc150ccb41c23e}\index{it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}!getTfNomeTextProperty@{getTfNomeTextProperty}}
+\index{getTfNomeTextProperty@{getTfNomeTextProperty}!it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}}
+\doxysubsubsection{\texorpdfstring{getTfNomeTextProperty()}{getTfNomeTextProperty()}}
+{\footnotesize\ttfamily \label{a00484_a7db00022d9bfdbecc4bc150ccb41c23e} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Aula\+View.\+get\+Tf\+Nome\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{a00484_a1cf3a64b704727cf198b6fc7126b728c}\index{it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}!getTfOraFineTextProperty@{getTfOraFineTextProperty}}
+\index{getTfOraFineTextProperty@{getTfOraFineTextProperty}!it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}}
+\doxysubsubsection{\texorpdfstring{getTfOraFineTextProperty()}{getTfOraFineTextProperty()}}
+{\footnotesize\ttfamily \label{a00484_a1cf3a64b704727cf198b6fc7126b728c} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Aula\+View.\+get\+Tf\+Ora\+Fine\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{a00484_a2cf3390024c3fd092f0811ecdbe6caab}\index{it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}!getTfOraInizioTextProperty@{getTfOraInizioTextProperty}}
+\index{getTfOraInizioTextProperty@{getTfOraInizioTextProperty}!it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}}
+\doxysubsubsection{\texorpdfstring{getTfOraInizioTextProperty()}{getTfOraInizioTextProperty()}}
+{\footnotesize\ttfamily \label{a00484_a2cf3390024c3fd092f0811ecdbe6caab} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Aula\+View.\+get\+Tf\+Ora\+Inizio\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{a00484_a38ab809f6faf6d521d3aae9ca4e019b1}\index{it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}!getTfPianoTextProperty@{getTfPianoTextProperty}}
+\index{getTfPianoTextProperty@{getTfPianoTextProperty}!it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}}
+\doxysubsubsection{\texorpdfstring{getTfPianoTextProperty()}{getTfPianoTextProperty()}}
+{\footnotesize\ttfamily \label{a00484_a38ab809f6faf6d521d3aae9ca4e019b1} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Aula\+View.\+get\+Tf\+Piano\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{a00484_a980291af3bde16ea2a85bfec3151b64d}\index{it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}!getTfValoreTextProperty@{getTfValoreTextProperty}}
+\index{getTfValoreTextProperty@{getTfValoreTextProperty}!it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}}
+\doxysubsubsection{\texorpdfstring{getTfValoreTextProperty()}{getTfValoreTextProperty()}}
+{\footnotesize\ttfamily \label{a00484_a980291af3bde16ea2a85bfec3151b64d} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Aula\+View.\+get\+Tf\+Valore\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{a00484_ab208645f01a1f769e39a1c328e4266f4}\index{it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}!setAule@{setAule}}
+\index{setAule@{setAule}!it.unisa.diem.softeng.AulaView@{it.unisa.diem.softeng.AulaView}}
+\doxysubsubsection{\texorpdfstring{setAule()}{setAule()}}
+{\footnotesize\ttfamily \label{a00484_ab208645f01a1f769e39a1c328e4266f4} 
+void it.\+unisa.\+diem.\+softeng.\+Aula\+View.\+set\+Aule (\begin{DoxyParamCaption}\item[{Observable\+List$<$ \doxymbox{\hyperlink{a00520}{Aula}} $>$}]{aule}{}\end{DoxyParamCaption})}
+
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\doxymbox{\hyperlink{a00020}{Aula\+View.\+java}}\end{DoxyCompactItemize}

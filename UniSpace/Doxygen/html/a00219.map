@@ -1,0 +1,11 @@
+<map id="src/main/java/it/unisa/diem/softeng/RegistrazioneController.java" name="src/main/java/it/unisa/diem/softeng/RegistrazioneController.java">
+<area shape="rect" id="Node000001" title=" " alt="" coords="323,5,591,48"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,96,213,139"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="378,48,206,94,205,89,373,49"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="237,96,445,139"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="433,48,381,89,379,84,428,49"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="469,96,677,139"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="485,46,536,87,531,86,483,51"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="701,104,896,131"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="537,46,737,99,732,100,537,51"/>
+</map>

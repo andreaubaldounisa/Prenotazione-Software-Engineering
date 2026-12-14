@@ -1,0 +1,134 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Gestore\+Configurazione}
+\hypertarget{a00364}{}\label{a00364}\index{it.unisa.diem.softeng.GestoreConfigurazione@{it.unisa.diem.softeng.GestoreConfigurazione}}
+
+
+Modifica e salva la configurazione (UC-\/24, UC-\/30).  
+
+
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Gestore\+Configurazione:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=216pt]{a00362}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00364_a147755f893677cc3f0dd5bfb6db6d825}{Gestore\+Configurazione}} (\doxymbox{\hyperlink{a00492}{Configurazione}} configurazione, \doxymbox{\hyperlink{a00400}{Archivio}}$<$ \doxymbox{\hyperlink{a00492}{Configurazione}} $>$ archivio, \doxymbox{\hyperlink{a00284}{Controllo\+Compatibilita\+Periodo}} controllo\+Prenotazioni)
+\item 
+\doxymbox{\hyperlink{a00492}{Configurazione}} \doxymbox{\hyperlink{a00364_a82a9a889577a385c6e459b946d502efa}{get\+Configurazione}} ()
+\item 
+void \doxymbox{\hyperlink{a00364_a543b150fb27771207c24bf35f46765b8}{salva\+Periodo}} (Local\+Date inizio, Local\+Date fine, Collection$<$ Local\+Date $>$ festivita)  throws \doxymbox{\hyperlink{a00296}{Archivio\+Exception}} 
+\begin{DoxyCompactList}\small\item\em Valida il periodo, controlla le prenotazioni non passate (IF-\/4.\+1 b) e salva. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00364_a63f33282daadf95062f851033e280a60}{salva\+Dominio\+Email}} (String dominio)  throws \doxymbox{\hyperlink{a00296}{Archivio\+Exception}} 
+\begin{DoxyCompactList}\small\item\em Valida il dominio (IF-\/4.\+2) e lo salva. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Modifica e salva la configurazione (UC-\/24, UC-\/30). 
+
+Dipende dall\textquotesingle{}interfaccia \doxylink{a00284}{Controllo\+Compatibilita\+Periodo} e non da \doxylink{a00412}{Registro\+Prenotazioni}. Ogni modifica è salvata prima di restituire il controllo (NFC-\/16); se il salvataggio fallisce la configurazione torna ai valori precedenti (NFC-\/17). Le operazioni sono consentite a ogni Segretario (UC-\/24, UC-\/30, tabella degli attori). 
+
+\label{a00364_doc-constructors}
+\Hypertarget{a00364_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00364_a147755f893677cc3f0dd5bfb6db6d825}\index{it.unisa.diem.softeng.GestoreConfigurazione@{it.unisa.diem.softeng.GestoreConfigurazione}!GestoreConfigurazione@{GestoreConfigurazione}}
+\index{GestoreConfigurazione@{GestoreConfigurazione}!it.unisa.diem.softeng.GestoreConfigurazione@{it.unisa.diem.softeng.GestoreConfigurazione}}
+\doxysubsubsection{\texorpdfstring{GestoreConfigurazione()}{GestoreConfigurazione()}}
+{\footnotesize\ttfamily \label{a00364_a147755f893677cc3f0dd5bfb6db6d825} 
+it.\+unisa.\+diem.\+softeng.\+Gestore\+Configurazione.\+Gestore\+Configurazione (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00492}{Configurazione}}}]{configurazione}{, }\item[{\doxymbox{\hyperlink{a00400}{Archivio}}$<$ \doxymbox{\hyperlink{a00492}{Configurazione}} $>$}]{archivio}{, }\item[{\doxymbox{\hyperlink{a00284}{Controllo\+Compatibilita\+Periodo}}}]{controllo\+Prenotazioni}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parametri}
+{\em configurazione} & configurazione caricata dall\textquotesingle{}archivio \\
+\hline
+{\em archivio} & archivio su cui salvare le modifiche \\
+\hline
+{\em controllo\+Prenotazioni} & controllo fornito da \doxylink{a00412}{Registro\+Prenotazioni} (IF-\/4.\+1 b) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+nessun parametro null 
+\end{DoxyPrecond}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em Illegal\+Argument\+Exception} & se una precondizione è violata \\
+\hline
+\end{DoxyExceptions}
+
+
+\label{a00364_doc-func-members}
+\Hypertarget{a00364_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00364_a82a9a889577a385c6e459b946d502efa}\index{it.unisa.diem.softeng.GestoreConfigurazione@{it.unisa.diem.softeng.GestoreConfigurazione}!getConfigurazione@{getConfigurazione}}
+\index{getConfigurazione@{getConfigurazione}!it.unisa.diem.softeng.GestoreConfigurazione@{it.unisa.diem.softeng.GestoreConfigurazione}}
+\doxysubsubsection{\texorpdfstring{getConfigurazione()}{getConfigurazione()}}
+{\footnotesize\ttfamily \label{a00364_a82a9a889577a385c6e459b946d502efa} 
+\doxymbox{\hyperlink{a00492}{Configurazione}} it.\+unisa.\+diem.\+softeng.\+Gestore\+Configurazione.\+get\+Configurazione (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+la configurazione corrente (i suoi valori si modificano solo tramite questo gestore) 
+\end{DoxyReturn}
+\Hypertarget{a00364_a63f33282daadf95062f851033e280a60}\index{it.unisa.diem.softeng.GestoreConfigurazione@{it.unisa.diem.softeng.GestoreConfigurazione}!salvaDominioEmail@{salvaDominioEmail}}
+\index{salvaDominioEmail@{salvaDominioEmail}!it.unisa.diem.softeng.GestoreConfigurazione@{it.unisa.diem.softeng.GestoreConfigurazione}}
+\doxysubsubsection{\texorpdfstring{salvaDominioEmail()}{salvaDominioEmail()}}
+{\footnotesize\ttfamily \label{a00364_a63f33282daadf95062f851033e280a60} 
+void it.\+unisa.\+diem.\+softeng.\+Gestore\+Configurazione.\+salva\+Dominio\+Email (\begin{DoxyParamCaption}\item[{String}]{dominio}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{a00296}{Archivio\+Exception}}}
+
+
+
+Valida il dominio (IF-\/4.\+2) e lo salva. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em dominio} & nuovo dominio (es. «unisa.\+it») \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{a00304}{Configurazione\+Non\+Valida\+Exception}} & se il dominio non è valido secondo \doxylink{a00492_a2bb55057a4640f3849d180eff3a1b502}{Configurazione.\+is\+Dominio\+Valido()} (UC-\/30 5a) \\
+\hline
+{\em \doxylink{a00296}{Archivio\+Exception}} & se il salvataggio fallisce; il dominio resta invariato (NFC-\/17) \\
+\hline
+\end{DoxyExceptions}
+\begin{DoxyPostcond}{Postcondizione}
+la configurazione ha il nuovo dominio, salvato su file 
+\end{DoxyPostcond}
+\Hypertarget{a00364_a543b150fb27771207c24bf35f46765b8}\index{it.unisa.diem.softeng.GestoreConfigurazione@{it.unisa.diem.softeng.GestoreConfigurazione}!salvaPeriodo@{salvaPeriodo}}
+\index{salvaPeriodo@{salvaPeriodo}!it.unisa.diem.softeng.GestoreConfigurazione@{it.unisa.diem.softeng.GestoreConfigurazione}}
+\doxysubsubsection{\texorpdfstring{salvaPeriodo()}{salvaPeriodo()}}
+{\footnotesize\ttfamily \label{a00364_a543b150fb27771207c24bf35f46765b8} 
+void it.\+unisa.\+diem.\+softeng.\+Gestore\+Configurazione.\+salva\+Periodo (\begin{DoxyParamCaption}\item[{Local\+Date}]{inizio}{, }\item[{Local\+Date}]{fine}{, }\item[{Collection$<$ Local\+Date $>$}]{festivita}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{a00296}{Archivio\+Exception}}}
+
+
+
+Valida il periodo, controlla le prenotazioni non passate (IF-\/4.\+1 b) e salva. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em inizio} & primo giorno del periodo \\
+\hline
+{\em fine} & ultimo giorno del periodo \\
+\hline
+{\em festivita} & date festive; null equivale a nessuna festività \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{a00304}{Configurazione\+Non\+Valida\+Exception}} & se una data manca, se fine non è successiva a inizio (DF-\/16.\+1) o se una prenotazione futura o in corso cadrebbe fuori dal periodo o in una festività (UC-\/24 4b) \\
+\hline
+{\em \doxylink{a00296}{Archivio\+Exception}} & se il salvataggio fallisce; la configurazione resta invariata (NFC-\/17) \\
+\hline
+\end{DoxyExceptions}
+\begin{DoxyPostcond}{Postcondizione}
+la configurazione ha il nuovo periodo e le nuove festività, salvati su file 
+\end{DoxyPostcond}
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\doxymbox{\hyperlink{a00131}{Gestore\+Configurazione.\+java}}\end{DoxyCompactItemize}

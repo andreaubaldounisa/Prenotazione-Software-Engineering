@@ -1,0 +1,122 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtro\+Tipo\+Attivita}
+\hypertarget{a00360}{}\label{a00360}\index{it.unisa.diem.softeng.Filtri.FiltroTipoAttivita@{it.unisa.diem.softeng.Filtri.FiltroTipoAttivita}}
+
+
+Implementa un criterio di ricerca basato sul tipo di attività associato alla prenotazione (cfr.  
+
+
+
+
+Diagramma delle classi per it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtro\+Tipo\+Attivita
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=204pt]{a00359}
+\end{center}
+\end{figure}
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtro\+Tipo\+Attivita:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=204pt]{a00358}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00360_a626fb6ac8d87da396a060b76f281a69f}{Filtro\+Tipo\+Attivita}} (\doxymbox{\hyperlink{a00436}{Tipo\+Attivita}} tipo\+Attivita)
+\begin{DoxyCompactList}\small\item\em Costruttore con parametro per inizializzare il filtro sul tipo di attività. \end{DoxyCompactList}\item 
+boolean \doxymbox{\hyperlink{a00360_a1780f612484ab43fde2cc9a1dcad16cb}{check\+Filter}} (\doxymbox{\hyperlink{a00255}{Prenotazione}} p)
+\begin{DoxyCompactList}\small\item\em Verifica se il tipo di attività della prenotazione coincide (secondo equals()) con quello del filtro. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Implementa un criterio di ricerca basato sul tipo di attività associato alla prenotazione (cfr. 
+
+IF-\/3.\+8). \begin{DoxyInvariant}{Invariante}
+tipo\+Attivita != null 
+\end{DoxyInvariant}
+\begin{DoxySeeAlso}{Si veda anche}
+IF-\/3.\+8 
+\end{DoxySeeAlso}
+\begin{DoxyAuthor}{Autore}
+Andrea Ubaldo Buscetto 
+\end{DoxyAuthor}
+
+
+\label{a00360_doc-constructors}
+\Hypertarget{a00360_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00360_a626fb6ac8d87da396a060b76f281a69f}\index{it.unisa.diem.softeng.Filtri.FiltroTipoAttivita@{it.unisa.diem.softeng.Filtri.FiltroTipoAttivita}!FiltroTipoAttivita@{FiltroTipoAttivita}}
+\index{FiltroTipoAttivita@{FiltroTipoAttivita}!it.unisa.diem.softeng.Filtri.FiltroTipoAttivita@{it.unisa.diem.softeng.Filtri.FiltroTipoAttivita}}
+\doxysubsubsection{\texorpdfstring{FiltroTipoAttivita()}{FiltroTipoAttivita()}}
+{\footnotesize\ttfamily \label{a00360_a626fb6ac8d87da396a060b76f281a69f} 
+it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtro\+Tipo\+Attivita.\+Filtro\+Tipo\+Attivita (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00436}{Tipo\+Attivita}}}]{tipo\+Attivita}{}\end{DoxyParamCaption})}
+
+
+
+Costruttore con parametro per inizializzare il filtro sul tipo di attività. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em tipo\+Attivita} & Tipo di attività rispetto al quale filtrare le prenotazioni. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+tipo\+Attivita != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Viene creata ed inizializzata un\textquotesingle{}istanza della classe. Il valore dell\textquotesingle{}attributo viene valorizzato con quanto riportato in input. 
+\end{DoxyPostcond}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em Illegal\+Argument\+Exception} & Se l\textquotesingle{}argomento in input non verifica le precondizioni. \\
+\hline
+\end{DoxyExceptions}
+
+
+\label{a00360_doc-func-members}
+\Hypertarget{a00360_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00360_a1780f612484ab43fde2cc9a1dcad16cb}\index{it.unisa.diem.softeng.Filtri.FiltroTipoAttivita@{it.unisa.diem.softeng.Filtri.FiltroTipoAttivita}!checkFilter@{checkFilter}}
+\index{checkFilter@{checkFilter}!it.unisa.diem.softeng.Filtri.FiltroTipoAttivita@{it.unisa.diem.softeng.Filtri.FiltroTipoAttivita}}
+\doxysubsubsection{\texorpdfstring{checkFilter()}{checkFilter()}}
+{\footnotesize\ttfamily \label{a00360_a1780f612484ab43fde2cc9a1dcad16cb} 
+boolean it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtro\+Tipo\+Attivita.\+check\+Filter (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00255}{Prenotazione}}}]{p}{}\end{DoxyParamCaption})}
+
+
+
+Verifica se il tipo di attività della prenotazione coincide (secondo equals()) con quello del filtro. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em p} & \doxylink{a00255}{Prenotazione} da valutare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+p != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato dell\textquotesingle{}oggetto passato in input come parametro non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+true se p.\+get\+Tipo\+Attivita().equals(this.\+tipo\+Attivita) == true; false altrimenti. 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em Illegal\+Argument\+Exception} & Se la prenotazione non verifica le precondizioni. \\
+\hline
+\end{DoxyExceptions}
+
+
+Implementa \doxymbox{\hyperlink{a00528_a4146962cab8db3e008e5260de6a8a3f6}{it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtrabile}}.
+
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\+\+Filtri/\doxymbox{\hyperlink{a00119}{Filtro\+Tipo\+Attivita.\+java}}\end{DoxyCompactItemize}

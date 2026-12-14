@@ -1,98 +1,109 @@
 var annotated_dup =
 [
-    [ "Eccezioni", null, [
-      [ "NotificaException", "class_eccezioni_1_1_notifica_exception.html", "class_eccezioni_1_1_notifica_exception" ]
-    ] ],
     [ "it", null, [
       [ "unisa", null, [
         [ "diem", null, [
-          [ "softeng", null, [
-            [ "Controller", null, [
-              [ "FormPrenotazioneController", "classit_1_1unisa_1_1diem_1_1softeng_1_1_controller_1_1_form_prenotazione_controller.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_controller_1_1_form_prenotazione_controller" ],
-              [ "PrenotazioneController", "classit_1_1unisa_1_1diem_1_1softeng_1_1_controller_1_1_prenotazione_controller.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_controller_1_1_prenotazione_controller" ]
+          [ "softeng", "a00245.html", [
+            [ "Controller", "a00249.html", [
+              [ "FormPrenotazioneController", "a00272.html", "a00272" ],
+              [ "PrenotazioneController", "a00276.html", "a00276" ]
             ] ],
-            [ "Eccezioni", null, [
-              [ "ArchivioException", "classit_1_1unisa_1_1diem_1_1softeng_1_1_eccezioni_1_1_archivio_exception.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_eccezioni_1_1_archivio_exception" ],
-              [ "AulaNonValidaException", "classit_1_1unisa_1_1diem_1_1softeng_1_1_eccezioni_1_1_aula_non_valida_exception.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_eccezioni_1_1_aula_non_valida_exception" ],
-              [ "DocenteNonValidoException", "classit_1_1unisa_1_1diem_1_1softeng_1_1_eccezioni_1_1_docente_non_valido_exception.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_eccezioni_1_1_docente_non_valido_exception" ],
-              [ "PrenotazioneNonValidaException", "classit_1_1unisa_1_1diem_1_1softeng_1_1_eccezioni_1_1_prenotazione_non_valida_exception.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_eccezioni_1_1_prenotazione_non_valida_exception" ],
-              [ "PrenotazionePassataException", "classit_1_1unisa_1_1diem_1_1softeng_1_1_eccezioni_1_1_prenotazione_passata_exception.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_eccezioni_1_1_prenotazione_passata_exception" ],
-              [ "SovrapposizioneException", "classit_1_1unisa_1_1diem_1_1softeng_1_1_eccezioni_1_1_sovrapposizione_exception.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_eccezioni_1_1_sovrapposizione_exception" ],
-              [ "ValidazioneException", "classit_1_1unisa_1_1diem_1_1softeng_1_1_eccezioni_1_1_validazione_exception.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_eccezioni_1_1_validazione_exception" ]
+            [ "Eccezioni", "a00250.html", [
+              [ "AccessoNegatoException", "a00288.html", "a00288" ],
+              [ "AccountNonValidoException", "a00292.html", "a00292" ],
+              [ "ArchivioException", "a00296.html", "a00296" ],
+              [ "AulaNonValidaException", "a00300.html", "a00300" ],
+              [ "ConfigurazioneNonValidaException", "a00304.html", "a00304" ],
+              [ "DocenteNonValidoException", "a00308.html", "a00308" ],
+              [ "NotificaException", "a00312.html", "a00312" ],
+              [ "PrenotazioneNonValidaException", "a00316.html", "a00316" ],
+              [ "PrenotazionePassataException", "a00320.html", "a00320" ],
+              [ "SovrapposizioneException", "a00324.html", "a00324" ],
+              [ "ValidazioneException", "a00328.html", "a00328" ]
             ] ],
-            [ "Esterno", null, [
-              [ "ArchivioAule", "classit_1_1unisa_1_1diem_1_1softeng_1_1_esterno_1_1_archivio_aule.html", null ],
-              [ "ArchivioDocenti", "classit_1_1unisa_1_1diem_1_1softeng_1_1_esterno_1_1_archivio_docenti.html", null ],
-              [ "Aula", "classit_1_1unisa_1_1diem_1_1softeng_1_1_esterno_1_1_aula.html", null ],
-              [ "Configurazione", "classit_1_1unisa_1_1diem_1_1softeng_1_1_esterno_1_1_configurazione.html", null ],
-              [ "Docente", "classit_1_1unisa_1_1diem_1_1softeng_1_1_esterno_1_1_docente.html", null ]
+            [ "Esterno", "a00251.html", [
+              [ "ArchivioAule", "a00332.html", "a00332" ],
+              [ "ArchivioDocenti", "a00336.html", "a00336" ],
+              [ "Aula", "a00520.html", "a00520" ],
+              [ "Configurazione", "a00340.html", null ],
+              [ "CriterioRicercaAule", "a00344.html", "a00344" ],
+              [ "Docente", "a00524.html", "a00524" ]
             ] ],
-            [ "Filtri", null, [
-              [ "Filtrabile", "interfaceit_1_1unisa_1_1diem_1_1softeng_1_1_filtri_1_1_filtrabile.html", "interfaceit_1_1unisa_1_1diem_1_1softeng_1_1_filtri_1_1_filtrabile" ],
-              [ "FiltroAula", "classit_1_1unisa_1_1diem_1_1softeng_1_1_filtri_1_1_filtro_aula.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_filtri_1_1_filtro_aula" ],
-              [ "FiltroDataInizio", "classit_1_1unisa_1_1diem_1_1softeng_1_1_filtri_1_1_filtro_data_inizio.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_filtri_1_1_filtro_data_inizio" ],
-              [ "FiltroDocente", "classit_1_1unisa_1_1diem_1_1softeng_1_1_filtri_1_1_filtro_docente.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_filtri_1_1_filtro_docente" ],
-              [ "FiltroFasciaOraria", "classit_1_1unisa_1_1diem_1_1softeng_1_1_filtri_1_1_filtro_fascia_oraria.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_filtri_1_1_filtro_fascia_oraria" ],
-              [ "FiltroTipoAttivita", "classit_1_1unisa_1_1diem_1_1softeng_1_1_filtri_1_1_filtro_tipo_attivita.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_filtri_1_1_filtro_tipo_attivita" ]
+            [ "Filtri", "a00252.html", [
+              [ "Filtrabile", "a00528.html", "a00528" ],
+              [ "FiltroAula", "a00532.html", "a00532" ],
+              [ "FiltroDataInizio", "a00348.html", "a00348" ],
+              [ "FiltroDocente", "a00352.html", "a00352" ],
+              [ "FiltroFasciaOraria", "a00356.html", "a00356" ],
+              [ "FiltroTipoAttivita", "a00360.html", "a00360" ]
             ] ],
-            [ "Notifica", null, [
-              [ "ConfigurazioneMail", "classit_1_1unisa_1_1diem_1_1softeng_1_1_notifica_1_1_configurazione_mail.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_notifica_1_1_configurazione_mail" ],
-              [ "NotificaEmail", "classit_1_1unisa_1_1diem_1_1softeng_1_1_notifica_1_1_notifica_email.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_notifica_1_1_notifica_email" ],
-              [ "Notificatore", "interfaceit_1_1unisa_1_1diem_1_1softeng_1_1_notifica_1_1_notificatore.html", "interfaceit_1_1unisa_1_1diem_1_1softeng_1_1_notifica_1_1_notificatore" ]
+            [ "Notifica", "a00253.html", [
+              [ "ConfigurazioneMail", "a00368.html", "a00368" ],
+              [ "NotificaEmail", "a00372.html", "a00372" ],
+              [ "Notificatore", "a00376.html", "a00376" ],
+              [ "NotificatoreAsincrono", "a00380.html", "a00380" ],
+              [ "NotificatoreDisabilitato", "a00384.html", "a00384" ],
+              [ "ScriviConfigurazioneMail", "a00388.html", "a00388" ],
+              [ "ServiceInvioEmail", "a00392.html", "a00392" ],
+              [ "TaskInvioEmail", "a00396.html", "a00396" ]
             ] ],
-            [ "Persistenza", null, [
-              [ "Archivio", "interfaceit_1_1unisa_1_1diem_1_1softeng_1_1_persistenza_1_1_archivio.html", "interfaceit_1_1unisa_1_1diem_1_1softeng_1_1_persistenza_1_1_archivio" ],
-              [ "ArchivioPrenotazioniFile", "classit_1_1unisa_1_1diem_1_1softeng_1_1_persistenza_1_1_archivio_prenotazioni_file.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_persistenza_1_1_archivio_prenotazioni_file" ],
-              [ "RegistroPrenotazioni", "classit_1_1unisa_1_1diem_1_1softeng_1_1_persistenza_1_1_registro_prenotazioni.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_persistenza_1_1_registro_prenotazioni" ]
+            [ "Persistenza", "a00254.html", [
+              [ "Archivio", "a00400.html", "a00400" ],
+              [ "ArchivioPrenotazioniFile", "a00404.html", "a00404" ],
+              [ "ComparatorePrenotazioniCronologicamente", "a00408.html", "a00408" ],
+              [ "RegistroPrenotazioni", "a00412.html", "a00412" ]
             ] ],
-            [ "Prenotazione", null, [
-              [ "FasciaOraria", "classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_fascia_oraria.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_fascia_oraria" ],
-              [ "Prenotazione", "classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione" ],
-              [ "PrenotazioneRicorrente", "classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione_ricorrente.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione_ricorrente" ],
-              [ "PrenotazioneSingola", "classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione_singola.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_prenotazione_singola" ],
-              [ "StatoPrenotazione", "enumit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_stato_prenotazione.html", null ],
-              [ "TipoAttivita", "enumit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_1_1_tipo_attivita.html", null ]
+            [ "Prenotazione", "a00255.html", [
+              [ "FasciaOraria", "a00416.html", "a00416" ],
+              [ "Prenotazione", "a00420.html", "a00420" ],
+              [ "PrenotazioneRicorrente", "a00424.html", "a00424" ],
+              [ "PrenotazioneSingola", "a00428.html", "a00428" ],
+              [ "StatoPrenotazione", "a00432.html", "a00432" ],
+              [ "TipoAttivita", "a00436.html", "a00436" ]
             ] ],
-            [ "PrenotazioneView", null, [
-              [ "FormPrenotazioneView", "classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_view_1_1_form_prenotazione_view.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_view_1_1_form_prenotazione_view" ],
-              [ "PrenotazioneView", "classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_view_1_1_prenotazione_view.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_prenotazione_view_1_1_prenotazione_view" ]
+            [ "PrenotazioneView", "a00256.html", [
+              [ "FormPrenotazioneView", "a00440.html", "a00440" ],
+              [ "PrenotazioneView", "a00444.html", "a00444" ]
             ] ],
-            [ "Validazione", null, [
-              [ "Validatore", "interfaceit_1_1unisa_1_1diem_1_1softeng_1_1_validazione_1_1_validatore.html", "interfaceit_1_1unisa_1_1diem_1_1softeng_1_1_validazione_1_1_validatore" ],
-              [ "ValidatorePrenotazione", "classit_1_1unisa_1_1diem_1_1softeng_1_1_validazione_1_1_validatore_prenotazione.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_validazione_1_1_validatore_prenotazione" ]
+            [ "Validazione", "a00257.html", [
+              [ "Validatore", "a00456.html", "a00456" ],
+              [ "ValidatorePrenotazione", "a00460.html", "a00460" ]
             ] ],
-            [ "AccessoNegatoException", "classit_1_1unisa_1_1diem_1_1softeng_1_1_accesso_negato_exception.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_accesso_negato_exception" ],
-            [ "Account", "classit_1_1unisa_1_1diem_1_1softeng_1_1_account.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_account" ],
-            [ "AccountController", "classit_1_1unisa_1_1diem_1_1softeng_1_1_account_controller.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_account_controller" ],
-            [ "AccountNonValidoException", "classit_1_1unisa_1_1diem_1_1softeng_1_1_account_non_valido_exception.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_account_non_valido_exception" ],
-            [ "AccountView", "classit_1_1unisa_1_1diem_1_1softeng_1_1_account_view.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_account_view" ],
-            [ "App", "classit_1_1unisa_1_1diem_1_1softeng_1_1_app.html", null ],
-            [ "Archivio", "interfaceit_1_1unisa_1_1diem_1_1softeng_1_1_archivio.html", "interfaceit_1_1unisa_1_1diem_1_1softeng_1_1_archivio" ],
-            [ "ArchivioAccountFile", "classit_1_1unisa_1_1diem_1_1softeng_1_1_archivio_account_file.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_archivio_account_file" ],
-            [ "ArchivioAule", "classit_1_1unisa_1_1diem_1_1softeng_1_1_archivio_aule.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_archivio_aule" ],
-            [ "ArchivioConfigurazioneFile", "classit_1_1unisa_1_1diem_1_1softeng_1_1_archivio_configurazione_file.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_archivio_configurazione_file" ],
-            [ "ArchivioDocenti", "classit_1_1unisa_1_1diem_1_1softeng_1_1_archivio_docenti.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_archivio_docenti" ],
-            [ "ArchivioException", "classit_1_1unisa_1_1diem_1_1softeng_1_1_archivio_exception.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_archivio_exception" ],
-            [ "Aula", "classit_1_1unisa_1_1diem_1_1softeng_1_1_aula.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_aula" ],
-            [ "AulaController", "classit_1_1unisa_1_1diem_1_1softeng_1_1_aula_controller.html", null ],
-            [ "AulaView", "classit_1_1unisa_1_1diem_1_1softeng_1_1_aula_view.html", null ],
-            [ "Configurazione", "classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione" ],
-            [ "ConfigurazioneController", "classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione_controller.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione_controller" ],
-            [ "ConfigurazioneNonValidaException", "classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione_non_valida_exception.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione_non_valida_exception" ],
-            [ "ConfigurazioneView", "classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione_view.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_configurazione_view" ],
-            [ "ControlloCompatibilitaPeriodo", "interfaceit_1_1unisa_1_1diem_1_1softeng_1_1_controllo_compatibilita_periodo.html", "interfaceit_1_1unisa_1_1diem_1_1softeng_1_1_controllo_compatibilita_periodo" ],
-            [ "CriterioOrdinamento", "enumit_1_1unisa_1_1diem_1_1softeng_1_1_criterio_ordinamento.html", "enumit_1_1unisa_1_1diem_1_1softeng_1_1_criterio_ordinamento" ],
-            [ "CriterioRicercaAule", "enumit_1_1unisa_1_1diem_1_1softeng_1_1_criterio_ricerca_aule.html", "enumit_1_1unisa_1_1diem_1_1softeng_1_1_criterio_ricerca_aule" ],
-            [ "Dialoghi", "classit_1_1unisa_1_1diem_1_1softeng_1_1_dialoghi.html", null ],
-            [ "Docente", "classit_1_1unisa_1_1diem_1_1softeng_1_1_docente.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_docente" ],
-            [ "DocenteController", "classit_1_1unisa_1_1diem_1_1softeng_1_1_docente_controller.html", null ],
-            [ "DocenteView", "classit_1_1unisa_1_1diem_1_1softeng_1_1_docente_view.html", null ],
-            [ "Formati", "classit_1_1unisa_1_1diem_1_1softeng_1_1_formati.html", null ],
-            [ "GestoreAccount", "classit_1_1unisa_1_1diem_1_1softeng_1_1_gestore_account.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_gestore_account" ],
-            [ "GestoreConfigurazione", "classit_1_1unisa_1_1diem_1_1softeng_1_1_gestore_configurazione.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_gestore_configurazione" ],
-            [ "HashPassword", "classit_1_1unisa_1_1diem_1_1softeng_1_1_hash_password.html", null ],
-            [ "Ruolo", "enumit_1_1unisa_1_1diem_1_1softeng_1_1_ruolo.html", "enumit_1_1unisa_1_1diem_1_1softeng_1_1_ruolo" ],
-            [ "ValidazioneException", "classit_1_1unisa_1_1diem_1_1softeng_1_1_validazione_exception.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1_validazione_exception" ]
+            [ "Account", "a00464.html", "a00464" ],
+            [ "AccountController", "a00468.html", "a00468" ],
+            [ "AccountView", "a00472.html", "a00472" ],
+            [ "ArchivioAccountFile", "a00476.html", "a00476" ],
+            [ "ArchivioConfigurazioneFile", "a00264.html", "a00264" ],
+            [ "AulaController", "a00480.html", "a00480" ],
+            [ "AulaView", "a00484.html", "a00484" ],
+            [ "CartellaArchivio", "a00488.html", "a00488" ],
+            [ "Configurazione", "a00492.html", "a00492" ],
+            [ "ConfigurazioneController", "a00268.html", "a00268" ],
+            [ "ConfigurazioneView", "a00496.html", "a00496" ],
+            [ "ControlloCompatibilitaPeriodo", "a00284.html", "a00284" ],
+            [ "CriterioOrdinamento", "a00500.html", "a00500" ],
+            [ "CriterioRicercaAule", "a00504.html", "a00504" ],
+            [ "Dialoghi", "a00508.html", "a00508" ],
+            [ "DocenteController", "a00512.html", "a00512" ],
+            [ "DocenteView", "a00516.html", "a00516" ],
+            [ "FonteDashboard", "a00536.html", "a00536" ],
+            [ "Formati", "a00540.html", "a00540" ],
+            [ "GestoreAccount", "a00544.html", "a00544" ],
+            [ "GestoreConfigurazione", "a00364.html", "a00364" ],
+            [ "HashPassword", "a00548.html", "a00548" ],
+            [ "HomeController", "a00552.html", "a00552" ],
+            [ "HomeView", "a00556.html", "a00556" ],
+            [ "Icona", "a00560.html", "a00560" ],
+            [ "LoginController", "a00564.html", "a00564" ],
+            [ "LoginView", "a00568.html", "a00568" ],
+            [ "Main", "a00572.html", "a00572" ],
+            [ "RegistrazioneController", "a00452.html", "a00452" ],
+            [ "RegistrazioneView", "a00580.html", "a00580" ],
+            [ "RiepilogoGiornata", "a00584.html", "a00584" ],
+            [ "Ruolo", "a00588.html", "a00588" ],
+            [ "Sezione", "a00592.html", "a00592" ],
+            [ "Stile", "a00600.html", "a00600" ],
+            [ "SupportoFile", "a00604.html", "a00604" ]
           ] ]
         ] ]
       ] ]

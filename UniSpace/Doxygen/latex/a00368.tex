@@ -1,0 +1,155 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Notifica.\+Configurazione\+Mail}
+\hypertarget{a00368}{}\label{a00368}\index{it.unisa.diem.softeng.Notifica.ConfigurazioneMail@{it.unisa.diem.softeng.Notifica.ConfigurazioneMail}}
+
+
+Contiene i parametri di configurazione per l\textquotesingle{}uso di un mail server (NFC-\/25, NFC-\/28).  
+
+
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Notifica.\+Configurazione\+Mail:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=219pt]{a00366}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00368_a8b7a6be3ccea6bfe822c4fc9eaa23ec1}{Configurazione\+Mail}} (File file\+Configurazione)  throws IOException     
+\begin{DoxyCompactList}\small\item\em Costruttore della classe. \end{DoxyCompactList}\item 
+String \doxymbox{\hyperlink{a00368_a4b83d88a45ac065a83a0c483565885f0}{get\+Host}} ()
+\begin{DoxyCompactList}\small\item\em Getter dell\textquotesingle{}host del mail server. \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{a00368_a21923e76bde55df84ae62150831f5406}{get\+Porta}} ()
+\begin{DoxyCompactList}\small\item\em Getter della porta del mail server. \end{DoxyCompactList}\item 
+String \doxymbox{\hyperlink{a00368_aaec99a81ce4f892269f4c520ece63e5c}{get\+Mittente}} ()
+\begin{DoxyCompactList}\small\item\em Getter dell\textquotesingle{}indirizzo e-\/mail del mittente. \end{DoxyCompactList}\item 
+String \doxymbox{\hyperlink{a00368_ad4c1a8d5af78391d9abef15e51f33bf1}{get\+Utente}} ()
+\begin{DoxyCompactList}\small\item\em Getter del nome utente per l\textquotesingle{}autenticazione. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Contiene i parametri di configurazione per l\textquotesingle{}uso di un mail server (NFC-\/25, NFC-\/28). 
+
+\begin{DoxyInvariant}{Invariante}
+porta \texorpdfstring{$>$}{>}= 0 
+\end{DoxyInvariant}
+\begin{DoxySeeAlso}{Si veda anche}
+NFC-\/25 
+
+NFC-\/28 
+\end{DoxySeeAlso}
+\begin{DoxyAuthor}{Autore}
+Andrea Ubaldo Buscetto 
+\end{DoxyAuthor}
+
+
+\label{a00368_doc-constructors}
+\Hypertarget{a00368_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00368_a8b7a6be3ccea6bfe822c4fc9eaa23ec1}\index{it.unisa.diem.softeng.Notifica.ConfigurazioneMail@{it.unisa.diem.softeng.Notifica.ConfigurazioneMail}!ConfigurazioneMail@{ConfigurazioneMail}}
+\index{ConfigurazioneMail@{ConfigurazioneMail}!it.unisa.diem.softeng.Notifica.ConfigurazioneMail@{it.unisa.diem.softeng.Notifica.ConfigurazioneMail}}
+\doxysubsubsection{\texorpdfstring{ConfigurazioneMail()}{ConfigurazioneMail()}}
+{\footnotesize\ttfamily \label{a00368_a8b7a6be3ccea6bfe822c4fc9eaa23ec1} 
+it.\+unisa.\+diem.\+softeng.\+Notifica.\+Configurazione\+Mail.\+Configurazione\+Mail (\begin{DoxyParamCaption}\item[{File}]{file\+Configurazione}{}\end{DoxyParamCaption}) throws IOException}
+
+
+
+Costruttore della classe. 
+
+Legge il file fornito in inpuut. 
+\begin{DoxyParams}{Parametri}
+{\em file\+Configurazione} & File dal quale leggere le informazioni. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPostcond}{Postcondizione}
+Viene creata un\textquotesingle{}istanza della classe. 
+\end{DoxyPostcond}
+
+
+\label{a00368_doc-func-members}
+\Hypertarget{a00368_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00368_a4b83d88a45ac065a83a0c483565885f0}\index{it.unisa.diem.softeng.Notifica.ConfigurazioneMail@{it.unisa.diem.softeng.Notifica.ConfigurazioneMail}!getHost@{getHost}}
+\index{getHost@{getHost}!it.unisa.diem.softeng.Notifica.ConfigurazioneMail@{it.unisa.diem.softeng.Notifica.ConfigurazioneMail}}
+\doxysubsubsection{\texorpdfstring{getHost()}{getHost()}}
+{\footnotesize\ttfamily \label{a00368_a4b83d88a45ac065a83a0c483565885f0} 
+String it.\+unisa.\+diem.\+softeng.\+Notifica.\+Configurazione\+Mail.\+get\+Host (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter dell\textquotesingle{}host del mail server. 
+
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato dell\textquotesingle{}oggetto non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+Host del server. 
+\end{DoxyReturn}
+\Hypertarget{a00368_aaec99a81ce4f892269f4c520ece63e5c}\index{it.unisa.diem.softeng.Notifica.ConfigurazioneMail@{it.unisa.diem.softeng.Notifica.ConfigurazioneMail}!getMittente@{getMittente}}
+\index{getMittente@{getMittente}!it.unisa.diem.softeng.Notifica.ConfigurazioneMail@{it.unisa.diem.softeng.Notifica.ConfigurazioneMail}}
+\doxysubsubsection{\texorpdfstring{getMittente()}{getMittente()}}
+{\footnotesize\ttfamily \label{a00368_aaec99a81ce4f892269f4c520ece63e5c} 
+String it.\+unisa.\+diem.\+softeng.\+Notifica.\+Configurazione\+Mail.\+get\+Mittente (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter dell\textquotesingle{}indirizzo e-\/mail del mittente. 
+
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato dell\textquotesingle{}oggetto non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+Indirizzo mittente. 
+\end{DoxyReturn}
+\Hypertarget{a00368_a21923e76bde55df84ae62150831f5406}\index{it.unisa.diem.softeng.Notifica.ConfigurazioneMail@{it.unisa.diem.softeng.Notifica.ConfigurazioneMail}!getPorta@{getPorta}}
+\index{getPorta@{getPorta}!it.unisa.diem.softeng.Notifica.ConfigurazioneMail@{it.unisa.diem.softeng.Notifica.ConfigurazioneMail}}
+\doxysubsubsection{\texorpdfstring{getPorta()}{getPorta()}}
+{\footnotesize\ttfamily \label{a00368_a21923e76bde55df84ae62150831f5406} 
+int it.\+unisa.\+diem.\+softeng.\+Notifica.\+Configurazione\+Mail.\+get\+Porta (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter della porta del mail server. 
+
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato dell\textquotesingle{}oggetto non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+Porta del server. 
+\end{DoxyReturn}
+\Hypertarget{a00368_ad4c1a8d5af78391d9abef15e51f33bf1}\index{it.unisa.diem.softeng.Notifica.ConfigurazioneMail@{it.unisa.diem.softeng.Notifica.ConfigurazioneMail}!getUtente@{getUtente}}
+\index{getUtente@{getUtente}!it.unisa.diem.softeng.Notifica.ConfigurazioneMail@{it.unisa.diem.softeng.Notifica.ConfigurazioneMail}}
+\doxysubsubsection{\texorpdfstring{getUtente()}{getUtente()}}
+{\footnotesize\ttfamily \label{a00368_ad4c1a8d5af78391d9abef15e51f33bf1} 
+String it.\+unisa.\+diem.\+softeng.\+Notifica.\+Configurazione\+Mail.\+get\+Utente (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter del nome utente per l\textquotesingle{}autenticazione. 
+
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato dell\textquotesingle{}oggetto non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+Utente del mail server. 
+\end{DoxyReturn}
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\+\+Notifica/\doxymbox{\hyperlink{a00155}{Configurazione\+Mail.\+java}}\end{DoxyCompactItemize}

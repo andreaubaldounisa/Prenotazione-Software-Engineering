@@ -1,0 +1,7 @@
+<map id="it.unisa.diem.softeng.Eccezioni.ConfigurazioneNonValidaException" name="it.unisa.diem.softeng.Eccezioni.ConfigurazioneNonValidaException">
+<area shape="rect" id="Node000001" title="Eccezione legata alla validazione dei dati della configurazione (periodo, festività,..." alt="" coords="5,277,241,384"/>
+<area shape="rect" id="Node000002" href="$a00328.html" title="Eccezione per violazioni dei vincoli di validazione dei dati." alt="" coords="25,123,222,229"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="125,242,126,278,121,277,122,247"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="64,5,182,75"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="124,87,126,124,121,123,123,92"/>
+</map>

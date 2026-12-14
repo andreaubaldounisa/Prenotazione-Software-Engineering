@@ -1,0 +1,19 @@
+<map id="src/main/java/it/unisa/diem/softeng/ArchivioAccountFile.java" name="src/main/java/it/unisa/diem/softeng/ArchivioAccountFile.java">
+<area shape="rect" id="Node000001" title=" " alt="" coords="623,5,822,64"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,112,213,155"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="623,53,229,114,228,109,622,48"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="237,112,456,155"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="625,61,442,110,441,105,619,62"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="480,120,564,147"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="665,64,563,115,561,110,660,65"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="589,120,712,147"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="704,63,670,110,667,105,699,65"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="735,120,856,147"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="745,62,780,109,775,107,743,67"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="881,120,972,147"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="784,62,888,113,883,113,782,67"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="996,120,1104,147"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="821,62,984,109,997,115,991,115,983,115,821,67"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="1129,120,1220,147"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="823,49,963,74,1118,109,1129,115,1124,115,1116,115,962,79,822,54"/>
+</map>

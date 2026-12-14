@@ -1,0 +1,491 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View}
+\hypertarget{a00444}{}\label{a00444}\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+
+
+classe che rappresenta la view per la gestione delle prenotazioni (visualizzazione, inserimento, modifica , cancellazione e ricerca) Usa la classe innestata \doxylink{a00448}{Riga\+Prenotazione} per rappresentare le singole righe della tabella delle prenotazioni.  
+
+
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=244pt]{a00442}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Composti}
+\begin{DoxyCompactItemize}
+\item 
+class \doxymbox{\hyperlink{a00448}{Riga\+Prenotazione}}
+\begin{DoxyCompactList}\small\item\em Classe innestata che rappresenta una voce nella Table\+View. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00444_ae8e67ecff0e9b8f74f2d7481aac7b521}{Prenotazione\+View}} ()
+\begin{DoxyCompactList}\small\item\em Costruttore che inizializza e organizza tutti i componenti grafici della vista. \end{DoxyCompactList}\item 
+Parent \doxymbox{\hyperlink{a00444_a844a44d7344370cced900341e3e0060e}{get\+Root}} ()
+\begin{DoxyCompactList}\small\item\em Getter del nodo radice della scena. \end{DoxyCompactList}\item 
+Object\+Property$<$ Local\+Date $>$ \doxymbox{\hyperlink{a00444_aa554a5199076310cb944c2b5f3d8f509}{get\+Date\+Picker\+Value\+Property}} ()
+\begin{DoxyCompactList}\small\item\em Getter della property relativa alla data selezionata nel filtro di ricerca. \end{DoxyCompactList}\item 
+String\+Property \doxymbox{\hyperlink{a00444_a033de9e7346761104a8b18f1c320f1d9}{get\+Tf\+Start\+Hour\+Text\+Property}} ()
+\begin{DoxyCompactList}\small\item\em Getter della property relativa all\textquotesingle{}ora di inizio attività inserita nel filtro. \end{DoxyCompactList}\item 
+String\+Property \doxymbox{\hyperlink{a00444_ad40121f01065d9c0c6c391f146e0d623}{get\+Tf\+End\+Hour\+Text\+Property}} ()
+\begin{DoxyCompactList}\small\item\em Getter della property relativa all\textquotesingle{}ora di fine attività inserita nel filtro. \end{DoxyCompactList}\item 
+String\+Property \doxymbox{\hyperlink{a00444_a5b08a6d136461366e8535af415126ff4}{get\+Tf\+Codice\+Aula\+Text\+Property}} ()
+\begin{DoxyCompactList}\small\item\em Getter della property relativa al codice aula inserito nel filtro. \end{DoxyCompactList}\item 
+String\+Property \doxymbox{\hyperlink{a00444_a6bd313dfd843e69788e9cb38cece9c5e}{get\+Tf\+Email\+Docente\+Text\+Property}} ()
+\begin{DoxyCompactList}\small\item\em Getter della property relativa all\textquotesingle{}email del docente inserito nel filtro. \end{DoxyCompactList}\item 
+Object\+Property$<$ \doxymbox{\hyperlink{a00436}{Tipo\+Attivita}} $>$ \doxymbox{\hyperlink{a00444_ade4f21c12d4ba0db4478edb1c4d9917a}{get\+Cb\+Tipo\+Attivita\+Value\+Property}} ()
+\begin{DoxyCompactList}\small\item\em Getter della property relativa alla tipologia di attività selezionata nel filtro. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00444_ad4d81971939575ac3271d1f3de297ab7}{set\+Prenotazioni}} (Observable\+List$<$ \doxymbox{\hyperlink{a00448}{Riga\+Prenotazione}} $>$ prenotazioni)
+\begin{DoxyCompactList}\small\item\em Popola la tabella con le righe delle prenotazioni riportate in input. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{a00448}{Riga\+Prenotazione}} \doxymbox{\hyperlink{a00444_a07a633ad6ee8df6145a14adb572e59d9}{get\+Prenotazione\+Selezionata}} ()
+\begin{DoxyCompactList}\small\item\em Restituisce la riga attualmente selezionata nella tabella delle prenotazioni. \end{DoxyCompactList}\item 
+Read\+Only\+Object\+Property$<$ \doxymbox{\hyperlink{a00448}{Riga\+Prenotazione}} $>$ \doxymbox{\hyperlink{a00444_a4c367badf4c83c44b7adf818def55c2b}{tabella\+Selected\+Item\+Property}} ()
+\begin{DoxyCompactList}\small\item\em Getter della property in sola lettura relativa alla riga selezionata nella tabella. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00444_af4c9bcda7c01206b700eb4772d8e97ba}{bt\+Nuova\+Prenotazione\+Set\+On\+Action}} (Event\+Handler$<$ Action\+Event $>$ e)
+\begin{DoxyCompactList}\small\item\em Associa un handler all\textquotesingle{}evento di click sul pulsante Nuova \doxylink{a00255}{Prenotazione}. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00444_a9d7c97fd2f355b1aba749c3d546d3715}{bt\+Cerca\+Set\+On\+Action}} (Event\+Handler$<$ Action\+Event $>$ e)
+\begin{DoxyCompactList}\small\item\em Associa un handler all\textquotesingle{}evento di click sul pulsante Cerca. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00444_ae0c73608c068e06e56510b902d43c64b}{bt\+Reset\+Set\+On\+Action}} (Event\+Handler$<$ Action\+Event $>$ e)
+\begin{DoxyCompactList}\small\item\em Associa un handler all\textquotesingle{}evento di click sul pulsante Reset dei filtri. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00444_a0d95448bb2093f5c011095f8c5ea7ba3}{bt\+Modifica\+Prenotazione\+Set\+On\+Action}} (Event\+Handler$<$ Action\+Event $>$ e)
+\begin{DoxyCompactList}\small\item\em Associa un handler all\textquotesingle{}evento di click sul pulsante Modifica \doxylink{a00255}{Prenotazione}. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00444_a0d1ad7f7d53f1cb532c84b37d56be156}{bt\+Rimuovi\+Prenotazione\+Set\+On\+Action}} (Event\+Handler$<$ Action\+Event $>$ e)
+\begin{DoxyCompactList}\small\item\em Associa un handler all\textquotesingle{}evento di click sul pulsante Rimuovi \doxylink{a00255}{Prenotazione}. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00444_a6619c70a4d5fd278ea76ba7a8b50407f}{bt\+Rimuovi\+Occorrenza\+Set\+On\+Action}} (Event\+Handler$<$ Action\+Event $>$ e)
+\begin{DoxyCompactList}\small\item\em Associa un handler all\textquotesingle{}evento di click sul pulsante Rimuovi Occorrenza. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00444_aaef9cb99192918d8bb89cb8c6c4f906b}{bt\+Modifica\+Prenotazione\+Set\+Disable\+Property}} (Observable\+Value$<$ Boolean $>$ boolean\+Observable)
+\begin{DoxyCompactList}\small\item\em Collega la proprietà di disabilitazione del pulsante Modifica \doxylink{a00255}{Prenotazione} a un valore osservabile. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00444_a1b313ecee6796d8969a9d958221e2f3c}{bt\+Rimuovi\+Prenotazione\+Set\+Disable\+Property}} (Observable\+Value$<$ Boolean $>$ boolean\+Observable)
+\begin{DoxyCompactList}\small\item\em Collega la proprietà di disabilitazione del pulsante Rimuovi \doxylink{a00255}{Prenotazione} a un valore osservabile. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00444_a014d0571431bd198b47d884ab7d70cc6}{bt\+Rimuovi\+Occorrenza\+Set\+Disable\+Property}} (Observable\+Value$<$ Boolean $>$ boolean\+Observable)
+\begin{DoxyCompactList}\small\item\em Collega la proprietà di disabilitazione del pulsante Rimuovi Occorrenza a un valore osservabile. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+classe che rappresenta la view per la gestione delle prenotazioni (visualizzazione, inserimento, modifica , cancellazione e ricerca) Usa la classe innestata \doxylink{a00448}{Riga\+Prenotazione} per rappresentare le singole righe della tabella delle prenotazioni. 
+
+\begin{DoxyInvariant}{Invariante}
+root != null \&\& tabella != null 
+\end{DoxyInvariant}
+\begin{DoxySeeAlso}{Si veda anche}
+DF-\/19 
+\end{DoxySeeAlso}
+\begin{DoxyAuthor}{Autore}
+Andrea Ubaldo Buscetto 
+\end{DoxyAuthor}
+
+
+\label{a00444_doc-constructors}
+\Hypertarget{a00444_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00444_ae8e67ecff0e9b8f74f2d7481aac7b521}\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!PrenotazioneView@{PrenotazioneView}}
+\index{PrenotazioneView@{PrenotazioneView}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{PrenotazioneView()}{PrenotazioneView()}}
+{\footnotesize\ttfamily \label{a00444_ae8e67ecff0e9b8f74f2d7481aac7b521} 
+it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+Prenotazione\+View (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Costruttore che inizializza e organizza tutti i componenti grafici della vista. 
+
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Viene creata un\textquotesingle{}istanza della vista. La vista è organizzata correttamente. 
+\end{DoxyPostcond}
+
+
+\label{a00444_doc-func-members}
+\Hypertarget{a00444_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00444_a9d7c97fd2f355b1aba749c3d546d3715}\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!btCercaSetOnAction@{btCercaSetOnAction}}
+\index{btCercaSetOnAction@{btCercaSetOnAction}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{btCercaSetOnAction()}{btCercaSetOnAction()}}
+{\footnotesize\ttfamily \label{a00444_a9d7c97fd2f355b1aba749c3d546d3715} 
+void it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+bt\+Cerca\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+
+
+Associa un handler all\textquotesingle{}evento di click sul pulsante Cerca. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em e} & Handler dell\textquotesingle{}evento Action\+Event. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+e != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Il comportamento specificato viene associato al pulsante bt\+Cerca. 
+\end{DoxyPostcond}
+\Hypertarget{a00444_aaef9cb99192918d8bb89cb8c6c4f906b}\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!btModificaPrenotazioneSetDisableProperty@{btModificaPrenotazioneSetDisableProperty}}
+\index{btModificaPrenotazioneSetDisableProperty@{btModificaPrenotazioneSetDisableProperty}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{btModificaPrenotazioneSetDisableProperty()}{btModificaPrenotazioneSetDisableProperty()}}
+{\footnotesize\ttfamily \label{a00444_aaef9cb99192918d8bb89cb8c6c4f906b} 
+void it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+bt\+Modifica\+Prenotazione\+Set\+Disable\+Property (\begin{DoxyParamCaption}\item[{Observable\+Value$<$ Boolean $>$}]{boolean\+Observable}{}\end{DoxyParamCaption})}
+
+
+
+Collega la proprietà di disabilitazione del pulsante Modifica \doxylink{a00255}{Prenotazione} a un valore osservabile. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em boolean\+Observable} & Valore booleano osservabile che controlla l\textquotesingle{}abilitazione del pulsante. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+boolean\+Observable != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+La disable\+Property di bt\+Modifica\+Prenotazione è vincolata a boolean\+Observable. 
+\end{DoxyPostcond}
+\Hypertarget{a00444_a0d95448bb2093f5c011095f8c5ea7ba3}\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!btModificaPrenotazioneSetOnAction@{btModificaPrenotazioneSetOnAction}}
+\index{btModificaPrenotazioneSetOnAction@{btModificaPrenotazioneSetOnAction}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{btModificaPrenotazioneSetOnAction()}{btModificaPrenotazioneSetOnAction()}}
+{\footnotesize\ttfamily \label{a00444_a0d95448bb2093f5c011095f8c5ea7ba3} 
+void it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+bt\+Modifica\+Prenotazione\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+
+
+Associa un handler all\textquotesingle{}evento di click sul pulsante Modifica \doxylink{a00255}{Prenotazione}. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em e} & Handler dell\textquotesingle{}evento Action\+Event. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+e != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Il comportamento specificato viene associato al pulsante bt\+Modifica\+Prenotazione. 
+\end{DoxyPostcond}
+\Hypertarget{a00444_af4c9bcda7c01206b700eb4772d8e97ba}\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!btNuovaPrenotazioneSetOnAction@{btNuovaPrenotazioneSetOnAction}}
+\index{btNuovaPrenotazioneSetOnAction@{btNuovaPrenotazioneSetOnAction}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{btNuovaPrenotazioneSetOnAction()}{btNuovaPrenotazioneSetOnAction()}}
+{\footnotesize\ttfamily \label{a00444_af4c9bcda7c01206b700eb4772d8e97ba} 
+void it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+bt\+Nuova\+Prenotazione\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+
+
+Associa un handler all\textquotesingle{}evento di click sul pulsante Nuova \doxylink{a00255}{Prenotazione}. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em e} & Handler dell\textquotesingle{}evento Action\+Event. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+e != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Il comportamento specificato viene associato al pulsante bt\+Nuova\+Prenotazione. 
+\end{DoxyPostcond}
+\Hypertarget{a00444_ae0c73608c068e06e56510b902d43c64b}\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!btResetSetOnAction@{btResetSetOnAction}}
+\index{btResetSetOnAction@{btResetSetOnAction}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{btResetSetOnAction()}{btResetSetOnAction()}}
+{\footnotesize\ttfamily \label{a00444_ae0c73608c068e06e56510b902d43c64b} 
+void it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+bt\+Reset\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+
+
+Associa un handler all\textquotesingle{}evento di click sul pulsante Reset dei filtri. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em e} & Handler dell\textquotesingle{}evento Action\+Event. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+e != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Il comportamento specificato viene associato al pulsante bt\+Reset. 
+\end{DoxyPostcond}
+\Hypertarget{a00444_a014d0571431bd198b47d884ab7d70cc6}\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!btRimuoviOccorrenzaSetDisableProperty@{btRimuoviOccorrenzaSetDisableProperty}}
+\index{btRimuoviOccorrenzaSetDisableProperty@{btRimuoviOccorrenzaSetDisableProperty}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{btRimuoviOccorrenzaSetDisableProperty()}{btRimuoviOccorrenzaSetDisableProperty()}}
+{\footnotesize\ttfamily \label{a00444_a014d0571431bd198b47d884ab7d70cc6} 
+void it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+bt\+Rimuovi\+Occorrenza\+Set\+Disable\+Property (\begin{DoxyParamCaption}\item[{Observable\+Value$<$ Boolean $>$}]{boolean\+Observable}{}\end{DoxyParamCaption})}
+
+
+
+Collega la proprietà di disabilitazione del pulsante Rimuovi Occorrenza a un valore osservabile. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em boolean\+Observable} & Valore booleano osservabile che controlla l\textquotesingle{}abilitazione del pulsante. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+boolean\+Observable != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+La disable\+Property di bt\+Rimuovi\+Occorrenza è vincolata a boolean\+Observable. 
+\end{DoxyPostcond}
+\Hypertarget{a00444_a6619c70a4d5fd278ea76ba7a8b50407f}\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!btRimuoviOccorrenzaSetOnAction@{btRimuoviOccorrenzaSetOnAction}}
+\index{btRimuoviOccorrenzaSetOnAction@{btRimuoviOccorrenzaSetOnAction}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{btRimuoviOccorrenzaSetOnAction()}{btRimuoviOccorrenzaSetOnAction()}}
+{\footnotesize\ttfamily \label{a00444_a6619c70a4d5fd278ea76ba7a8b50407f} 
+void it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+bt\+Rimuovi\+Occorrenza\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+
+
+Associa un handler all\textquotesingle{}evento di click sul pulsante Rimuovi Occorrenza. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em e} & Handler dell\textquotesingle{}evento Action\+Event. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+e != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Il comportamento specificato viene associato al pulsante bt\+Rimuovi\+Occorrenza. 
+\end{DoxyPostcond}
+\Hypertarget{a00444_a1b313ecee6796d8969a9d958221e2f3c}\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!btRimuoviPrenotazioneSetDisableProperty@{btRimuoviPrenotazioneSetDisableProperty}}
+\index{btRimuoviPrenotazioneSetDisableProperty@{btRimuoviPrenotazioneSetDisableProperty}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{btRimuoviPrenotazioneSetDisableProperty()}{btRimuoviPrenotazioneSetDisableProperty()}}
+{\footnotesize\ttfamily \label{a00444_a1b313ecee6796d8969a9d958221e2f3c} 
+void it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+bt\+Rimuovi\+Prenotazione\+Set\+Disable\+Property (\begin{DoxyParamCaption}\item[{Observable\+Value$<$ Boolean $>$}]{boolean\+Observable}{}\end{DoxyParamCaption})}
+
+
+
+Collega la proprietà di disabilitazione del pulsante Rimuovi \doxylink{a00255}{Prenotazione} a un valore osservabile. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em boolean\+Observable} & Valore booleano osservabile che controlla l\textquotesingle{}abilitazione del pulsante. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+boolean\+Observable != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+La disable\+Property di bt\+Rimuovi\+Prenotazione è vincolata a boolean\+Observable. 
+\end{DoxyPostcond}
+\Hypertarget{a00444_a0d1ad7f7d53f1cb532c84b37d56be156}\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!btRimuoviPrenotazioneSetOnAction@{btRimuoviPrenotazioneSetOnAction}}
+\index{btRimuoviPrenotazioneSetOnAction@{btRimuoviPrenotazioneSetOnAction}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{btRimuoviPrenotazioneSetOnAction()}{btRimuoviPrenotazioneSetOnAction()}}
+{\footnotesize\ttfamily \label{a00444_a0d1ad7f7d53f1cb532c84b37d56be156} 
+void it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+bt\+Rimuovi\+Prenotazione\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+
+
+Associa un handler all\textquotesingle{}evento di click sul pulsante Rimuovi \doxylink{a00255}{Prenotazione}. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em e} & Handler dell\textquotesingle{}evento Action\+Event. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+e != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Il comportamento specificato viene associato al pulsante bt\+Rimuovi\+Prenotazione. 
+\end{DoxyPostcond}
+\Hypertarget{a00444_ade4f21c12d4ba0db4478edb1c4d9917a}\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!getCbTipoAttivitaValueProperty@{getCbTipoAttivitaValueProperty}}
+\index{getCbTipoAttivitaValueProperty@{getCbTipoAttivitaValueProperty}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{getCbTipoAttivitaValueProperty()}{getCbTipoAttivitaValueProperty()}}
+{\footnotesize\ttfamily \label{a00444_ade4f21c12d4ba0db4478edb1c4d9917a} 
+Object\+Property$<$ \doxymbox{\hyperlink{a00436}{Tipo\+Attivita}} $>$ it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+get\+Cb\+Tipo\+Attivita\+Value\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter della property relativa alla tipologia di attività selezionata nel filtro. 
+
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato della vista non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+Tipo di attività scelta nella combo\+Box. 
+\end{DoxyReturn}
+\Hypertarget{a00444_aa554a5199076310cb944c2b5f3d8f509}\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!getDatePickerValueProperty@{getDatePickerValueProperty}}
+\index{getDatePickerValueProperty@{getDatePickerValueProperty}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{getDatePickerValueProperty()}{getDatePickerValueProperty()}}
+{\footnotesize\ttfamily \label{a00444_aa554a5199076310cb944c2b5f3d8f509} 
+Object\+Property$<$ Local\+Date $>$ it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+get\+Date\+Picker\+Value\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter della property relativa alla data selezionata nel filtro di ricerca. 
+
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato della vista non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+Data selezionata dall\textquotesingle{}utente. 
+\end{DoxyReturn}
+\Hypertarget{a00444_a07a633ad6ee8df6145a14adb572e59d9}\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!getPrenotazioneSelezionata@{getPrenotazioneSelezionata}}
+\index{getPrenotazioneSelezionata@{getPrenotazioneSelezionata}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{getPrenotazioneSelezionata()}{getPrenotazioneSelezionata()}}
+{\footnotesize\ttfamily \label{a00444_a07a633ad6ee8df6145a14adb572e59d9} 
+\doxymbox{\hyperlink{a00448}{Riga\+Prenotazione}} it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+get\+Prenotazione\+Selezionata (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Restituisce la riga attualmente selezionata nella tabella delle prenotazioni. 
+
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato della vista non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+\doxylink{a00448}{Riga\+Prenotazione} selezionata, oppure null se nessuna riga è selezionata. 
+\end{DoxyReturn}
+\Hypertarget{a00444_a844a44d7344370cced900341e3e0060e}\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!getRoot@{getRoot}}
+\index{getRoot@{getRoot}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{getRoot()}{getRoot()}}
+{\footnotesize\ttfamily \label{a00444_a844a44d7344370cced900341e3e0060e} 
+Parent it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+get\+Root (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter del nodo radice della scena. 
+
+La restituzione avviene come Parent per nascondere all\textquotesingle{}esterno l\textquotesingle{}implementazione della view e, dunque, per favorirne la manutenibilità. \begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato della vista non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+Nodo radice Parent (Border\+Pane) della vista. 
+\end{DoxyReturn}
+\Hypertarget{a00444_a5b08a6d136461366e8535af415126ff4}\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!getTfCodiceAulaTextProperty@{getTfCodiceAulaTextProperty}}
+\index{getTfCodiceAulaTextProperty@{getTfCodiceAulaTextProperty}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{getTfCodiceAulaTextProperty()}{getTfCodiceAulaTextProperty()}}
+{\footnotesize\ttfamily \label{a00444_a5b08a6d136461366e8535af415126ff4} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+get\+Tf\+Codice\+Aula\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter della property relativa al codice aula inserito nel filtro. 
+
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato della vista non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+String\+Property associata al campo tf\+Codice\+Aula. 
+\end{DoxyReturn}
+\Hypertarget{a00444_a6bd313dfd843e69788e9cb38cece9c5e}\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!getTfEmailDocenteTextProperty@{getTfEmailDocenteTextProperty}}
+\index{getTfEmailDocenteTextProperty@{getTfEmailDocenteTextProperty}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{getTfEmailDocenteTextProperty()}{getTfEmailDocenteTextProperty()}}
+{\footnotesize\ttfamily \label{a00444_a6bd313dfd843e69788e9cb38cece9c5e} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+get\+Tf\+Email\+Docente\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter della property relativa all\textquotesingle{}email del docente inserito nel filtro. 
+
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato della vista non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+String\+Property associata al campo tf\+Email\+Docente. 
+\end{DoxyReturn}
+\Hypertarget{a00444_ad40121f01065d9c0c6c391f146e0d623}\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!getTfEndHourTextProperty@{getTfEndHourTextProperty}}
+\index{getTfEndHourTextProperty@{getTfEndHourTextProperty}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{getTfEndHourTextProperty()}{getTfEndHourTextProperty()}}
+{\footnotesize\ttfamily \label{a00444_ad40121f01065d9c0c6c391f146e0d623} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+get\+Tf\+End\+Hour\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter della property relativa all\textquotesingle{}ora di fine attività inserita nel filtro. 
+
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato della vista non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+String\+Property associata al campo tf\+End\+Hour. 
+\end{DoxyReturn}
+\Hypertarget{a00444_a033de9e7346761104a8b18f1c320f1d9}\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!getTfStartHourTextProperty@{getTfStartHourTextProperty}}
+\index{getTfStartHourTextProperty@{getTfStartHourTextProperty}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{getTfStartHourTextProperty()}{getTfStartHourTextProperty()}}
+{\footnotesize\ttfamily \label{a00444_a033de9e7346761104a8b18f1c320f1d9} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+get\+Tf\+Start\+Hour\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter della property relativa all\textquotesingle{}ora di inizio attività inserita nel filtro. 
+
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato della vista non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+String\+Property associata al campo tf\+Start\+Hour. 
+\end{DoxyReturn}
+\Hypertarget{a00444_ad4d81971939575ac3271d1f3de297ab7}\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!setPrenotazioni@{setPrenotazioni}}
+\index{setPrenotazioni@{setPrenotazioni}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{setPrenotazioni()}{setPrenotazioni()}}
+{\footnotesize\ttfamily \label{a00444_ad4d81971939575ac3271d1f3de297ab7} 
+void it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+set\+Prenotazioni (\begin{DoxyParamCaption}\item[{Observable\+List$<$ \doxymbox{\hyperlink{a00448}{Riga\+Prenotazione}} $>$}]{prenotazioni}{}\end{DoxyParamCaption})}
+
+
+
+Popola la tabella con le righe delle prenotazioni riportate in input. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em prenotazioni} & Lista osservabile di righe da mostrare nella Table\+View. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+prenotazioni != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+La tabella viene aggiornata (il sistema è reattivo) con gli elementi forniti. 
+\end{DoxyPostcond}
+\Hypertarget{a00444_a4c367badf4c83c44b7adf818def55c2b}\index{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}!tabellaSelectedItemProperty@{tabellaSelectedItemProperty}}
+\index{tabellaSelectedItemProperty@{tabellaSelectedItemProperty}!it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.PrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{tabellaSelectedItemProperty()}{tabellaSelectedItemProperty()}}
+{\footnotesize\ttfamily \label{a00444_a4c367badf4c83c44b7adf818def55c2b} 
+Read\+Only\+Object\+Property$<$ \doxymbox{\hyperlink{a00448}{Riga\+Prenotazione}} $>$ it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Prenotazione\+View.\+tabella\+Selected\+Item\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter della property in sola lettura relativa alla riga selezionata nella tabella. 
+
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato della vista non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+Property della riga selezionata della tabella. 
+\end{DoxyReturn}
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\+\+Prenotazione\+View/\doxymbox{\hyperlink{a00215}{Prenotazione\+View.\+java}}\end{DoxyCompactItemize}

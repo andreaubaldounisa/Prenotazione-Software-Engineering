@@ -1,0 +1,174 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Cartella\+Archivio}
+\hypertarget{a00488}{}\label{a00488}\index{it.unisa.diem.softeng.CartellaArchivio@{it.unisa.diem.softeng.CartellaArchivio}}
+
+
+Cartella che contiene i file dell\textquotesingle{}archivio e controlli eseguiti all\textquotesingle{}avvio (NFC-\/14, NFC-\/18, NFC-\/19).  
+
+
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Cartella\+Archivio:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=216pt]{a00486}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00488_abd355d5e1938924009261f7c254c86c6}{Cartella\+Archivio}} (File cartella)
+\item 
+File \doxymbox{\hyperlink{a00488_a81a2b01f5f4404a2c0d93d477a6721f5}{get\+Cartella}} ()
+\item 
+File \doxymbox{\hyperlink{a00488_a5afbbe89fcf6629b18cd347a4f00aa87}{file}} (String nome)
+\item 
+boolean \doxymbox{\hyperlink{a00488_aa45153a949455266b1a23ad83ec7101c}{prepara\+Avvio}} (List$<$ File $>$ file\+Archivio)  throws \doxymbox{\hyperlink{a00296}{Archivio\+Exception}} 
+\begin{DoxyCompactList}\small\item\em Prepara la cartella e stabilisce se è il primo avvio. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Membri pubblici statici}
+\begin{DoxyCompactItemize}
+\item 
+static \doxymbox{\hyperlink{a00488_abd355d5e1938924009261f7c254c86c6}{Cartella\+Archivio}} \doxymbox{\hyperlink{a00488_a53367196b7a60aaa982710ac83832d3d}{predefinita}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Attributi pubblici statici}
+\begin{DoxyCompactItemize}
+\item 
+static final String \doxymbox{\hyperlink{a00488_a5e896e38af3a31272437f40b57914d1f}{NOME\+\_\+\+CARTELLA}} = "{}Uni\+Space"{}
+\begin{DoxyCompactList}\small\item\em Nome della cartella dell\textquotesingle{}archivio nella home dell\textquotesingle{}utente (NFC-\/14). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Cartella che contiene i file dell\textquotesingle{}archivio e controlli eseguiti all\textquotesingle{}avvio (NFC-\/14, NFC-\/18, NFC-\/19). 
+
+\doxylink{a00572}{Main} la usa prima di aprire qualsiasi scena per sapere se è il primo avvio (nessun file: si mostra la registrazione del primo account) o se l\textquotesingle{}archivio è incompleto (solo una parte dei file: si mostra l\textquotesingle{}errore e si termina senza toccare nulla). Non legge il contenuto dei file: la conformità del formato la controllano gli archivi (\doxylink{a00476}{Archivio\+Account\+File}, \doxylink{a00264}{Archivio\+Configurazione\+File}, …).
+
+È separata da \doxylink{a00572}{Main} perché non dipende da Java\+FX e si può collaudare con JUnit. \begin{DoxyInvariant}{Invariante}
+cartella != null 
+\end{DoxyInvariant}
+
+
+\label{a00488_doc-constructors}
+\Hypertarget{a00488_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00488_abd355d5e1938924009261f7c254c86c6}\index{it.unisa.diem.softeng.CartellaArchivio@{it.unisa.diem.softeng.CartellaArchivio}!CartellaArchivio@{CartellaArchivio}}
+\index{CartellaArchivio@{CartellaArchivio}!it.unisa.diem.softeng.CartellaArchivio@{it.unisa.diem.softeng.CartellaArchivio}}
+\doxysubsubsection{\texorpdfstring{CartellaArchivio()}{CartellaArchivio()}}
+{\footnotesize\ttfamily \label{a00488_abd355d5e1938924009261f7c254c86c6} 
+it.\+unisa.\+diem.\+softeng.\+Cartella\+Archivio.\+Cartella\+Archivio (\begin{DoxyParamCaption}\item[{File}]{cartella}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parametri}
+{\em cartella} & cartella dell\textquotesingle{}archivio (può non esistere ancora) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+cartella != null 
+\end{DoxyPrecond}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em Illegal\+Argument\+Exception} & se cartella è null \\
+\hline
+\end{DoxyExceptions}
+
+
+\label{a00488_doc-func-members}
+\Hypertarget{a00488_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00488_a5afbbe89fcf6629b18cd347a4f00aa87}\index{it.unisa.diem.softeng.CartellaArchivio@{it.unisa.diem.softeng.CartellaArchivio}!file@{file}}
+\index{file@{file}!it.unisa.diem.softeng.CartellaArchivio@{it.unisa.diem.softeng.CartellaArchivio}}
+\doxysubsubsection{\texorpdfstring{file()}{file()}}
+{\footnotesize\ttfamily \label{a00488_a5afbbe89fcf6629b18cd347a4f00aa87} 
+File it.\+unisa.\+diem.\+softeng.\+Cartella\+Archivio.\+file (\begin{DoxyParamCaption}\item[{String}]{nome}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parametri}
+{\em nome} & nome del file, es. «account.\+txt» \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Restituisce}
+il file con quel nome dentro la cartella dell\textquotesingle{}archivio 
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondizione}
+nome non null e non vuoto 
+\end{DoxyPrecond}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em Illegal\+Argument\+Exception} & se nome è null o vuoto \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{a00488_a81a2b01f5f4404a2c0d93d477a6721f5}\index{it.unisa.diem.softeng.CartellaArchivio@{it.unisa.diem.softeng.CartellaArchivio}!getCartella@{getCartella}}
+\index{getCartella@{getCartella}!it.unisa.diem.softeng.CartellaArchivio@{it.unisa.diem.softeng.CartellaArchivio}}
+\doxysubsubsection{\texorpdfstring{getCartella()}{getCartella()}}
+{\footnotesize\ttfamily \label{a00488_a81a2b01f5f4404a2c0d93d477a6721f5} 
+File it.\+unisa.\+diem.\+softeng.\+Cartella\+Archivio.\+get\+Cartella (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+la cartella dell\textquotesingle{}archivio 
+\end{DoxyReturn}
+\Hypertarget{a00488_a53367196b7a60aaa982710ac83832d3d}\index{it.unisa.diem.softeng.CartellaArchivio@{it.unisa.diem.softeng.CartellaArchivio}!predefinita@{predefinita}}
+\index{predefinita@{predefinita}!it.unisa.diem.softeng.CartellaArchivio@{it.unisa.diem.softeng.CartellaArchivio}}
+\doxysubsubsection{\texorpdfstring{predefinita()}{predefinita()}}
+{\footnotesize\ttfamily \label{a00488_a53367196b7a60aaa982710ac83832d3d} 
+\doxymbox{\hyperlink{a00488_abd355d5e1938924009261f7c254c86c6}{Cartella\+Archivio}} it.\+unisa.\+diem.\+softeng.\+Cartella\+Archivio.\+predefinita (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\begin{DoxyReturn}{Restituisce}
+la cartella «\+Uni\+Space» nella home dell\textquotesingle{}utente del sistema operativo (NFC-\/14) 
+\end{DoxyReturn}
+\Hypertarget{a00488_aa45153a949455266b1a23ad83ec7101c}\index{it.unisa.diem.softeng.CartellaArchivio@{it.unisa.diem.softeng.CartellaArchivio}!preparaAvvio@{preparaAvvio}}
+\index{preparaAvvio@{preparaAvvio}!it.unisa.diem.softeng.CartellaArchivio@{it.unisa.diem.softeng.CartellaArchivio}}
+\doxysubsubsection{\texorpdfstring{preparaAvvio()}{preparaAvvio()}}
+{\footnotesize\ttfamily \label{a00488_aa45153a949455266b1a23ad83ec7101c} 
+boolean it.\+unisa.\+diem.\+softeng.\+Cartella\+Archivio.\+prepara\+Avvio (\begin{DoxyParamCaption}\item[{List$<$ File $>$}]{file\+Archivio}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{a00296}{Archivio\+Exception}}}
+
+
+
+Prepara la cartella e stabilisce se è il primo avvio. 
+
+
+\begin{DoxyItemize}
+\item Crea la cartella se non esiste (NFC-\/14).
+\item Se nessuno dei file esiste è il primo avvio (NFC-\/18): restituisce true.
+\item Se esistono tutti i file restituisce false.
+\item Se ne esiste solo una parte lancia un\textquotesingle{}eccezione che indica i file mancanti (NFC-\/19); in questo caso non crea né modifica alcun file. 
+\begin{DoxyParams}{Parametri}
+{\em file\+Archivio} & tutti i file che compongono l\textquotesingle{}archivio \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Restituisce}
+true se è il primo avvio, false se l\textquotesingle{}archivio è completo 
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondizione}
+file\+Archivio non null, non vuoto e senza elementi null 
+\end{DoxyPrecond}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em Illegal\+Argument\+Exception} & se una precondizione è violata \\
+\hline
+{\em \doxylink{a00296}{Archivio\+Exception}} & se la cartella non si può creare, se il percorso esiste ma non è una cartella, o se l\textquotesingle{}archivio è incompleto (il messaggio indica i file mancanti) \\
+\hline
+\end{DoxyExceptions}
+\begin{DoxyPostcond}{Postcondizione}
+se restituisce un valore, la cartella esiste 
+\end{DoxyPostcond}
+
+\end{DoxyItemize}
+
+\label{a00488_doc-variable-members}
+\Hypertarget{a00488_doc-variable-members}
+\doxysubsection{Documentazione dei membri dato}
+\Hypertarget{a00488_a5e896e38af3a31272437f40b57914d1f}\index{it.unisa.diem.softeng.CartellaArchivio@{it.unisa.diem.softeng.CartellaArchivio}!NOME\_CARTELLA@{NOME\_CARTELLA}}
+\index{NOME\_CARTELLA@{NOME\_CARTELLA}!it.unisa.diem.softeng.CartellaArchivio@{it.unisa.diem.softeng.CartellaArchivio}}
+\doxysubsubsection{\texorpdfstring{NOME\_CARTELLA}{NOME\_CARTELLA}}
+{\footnotesize\ttfamily \label{a00488_a5e896e38af3a31272437f40b57914d1f} 
+final String it.\+unisa.\+diem.\+softeng.\+Cartella\+Archivio.\+NOME\+\_\+\+CARTELLA = "{}Uni\+Space"{}\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Nome della cartella dell\textquotesingle{}archivio nella home dell\textquotesingle{}utente (NFC-\/14). 
+
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\doxymbox{\hyperlink{a00023}{Cartella\+Archivio.\+java}}\end{DoxyCompactItemize}

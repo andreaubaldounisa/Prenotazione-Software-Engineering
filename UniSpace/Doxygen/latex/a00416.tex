@@ -1,0 +1,212 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Prenotazione.\+Fascia\+Oraria}
+\hypertarget{a00416}{}\label{a00416}\index{it.unisa.diem.softeng.Prenotazione.FasciaOraria@{it.unisa.diem.softeng.Prenotazione.FasciaOraria}}
+
+
+Rappresenta l\textquotesingle{}intervallo temporale giornaliero durante il quale si svolge una prenotazione.  
+
+
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Prenotazione.\+Fascia\+Oraria:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=242pt]{a00414}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00416_a6cd7ed26a58b811d3858c6ed476f9629}{Fascia\+Oraria}} (Local\+Time ora\+Inizio, Local\+Time ora\+Fine)  throws Illegal\+Argument\+Exception      
+\begin{DoxyCompactList}\small\item\em Costruttore con parametri per inizializzare una fascia oraria. \end{DoxyCompactList}\item 
+Local\+Time \doxymbox{\hyperlink{a00416_a5fcebe82c9c5a7ef371bf30b18532254}{get\+Ora\+Inizio}} ()
+\begin{DoxyCompactList}\small\item\em Getter dell\textquotesingle{}ora di inizio della fascia oraria. \end{DoxyCompactList}\item 
+Local\+Time \doxymbox{\hyperlink{a00416_a399503c3722a049cc0ab90c8ffc76ca5}{get\+Ora\+Fine}} ()
+\begin{DoxyCompactList}\small\item\em Getter dell\textquotesingle{}ora di fine della fascia oraria. \end{DoxyCompactList}\item 
+boolean \doxymbox{\hyperlink{a00416_a122e98518c1acbf7ef9f328cbcb3f529}{si\+Sovrappone}} (\doxymbox{\hyperlink{a00416_a6cd7ed26a58b811d3858c6ed476f9629}{Fascia\+Oraria}} other\+Fascia\+Oraria)
+\begin{DoxyCompactList}\small\item\em Verifica se la fascia oraria corrente si sovrappone temporalmente (secondo l\textquotesingle{}ora) con un\textquotesingle{}altra fascia oraria. \end{DoxyCompactList}\item 
+boolean \doxymbox{\hyperlink{a00416_ad39db05a447bf6d23d2acf12c2f3a69b}{equals}} (Object obj)
+\begin{DoxyCompactList}\small\item\em Verifica se la fascia oraria corrente coincide con l\textquotesingle{}oggetto passato in input. \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{a00416_a85e5c052ff085ca675ca83d8946c6bc9}{hash\+Code}} ()
+\begin{DoxyCompactList}\small\item\em Restituisce l\textquotesingle{}hash code della fascia oraria. \end{DoxyCompactList}\item 
+String \doxymbox{\hyperlink{a00416_a400960ef0366b5fcd8e9e451d9719c21}{to\+String}} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Rappresenta l\textquotesingle{}intervallo temporale giornaliero durante il quale si svolge una prenotazione. 
+
+Introdotta in accordo ai principi di Single Responsibility e DRY per centralizzare i controlli orari. \begin{DoxyInvariant}{Invariante}
+ora\+Inizio != null \&\& ora\+Fine != null \&\& ora\+Fine.\+is\+After(ora\+Inizio) 
+\end{DoxyInvariant}
+\begin{DoxySeeAlso}{Si veda anche}
+DF-\/14 
+
+DF-\/15.\+3 
+
+DF-\/19 
+
+NFC-\/2 
+
+NFC-\/3 
+\end{DoxySeeAlso}
+\begin{DoxyAuthor}{Autore}
+Andrea Ubaldo Buscetto 
+\end{DoxyAuthor}
+
+
+\label{a00416_doc-constructors}
+\Hypertarget{a00416_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00416_a6cd7ed26a58b811d3858c6ed476f9629}\index{it.unisa.diem.softeng.Prenotazione.FasciaOraria@{it.unisa.diem.softeng.Prenotazione.FasciaOraria}!FasciaOraria@{FasciaOraria}}
+\index{FasciaOraria@{FasciaOraria}!it.unisa.diem.softeng.Prenotazione.FasciaOraria@{it.unisa.diem.softeng.Prenotazione.FasciaOraria}}
+\doxysubsubsection{\texorpdfstring{FasciaOraria()}{FasciaOraria()}}
+{\footnotesize\ttfamily \label{a00416_a6cd7ed26a58b811d3858c6ed476f9629} 
+it.\+unisa.\+diem.\+softeng.\+Prenotazione.\+Fascia\+Oraria.\+Fascia\+Oraria (\begin{DoxyParamCaption}\item[{Local\+Time}]{ora\+Inizio}{, }\item[{Local\+Time}]{ora\+Fine}{}\end{DoxyParamCaption}) throws Illegal\+Argument\+Exception}
+
+
+
+Costruttore con parametri per inizializzare una fascia oraria. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em ora\+Inizio} & Ora di inizio dell\textquotesingle{}intervallo giornaliero. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em ora\+Fine} & Ora di fine dell\textquotesingle{}intervallo giornaliero. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+ora\+Inizio != null \&\& ora\+Fine != null \&\& ora\+Fine.\+is\+After(ora\+Inizio) (cfr. DF-\/14, DF-\/15.\+3, DF-\/19). 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Viene creata un\textquotesingle{}istanza della classe con ora\+Inizio e ora\+Fine specificate. 
+\end{DoxyPostcond}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em Illegal\+Argument\+Exception} & \\
+\hline
+\end{DoxyExceptions}
+
+
+\label{a00416_doc-func-members}
+\Hypertarget{a00416_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00416_ad39db05a447bf6d23d2acf12c2f3a69b}\index{it.unisa.diem.softeng.Prenotazione.FasciaOraria@{it.unisa.diem.softeng.Prenotazione.FasciaOraria}!equals@{equals}}
+\index{equals@{equals}!it.unisa.diem.softeng.Prenotazione.FasciaOraria@{it.unisa.diem.softeng.Prenotazione.FasciaOraria}}
+\doxysubsubsection{\texorpdfstring{equals()}{equals()}}
+{\footnotesize\ttfamily \label{a00416_ad39db05a447bf6d23d2acf12c2f3a69b} 
+boolean it.\+unisa.\+diem.\+softeng.\+Prenotazione.\+Fascia\+Oraria.\+equals (\begin{DoxyParamCaption}\item[{Object}]{obj}{}\end{DoxyParamCaption})}
+
+
+
+Verifica se la fascia oraria corrente coincide con l\textquotesingle{}oggetto passato in input. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em obj} & Oggetto da confrontare con l\textquotesingle{}istanza corrente. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato dell\textquotesingle{}oggetto non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+true se obj è una \doxylink{a00416}{Fascia\+Oraria} con stessi ora\+Inizio e ora\+Fine; false altrimenti. 
+\end{DoxyReturn}
+\Hypertarget{a00416_a399503c3722a049cc0ab90c8ffc76ca5}\index{it.unisa.diem.softeng.Prenotazione.FasciaOraria@{it.unisa.diem.softeng.Prenotazione.FasciaOraria}!getOraFine@{getOraFine}}
+\index{getOraFine@{getOraFine}!it.unisa.diem.softeng.Prenotazione.FasciaOraria@{it.unisa.diem.softeng.Prenotazione.FasciaOraria}}
+\doxysubsubsection{\texorpdfstring{getOraFine()}{getOraFine()}}
+{\footnotesize\ttfamily \label{a00416_a399503c3722a049cc0ab90c8ffc76ca5} 
+Local\+Time it.\+unisa.\+diem.\+softeng.\+Prenotazione.\+Fascia\+Oraria.\+get\+Ora\+Fine (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter dell\textquotesingle{}ora di fine della fascia oraria. 
+
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato dell\textquotesingle{}oggetto non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+Ora di fine. 
+\end{DoxyReturn}
+\Hypertarget{a00416_a5fcebe82c9c5a7ef371bf30b18532254}\index{it.unisa.diem.softeng.Prenotazione.FasciaOraria@{it.unisa.diem.softeng.Prenotazione.FasciaOraria}!getOraInizio@{getOraInizio}}
+\index{getOraInizio@{getOraInizio}!it.unisa.diem.softeng.Prenotazione.FasciaOraria@{it.unisa.diem.softeng.Prenotazione.FasciaOraria}}
+\doxysubsubsection{\texorpdfstring{getOraInizio()}{getOraInizio()}}
+{\footnotesize\ttfamily \label{a00416_a5fcebe82c9c5a7ef371bf30b18532254} 
+Local\+Time it.\+unisa.\+diem.\+softeng.\+Prenotazione.\+Fascia\+Oraria.\+get\+Ora\+Inizio (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter dell\textquotesingle{}ora di inizio della fascia oraria. 
+
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato dell\textquotesingle{}oggetto non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+Ora di inizio. 
+\end{DoxyReturn}
+\Hypertarget{a00416_a85e5c052ff085ca675ca83d8946c6bc9}\index{it.unisa.diem.softeng.Prenotazione.FasciaOraria@{it.unisa.diem.softeng.Prenotazione.FasciaOraria}!hashCode@{hashCode}}
+\index{hashCode@{hashCode}!it.unisa.diem.softeng.Prenotazione.FasciaOraria@{it.unisa.diem.softeng.Prenotazione.FasciaOraria}}
+\doxysubsubsection{\texorpdfstring{hashCode()}{hashCode()}}
+{\footnotesize\ttfamily \label{a00416_a85e5c052ff085ca675ca83d8946c6bc9} 
+int it.\+unisa.\+diem.\+softeng.\+Prenotazione.\+Fascia\+Oraria.\+hash\+Code (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Restituisce l\textquotesingle{}hash code della fascia oraria. 
+
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato dell\textquotesingle{}oggetto non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+Hash code della fascia oraria. 
+\end{DoxyReturn}
+Per migliorare l\textquotesingle{}uniforme distribuzione dei codici hash è consigliato avere come base un numero primo
+
+Stesse considerazioni espresse sopra con l\textquotesingle{}aggiunta che il 31, essendo 2\texorpdfstring{$^\wedge$}{\string^}5 -\/ 1 è efficientemente risolvibile dai calcolatori\Hypertarget{a00416_a122e98518c1acbf7ef9f328cbcb3f529}\index{it.unisa.diem.softeng.Prenotazione.FasciaOraria@{it.unisa.diem.softeng.Prenotazione.FasciaOraria}!siSovrappone@{siSovrappone}}
+\index{siSovrappone@{siSovrappone}!it.unisa.diem.softeng.Prenotazione.FasciaOraria@{it.unisa.diem.softeng.Prenotazione.FasciaOraria}}
+\doxysubsubsection{\texorpdfstring{siSovrappone()}{siSovrappone()}}
+{\footnotesize\ttfamily \label{a00416_a122e98518c1acbf7ef9f328cbcb3f529} 
+boolean it.\+unisa.\+diem.\+softeng.\+Prenotazione.\+Fascia\+Oraria.\+si\+Sovrappone (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00416_a6cd7ed26a58b811d3858c6ed476f9629}{Fascia\+Oraria}}}]{other\+Fascia\+Oraria}{}\end{DoxyParamCaption})}
+
+
+
+Verifica se la fascia oraria corrente si sovrappone temporalmente (secondo l\textquotesingle{}ora) con un\textquotesingle{}altra fascia oraria. 
+
+Le fasce orarie che condividono soltanto l\textquotesingle{}estremo finale dell\textquotesingle{}una e quello iniziale dell\textquotesingle{}altra non sono considerate sovrapposte (NFC-\/2 e NFC-\/3). 
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em other\+Fascia\+Oraria} & Altra fascia oraria con la quale verificare la sovrapposizione. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+other\+Fascia\+Oraria != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato dell\textquotesingle{}oggetto non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+Restituisce true se gli intervalli \+[ora\+Inizio, ora\+Fine) e \+[other.\+ora\+Inizio, other.\+ora\+Fine) si intersecano; false altrimenti. Stato invariato. 
+\end{DoxyReturn}
+\Hypertarget{a00416_a400960ef0366b5fcd8e9e451d9719c21}\index{it.unisa.diem.softeng.Prenotazione.FasciaOraria@{it.unisa.diem.softeng.Prenotazione.FasciaOraria}!toString@{toString}}
+\index{toString@{toString}!it.unisa.diem.softeng.Prenotazione.FasciaOraria@{it.unisa.diem.softeng.Prenotazione.FasciaOraria}}
+\doxysubsubsection{\texorpdfstring{toString()}{toString()}}
+{\footnotesize\ttfamily \label{a00416_a400960ef0366b5fcd8e9e451d9719c21} 
+String it.\+unisa.\+diem.\+softeng.\+Prenotazione.\+Fascia\+Oraria.\+to\+String (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\+\+Prenotazione/\doxymbox{\hyperlink{a00194}{Fascia\+Oraria.\+java}}\end{DoxyCompactItemize}

@@ -1,0 +1,260 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Configurazione}
+\hypertarget{a00492}{}\label{a00492}\index{it.unisa.diem.softeng.Configurazione@{it.unisa.diem.softeng.Configurazione}}
+
+
+\doxylink{a00492}{Configurazione} del dipartimento: periodo accademico, festività e dominio e-\/mail (DF-\/5, DF-\/16).  
+
+
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Configurazione:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=247pt]{a00490}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00492_a6b0ed749b37acb3ce9c9ed766918160b}{Configurazione}} ()
+\begin{DoxyCompactList}\small\item\em Crea una configurazione vuota: periodo, festività e dominio non impostati. \end{DoxyCompactList}\item 
+Local\+Date \doxymbox{\hyperlink{a00492_a136aaaf712a00a135bf25b5e721c04b3}{get\+Inizio\+Periodo}} ()
+\item 
+Local\+Date \doxymbox{\hyperlink{a00492_a7701f171dbadd1ff8fe7aeec32414434}{get\+Fine\+Periodo}} ()
+\item 
+Observable\+List$<$ Local\+Date $>$ \doxymbox{\hyperlink{a00492_a3c8a57f9fb0efbfc3006a02f23fe442e}{get\+Festivita}} ()
+\item 
+String \doxymbox{\hyperlink{a00492_ae3d3cdc0830da51b20374c6a0f251520}{get\+Dominio\+Email}} ()
+\item 
+boolean \doxymbox{\hyperlink{a00492_aa6cb0a621b85d20f779f9f8d9ce28d0b}{is\+Periodo\+Impostato}} ()
+\item 
+void \doxymbox{\hyperlink{a00492_a2f539523b7cd63c4e5c376876bc76d21}{imposta\+Periodo}} (Local\+Date inizio, Local\+Date fine, Collection$<$ Local\+Date $>$ nuove\+Festivita)
+\begin{DoxyCompactList}\small\item\em Imposta periodo e festività (DF-\/16, DF-\/16.\+1). \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00492_af47c4171ff270412b904a216eedc7764}{imposta\+Dominio\+Email}} (String dominio)
+\begin{DoxyCompactList}\small\item\em Imposta il dominio e-\/mail istituzionale (IF-\/4.\+2). \end{DoxyCompactList}\item 
+boolean \doxymbox{\hyperlink{a00492_a628a1d44ba8ba350451889e151f80ffc}{is\+Nel\+Periodo}} (Local\+Date data)
+\item 
+boolean \doxymbox{\hyperlink{a00492_a23631973eaaeb2dfcf68ccfe84f05c89}{is\+Festivo}} (Local\+Date data)
+\item 
+boolean \doxymbox{\hyperlink{a00492_afa81ce91196665b7a9a3af4212232407}{is\+Giorno\+Prenotabile}} (Local\+Date data)
+\item 
+boolean \doxymbox{\hyperlink{a00492_aec9746056ecb33af5989ac3fedd17300}{is\+Email\+Istituzionale}} (String email)
+\item 
+String \doxymbox{\hyperlink{a00492_a5c6eae2030ad117da64f38844b6e3a3e}{to\+String}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Membri pubblici statici}
+\begin{DoxyCompactItemize}
+\item 
+static boolean \doxymbox{\hyperlink{a00492_a2bb55057a4640f3849d180eff3a1b502}{is\+Dominio\+Valido}} (String dominio)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+\doxylink{a00492}{Configurazione} del dipartimento: periodo accademico, festività e dominio e-\/mail (DF-\/5, DF-\/16). 
+
+Offre anche i controlli usati dalle altre parti: \doxylink{a00492_afa81ce91196665b7a9a3af4212232407}{is\+Giorno\+Prenotabile()} per \doxylink{a00460}{Validatore\+Prenotazione} (DF-\/15.\+2) e \doxylink{a00492_aec9746056ecb33af5989ac3fedd17300}{is\+Email\+Istituzionale()} per i docenti (DF-\/5). I valori cambiano solo tramite \doxylink{a00364}{Gestore\+Configurazione}, che valida e salva, e \doxylink{a00264}{Archivio\+Configurazione\+File}, che li ricarica: i metodi imposta\texorpdfstring{$\ast$}{*}() sono visibili soltanto nel package.
+
+Al primo avvio periodo e dominio non sono impostati (valgono null). 
+
+\label{a00492_doc-constructors}
+\Hypertarget{a00492_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00492_a6b0ed749b37acb3ce9c9ed766918160b}\index{it.unisa.diem.softeng.Configurazione@{it.unisa.diem.softeng.Configurazione}!Configurazione@{Configurazione}}
+\index{Configurazione@{Configurazione}!it.unisa.diem.softeng.Configurazione@{it.unisa.diem.softeng.Configurazione}}
+\doxysubsubsection{\texorpdfstring{Configurazione()}{Configurazione()}}
+{\footnotesize\ttfamily \label{a00492_a6b0ed749b37acb3ce9c9ed766918160b} 
+it.\+unisa.\+diem.\+softeng.\+Configurazione.\+Configurazione (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Crea una configurazione vuota: periodo, festività e dominio non impostati. 
+
+
+
+\label{a00492_doc-func-members}
+\Hypertarget{a00492_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00492_ae3d3cdc0830da51b20374c6a0f251520}\index{it.unisa.diem.softeng.Configurazione@{it.unisa.diem.softeng.Configurazione}!getDominioEmail@{getDominioEmail}}
+\index{getDominioEmail@{getDominioEmail}!it.unisa.diem.softeng.Configurazione@{it.unisa.diem.softeng.Configurazione}}
+\doxysubsubsection{\texorpdfstring{getDominioEmail()}{getDominioEmail()}}
+{\footnotesize\ttfamily \label{a00492_ae3d3cdc0830da51b20374c6a0f251520} 
+String it.\+unisa.\+diem.\+softeng.\+Configurazione.\+get\+Dominio\+Email (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+il dominio e-\/mail istituzionale in minuscolo (es. «unisa.\+it»), oppure null se non impostato 
+\end{DoxyReturn}
+\Hypertarget{a00492_a3c8a57f9fb0efbfc3006a02f23fe442e}\index{it.unisa.diem.softeng.Configurazione@{it.unisa.diem.softeng.Configurazione}!getFestivita@{getFestivita}}
+\index{getFestivita@{getFestivita}!it.unisa.diem.softeng.Configurazione@{it.unisa.diem.softeng.Configurazione}}
+\doxysubsubsection{\texorpdfstring{getFestivita()}{getFestivita()}}
+{\footnotesize\ttfamily \label{a00492_a3c8a57f9fb0efbfc3006a02f23fe442e} 
+Observable\+List$<$ Local\+Date $>$ it.\+unisa.\+diem.\+softeng.\+Configurazione.\+get\+Festivita (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+le festività in ordine crescente, in una lista non modificabile 
+\end{DoxyReturn}
+\Hypertarget{a00492_a7701f171dbadd1ff8fe7aeec32414434}\index{it.unisa.diem.softeng.Configurazione@{it.unisa.diem.softeng.Configurazione}!getFinePeriodo@{getFinePeriodo}}
+\index{getFinePeriodo@{getFinePeriodo}!it.unisa.diem.softeng.Configurazione@{it.unisa.diem.softeng.Configurazione}}
+\doxysubsubsection{\texorpdfstring{getFinePeriodo()}{getFinePeriodo()}}
+{\footnotesize\ttfamily \label{a00492_a7701f171dbadd1ff8fe7aeec32414434} 
+Local\+Date it.\+unisa.\+diem.\+softeng.\+Configurazione.\+get\+Fine\+Periodo (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+la data di fine del periodo accademico, oppure null se non impostata 
+\end{DoxyReturn}
+\Hypertarget{a00492_a136aaaf712a00a135bf25b5e721c04b3}\index{it.unisa.diem.softeng.Configurazione@{it.unisa.diem.softeng.Configurazione}!getInizioPeriodo@{getInizioPeriodo}}
+\index{getInizioPeriodo@{getInizioPeriodo}!it.unisa.diem.softeng.Configurazione@{it.unisa.diem.softeng.Configurazione}}
+\doxysubsubsection{\texorpdfstring{getInizioPeriodo()}{getInizioPeriodo()}}
+{\footnotesize\ttfamily \label{a00492_a136aaaf712a00a135bf25b5e721c04b3} 
+Local\+Date it.\+unisa.\+diem.\+softeng.\+Configurazione.\+get\+Inizio\+Periodo (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+la data di inizio del periodo accademico, oppure null se non impostata 
+\end{DoxyReturn}
+\Hypertarget{a00492_af47c4171ff270412b904a216eedc7764}\index{it.unisa.diem.softeng.Configurazione@{it.unisa.diem.softeng.Configurazione}!impostaDominioEmail@{impostaDominioEmail}}
+\index{impostaDominioEmail@{impostaDominioEmail}!it.unisa.diem.softeng.Configurazione@{it.unisa.diem.softeng.Configurazione}}
+\doxysubsubsection{\texorpdfstring{impostaDominioEmail()}{impostaDominioEmail()}}
+{\footnotesize\ttfamily \label{a00492_af47c4171ff270412b904a216eedc7764} 
+void it.\+unisa.\+diem.\+softeng.\+Configurazione.\+imposta\+Dominio\+Email (\begin{DoxyParamCaption}\item[{String}]{dominio}{}\end{DoxyParamCaption})}
+
+
+
+Imposta il dominio e-\/mail istituzionale (IF-\/4.\+2). 
+
+
+\begin{DoxyParams}{Parametri}
+{\em dominio} & nuovo dominio; è memorizzato senza spazi esterni e in minuscolo (A-\/2) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+dominio valido secondo \doxylink{a00492_a2bb55057a4640f3849d180eff3a1b502}{is\+Dominio\+Valido()} 
+\end{DoxyPrecond}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em Illegal\+Argument\+Exception} & se il dominio non è valido \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{a00492_a2f539523b7cd63c4e5c376876bc76d21}\index{it.unisa.diem.softeng.Configurazione@{it.unisa.diem.softeng.Configurazione}!impostaPeriodo@{impostaPeriodo}}
+\index{impostaPeriodo@{impostaPeriodo}!it.unisa.diem.softeng.Configurazione@{it.unisa.diem.softeng.Configurazione}}
+\doxysubsubsection{\texorpdfstring{impostaPeriodo()}{impostaPeriodo()}}
+{\footnotesize\ttfamily \label{a00492_a2f539523b7cd63c4e5c376876bc76d21} 
+void it.\+unisa.\+diem.\+softeng.\+Configurazione.\+imposta\+Periodo (\begin{DoxyParamCaption}\item[{Local\+Date}]{inizio}{, }\item[{Local\+Date}]{fine}{, }\item[{Collection$<$ Local\+Date $>$}]{nuove\+Festivita}{}\end{DoxyParamCaption})}
+
+
+
+Imposta periodo e festività (DF-\/16, DF-\/16.\+1). 
+
+
+\begin{DoxyParams}{Parametri}
+{\em inizio} & primo giorno del periodo \\
+\hline
+{\em fine} & ultimo giorno del periodo \\
+\hline
+{\em nuove\+Festivita} & date festive (sostituiscono le precedenti) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+inizio e fine non null, fine successiva a inizio; nuove\+Festivita non null 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+festività senza duplicati e in ordine crescente 
+\end{DoxyPostcond}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em Illegal\+Argument\+Exception} & se una precondizione è violata (anche per festività null) \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{a00492_a2bb55057a4640f3849d180eff3a1b502}\index{it.unisa.diem.softeng.Configurazione@{it.unisa.diem.softeng.Configurazione}!isDominioValido@{isDominioValido}}
+\index{isDominioValido@{isDominioValido}!it.unisa.diem.softeng.Configurazione@{it.unisa.diem.softeng.Configurazione}}
+\doxysubsubsection{\texorpdfstring{isDominioValido()}{isDominioValido()}}
+{\footnotesize\ttfamily \label{a00492_a2bb55057a4640f3849d180eff3a1b502} 
+boolean it.\+unisa.\+diem.\+softeng.\+Configurazione.\+is\+Dominio\+Valido (\begin{DoxyParamCaption}\item[{String}]{dominio}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+\begin{DoxyParams}{Parametri}
+{\em dominio} & dominio da controllare, anche null \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Restituisce}
+true se dominio rispetta le regole della parte dopo la @ di DF-\/4: non vuoto, senza spazi né @, con almeno un punto, senza punti iniziali, finali o consecutivi (UC-\/30 passo 5); gli spazi esterni sono ignorati 
+\end{DoxyReturn}
+\Hypertarget{a00492_aec9746056ecb33af5989ac3fedd17300}\index{it.unisa.diem.softeng.Configurazione@{it.unisa.diem.softeng.Configurazione}!isEmailIstituzionale@{isEmailIstituzionale}}
+\index{isEmailIstituzionale@{isEmailIstituzionale}!it.unisa.diem.softeng.Configurazione@{it.unisa.diem.softeng.Configurazione}}
+\doxysubsubsection{\texorpdfstring{isEmailIstituzionale()}{isEmailIstituzionale()}}
+{\footnotesize\ttfamily \label{a00492_aec9746056ecb33af5989ac3fedd17300} 
+boolean it.\+unisa.\+diem.\+softeng.\+Configurazione.\+is\+Email\+Istituzionale (\begin{DoxyParamCaption}\item[{String}]{email}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parametri}
+{\em email} & e-\/mail già valida secondo DF-\/4 \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Restituisce}
+true se la parte dopo la @ coincide con il dominio configurato, ignorando maiuscole e minuscole (DF-\/5, A-\/2); true anche se il dominio non è impostato, perché in quel caso il controllo non è applicabile 
+\end{DoxyReturn}
+\Hypertarget{a00492_a23631973eaaeb2dfcf68ccfe84f05c89}\index{it.unisa.diem.softeng.Configurazione@{it.unisa.diem.softeng.Configurazione}!isFestivo@{isFestivo}}
+\index{isFestivo@{isFestivo}!it.unisa.diem.softeng.Configurazione@{it.unisa.diem.softeng.Configurazione}}
+\doxysubsubsection{\texorpdfstring{isFestivo()}{isFestivo()}}
+{\footnotesize\ttfamily \label{a00492_a23631973eaaeb2dfcf68ccfe84f05c89} 
+boolean it.\+unisa.\+diem.\+softeng.\+Configurazione.\+is\+Festivo (\begin{DoxyParamCaption}\item[{Local\+Date}]{data}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parametri}
+{\em data} & data da controllare \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Restituisce}
+true se data è una festività 
+\end{DoxyReturn}
+\Hypertarget{a00492_afa81ce91196665b7a9a3af4212232407}\index{it.unisa.diem.softeng.Configurazione@{it.unisa.diem.softeng.Configurazione}!isGiornoPrenotabile@{isGiornoPrenotabile}}
+\index{isGiornoPrenotabile@{isGiornoPrenotabile}!it.unisa.diem.softeng.Configurazione@{it.unisa.diem.softeng.Configurazione}}
+\doxysubsubsection{\texorpdfstring{isGiornoPrenotabile()}{isGiornoPrenotabile()}}
+{\footnotesize\ttfamily \label{a00492_afa81ce91196665b7a9a3af4212232407} 
+boolean it.\+unisa.\+diem.\+softeng.\+Configurazione.\+is\+Giorno\+Prenotabile (\begin{DoxyParamCaption}\item[{Local\+Date}]{data}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parametri}
+{\em data} & data da controllare \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Restituisce}
+true se data è lunedì-\/sabato, nel periodo e non festiva (DF-\/15.\+2); false se il periodo non è impostato 
+\end{DoxyReturn}
+\Hypertarget{a00492_a628a1d44ba8ba350451889e151f80ffc}\index{it.unisa.diem.softeng.Configurazione@{it.unisa.diem.softeng.Configurazione}!isNelPeriodo@{isNelPeriodo}}
+\index{isNelPeriodo@{isNelPeriodo}!it.unisa.diem.softeng.Configurazione@{it.unisa.diem.softeng.Configurazione}}
+\doxysubsubsection{\texorpdfstring{isNelPeriodo()}{isNelPeriodo()}}
+{\footnotesize\ttfamily \label{a00492_a628a1d44ba8ba350451889e151f80ffc} 
+boolean it.\+unisa.\+diem.\+softeng.\+Configurazione.\+is\+Nel\+Periodo (\begin{DoxyParamCaption}\item[{Local\+Date}]{data}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parametri}
+{\em data} & data da controllare \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Restituisce}
+true se data è tra inizio e fine del periodo, estremi inclusi; false se il periodo non è impostato o se data è null 
+\end{DoxyReturn}
+\Hypertarget{a00492_aa6cb0a621b85d20f779f9f8d9ce28d0b}\index{it.unisa.diem.softeng.Configurazione@{it.unisa.diem.softeng.Configurazione}!isPeriodoImpostato@{isPeriodoImpostato}}
+\index{isPeriodoImpostato@{isPeriodoImpostato}!it.unisa.diem.softeng.Configurazione@{it.unisa.diem.softeng.Configurazione}}
+\doxysubsubsection{\texorpdfstring{isPeriodoImpostato()}{isPeriodoImpostato()}}
+{\footnotesize\ttfamily \label{a00492_aa6cb0a621b85d20f779f9f8d9ce28d0b} 
+boolean it.\+unisa.\+diem.\+softeng.\+Configurazione.\+is\+Periodo\+Impostato (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+true se inizio e fine del periodo sono impostati 
+\end{DoxyReturn}
+\Hypertarget{a00492_a5c6eae2030ad117da64f38844b6e3a3e}\index{it.unisa.diem.softeng.Configurazione@{it.unisa.diem.softeng.Configurazione}!toString@{toString}}
+\index{toString@{toString}!it.unisa.diem.softeng.Configurazione@{it.unisa.diem.softeng.Configurazione}}
+\doxysubsubsection{\texorpdfstring{toString()}{toString()}}
+{\footnotesize\ttfamily \label{a00492_a5c6eae2030ad117da64f38844b6e3a3e} 
+String it.\+unisa.\+diem.\+softeng.\+Configurazione.\+to\+String (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+un riepilogo leggibile: periodo in formato gg-\/mm-\/aaaa, numero di festività e dominio 
+\end{DoxyReturn}
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\doxymbox{\hyperlink{a00026}{Configurazione.\+java}}\end{DoxyCompactItemize}

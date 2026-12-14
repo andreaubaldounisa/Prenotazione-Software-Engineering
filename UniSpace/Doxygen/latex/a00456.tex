@@ -1,0 +1,71 @@
+\doxysection{Template per l\textquotesingle{}interfaccia it.\+unisa.\+diem.\+softeng.\+Validazione.\+Validatore\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>}}
+\hypertarget{a00456}{}\label{a00456}\index{it.unisa.diem.softeng.Validazione.Validatore$<$ T $>$@{it.unisa.diem.softeng.Validazione.Validatore$<$ T $>$}}
+
+
+Interfaccia funzionale generica per rendere validabili i dati dell\textquotesingle{}applicazione.  
+
+
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Validazione.\+Validatore\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>}:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=234pt]{a00454}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{a00456_a8e1e993959357f29e41004d279793eac}{valida}} (T elemento)  throws \doxymbox{\hyperlink{a00328}{Validazione\+Exception}}
+\begin{DoxyCompactList}\small\item\em Esegue la validazione dell\textquotesingle{}elemento passato in input. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Interfaccia funzionale generica per rendere validabili i dati dell\textquotesingle{}applicazione. 
+
+Applica il principio di inversione delle dipendenze. 
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em T} & Tipo dell\textquotesingle{}elemento da validare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyAuthor}{Autore}
+Andrea Ubaldo Buscetto 
+\end{DoxyAuthor}
+
+
+\label{a00456_doc-func-members}
+\Hypertarget{a00456_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00456_a8e1e993959357f29e41004d279793eac}\index{it.unisa.diem.softeng.Validazione.Validatore$<$ T $>$@{it.unisa.diem.softeng.Validazione.Validatore$<$ T $>$}!valida@{valida}}
+\index{valida@{valida}!it.unisa.diem.softeng.Validazione.Validatore$<$ T $>$@{it.unisa.diem.softeng.Validazione.Validatore$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{valida()}{valida()}}
+{\footnotesize\ttfamily \label{a00456_a8e1e993959357f29e41004d279793eac} 
+void \doxymbox{\hyperlink{a00456}{it.\+unisa.\+diem.\+softeng.\+Validazione.\+Validatore}}$<$ T $>$.valida (\begin{DoxyParamCaption}\item[{T}]{elemento}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{a00328}{Validazione\+Exception}}}
+
+
+
+Esegue la validazione dell\textquotesingle{}elemento passato in input. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em elemento} & Elemento da controllare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+elemento != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Se l\textquotesingle{}elemento è valido termina regolarmente senza modificarne lo stato; se viola i vincoli solleva \doxylink{a00328}{Validazione\+Exception}. 
+\end{DoxyPostcond}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{a00328}{Validazione\+Exception}} & Se l\textquotesingle{}elemento viola i vincoli di validità. \\
+\hline
+\end{DoxyExceptions}
+
+
+La documentazione per questa interfaccia è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\+\+Validazione/\doxymbox{\hyperlink{a00239}{Validatore.\+java}}\end{DoxyCompactItemize}

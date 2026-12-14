@@ -1,0 +1,13 @@
+<map id="Grafico della gerarchia delle classi" name="Grafico della gerarchia delle classi">
+<area shape="rect" id="Node000000" href="$a00528.html" title="Interfaccia funzionale per le ricerche tramite filtro sulle prenotazioni." alt="" coords="5,139,181,181"/>
+<area shape="rect" id="Node000001" href="$a00532.html" title="Implementa un criterio di ricerca basato sull&#39;aula associata alla prenotazione (cfr." alt="" coords="229,5,404,48"/>
+<area shape="poly" id="edge9_Node000000_Node000001" title=" " alt="" coords="129,127,175,91,227,58,254,47,250,50,230,62,178,96,133,131"/>
+<area shape="rect" id="Node000002" href="$a00348.html" title="Implementa un criterio di ricerca basato sulla data di inizio della prenotazione (cfr." alt="" coords="229,72,404,115"/>
+<area shape="poly" id="edge10_Node000000_Node000002" title=" " alt="" coords="180,131,244,114,240,117,182,136"/>
+<area shape="rect" id="Node000003" href="$a00352.html" title="Implementa un criterio di ricerca basato sul docente associato alla prenotazione (cfr." alt="" coords="229,139,404,181"/>
+<area shape="poly" id="edge11_Node000000_Node000003" title=" " alt="" coords="195,157,231,159,226,161,197,163"/>
+<area shape="rect" id="Node000004" href="$a00356.html" title="Implementa un criterio di ricerca basato sulla fascia oraria associata alla prenotazione (cfr." alt="" coords="229,205,404,248"/>
+<area shape="poly" id="edge12_Node000000_Node000004" title=" " alt="" coords="181,184,245,204,240,205,181,189"/>
+<area shape="rect" id="Node000005" href="$a00360.html" title="Implementa un criterio di ricerca basato sul tipo di attività associato alla prenotazione (cfr." alt="" coords="229,272,404,315"/>
+<area shape="poly" id="edge13_Node000000_Node000005" title=" " alt="" coords="131,189,178,224,230,258,255,272,250,271,227,262,175,229,130,194"/>
+</map>

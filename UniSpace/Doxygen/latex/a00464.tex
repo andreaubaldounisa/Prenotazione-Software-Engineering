@@ -1,0 +1,167 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Account}
+\hypertarget{a00464}{}\label{a00464}\index{it.unisa.diem.softeng.Account@{it.unisa.diem.softeng.Account}}
+
+
+\doxylink{a00464}{Account} di un segretario: nome utente, ruolo e credenziali (DF-\/18).  
+
+
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Account:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=218pt]{a00462}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00464_acbcc2be24580c64cb7c3014bc48c0b19}{Account}} (String nome\+Utente, \doxymbox{\hyperlink{a00588}{Ruolo}} ruolo, String sale, String hash\+Password)
+\begin{DoxyCompactList}\small\item\em Crea un account con credenziali già calcolate da \doxylink{a00548}{Hash\+Password}. \end{DoxyCompactList}\item 
+String \doxymbox{\hyperlink{a00464_a79ec660e9691463dbe753d209d047c4a}{get\+Nome\+Utente}} ()
+\item 
+\doxymbox{\hyperlink{a00588}{Ruolo}} \doxymbox{\hyperlink{a00464_a83431403be715fa8e9dd012326441805}{get\+Ruolo}} ()
+\item 
+String \doxymbox{\hyperlink{a00464_a149c47b4db1e1dd09002aaa902d0e2bc}{get\+Sale}} ()
+\item 
+String \doxymbox{\hyperlink{a00464_a2cd18dd1730916c2965101ffa95f08ef}{get\+Hash\+Password}} ()
+\item 
+boolean \doxymbox{\hyperlink{a00464_aa47be82276067b7b638e8d9a2b21eb8f}{is\+Amministratore}} ()
+\item 
+String \doxymbox{\hyperlink{a00464_ac2555aa3251f1321b99d58748e31476d}{to\+String}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Attributi pubblici statici}
+\begin{DoxyCompactItemize}
+\item 
+static final Comparator$<$ \doxymbox{\hyperlink{a00464_acbcc2be24580c64cb7c3014bc48c0b19}{Account}} $>$ \doxymbox{\hyperlink{a00464_ae149e1074683f6e3c6c9c81935f048b8}{PER\+\_\+\+NOME\+\_\+\+UTENTE}}
+\begin{DoxyCompactList}\small\item\em Ordine per nome utente che ignora maiuscole e minuscole (A-\/2); usato nell\textquotesingle{}elenco degli account (UC-\/25). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+\doxylink{a00464}{Account} di un segretario: nome utente, ruolo e credenziali (DF-\/18). 
+
+La password in chiaro non è memorizzata: si conservano solo sale e hash (NFC-\/22). Nome utente e ruolo non cambiano dopo la creazione. Le credenziali cambiano solo tramite \doxylink{a00544}{Gestore\+Account}: imposta\+Credenziali() è visibile soltanto nel package. 
+
+\label{a00464_doc-constructors}
+\Hypertarget{a00464_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00464_acbcc2be24580c64cb7c3014bc48c0b19}\index{it.unisa.diem.softeng.Account@{it.unisa.diem.softeng.Account}!Account@{Account}}
+\index{Account@{Account}!it.unisa.diem.softeng.Account@{it.unisa.diem.softeng.Account}}
+\doxysubsubsection{\texorpdfstring{Account()}{Account()}}
+{\footnotesize\ttfamily \label{a00464_acbcc2be24580c64cb7c3014bc48c0b19} 
+it.\+unisa.\+diem.\+softeng.\+Account.\+Account (\begin{DoxyParamCaption}\item[{String}]{nome\+Utente}{, }\item[{\doxymbox{\hyperlink{a00588}{Ruolo}}}]{ruolo}{, }\item[{String}]{sale}{, }\item[{String}]{hash\+Password}{}\end{DoxyParamCaption})}
+
+
+
+Crea un account con credenziali già calcolate da \doxylink{a00548}{Hash\+Password}. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em nome\+Utente} & nome utente senza spazi esterni \\
+\hline
+{\em ruolo} & ruolo dell\textquotesingle{}account \\
+\hline
+{\em sale} & sale in Base64 \\
+\hline
+{\em hash\+Password} & hash della password in Base64 \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+nome\+Utente non vuoto; ruolo, sale e hash\+Password non null 
+\end{DoxyPrecond}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em Illegal\+Argument\+Exception} & se una precondizione è violata \\
+\hline
+\end{DoxyExceptions}
+
+
+\label{a00464_doc-func-members}
+\Hypertarget{a00464_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00464_a2cd18dd1730916c2965101ffa95f08ef}\index{it.unisa.diem.softeng.Account@{it.unisa.diem.softeng.Account}!getHashPassword@{getHashPassword}}
+\index{getHashPassword@{getHashPassword}!it.unisa.diem.softeng.Account@{it.unisa.diem.softeng.Account}}
+\doxysubsubsection{\texorpdfstring{getHashPassword()}{getHashPassword()}}
+{\footnotesize\ttfamily \label{a00464_a2cd18dd1730916c2965101ffa95f08ef} 
+String it.\+unisa.\+diem.\+softeng.\+Account.\+get\+Hash\+Password (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+l\textquotesingle{}hash della password, in Base64 
+\end{DoxyReturn}
+\Hypertarget{a00464_a79ec660e9691463dbe753d209d047c4a}\index{it.unisa.diem.softeng.Account@{it.unisa.diem.softeng.Account}!getNomeUtente@{getNomeUtente}}
+\index{getNomeUtente@{getNomeUtente}!it.unisa.diem.softeng.Account@{it.unisa.diem.softeng.Account}}
+\doxysubsubsection{\texorpdfstring{getNomeUtente()}{getNomeUtente()}}
+{\footnotesize\ttfamily \label{a00464_a79ec660e9691463dbe753d209d047c4a} 
+String it.\+unisa.\+diem.\+softeng.\+Account.\+get\+Nome\+Utente (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+il nome utente 
+\end{DoxyReturn}
+\Hypertarget{a00464_a83431403be715fa8e9dd012326441805}\index{it.unisa.diem.softeng.Account@{it.unisa.diem.softeng.Account}!getRuolo@{getRuolo}}
+\index{getRuolo@{getRuolo}!it.unisa.diem.softeng.Account@{it.unisa.diem.softeng.Account}}
+\doxysubsubsection{\texorpdfstring{getRuolo()}{getRuolo()}}
+{\footnotesize\ttfamily \label{a00464_a83431403be715fa8e9dd012326441805} 
+\doxymbox{\hyperlink{a00588}{Ruolo}} it.\+unisa.\+diem.\+softeng.\+Account.\+get\+Ruolo (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+il ruolo dell\textquotesingle{}account 
+\end{DoxyReturn}
+\Hypertarget{a00464_a149c47b4db1e1dd09002aaa902d0e2bc}\index{it.unisa.diem.softeng.Account@{it.unisa.diem.softeng.Account}!getSale@{getSale}}
+\index{getSale@{getSale}!it.unisa.diem.softeng.Account@{it.unisa.diem.softeng.Account}}
+\doxysubsubsection{\texorpdfstring{getSale()}{getSale()}}
+{\footnotesize\ttfamily \label{a00464_a149c47b4db1e1dd09002aaa902d0e2bc} 
+String it.\+unisa.\+diem.\+softeng.\+Account.\+get\+Sale (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+il sale della password, in Base64 
+\end{DoxyReturn}
+\Hypertarget{a00464_aa47be82276067b7b638e8d9a2b21eb8f}\index{it.unisa.diem.softeng.Account@{it.unisa.diem.softeng.Account}!isAmministratore@{isAmministratore}}
+\index{isAmministratore@{isAmministratore}!it.unisa.diem.softeng.Account@{it.unisa.diem.softeng.Account}}
+\doxysubsubsection{\texorpdfstring{isAmministratore()}{isAmministratore()}}
+{\footnotesize\ttfamily \label{a00464_aa47be82276067b7b638e8d9a2b21eb8f} 
+boolean it.\+unisa.\+diem.\+softeng.\+Account.\+is\+Amministratore (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+true se il ruolo è Segretario Amministratore 
+\end{DoxyReturn}
+\Hypertarget{a00464_ac2555aa3251f1321b99d58748e31476d}\index{it.unisa.diem.softeng.Account@{it.unisa.diem.softeng.Account}!toString@{toString}}
+\index{toString@{toString}!it.unisa.diem.softeng.Account@{it.unisa.diem.softeng.Account}}
+\doxysubsubsection{\texorpdfstring{toString()}{toString()}}
+{\footnotesize\ttfamily \label{a00464_ac2555aa3251f1321b99d58748e31476d} 
+String it.\+unisa.\+diem.\+softeng.\+Account.\+to\+String (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+il nome utente 
+\end{DoxyReturn}
+
+
+\label{a00464_doc-variable-members}
+\Hypertarget{a00464_doc-variable-members}
+\doxysubsection{Documentazione dei membri dato}
+\Hypertarget{a00464_ae149e1074683f6e3c6c9c81935f048b8}\index{it.unisa.diem.softeng.Account@{it.unisa.diem.softeng.Account}!PER\_NOME\_UTENTE@{PER\_NOME\_UTENTE}}
+\index{PER\_NOME\_UTENTE@{PER\_NOME\_UTENTE}!it.unisa.diem.softeng.Account@{it.unisa.diem.softeng.Account}}
+\doxysubsubsection{\texorpdfstring{PER\_NOME\_UTENTE}{PER\_NOME\_UTENTE}}
+{\footnotesize\ttfamily \label{a00464_ae149e1074683f6e3c6c9c81935f048b8} 
+final Comparator$<$\doxymbox{\hyperlink{a00464_acbcc2be24580c64cb7c3014bc48c0b19}{Account}}$>$ it.\+unisa.\+diem.\+softeng.\+Account.\+PER\+\_\+\+NOME\+\_\+\+UTENTE\hspace{0.3cm}{\ttfamily [static]}}
+
+{\bfseries Valore iniziale:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ =\ \textcolor{keyword}{new}\ Comparator<Account>()\ \{}
+\DoxyCodeLine{\ \ \ \ @Override}
+\DoxyCodeLine{\ \ \ \ \textcolor{keyword}{public}\ \textcolor{keywordtype}{int}\ compare(\doxymbox{\hyperlink{a00464_acbcc2be24580c64cb7c3014bc48c0b19}{Account}}\ a1,\ \doxymbox{\hyperlink{a00464_acbcc2be24580c64cb7c3014bc48c0b19}{Account}}\ a2)\ \{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ a1.getNomeUtente().compareToIgnoreCase(a2.getNomeUtente());}
+\DoxyCodeLine{\ \ \ \ \}}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+Ordine per nome utente che ignora maiuscole e minuscole (A-\/2); usato nell\textquotesingle{}elenco degli account (UC-\/25). 
+
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\doxymbox{\hyperlink{a00002}{Account.\+java}}\end{DoxyCompactItemize}

@@ -1,0 +1,124 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtro\+Docente}
+\hypertarget{a00352}{}\label{a00352}\index{it.unisa.diem.softeng.Filtri.FiltroDocente@{it.unisa.diem.softeng.Filtri.FiltroDocente}}
+
+
+Implementa un criterio di ricerca basato sul docente associato alla prenotazione (cfr.  
+
+
+
+
+Diagramma delle classi per it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtro\+Docente
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=204pt]{a00351}
+\end{center}
+\end{figure}
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtro\+Docente:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=204pt]{a00350}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00352_aad86de7e41adbeae362a2b72b88afe6e}{Filtro\+Docente}} (\doxymbox{\hyperlink{a00524}{Docente}} docente)
+\begin{DoxyCompactList}\small\item\em Costruttore con parametro per inizializzare il filtro sul docente. \end{DoxyCompactList}\item 
+boolean \doxymbox{\hyperlink{a00352_ae151440efcee7b6c7dd89ea5c38c4e84}{check\+Filter}} (\doxymbox{\hyperlink{a00255}{Prenotazione}} p)
+\begin{DoxyCompactList}\small\item\em Verifica se il docente della prenotazione coincide (secondo equals()) con quello del filtro. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Implementa un criterio di ricerca basato sul docente associato alla prenotazione (cfr. 
+
+IF-\/3.\+7 e IF-\/3.\+8). \begin{DoxyInvariant}{Invariante}
+docente != null 
+\end{DoxyInvariant}
+\begin{DoxySeeAlso}{Si veda anche}
+IF-\/3.\+7 
+
+IF-\/3.\+8 
+\end{DoxySeeAlso}
+\begin{DoxyAuthor}{Autore}
+Andrea Ubaldo Buscetto 
+\end{DoxyAuthor}
+
+
+\label{a00352_doc-constructors}
+\Hypertarget{a00352_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00352_aad86de7e41adbeae362a2b72b88afe6e}\index{it.unisa.diem.softeng.Filtri.FiltroDocente@{it.unisa.diem.softeng.Filtri.FiltroDocente}!FiltroDocente@{FiltroDocente}}
+\index{FiltroDocente@{FiltroDocente}!it.unisa.diem.softeng.Filtri.FiltroDocente@{it.unisa.diem.softeng.Filtri.FiltroDocente}}
+\doxysubsubsection{\texorpdfstring{FiltroDocente()}{FiltroDocente()}}
+{\footnotesize\ttfamily \label{a00352_aad86de7e41adbeae362a2b72b88afe6e} 
+it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtro\+Docente.\+Filtro\+Docente (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00524}{Docente}}}]{docente}{}\end{DoxyParamCaption})}
+
+
+
+Costruttore con parametro per inizializzare il filtro sul docente. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em docente} & \doxylink{a00524}{Docente} rispetto al quale filtrare le prenotazioni. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+docente != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Viene creata ed inizializzata un\textquotesingle{}istanza della classe. L\textquotesingle{}inizializzazione valorizza l\textquotesingle{}attributo docente con quanto passato in input. 
+\end{DoxyPostcond}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em Illegal\+Argument\+Exception} & Se l\textquotesingle{}argomento in input non verifica le precondizioni. \\
+\hline
+\end{DoxyExceptions}
+
+
+\label{a00352_doc-func-members}
+\Hypertarget{a00352_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00352_ae151440efcee7b6c7dd89ea5c38c4e84}\index{it.unisa.diem.softeng.Filtri.FiltroDocente@{it.unisa.diem.softeng.Filtri.FiltroDocente}!checkFilter@{checkFilter}}
+\index{checkFilter@{checkFilter}!it.unisa.diem.softeng.Filtri.FiltroDocente@{it.unisa.diem.softeng.Filtri.FiltroDocente}}
+\doxysubsubsection{\texorpdfstring{checkFilter()}{checkFilter()}}
+{\footnotesize\ttfamily \label{a00352_ae151440efcee7b6c7dd89ea5c38c4e84} 
+boolean it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtro\+Docente.\+check\+Filter (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00255}{Prenotazione}}}]{p}{}\end{DoxyParamCaption})}
+
+
+
+Verifica se il docente della prenotazione coincide (secondo equals()) con quello del filtro. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em p} & \doxylink{a00255}{Prenotazione} da valutare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+p != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato dell\textquotesingle{}oggetto passato in input come parametro non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+true se p.\+get\+Docente().equals(this.\+docente) == true; false altrimenti. 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em Illegal\+Argument\+Exception} & Se la prenotazione non verifica le precondizioni. \\
+\hline
+\end{DoxyExceptions}
+
+
+Implementa \doxymbox{\hyperlink{a00528_a4146962cab8db3e008e5260de6a8a3f6}{it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtrabile}}.
+
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\+\+Filtri/\doxymbox{\hyperlink{a00113}{Filtro\+Docente.\+java}}\end{DoxyCompactItemize}

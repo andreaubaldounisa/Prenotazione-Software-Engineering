@@ -1,0 +1,63 @@
+\doxysection{Riferimenti per l\textquotesingle{}interfaccia it.\+unisa.\+diem.\+softeng.\+Fonte\+Dashboard}
+\hypertarget{a00536}{}\label{a00536}\index{it.unisa.diem.softeng.FonteDashboard@{it.unisa.diem.softeng.FonteDashboard}}
+
+
+Dati che la dashboard della Home legge dall\textquotesingle{}archivio (mock-\/up 01\+\_\+home).  
+
+
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Fonte\+Dashboard:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=207pt]{a00534}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+Collection$<$? extends \doxymbox{\hyperlink{a00255}{Prenotazione}} $>$ \doxymbox{\hyperlink{a00536_a99d3ce9134bbfe3467c6e7c08e633c63}{get\+Prenotazioni}} ()
+\item 
+int \doxymbox{\hyperlink{a00536_ac7c5538b262fb2ef88bc3496758dbf0e}{get\+Numero\+Aule}} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Dati che la dashboard della Home legge dall\textquotesingle{}archivio (mock-\/up 01\+\_\+home). 
+
+La Home non dipende da \doxylink{a00412}{Registro\+Prenotazioni} né da \doxylink{a00332}{Archivio\+Aule}: \doxylink{a00572}{Main} le fornisce un\textquotesingle{}implementazione di questa interfaccia che legge da quelle classi (inversione delle dipendenze). La dashboard si limita a leggere: nessun metodo modifica l\textquotesingle{}archivio. 
+
+\label{a00536_doc-func-members}
+\Hypertarget{a00536_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00536_ac7c5538b262fb2ef88bc3496758dbf0e}\index{it.unisa.diem.softeng.FonteDashboard@{it.unisa.diem.softeng.FonteDashboard}!getNumeroAule@{getNumeroAule}}
+\index{getNumeroAule@{getNumeroAule}!it.unisa.diem.softeng.FonteDashboard@{it.unisa.diem.softeng.FonteDashboard}}
+\doxysubsubsection{\texorpdfstring{getNumeroAule()}{getNumeroAule()}}
+{\footnotesize\ttfamily \label{a00536_ac7c5538b262fb2ef88bc3496758dbf0e} 
+int it.\+unisa.\+diem.\+softeng.\+Fonte\+Dashboard.\+get\+Numero\+Aule (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+il numero di aule registrate (per esempio \doxylink{a00332_a3ba2881d2740f79b11d4015ef0dce4b0}{Archivio\+Aule.\+get\+Tutte\+Le\+Aule()}.size()) 
+\end{DoxyReturn}
+\begin{DoxyPostcond}{Postcondizione}
+il risultato è \texorpdfstring{$>$}{>}= 0 
+\end{DoxyPostcond}
+\Hypertarget{a00536_a99d3ce9134bbfe3467c6e7c08e633c63}\index{it.unisa.diem.softeng.FonteDashboard@{it.unisa.diem.softeng.FonteDashboard}!getPrenotazioni@{getPrenotazioni}}
+\index{getPrenotazioni@{getPrenotazioni}!it.unisa.diem.softeng.FonteDashboard@{it.unisa.diem.softeng.FonteDashboard}}
+\doxysubsubsection{\texorpdfstring{getPrenotazioni()}{getPrenotazioni()}}
+{\footnotesize\ttfamily \label{a00536_a99d3ce9134bbfe3467c6e7c08e633c63} 
+Collection$<$? extends \doxymbox{\hyperlink{a00255}{Prenotazione}} $>$ it.\+unisa.\+diem.\+softeng.\+Fonte\+Dashboard.\+get\+Prenotazioni (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+tutte le prenotazioni registrate, singole e ricorrenti (per esempio \doxylink{a00412_aafb89a4e92551cbdd1ab233b42676458}{Registro\+Prenotazioni.\+get\+Elenco\+Prenotazioni\+Ordinate()}) 
+\end{DoxyReturn}
+\begin{DoxyPostcond}{Postcondizione}
+il risultato non è null 
+\end{DoxyPostcond}
+
+
+La documentazione per questa interfaccia è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\doxymbox{\hyperlink{a00122}{Fonte\+Dashboard.\+java}}\end{DoxyCompactItemize}
