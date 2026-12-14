@@ -1,0 +1,91 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Stile}
+\hypertarget{a00600}{}\label{a00600}\index{it.unisa.diem.softeng.Stile@{it.unisa.diem.softeng.Stile}}
+
+
+Applica il foglio di stile di Uni\+Space (unispace.\+css) a una scena o a un suo nodo e fornisce il logo dell\textquotesingle{}applicazione.  
+
+
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Stile:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=201pt]{a00598}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici statici}
+\begin{DoxyCompactItemize}
+\item 
+static void \doxymbox{\hyperlink{a00600_a0e3bb07db403e7127c6e21733158a3ef}{applica}} (Parent nodo)
+\begin{DoxyCompactList}\small\item\em Aggiunge il foglio di stile al nodo, una sola volta. \end{DoxyCompactList}\item 
+static Image \doxymbox{\hyperlink{a00600_a143a4beae6078609f57972df9a5441b3}{icona}} ()
+\begin{DoxyCompactList}\small\item\em \doxylink{a00560}{Icona} della finestra (barra del titolo e barra delle applicazioni). \end{DoxyCompactList}\item 
+static Node \doxymbox{\hyperlink{a00600_a99aa9b9f2d084ddb85333c749d76751c}{logo}} (double lato)
+\begin{DoxyCompactList}\small\item\em Crea il logo di Uni\+Space, usato da accesso, registrazione e barra laterale. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Applica il foglio di stile di Uni\+Space (unispace.\+css) a una scena o a un suo nodo e fornisce il logo dell\textquotesingle{}applicazione. 
+
+\label{a00600_doc-func-members}
+\Hypertarget{a00600_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00600_a0e3bb07db403e7127c6e21733158a3ef}\index{it.unisa.diem.softeng.Stile@{it.unisa.diem.softeng.Stile}!applica@{applica}}
+\index{applica@{applica}!it.unisa.diem.softeng.Stile@{it.unisa.diem.softeng.Stile}}
+\doxysubsubsection{\texorpdfstring{applica()}{applica()}}
+{\footnotesize\ttfamily \label{a00600_a0e3bb07db403e7127c6e21733158a3ef} 
+void it.\+unisa.\+diem.\+softeng.\+Stile.\+applica (\begin{DoxyParamCaption}\item[{Parent}]{nodo}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Aggiunge il foglio di stile al nodo, una sola volta. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em nodo} & nodo radice di una View \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+nodo != null 
+\end{DoxyPrecond}
+\Hypertarget{a00600_a143a4beae6078609f57972df9a5441b3}\index{it.unisa.diem.softeng.Stile@{it.unisa.diem.softeng.Stile}!icona@{icona}}
+\index{icona@{icona}!it.unisa.diem.softeng.Stile@{it.unisa.diem.softeng.Stile}}
+\doxysubsubsection{\texorpdfstring{icona()}{icona()}}
+{\footnotesize\ttfamily \label{a00600_a143a4beae6078609f57972df9a5441b3} 
+Image it.\+unisa.\+diem.\+softeng.\+Stile.\+icona (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+\doxylink{a00560}{Icona} della finestra (barra del titolo e barra delle applicazioni). 
+
+\begin{DoxyReturn}{Restituisce}
+l\textquotesingle{}immagine del logo, oppure null se il file manca 
+\end{DoxyReturn}
+\Hypertarget{a00600_a99aa9b9f2d084ddb85333c749d76751c}\index{it.unisa.diem.softeng.Stile@{it.unisa.diem.softeng.Stile}!logo@{logo}}
+\index{logo@{logo}!it.unisa.diem.softeng.Stile@{it.unisa.diem.softeng.Stile}}
+\doxysubsubsection{\texorpdfstring{logo()}{logo()}}
+{\footnotesize\ttfamily \label{a00600_a99aa9b9f2d084ddb85333c749d76751c} 
+Node it.\+unisa.\+diem.\+softeng.\+Stile.\+logo (\begin{DoxyParamCaption}\item[{double}]{lato}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Crea il logo di Uni\+Space, usato da accesso, registrazione e barra laterale. 
+
+Ogni chiamata crea un nodo nuovo, perché un nodo Java\+FX può stare in una sola scena. Se il file manca si mostra la sigla «\+US», così l\textquotesingle{}interfaccia resta utilizzabile. 
+\begin{DoxyParams}{Parametri}
+{\em lato} & lato del logo in pixel \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+lato \texorpdfstring{$>$}{>} 0 
+\end{DoxyPrecond}
+\begin{DoxyReturn}{Restituisce}
+il nodo con il logo 
+\end{DoxyReturn}
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\doxymbox{\hyperlink{a00233}{Stile.\+java}}\end{DoxyCompactItemize}

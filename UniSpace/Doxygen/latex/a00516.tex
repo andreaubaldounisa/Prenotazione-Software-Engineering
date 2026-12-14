@@ -1,0 +1,167 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Docente\+View}
+\hypertarget{a00516}{}\label{a00516}\index{it.unisa.diem.softeng.DocenteView@{it.unisa.diem.softeng.DocenteView}}
+
+
+Diagramma delle classi per it.\+unisa.\+diem.\+softeng.\+Docente\+View
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=240pt]{a00515}
+\end{center}
+\end{figure}
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Docente\+View:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=240pt]{a00514}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00516_a021a38fd2a6c4920bca9427146a7e128}{Docente\+View}} ()
+\begin{DoxyCompactList}\small\item\em Costruisce la vista completa con sidebar, area centrale e barra di stato. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00516_acd8f6ae41dbdddf251135aee38cdaa42}{set\+Controller}} (\doxymbox{\hyperlink{a00512}{Docente\+Controller}} controller)
+\begin{DoxyCompactList}\small\item\em Associa il controller alla vista. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00516_a600164c3e8f2aaae197007e9c8c944fd}{aggiorna\+View}} ()
+\begin{DoxyCompactList}\small\item\em Aggiorna la vista ripristinando il form e rinfrescando la tabella. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00516_ae986d079cb5619993e2ab3e0c2fab90e}{mostra\+Lista\+Docenti}} (List$<$ \doxymbox{\hyperlink{a00524}{Docente}} $>$ lista\+Docenti)
+\begin{DoxyCompactList}\small\item\em Mostra la lista dei docenti nella tabella. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00516_a36e6c53484ef0540a7705be26d6ebf2f}{aggiorna\+Lista}} (List$<$ \doxymbox{\hyperlink{a00524}{Docente}} $>$ lista\+Ordinata)
+\begin{DoxyCompactList}\small\item\em Aggiorna la tabella con la lista ordinata. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00516_acf54e7002c3e96b6d865bbe4c0d39dc0}{mostra\+Docenti\+Filtrati}} (List$<$ \doxymbox{\hyperlink{a00524}{Docente}} $>$ risultati\+Ricerca)
+\begin{DoxyCompactList}\small\item\em Mostra i docenti risultanti dalla ricerca. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00516_ac8214adb72f443701ee4eee07ec5ab6a}{mostra\+Lista\+Vuota}} ()
+\begin{DoxyCompactList}\small\item\em Svuota la tabella quando non ci sono docenti. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00516_a54e34fb69d546a9a43389767543a6706}{mostra\+Stato}} (String messaggio)
+\begin{DoxyCompactList}\small\item\em Aggiorna il messaggio nella pillola di stato in basso. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+\begin{DoxyAuthor}{Autore}
+Franc 
+\end{DoxyAuthor}
+
+
+\label{a00516_doc-constructors}
+\Hypertarget{a00516_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00516_a021a38fd2a6c4920bca9427146a7e128}\index{it.unisa.diem.softeng.DocenteView@{it.unisa.diem.softeng.DocenteView}!DocenteView@{DocenteView}}
+\index{DocenteView@{DocenteView}!it.unisa.diem.softeng.DocenteView@{it.unisa.diem.softeng.DocenteView}}
+\doxysubsubsection{\texorpdfstring{DocenteView()}{DocenteView()}}
+{\footnotesize\ttfamily \label{a00516_a021a38fd2a6c4920bca9427146a7e128} 
+it.\+unisa.\+diem.\+softeng.\+Docente\+View.\+Docente\+View (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Costruisce la vista completa con sidebar, area centrale e barra di stato. 
+
+
+
+\label{a00516_doc-func-members}
+\Hypertarget{a00516_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00516_a36e6c53484ef0540a7705be26d6ebf2f}\index{it.unisa.diem.softeng.DocenteView@{it.unisa.diem.softeng.DocenteView}!aggiornaLista@{aggiornaLista}}
+\index{aggiornaLista@{aggiornaLista}!it.unisa.diem.softeng.DocenteView@{it.unisa.diem.softeng.DocenteView}}
+\doxysubsubsection{\texorpdfstring{aggiornaLista()}{aggiornaLista()}}
+{\footnotesize\ttfamily \label{a00516_a36e6c53484ef0540a7705be26d6ebf2f} 
+void it.\+unisa.\+diem.\+softeng.\+Docente\+View.\+aggiorna\+Lista (\begin{DoxyParamCaption}\item[{List$<$ \doxymbox{\hyperlink{a00524}{Docente}} $>$}]{lista\+Ordinata}{}\end{DoxyParamCaption})}
+
+
+
+Aggiorna la tabella con la lista ordinata. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em lista\+Ordinata} & Lista ordinata dei docenti. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00516_a600164c3e8f2aaae197007e9c8c944fd}\index{it.unisa.diem.softeng.DocenteView@{it.unisa.diem.softeng.DocenteView}!aggiornaView@{aggiornaView}}
+\index{aggiornaView@{aggiornaView}!it.unisa.diem.softeng.DocenteView@{it.unisa.diem.softeng.DocenteView}}
+\doxysubsubsection{\texorpdfstring{aggiornaView()}{aggiornaView()}}
+{\footnotesize\ttfamily \label{a00516_a600164c3e8f2aaae197007e9c8c944fd} 
+void it.\+unisa.\+diem.\+softeng.\+Docente\+View.\+aggiorna\+View (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Aggiorna la vista ripristinando il form e rinfrescando la tabella. 
+
+\Hypertarget{a00516_acf54e7002c3e96b6d865bbe4c0d39dc0}\index{it.unisa.diem.softeng.DocenteView@{it.unisa.diem.softeng.DocenteView}!mostraDocentiFiltrati@{mostraDocentiFiltrati}}
+\index{mostraDocentiFiltrati@{mostraDocentiFiltrati}!it.unisa.diem.softeng.DocenteView@{it.unisa.diem.softeng.DocenteView}}
+\doxysubsubsection{\texorpdfstring{mostraDocentiFiltrati()}{mostraDocentiFiltrati()}}
+{\footnotesize\ttfamily \label{a00516_acf54e7002c3e96b6d865bbe4c0d39dc0} 
+void it.\+unisa.\+diem.\+softeng.\+Docente\+View.\+mostra\+Docenti\+Filtrati (\begin{DoxyParamCaption}\item[{List$<$ \doxymbox{\hyperlink{a00524}{Docente}} $>$}]{risultati\+Ricerca}{}\end{DoxyParamCaption})}
+
+
+
+Mostra i docenti risultanti dalla ricerca. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em risultati\+Ricerca} & Lista filtrata. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00516_ae986d079cb5619993e2ab3e0c2fab90e}\index{it.unisa.diem.softeng.DocenteView@{it.unisa.diem.softeng.DocenteView}!mostraListaDocenti@{mostraListaDocenti}}
+\index{mostraListaDocenti@{mostraListaDocenti}!it.unisa.diem.softeng.DocenteView@{it.unisa.diem.softeng.DocenteView}}
+\doxysubsubsection{\texorpdfstring{mostraListaDocenti()}{mostraListaDocenti()}}
+{\footnotesize\ttfamily \label{a00516_ae986d079cb5619993e2ab3e0c2fab90e} 
+void it.\+unisa.\+diem.\+softeng.\+Docente\+View.\+mostra\+Lista\+Docenti (\begin{DoxyParamCaption}\item[{List$<$ \doxymbox{\hyperlink{a00524}{Docente}} $>$}]{lista\+Docenti}{}\end{DoxyParamCaption})}
+
+
+
+Mostra la lista dei docenti nella tabella. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em lista\+Docenti} & Lista da visualizzare. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00516_ac8214adb72f443701ee4eee07ec5ab6a}\index{it.unisa.diem.softeng.DocenteView@{it.unisa.diem.softeng.DocenteView}!mostraListaVuota@{mostraListaVuota}}
+\index{mostraListaVuota@{mostraListaVuota}!it.unisa.diem.softeng.DocenteView@{it.unisa.diem.softeng.DocenteView}}
+\doxysubsubsection{\texorpdfstring{mostraListaVuota()}{mostraListaVuota()}}
+{\footnotesize\ttfamily \label{a00516_ac8214adb72f443701ee4eee07ec5ab6a} 
+void it.\+unisa.\+diem.\+softeng.\+Docente\+View.\+mostra\+Lista\+Vuota (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Svuota la tabella quando non ci sono docenti. 
+
+\Hypertarget{a00516_a54e34fb69d546a9a43389767543a6706}\index{it.unisa.diem.softeng.DocenteView@{it.unisa.diem.softeng.DocenteView}!mostraStato@{mostraStato}}
+\index{mostraStato@{mostraStato}!it.unisa.diem.softeng.DocenteView@{it.unisa.diem.softeng.DocenteView}}
+\doxysubsubsection{\texorpdfstring{mostraStato()}{mostraStato()}}
+{\footnotesize\ttfamily \label{a00516_a54e34fb69d546a9a43389767543a6706} 
+void it.\+unisa.\+diem.\+softeng.\+Docente\+View.\+mostra\+Stato (\begin{DoxyParamCaption}\item[{String}]{messaggio}{}\end{DoxyParamCaption})}
+
+
+
+Aggiorna il messaggio nella pillola di stato in basso. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em messaggio} & Testo da visualizzare. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00516_acd8f6ae41dbdddf251135aee38cdaa42}\index{it.unisa.diem.softeng.DocenteView@{it.unisa.diem.softeng.DocenteView}!setController@{setController}}
+\index{setController@{setController}!it.unisa.diem.softeng.DocenteView@{it.unisa.diem.softeng.DocenteView}}
+\doxysubsubsection{\texorpdfstring{setController()}{setController()}}
+{\footnotesize\ttfamily \label{a00516_acd8f6ae41dbdddf251135aee38cdaa42} 
+void it.\+unisa.\+diem.\+softeng.\+Docente\+View.\+set\+Controller (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00512}{Docente\+Controller}}}]{controller}{}\end{DoxyParamCaption})}
+
+
+
+Associa il controller alla vista. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em controller} & Istanza di \doxylink{a00512}{Docente\+Controller}. \\
+\hline
+\end{DoxyParams}
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\doxymbox{\hyperlink{a00056}{Docente\+View.\+java}}\end{DoxyCompactItemize}

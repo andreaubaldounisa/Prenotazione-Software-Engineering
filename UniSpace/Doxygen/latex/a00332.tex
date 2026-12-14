@@ -1,0 +1,226 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Esterno.\+Archivio\+Aule}
+\hypertarget{a00332}{}\label{a00332}\index{it.unisa.diem.softeng.Esterno.ArchivioAule@{it.unisa.diem.softeng.Esterno.ArchivioAule}}
+
+
+Gestisce la collezione in memoria e la persistenza su file locale delle aule (DF-\/17, NFC-\/14).  
+
+
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Esterno.\+Archivio\+Aule:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=219pt]{a00330}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00332_adaf7fc92f6d4d59747e68ecd08844245}{Archivio\+Aule}} (File file\+Archivio)
+\item 
+void \doxymbox{\hyperlink{a00332_a6b403634896aa9dd6c72f4fcecf62a26}{collega}} (\doxymbox{\hyperlink{a00412}{Registro\+Prenotazioni}} registro)
+\begin{DoxyCompactList}\small\item\em Collega il registro, necessario per modifiche, cancellazioni e disponibilità. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00332_a80f32adbf9957fed5dd654d1e92fe7f5}{carica\+Da\+File}} ()  throws \doxymbox{\hyperlink{a00296}{Archivio\+Exception}} 
+\begin{DoxyCompactList}\small\item\em Carica in memoria le aule dal file UTF-\/8, verificandone l\textquotesingle{}integrità (NFC-\/19, NFC-\/21). \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00332_ab4797e35c6e5ecd78cef4c39935a1fe6}{salva\+Su\+File}} ()  throws \doxymbox{\hyperlink{a00296}{Archivio\+Exception}} 
+\begin{DoxyCompactList}\small\item\em Salva in modo atomico l\textquotesingle{}elenco delle aule (NFC-\/16, NFC-\/17, NFC-\/20, NFC-\/21). \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00332_a3c42114a78612e0223442610762c2d20}{aggiungi\+Aula}} (\doxymbox{\hyperlink{a00520}{Aula}} aula)  throws \doxymbox{\hyperlink{a00328}{Validazione\+Exception}}, \doxymbox{\hyperlink{a00296}{Archivio\+Exception}} 
+\begin{DoxyCompactList}\small\item\em Valida e aggiunge una nuova aula (IF-\/1.\+1, NFC-\/16). \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00332_aaec490bf2e191dd7e3dd4d051ed3d1a3}{modifica\+Aula}} (String codice\+Originale, \doxymbox{\hyperlink{a00520}{Aula}} aula\+Aggiornata)  throws \doxymbox{\hyperlink{a00328}{Validazione\+Exception}}, \doxymbox{\hyperlink{a00296}{Archivio\+Exception}} 
+\begin{DoxyCompactList}\small\item\em Modifica un\textquotesingle{}aula; il cambio di codice si propaga alle sue prenotazioni (IF-\/1.\+2, A-\/4). \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00332_a3cebae9b0c5bbaed95241a179ed9ea4a}{rimuovi\+Aula}} (String codice)  throws \doxymbox{\hyperlink{a00328}{Validazione\+Exception}}, \doxymbox{\hyperlink{a00296}{Archivio\+Exception}} 
+\begin{DoxyCompactList}\small\item\em Rimuove un\textquotesingle{}aula senza prenotazioni future o in corso, con le sue prenotazioni passate (IF-\/1.\+3, A-\/5). \end{DoxyCompactList}\item 
+List$<$ \doxymbox{\hyperlink{a00520}{Aula}} $>$ \doxymbox{\hyperlink{a00332_a3ba2881d2740f79b11d4015ef0dce4b0}{get\+Tutte\+Le\+Aule}} ()
+\item 
+\doxymbox{\hyperlink{a00520}{Aula}} \doxymbox{\hyperlink{a00332_a6924b6df87a4881bfa5e365a06571553}{cerca\+Per\+Codice}} (String codice)
+\item 
+List$<$ \doxymbox{\hyperlink{a00520}{Aula}} $>$ \doxymbox{\hyperlink{a00332_acab841a76e11481f15f5519737936512}{cerca\+Aule}} (\doxymbox{\hyperlink{a00344}{Criterio\+Ricerca\+Aule}} criterio, String valore)  throws \doxymbox{\hyperlink{a00328}{Validazione\+Exception}} 
+\begin{DoxyCompactList}\small\item\em Filtra le aule secondo il criterio (IF-\/1.\+5, A-\/2). \end{DoxyCompactList}\item 
+List$<$ \doxymbox{\hyperlink{a00520}{Aula}} $>$ \doxymbox{\hyperlink{a00332_a9ec382e07926bcdd334ce64f0ff5d48f}{cerca\+Aule\+Disponibili}} (Local\+Date data, Local\+Time ora\+Inizio, Local\+Time ora\+Fine)  throws \doxymbox{\hyperlink{a00328}{Validazione\+Exception}} 
+\begin{DoxyCompactList}\small\item\em Aule libere nella data e fascia indicate (IF-\/1.\+6, NFC-\/2). \end{DoxyCompactList}\item 
+boolean \doxymbox{\hyperlink{a00332_a3bddb321013f07ac2f2cd5fbfed026fc}{esiste\+Codice}} (String codice)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Gestisce la collezione in memoria e la persistenza su file locale delle aule (DF-\/17, NFC-\/14). 
+
+Formato del file: numero N, poi per ogni aula codice, nome, edificio, piano, capienza. Il registro delle prenotazioni si collega dopo la costruzione con \doxylink{a00332_a6b403634896aa9dd6c72f4fcecf62a26}{collega()}, perché per caricarsi ha a sua volta bisogno delle aule. 
+
+\label{a00332_doc-constructors}
+\Hypertarget{a00332_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00332_adaf7fc92f6d4d59747e68ecd08844245}\index{it.unisa.diem.softeng.Esterno.ArchivioAule@{it.unisa.diem.softeng.Esterno.ArchivioAule}!ArchivioAule@{ArchivioAule}}
+\index{ArchivioAule@{ArchivioAule}!it.unisa.diem.softeng.Esterno.ArchivioAule@{it.unisa.diem.softeng.Esterno.ArchivioAule}}
+\doxysubsubsection{\texorpdfstring{ArchivioAule()}{ArchivioAule()}}
+{\footnotesize\ttfamily \label{a00332_adaf7fc92f6d4d59747e68ecd08844245} 
+it.\+unisa.\+diem.\+softeng.\+Esterno.\+Archivio\+Aule.\+Archivio\+Aule (\begin{DoxyParamCaption}\item[{File}]{file\+Archivio}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parametri}
+{\em file\+Archivio} & File principale dell\textquotesingle{}archivio delle aule. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+file\+Archivio != null. 
+\end{DoxyPrecond}
+
+
+\label{a00332_doc-func-members}
+\Hypertarget{a00332_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00332_a3c42114a78612e0223442610762c2d20}\index{it.unisa.diem.softeng.Esterno.ArchivioAule@{it.unisa.diem.softeng.Esterno.ArchivioAule}!aggiungiAula@{aggiungiAula}}
+\index{aggiungiAula@{aggiungiAula}!it.unisa.diem.softeng.Esterno.ArchivioAule@{it.unisa.diem.softeng.Esterno.ArchivioAule}}
+\doxysubsubsection{\texorpdfstring{aggiungiAula()}{aggiungiAula()}}
+{\footnotesize\ttfamily \label{a00332_a3c42114a78612e0223442610762c2d20} 
+void it.\+unisa.\+diem.\+softeng.\+Esterno.\+Archivio\+Aule.\+aggiungi\+Aula (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00520}{Aula}}}]{aula}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{a00328}{Validazione\+Exception}}, \doxymbox{\hyperlink{a00296}{Archivio\+Exception}}}
+
+
+
+Valida e aggiunge una nuova aula (IF-\/1.\+1, NFC-\/16). 
+
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{a00328}{Validazione\+Exception}} & Se i campi violano i vincoli DF-\/8..DF-\/11 o il codice è già usato. \\
+\hline
+{\em \doxylink{a00296}{Archivio\+Exception}} & Se il salvataggio fallisce; l\textquotesingle{}elenco resta invariato (NFC-\/17). \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{a00332_a80f32adbf9957fed5dd654d1e92fe7f5}\index{it.unisa.diem.softeng.Esterno.ArchivioAule@{it.unisa.diem.softeng.Esterno.ArchivioAule}!caricaDaFile@{caricaDaFile}}
+\index{caricaDaFile@{caricaDaFile}!it.unisa.diem.softeng.Esterno.ArchivioAule@{it.unisa.diem.softeng.Esterno.ArchivioAule}}
+\doxysubsubsection{\texorpdfstring{caricaDaFile()}{caricaDaFile()}}
+{\footnotesize\ttfamily \label{a00332_a80f32adbf9957fed5dd654d1e92fe7f5} 
+void it.\+unisa.\+diem.\+softeng.\+Esterno.\+Archivio\+Aule.\+carica\+Da\+File (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{a00296}{Archivio\+Exception}}}
+
+
+
+Carica in memoria le aule dal file UTF-\/8, verificandone l\textquotesingle{}integrità (NFC-\/19, NFC-\/21). 
+
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{a00296}{Archivio\+Exception}} & Se il file è illeggibile o non conforme. \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{a00332_acab841a76e11481f15f5519737936512}\index{it.unisa.diem.softeng.Esterno.ArchivioAule@{it.unisa.diem.softeng.Esterno.ArchivioAule}!cercaAule@{cercaAule}}
+\index{cercaAule@{cercaAule}!it.unisa.diem.softeng.Esterno.ArchivioAule@{it.unisa.diem.softeng.Esterno.ArchivioAule}}
+\doxysubsubsection{\texorpdfstring{cercaAule()}{cercaAule()}}
+{\footnotesize\ttfamily \label{a00332_acab841a76e11481f15f5519737936512} 
+List$<$ \doxymbox{\hyperlink{a00520}{Aula}} $>$ it.\+unisa.\+diem.\+softeng.\+Esterno.\+Archivio\+Aule.\+cerca\+Aule (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00344}{Criterio\+Ricerca\+Aule}}}]{criterio}{, }\item[{String}]{valore}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{a00328}{Validazione\+Exception}}}
+
+
+
+Filtra le aule secondo il criterio (IF-\/1.\+5, A-\/2). 
+
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{a00328}{Validazione\+Exception}} & Se il valore di ricerca non è valido. \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{a00332_a9ec382e07926bcdd334ce64f0ff5d48f}\index{it.unisa.diem.softeng.Esterno.ArchivioAule@{it.unisa.diem.softeng.Esterno.ArchivioAule}!cercaAuleDisponibili@{cercaAuleDisponibili}}
+\index{cercaAuleDisponibili@{cercaAuleDisponibili}!it.unisa.diem.softeng.Esterno.ArchivioAule@{it.unisa.diem.softeng.Esterno.ArchivioAule}}
+\doxysubsubsection{\texorpdfstring{cercaAuleDisponibili()}{cercaAuleDisponibili()}}
+{\footnotesize\ttfamily \label{a00332_a9ec382e07926bcdd334ce64f0ff5d48f} 
+List$<$ \doxymbox{\hyperlink{a00520}{Aula}} $>$ it.\+unisa.\+diem.\+softeng.\+Esterno.\+Archivio\+Aule.\+cerca\+Aule\+Disponibili (\begin{DoxyParamCaption}\item[{Local\+Date}]{data}{, }\item[{Local\+Time}]{ora\+Inizio}{, }\item[{Local\+Time}]{ora\+Fine}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{a00328}{Validazione\+Exception}}}
+
+
+
+Aule libere nella data e fascia indicate (IF-\/1.\+6, NFC-\/2). 
+
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{a00328}{Validazione\+Exception}} & Se data o fascia non sono valide (DF-\/15.\+2, DF-\/15.\+3). \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{a00332_a6924b6df87a4881bfa5e365a06571553}\index{it.unisa.diem.softeng.Esterno.ArchivioAule@{it.unisa.diem.softeng.Esterno.ArchivioAule}!cercaPerCodice@{cercaPerCodice}}
+\index{cercaPerCodice@{cercaPerCodice}!it.unisa.diem.softeng.Esterno.ArchivioAule@{it.unisa.diem.softeng.Esterno.ArchivioAule}}
+\doxysubsubsection{\texorpdfstring{cercaPerCodice()}{cercaPerCodice()}}
+{\footnotesize\ttfamily \label{a00332_a6924b6df87a4881bfa5e365a06571553} 
+\doxymbox{\hyperlink{a00520}{Aula}} it.\+unisa.\+diem.\+softeng.\+Esterno.\+Archivio\+Aule.\+cerca\+Per\+Codice (\begin{DoxyParamCaption}\item[{String}]{codice}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+l\textquotesingle{}aula con quel codice, ignorando maiuscole e spazi esterni (A-\/2), oppure null 
+\end{DoxyReturn}
+\Hypertarget{a00332_a6b403634896aa9dd6c72f4fcecf62a26}\index{it.unisa.diem.softeng.Esterno.ArchivioAule@{it.unisa.diem.softeng.Esterno.ArchivioAule}!collega@{collega}}
+\index{collega@{collega}!it.unisa.diem.softeng.Esterno.ArchivioAule@{it.unisa.diem.softeng.Esterno.ArchivioAule}}
+\doxysubsubsection{\texorpdfstring{collega()}{collega()}}
+{\footnotesize\ttfamily \label{a00332_a6b403634896aa9dd6c72f4fcecf62a26} 
+void it.\+unisa.\+diem.\+softeng.\+Esterno.\+Archivio\+Aule.\+collega (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00412}{Registro\+Prenotazioni}}}]{registro}{}\end{DoxyParamCaption})}
+
+
+
+Collega il registro, necessario per modifiche, cancellazioni e disponibilità. 
+
+\Hypertarget{a00332_a3bddb321013f07ac2f2cd5fbfed026fc}\index{it.unisa.diem.softeng.Esterno.ArchivioAule@{it.unisa.diem.softeng.Esterno.ArchivioAule}!esisteCodice@{esisteCodice}}
+\index{esisteCodice@{esisteCodice}!it.unisa.diem.softeng.Esterno.ArchivioAule@{it.unisa.diem.softeng.Esterno.ArchivioAule}}
+\doxysubsubsection{\texorpdfstring{esisteCodice()}{esisteCodice()}}
+{\footnotesize\ttfamily \label{a00332_a3bddb321013f07ac2f2cd5fbfed026fc} 
+boolean it.\+unisa.\+diem.\+softeng.\+Esterno.\+Archivio\+Aule.\+esiste\+Codice (\begin{DoxyParamCaption}\item[{String}]{codice}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+true se il codice è già presente (A-\/2) 
+\end{DoxyReturn}
+\Hypertarget{a00332_a3ba2881d2740f79b11d4015ef0dce4b0}\index{it.unisa.diem.softeng.Esterno.ArchivioAule@{it.unisa.diem.softeng.Esterno.ArchivioAule}!getTutteLeAule@{getTutteLeAule}}
+\index{getTutteLeAule@{getTutteLeAule}!it.unisa.diem.softeng.Esterno.ArchivioAule@{it.unisa.diem.softeng.Esterno.ArchivioAule}}
+\doxysubsubsection{\texorpdfstring{getTutteLeAule()}{getTutteLeAule()}}
+{\footnotesize\ttfamily \label{a00332_a3ba2881d2740f79b11d4015ef0dce4b0} 
+List$<$ \doxymbox{\hyperlink{a00520}{Aula}} $>$ it.\+unisa.\+diem.\+softeng.\+Esterno.\+Archivio\+Aule.\+get\+Tutte\+Le\+Aule (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+elenco non modificabile delle aule (IF-\/1.\+4) 
+\end{DoxyReturn}
+\Hypertarget{a00332_aaec490bf2e191dd7e3dd4d051ed3d1a3}\index{it.unisa.diem.softeng.Esterno.ArchivioAule@{it.unisa.diem.softeng.Esterno.ArchivioAule}!modificaAula@{modificaAula}}
+\index{modificaAula@{modificaAula}!it.unisa.diem.softeng.Esterno.ArchivioAule@{it.unisa.diem.softeng.Esterno.ArchivioAule}}
+\doxysubsubsection{\texorpdfstring{modificaAula()}{modificaAula()}}
+{\footnotesize\ttfamily \label{a00332_aaec490bf2e191dd7e3dd4d051ed3d1a3} 
+void it.\+unisa.\+diem.\+softeng.\+Esterno.\+Archivio\+Aule.\+modifica\+Aula (\begin{DoxyParamCaption}\item[{String}]{codice\+Originale}{, }\item[{\doxymbox{\hyperlink{a00520}{Aula}}}]{aula\+Aggiornata}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{a00328}{Validazione\+Exception}}, \doxymbox{\hyperlink{a00296}{Archivio\+Exception}}}
+
+
+
+Modifica un\textquotesingle{}aula; il cambio di codice si propaga alle sue prenotazioni (IF-\/1.\+2, A-\/4). 
+
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{a00328}{Validazione\+Exception}} & Se l\textquotesingle{}aula non esiste, i valori non sono validi o il codice è già usato. \\
+\hline
+{\em \doxylink{a00296}{Archivio\+Exception}} & Se il salvataggio fallisce; i dati restano invariati. \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{a00332_a3cebae9b0c5bbaed95241a179ed9ea4a}\index{it.unisa.diem.softeng.Esterno.ArchivioAule@{it.unisa.diem.softeng.Esterno.ArchivioAule}!rimuoviAula@{rimuoviAula}}
+\index{rimuoviAula@{rimuoviAula}!it.unisa.diem.softeng.Esterno.ArchivioAule@{it.unisa.diem.softeng.Esterno.ArchivioAule}}
+\doxysubsubsection{\texorpdfstring{rimuoviAula()}{rimuoviAula()}}
+{\footnotesize\ttfamily \label{a00332_a3cebae9b0c5bbaed95241a179ed9ea4a} 
+void it.\+unisa.\+diem.\+softeng.\+Esterno.\+Archivio\+Aule.\+rimuovi\+Aula (\begin{DoxyParamCaption}\item[{String}]{codice}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{a00328}{Validazione\+Exception}}, \doxymbox{\hyperlink{a00296}{Archivio\+Exception}}}
+
+
+
+Rimuove un\textquotesingle{}aula senza prenotazioni future o in corso, con le sue prenotazioni passate (IF-\/1.\+3, A-\/5). 
+
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{a00328}{Validazione\+Exception}} & Se l\textquotesingle{}aula non esiste o ha prenotazioni attive (DF-\/12). \\
+\hline
+{\em \doxylink{a00296}{Archivio\+Exception}} & Se il salvataggio fallisce. \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{a00332_ab4797e35c6e5ecd78cef4c39935a1fe6}\index{it.unisa.diem.softeng.Esterno.ArchivioAule@{it.unisa.diem.softeng.Esterno.ArchivioAule}!salvaSuFile@{salvaSuFile}}
+\index{salvaSuFile@{salvaSuFile}!it.unisa.diem.softeng.Esterno.ArchivioAule@{it.unisa.diem.softeng.Esterno.ArchivioAule}}
+\doxysubsubsection{\texorpdfstring{salvaSuFile()}{salvaSuFile()}}
+{\footnotesize\ttfamily \label{a00332_ab4797e35c6e5ecd78cef4c39935a1fe6} 
+void it.\+unisa.\+diem.\+softeng.\+Esterno.\+Archivio\+Aule.\+salva\+Su\+File (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{a00296}{Archivio\+Exception}}}
+
+
+
+Salva in modo atomico l\textquotesingle{}elenco delle aule (NFC-\/16, NFC-\/17, NFC-\/20, NFC-\/21). 
+
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{a00296}{Archivio\+Exception}} & Se la scrittura su disco fallisce. \\
+\hline
+\end{DoxyExceptions}
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\+\+Esterno/\doxymbox{\hyperlink{a00092}{Archivio\+Aule.\+java}}\end{DoxyCompactItemize}

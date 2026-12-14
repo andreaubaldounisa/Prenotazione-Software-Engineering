@@ -1,0 +1,13 @@
+<map id="it.unisa.diem.softeng.Filtri.Filtrabile" name="it.unisa.diem.softeng.Filtri.Filtrabile">
+<area shape="rect" id="Node000001" title="Interfaccia funzionale per le ricerche tramite filtro sulle prenotazioni." alt="" coords="384,5,549,91"/>
+<area shape="rect" id="Node000002" href="$a00532.html" title="Implementa un criterio di ricerca basato sull&#39;aula associata alla prenotazione (cfr." alt="" coords="5,139,170,245"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="368,76,279,105,183,141,171,147,169,142,181,136,277,100,372,73"/>
+<area shape="rect" id="Node000003" href="$a00348.html" title="Implementa un criterio di ricerca basato sulla data di inizio della prenotazione (cfr." alt="" coords="195,139,359,245"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="401,99,348,141,345,136,397,101"/>
+<area shape="rect" id="Node000004" href="$a00352.html" title="Implementa un criterio di ricerca basato sul docente associato alla prenotazione (cfr." alt="" coords="384,139,549,245"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="468,104,469,141,464,138,465,108"/>
+<area shape="rect" id="Node000005" href="$a00356.html" title="Implementa un criterio di ricerca basato sulla fascia oraria associata alla prenotazione (cfr." alt="" coords="573,139,738,245"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="534,97,589,139,584,138,533,102"/>
+<area shape="rect" id="Node000006" href="$a00360.html" title="Implementa un criterio di ricerca basato sul tipo di attività associato alla prenotazione (cfr." alt="" coords="763,139,927,245"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="563,72,655,100,751,136,766,145,760,144,749,141,654,105,562,77"/>
+</map>

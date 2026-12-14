@@ -1,0 +1,33 @@
+<map id="src/main/java/it/unisa/diem/softeng/Persistenza/RegistroPrenotazioni.java" name="src/main/java/it/unisa/diem/softeng/Persistenza/RegistroPrenotazioni.java">
+<area shape="rect" id="Node000001" title=" " alt="" coords="1512,5,1686,64"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,112,204,155"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1509,37,1288,45,970,57,600,79,408,95,219,114,219,109,408,90,599,74,969,52,1287,39,1514,37"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="228,120,440,147"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1509,39,1058,63,757,85,453,115,417,120,416,114,452,109,757,79,1057,58,1514,39"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="464,120,665,147"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="1509,41,1147,67,913,88,677,115,644,120,643,114,676,109,913,83,1147,62,1514,40"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="689,120,869,147"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="1514,43,1230,71,1056,91,881,115,854,119,853,114,880,109,1055,86,1230,66,1509,43"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="893,120,1124,147"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="1514,50,1102,120,1101,114,1509,50"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="1148,120,1370,147"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="1514,60,1319,118,1318,113,1509,61"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="1394,120,1506,147"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="1557,64,1483,114,1481,109,1552,65"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="1530,120,1668,147"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="1601,62,1601,106,1597,102,1597,66"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="1692,120,1858,147"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="1652,62,1741,113,1736,112,1651,67"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="1882,120,2004,147"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="1687,58,1886,116,1881,115,1686,63"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="2028,120,2157,147"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="1687,47,1841,74,2017,109,2035,116,2029,115,2016,115,1840,79,1686,53"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="2181,120,2302,147"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="1687,41,1907,67,2038,86,2169,109,2188,116,2182,115,2168,115,2037,91,1906,72,1686,47"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="2327,120,2418,147"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="1687,36,1811,43,1969,56,2142,78,2316,109,2329,115,2324,115,2315,115,2142,83,1968,61,1811,48,1687,41"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="2442,120,2532,147"/>
+<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="1687,34,1830,39,2016,51,2223,74,2328,90,2430,109,2444,115,2438,115,2429,115,2327,95,2222,79,2016,57,1830,45,1687,40"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="2556,120,2661,147"/>
+<area shape="poly" id="edge15_Node000001_Node000016" title=" " alt="" coords="1687,34,1848,38,2062,50,2303,72,2425,89,2545,109,2561,115,2556,115,2544,115,2425,94,2302,78,2062,55,1848,44,1687,39"/>
+</map>

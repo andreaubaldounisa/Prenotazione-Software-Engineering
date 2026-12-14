@@ -1,0 +1,173 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Riepilogo\+Giornata}
+\hypertarget{a00584}{}\label{a00584}\index{it.unisa.diem.softeng.RiepilogoGiornata@{it.unisa.diem.softeng.RiepilogoGiornata}}
+
+
+Numeri della dashboard calcolati per un istante (mock-\/up 01\+\_\+home).  
+
+
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Riepilogo\+Giornata:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=226pt]{a00582}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00584_aea2268d43f600bd2262cb0ba7869966a}{Riepilogo\+Giornata}} (Collection$<$? extends \doxymbox{\hyperlink{a00255}{Prenotazione}} $>$ prenotazioni, int numero\+Aule, Local\+Date\+Time adesso)
+\begin{DoxyCompactList}\small\item\em Calcola il riepilogo. \end{DoxyCompactList}\item 
+List$<$ \doxymbox{\hyperlink{a00255}{Prenotazione}} $>$ \doxymbox{\hyperlink{a00584_abf4e896a243c844d79b2d65fb650b6b6}{get\+Prenotazioni\+Di\+Oggi}} ()
+\item 
+int \doxymbox{\hyperlink{a00584_a6251a1e1666f54aa66a3d86b317a07aa}{get\+Numero\+Prenotazioni\+Oggi}} ()
+\item 
+int \doxymbox{\hyperlink{a00584_a85ca5151d880876b3e5569445003b18f}{get\+Variazione\+Rispetto\+AIeri}} ()
+\item 
+int \doxymbox{\hyperlink{a00584_a03293e0f0161482221e1e18a4c384874}{get\+Numero\+Aule}} ()
+\item 
+int \doxymbox{\hyperlink{a00584_a44dd6e1ce42ffd065bc1ec612bb08f1a}{get\+Aule\+Occupate\+Ora}} ()
+\item 
+int \doxymbox{\hyperlink{a00584_abb746ac91632f50036837ab5aa4763c5}{get\+Aule\+Libere\+Ora}} ()
+\item 
+int \doxymbox{\hyperlink{a00584_a5671e18c1c5eea1054416171a53d366f}{get\+Percentuale\+Occupazione}} ()
+\item 
+int \doxymbox{\hyperlink{a00584_a18e42a91cf8d81c1e272699349a82151}{get\+Percentuale\+Disponibilita}} ()
+\item 
+int \doxymbox{\hyperlink{a00584_add0f35414209766d0a57b9990c2098a4}{get\+Docenti\+Coinvolti\+Oggi}} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Numeri della dashboard calcolati per un istante (mock-\/up 01\+\_\+home). 
+
+Considera le occorrenze delle prenotazioni: una prenotazione ricorrente conta nel giorno solo se una delle sue date attive (get\+Date\+Occorrenze(), già senza le date escluse) cade in quel giorno. Un\textquotesingle{}aula è «occupata ora» se una prenotazione di oggi la usa nell\textquotesingle{}istante considerato, con l\textquotesingle{}ora di fine esclusa: alle 11:00 una lezione 09:00–11:00 è già finita (come in \doxylink{a00416}{Fascia\+Oraria}).
+
+È un oggetto immutabile senza dipendenze dall\textquotesingle{}interfaccia grafica, quindi si collauda con JUnit. \begin{DoxyInvariant}{Invariante}
+numero\+Aule \texorpdfstring{$>$}{>}= 0 \&\& prenotazioni\+Di\+Oggi != null 
+\end{DoxyInvariant}
+
+
+\label{a00584_doc-constructors}
+\Hypertarget{a00584_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00584_aea2268d43f600bd2262cb0ba7869966a}\index{it.unisa.diem.softeng.RiepilogoGiornata@{it.unisa.diem.softeng.RiepilogoGiornata}!RiepilogoGiornata@{RiepilogoGiornata}}
+\index{RiepilogoGiornata@{RiepilogoGiornata}!it.unisa.diem.softeng.RiepilogoGiornata@{it.unisa.diem.softeng.RiepilogoGiornata}}
+\doxysubsubsection{\texorpdfstring{RiepilogoGiornata()}{RiepilogoGiornata()}}
+{\footnotesize\ttfamily \label{a00584_aea2268d43f600bd2262cb0ba7869966a} 
+it.\+unisa.\+diem.\+softeng.\+Riepilogo\+Giornata.\+Riepilogo\+Giornata (\begin{DoxyParamCaption}\item[{Collection$<$? extends \doxymbox{\hyperlink{a00255}{Prenotazione}} $>$}]{prenotazioni}{, }\item[{int}]{numero\+Aule}{, }\item[{Local\+Date\+Time}]{adesso}{}\end{DoxyParamCaption})}
+
+
+
+Calcola il riepilogo. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em prenotazioni} & tutte le prenotazioni registrate, singole e ricorrenti \\
+\hline
+{\em numero\+Aule} & numero di aule registrate \\
+\hline
+{\em adesso} & istante a cui si riferiscono «oggi», «ieri» e «ora» \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+prenotazioni != null, senza elementi null; numero\+Aule \texorpdfstring{$>$}{>}= 0; adesso != null 
+\end{DoxyPrecond}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em Illegal\+Argument\+Exception} & se una precondizione è violata \\
+\hline
+\end{DoxyExceptions}
+
+
+\label{a00584_doc-func-members}
+\Hypertarget{a00584_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00584_abb746ac91632f50036837ab5aa4763c5}\index{it.unisa.diem.softeng.RiepilogoGiornata@{it.unisa.diem.softeng.RiepilogoGiornata}!getAuleLibereOra@{getAuleLibereOra}}
+\index{getAuleLibereOra@{getAuleLibereOra}!it.unisa.diem.softeng.RiepilogoGiornata@{it.unisa.diem.softeng.RiepilogoGiornata}}
+\doxysubsubsection{\texorpdfstring{getAuleLibereOra()}{getAuleLibereOra()}}
+{\footnotesize\ttfamily \label{a00584_abb746ac91632f50036837ab5aa4763c5} 
+int it.\+unisa.\+diem.\+softeng.\+Riepilogo\+Giornata.\+get\+Aule\+Libere\+Ora (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+le aule registrate non occupate ora; mai negativo 
+\end{DoxyReturn}
+\Hypertarget{a00584_a44dd6e1ce42ffd065bc1ec612bb08f1a}\index{it.unisa.diem.softeng.RiepilogoGiornata@{it.unisa.diem.softeng.RiepilogoGiornata}!getAuleOccupateOra@{getAuleOccupateOra}}
+\index{getAuleOccupateOra@{getAuleOccupateOra}!it.unisa.diem.softeng.RiepilogoGiornata@{it.unisa.diem.softeng.RiepilogoGiornata}}
+\doxysubsubsection{\texorpdfstring{getAuleOccupateOra()}{getAuleOccupateOra()}}
+{\footnotesize\ttfamily \label{a00584_a44dd6e1ce42ffd065bc1ec612bb08f1a} 
+int it.\+unisa.\+diem.\+softeng.\+Riepilogo\+Giornata.\+get\+Aule\+Occupate\+Ora (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+quante aule diverse sono occupate nell\textquotesingle{}istante considerato 
+\end{DoxyReturn}
+\Hypertarget{a00584_add0f35414209766d0a57b9990c2098a4}\index{it.unisa.diem.softeng.RiepilogoGiornata@{it.unisa.diem.softeng.RiepilogoGiornata}!getDocentiCoinvoltiOggi@{getDocentiCoinvoltiOggi}}
+\index{getDocentiCoinvoltiOggi@{getDocentiCoinvoltiOggi}!it.unisa.diem.softeng.RiepilogoGiornata@{it.unisa.diem.softeng.RiepilogoGiornata}}
+\doxysubsubsection{\texorpdfstring{getDocentiCoinvoltiOggi()}{getDocentiCoinvoltiOggi()}}
+{\footnotesize\ttfamily \label{a00584_add0f35414209766d0a57b9990c2098a4} 
+int it.\+unisa.\+diem.\+softeng.\+Riepilogo\+Giornata.\+get\+Docenti\+Coinvolti\+Oggi (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+quanti docenti diversi hanno almeno una prenotazione oggi 
+\end{DoxyReturn}
+\Hypertarget{a00584_a03293e0f0161482221e1e18a4c384874}\index{it.unisa.diem.softeng.RiepilogoGiornata@{it.unisa.diem.softeng.RiepilogoGiornata}!getNumeroAule@{getNumeroAule}}
+\index{getNumeroAule@{getNumeroAule}!it.unisa.diem.softeng.RiepilogoGiornata@{it.unisa.diem.softeng.RiepilogoGiornata}}
+\doxysubsubsection{\texorpdfstring{getNumeroAule()}{getNumeroAule()}}
+{\footnotesize\ttfamily \label{a00584_a03293e0f0161482221e1e18a4c384874} 
+int it.\+unisa.\+diem.\+softeng.\+Riepilogo\+Giornata.\+get\+Numero\+Aule (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+il numero di aule registrate 
+\end{DoxyReturn}
+\Hypertarget{a00584_a6251a1e1666f54aa66a3d86b317a07aa}\index{it.unisa.diem.softeng.RiepilogoGiornata@{it.unisa.diem.softeng.RiepilogoGiornata}!getNumeroPrenotazioniOggi@{getNumeroPrenotazioniOggi}}
+\index{getNumeroPrenotazioniOggi@{getNumeroPrenotazioniOggi}!it.unisa.diem.softeng.RiepilogoGiornata@{it.unisa.diem.softeng.RiepilogoGiornata}}
+\doxysubsubsection{\texorpdfstring{getNumeroPrenotazioniOggi()}{getNumeroPrenotazioniOggi()}}
+{\footnotesize\ttfamily \label{a00584_a6251a1e1666f54aa66a3d86b317a07aa} 
+int it.\+unisa.\+diem.\+softeng.\+Riepilogo\+Giornata.\+get\+Numero\+Prenotazioni\+Oggi (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+quante prenotazioni hanno un\textquotesingle{}occorrenza oggi 
+\end{DoxyReturn}
+\Hypertarget{a00584_a18e42a91cf8d81c1e272699349a82151}\index{it.unisa.diem.softeng.RiepilogoGiornata@{it.unisa.diem.softeng.RiepilogoGiornata}!getPercentualeDisponibilita@{getPercentualeDisponibilita}}
+\index{getPercentualeDisponibilita@{getPercentualeDisponibilita}!it.unisa.diem.softeng.RiepilogoGiornata@{it.unisa.diem.softeng.RiepilogoGiornata}}
+\doxysubsubsection{\texorpdfstring{getPercentualeDisponibilita()}{getPercentualeDisponibilita()}}
+{\footnotesize\ttfamily \label{a00584_a18e42a91cf8d81c1e272699349a82151} 
+int it.\+unisa.\+diem.\+softeng.\+Riepilogo\+Giornata.\+get\+Percentuale\+Disponibilita (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+percentuale di aule libere ora; 0 se non ci sono aule 
+\end{DoxyReturn}
+\Hypertarget{a00584_a5671e18c1c5eea1054416171a53d366f}\index{it.unisa.diem.softeng.RiepilogoGiornata@{it.unisa.diem.softeng.RiepilogoGiornata}!getPercentualeOccupazione@{getPercentualeOccupazione}}
+\index{getPercentualeOccupazione@{getPercentualeOccupazione}!it.unisa.diem.softeng.RiepilogoGiornata@{it.unisa.diem.softeng.RiepilogoGiornata}}
+\doxysubsubsection{\texorpdfstring{getPercentualeOccupazione()}{getPercentualeOccupazione()}}
+{\footnotesize\ttfamily \label{a00584_a5671e18c1c5eea1054416171a53d366f} 
+int it.\+unisa.\+diem.\+softeng.\+Riepilogo\+Giornata.\+get\+Percentuale\+Occupazione (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+percentuale di aule occupate ora, arrotondata, tra 0 e 100; 0 se non ci sono aule 
+\end{DoxyReturn}
+\Hypertarget{a00584_abf4e896a243c844d79b2d65fb650b6b6}\index{it.unisa.diem.softeng.RiepilogoGiornata@{it.unisa.diem.softeng.RiepilogoGiornata}!getPrenotazioniDiOggi@{getPrenotazioniDiOggi}}
+\index{getPrenotazioniDiOggi@{getPrenotazioniDiOggi}!it.unisa.diem.softeng.RiepilogoGiornata@{it.unisa.diem.softeng.RiepilogoGiornata}}
+\doxysubsubsection{\texorpdfstring{getPrenotazioniDiOggi()}{getPrenotazioniDiOggi()}}
+{\footnotesize\ttfamily \label{a00584_abf4e896a243c844d79b2d65fb650b6b6} 
+List$<$ \doxymbox{\hyperlink{a00255}{Prenotazione}} $>$ it.\+unisa.\+diem.\+softeng.\+Riepilogo\+Giornata.\+get\+Prenotazioni\+Di\+Oggi (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+le prenotazioni con un\textquotesingle{}occorrenza oggi, ordinate per ora di inizio e codice aula (non modificabile) 
+\end{DoxyReturn}
+\Hypertarget{a00584_a85ca5151d880876b3e5569445003b18f}\index{it.unisa.diem.softeng.RiepilogoGiornata@{it.unisa.diem.softeng.RiepilogoGiornata}!getVariazioneRispettoAIeri@{getVariazioneRispettoAIeri}}
+\index{getVariazioneRispettoAIeri@{getVariazioneRispettoAIeri}!it.unisa.diem.softeng.RiepilogoGiornata@{it.unisa.diem.softeng.RiepilogoGiornata}}
+\doxysubsubsection{\texorpdfstring{getVariazioneRispettoAIeri()}{getVariazioneRispettoAIeri()}}
+{\footnotesize\ttfamily \label{a00584_a85ca5151d880876b3e5569445003b18f} 
+int it.\+unisa.\+diem.\+softeng.\+Riepilogo\+Giornata.\+get\+Variazione\+Rispetto\+AIeri (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+prenotazioni di oggi meno prenotazioni di ieri (negativo se oggi sono meno) 
+\end{DoxyReturn}
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\doxymbox{\hyperlink{a00224}{Riepilogo\+Giornata.\+java}}\end{DoxyCompactItemize}

@@ -1,0 +1,471 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Form\+Prenotazione\+View}
+\hypertarget{a00440}{}\label{a00440}\index{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}}
+
+
+Classe che rappresenta la vista secondaria (View) per l\textquotesingle{}inserimento e la modifica di una prenotazione.  
+
+
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Form\+Prenotazione\+View:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=250pt]{a00438}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00440_acf2cc69a07b5c38330f00f9b69944314}{Form\+Prenotazione\+View}} ()
+\begin{DoxyCompactList}\small\item\em Costruttore che inizializza e organizza tutti i componenti grafici del modulo di prenotazione. \end{DoxyCompactList}\item 
+Parent \doxymbox{\hyperlink{a00440_a0679d79490852cfe95db3dd79b4fa579}{get\+Root}} ()
+\begin{DoxyCompactList}\small\item\em Getter del nodo radice della scena. \end{DoxyCompactList}\item 
+Boolean\+Property \doxymbox{\hyperlink{a00440_a4c3edde99c21f63b71b69961fc5fc5ce}{get\+Rb\+Ricorrente\+Selected\+Property}} ()
+\begin{DoxyCompactList}\small\item\em Getter della property relativa alla selezione del radio button rb\+Ricorrente. \end{DoxyCompactList}\item 
+Object\+Property$<$ \doxymbox{\hyperlink{a00520}{Aula}} $>$ \doxymbox{\hyperlink{a00440_adc90a1e2f193e711f1841a5d772756e0}{get\+Cb\+Aula\+Value\+Property}} ()
+\begin{DoxyCompactList}\small\item\em Getter della property relativa all\textquotesingle{}aula selezionata nella Combo\+Box cb\+Aula. \end{DoxyCompactList}\item 
+Object\+Property$<$ \doxymbox{\hyperlink{a00524}{Docente}} $>$ \doxymbox{\hyperlink{a00440_a9adcec88750cfee1fde46b11483ed585}{get\+Cb\+Docente\+Value\+Property}} ()
+\begin{DoxyCompactList}\small\item\em Getter della property relativa al docente selezionato nella Combo\+Box cb\+Docente. \end{DoxyCompactList}\item 
+Object\+Property$<$ \doxymbox{\hyperlink{a00436}{Tipo\+Attivita}} $>$ \doxymbox{\hyperlink{a00440_a32b7a0222b5e6162b46c24c07a04b968}{get\+Cb\+Tipo\+Attivita\+Value\+Property}} ()
+\begin{DoxyCompactList}\small\item\em Getter della property relativa al tipo di attività selezionato nella Combo\+Box cb\+Tipo\+Attivita. \end{DoxyCompactList}\item 
+String\+Property \doxymbox{\hyperlink{a00440_ac653380932a042a0ff968ad2a8a9e4dc}{get\+Tf\+Denominazione\+Text\+Property}} ()
+\begin{DoxyCompactList}\small\item\em Getter della property testuale relativa alla denominazione dell\textquotesingle{}attività. \end{DoxyCompactList}\item 
+Object\+Property$<$ Local\+Date $>$ \doxymbox{\hyperlink{a00440_a101ad79694a1288f763b9133f5ab4b39}{get\+Dp\+Data\+Inizio\+Value\+Property}} ()
+\begin{DoxyCompactList}\small\item\em Getter della property relativa alla data di inizio dell\textquotesingle{}attività. \end{DoxyCompactList}\item 
+Object\+Property$<$ Local\+Date $>$ \doxymbox{\hyperlink{a00440_a2601713335d721e98279fcd9892ecc86}{get\+Dp\+Data\+Termine\+Value\+Property}} ()
+\begin{DoxyCompactList}\small\item\em Getter della property relativa alla data di termine dell\textquotesingle{}attività. \end{DoxyCompactList}\item 
+String\+Property \doxymbox{\hyperlink{a00440_ab57b8271b83d915178330ae61de62e60}{get\+Tf\+Ora\+Inizio\+Text\+Property}} ()
+\begin{DoxyCompactList}\small\item\em Getter della property testuale relativa all\textquotesingle{}ora di inizio dell\textquotesingle{}attività. \end{DoxyCompactList}\item 
+String\+Property \doxymbox{\hyperlink{a00440_ac2b35f46f066933927e7ffa86688e1b8}{get\+Tf\+Ora\+Fine\+Text\+Property}} ()
+\begin{DoxyCompactList}\small\item\em Getter della property testuale relativa all\textquotesingle{}ora di fine dell\textquotesingle{}attività. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00440_a69476b60640032d14ca3209e59a6bc76}{bt\+Salva\+Set\+On\+Action}} (Event\+Handler$<$ Action\+Event $>$ e)
+\begin{DoxyCompactList}\small\item\em Associa un handler all\textquotesingle{}evento di click sul pulsante Salva. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00440_a1f27ac68d0f15907caf430a9d14774a1}{bt\+Annulla\+Set\+On\+Action}} (Event\+Handler$<$ Action\+Event $>$ e)
+\begin{DoxyCompactList}\small\item\em Associa un handler all\textquotesingle{}evento di click sul pulsante Annulla. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00440_a75869a209cb5ecad0e39c14435b0e702}{bt\+Salva\+Set\+Disable\+Property}} (Observable\+Value$<$ Boolean $>$ boolean\+Observable)
+\begin{DoxyCompactList}\small\item\em Collega la proprietà di disabilitazione del pulsante Salva a un valore booleano osservabile. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00440_a4fb5d868adfbedb29f7f92441c074f58}{dp\+Data\+Termine\+Set\+Disable\+Property}} (Observable\+Value$<$ Boolean $>$ boolean\+Observable)
+\begin{DoxyCompactList}\small\item\em Collega la proprietà di disabilitazione del Date\+Picker dp\+Data\+Termine a un valore booleano osservabile. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00440_ab935d3dcbd8e8354e1e632f15dd22f8a}{set\+Aule}} (Collection$<$ \doxymbox{\hyperlink{a00520}{Aula}} $>$ aule)
+\begin{DoxyCompactList}\small\item\em Popola la Combo\+Box delle aule con la collezione fornita. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00440_a665e355bb189cfd048be29289bbfd2aa}{set\+Docenti}} (Collection$<$ \doxymbox{\hyperlink{a00524}{Docente}} $>$ docenti)
+\begin{DoxyCompactList}\small\item\em Popola la Combo\+Box dei docenti con la collezione fornita. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00440_a958dd704c744ec032870eca2485640d7}{set\+Campi\+Modificabili}} (boolean natura, boolean data\+Inizio)
+\begin{DoxyCompactList}\small\item\em Blocca o abilita i campi non modificabili in modalità modifica (UI-\/4). \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00440_a75ce05b30043fb1e6e893ac62a209db3}{chiudi}} ()
+\begin{DoxyCompactList}\small\item\em Chiude la schermata corrente senza salvate le operazioni in corso. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Classe che rappresenta la vista secondaria (View) per l\textquotesingle{}inserimento e la modifica di una prenotazione. 
+
+Espone le property dei campi del form, i setter per gli eventi e i binding dei controlli, nonché i metodi di popolamento, blocco campi e pulizia del modulo. \begin{DoxyInvariant}{Invariante}
+root != null \&\& central\+Pane != null 
+\end{DoxyInvariant}
+\begin{DoxySeeAlso}{Si veda anche}
+UI-\/1 
+
+UI-\/4 
+
+IF-\/3.\+1 
+
+IF-\/3.\+2 
+
+IF-\/3.\+3 
+
+DF-\/19 
+\end{DoxySeeAlso}
+\begin{DoxyAuthor}{Autore}
+Andrea Ubaldo Buscetto 
+\end{DoxyAuthor}
+
+
+\label{a00440_doc-constructors}
+\Hypertarget{a00440_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00440_acf2cc69a07b5c38330f00f9b69944314}\index{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}!FormPrenotazioneView@{FormPrenotazioneView}}
+\index{FormPrenotazioneView@{FormPrenotazioneView}!it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{FormPrenotazioneView()}{FormPrenotazioneView()}}
+{\footnotesize\ttfamily \label{a00440_acf2cc69a07b5c38330f00f9b69944314} 
+it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Form\+Prenotazione\+View.\+Form\+Prenotazione\+View (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Costruttore che inizializza e organizza tutti i componenti grafici del modulo di prenotazione. 
+
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Viene creata un\textquotesingle{}istanza della vista con il layout inizializzato. La vista è correttamente organizzata. 
+\end{DoxyPostcond}
+
+
+\label{a00440_doc-func-members}
+\Hypertarget{a00440_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00440_a1f27ac68d0f15907caf430a9d14774a1}\index{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}!btAnnullaSetOnAction@{btAnnullaSetOnAction}}
+\index{btAnnullaSetOnAction@{btAnnullaSetOnAction}!it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{btAnnullaSetOnAction()}{btAnnullaSetOnAction()}}
+{\footnotesize\ttfamily \label{a00440_a1f27ac68d0f15907caf430a9d14774a1} 
+void it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Form\+Prenotazione\+View.\+bt\+Annulla\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+
+
+Associa un handler all\textquotesingle{}evento di click sul pulsante Annulla. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em e} & Handler dell\textquotesingle{}evento Action\+Event. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+e != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Il comportamento specificato viene associato al pulsante bt\+Annulla. 
+\end{DoxyPostcond}
+\Hypertarget{a00440_a75869a209cb5ecad0e39c14435b0e702}\index{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}!btSalvaSetDisableProperty@{btSalvaSetDisableProperty}}
+\index{btSalvaSetDisableProperty@{btSalvaSetDisableProperty}!it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{btSalvaSetDisableProperty()}{btSalvaSetDisableProperty()}}
+{\footnotesize\ttfamily \label{a00440_a75869a209cb5ecad0e39c14435b0e702} 
+void it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Form\+Prenotazione\+View.\+bt\+Salva\+Set\+Disable\+Property (\begin{DoxyParamCaption}\item[{Observable\+Value$<$ Boolean $>$}]{boolean\+Observable}{}\end{DoxyParamCaption})}
+
+
+
+Collega la proprietà di disabilitazione del pulsante Salva a un valore booleano osservabile. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em boolean\+Observable} & Valore booleano osservabile che controlla la disabilitazione di bt\+Salva. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+boolean\+Observable != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+La disable\+Property di bt\+Salva è vincolata a boolean\+Observable. 
+\end{DoxyPostcond}
+\Hypertarget{a00440_a69476b60640032d14ca3209e59a6bc76}\index{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}!btSalvaSetOnAction@{btSalvaSetOnAction}}
+\index{btSalvaSetOnAction@{btSalvaSetOnAction}!it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{btSalvaSetOnAction()}{btSalvaSetOnAction()}}
+{\footnotesize\ttfamily \label{a00440_a69476b60640032d14ca3209e59a6bc76} 
+void it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Form\+Prenotazione\+View.\+bt\+Salva\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+
+
+Associa un handler all\textquotesingle{}evento di click sul pulsante Salva. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em e} & Handler dell\textquotesingle{}evento Action\+Event. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+e != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Il comportamento specificato viene associato al pulsante bt\+Salva. 
+\end{DoxyPostcond}
+\Hypertarget{a00440_a75ce05b30043fb1e6e893ac62a209db3}\index{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}!chiudi@{chiudi}}
+\index{chiudi@{chiudi}!it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{chiudi()}{chiudi()}}
+{\footnotesize\ttfamily \label{a00440_a75ce05b30043fb1e6e893ac62a209db3} 
+void it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Form\+Prenotazione\+View.\+chiudi (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Chiude la schermata corrente senza salvate le operazioni in corso. 
+
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+La schermata corrente è stata chiusa. 
+\end{DoxyPostcond}
+\Hypertarget{a00440_a4fb5d868adfbedb29f7f92441c074f58}\index{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}!dpDataTermineSetDisableProperty@{dpDataTermineSetDisableProperty}}
+\index{dpDataTermineSetDisableProperty@{dpDataTermineSetDisableProperty}!it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{dpDataTermineSetDisableProperty()}{dpDataTermineSetDisableProperty()}}
+{\footnotesize\ttfamily \label{a00440_a4fb5d868adfbedb29f7f92441c074f58} 
+void it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Form\+Prenotazione\+View.\+dp\+Data\+Termine\+Set\+Disable\+Property (\begin{DoxyParamCaption}\item[{Observable\+Value$<$ Boolean $>$}]{boolean\+Observable}{}\end{DoxyParamCaption})}
+
+
+
+Collega la proprietà di disabilitazione del Date\+Picker dp\+Data\+Termine a un valore booleano osservabile. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em boolean\+Observable} & Valore booleano osservabile che controlla la disabilitazione di dp\+Data\+Termine. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+boolean\+Observable != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+La disable\+Property di dp\+Data\+Termine è vincolata a boolean\+Observable. 
+\end{DoxyPostcond}
+\Hypertarget{a00440_adc90a1e2f193e711f1841a5d772756e0}\index{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}!getCbAulaValueProperty@{getCbAulaValueProperty}}
+\index{getCbAulaValueProperty@{getCbAulaValueProperty}!it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{getCbAulaValueProperty()}{getCbAulaValueProperty()}}
+{\footnotesize\ttfamily \label{a00440_adc90a1e2f193e711f1841a5d772756e0} 
+Object\+Property$<$ \doxymbox{\hyperlink{a00520}{Aula}} $>$ it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Form\+Prenotazione\+View.\+get\+Cb\+Aula\+Value\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter della property relativa all\textquotesingle{}aula selezionata nella Combo\+Box cb\+Aula. 
+
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato della vista non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+Proprietà associata a cb\+Aula. 
+\end{DoxyReturn}
+\Hypertarget{a00440_a9adcec88750cfee1fde46b11483ed585}\index{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}!getCbDocenteValueProperty@{getCbDocenteValueProperty}}
+\index{getCbDocenteValueProperty@{getCbDocenteValueProperty}!it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{getCbDocenteValueProperty()}{getCbDocenteValueProperty()}}
+{\footnotesize\ttfamily \label{a00440_a9adcec88750cfee1fde46b11483ed585} 
+Object\+Property$<$ \doxymbox{\hyperlink{a00524}{Docente}} $>$ it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Form\+Prenotazione\+View.\+get\+Cb\+Docente\+Value\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter della property relativa al docente selezionato nella Combo\+Box cb\+Docente. 
+
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato della vista non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+Proprietà associata a cb\+Docente. 
+\end{DoxyReturn}
+\Hypertarget{a00440_a32b7a0222b5e6162b46c24c07a04b968}\index{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}!getCbTipoAttivitaValueProperty@{getCbTipoAttivitaValueProperty}}
+\index{getCbTipoAttivitaValueProperty@{getCbTipoAttivitaValueProperty}!it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{getCbTipoAttivitaValueProperty()}{getCbTipoAttivitaValueProperty()}}
+{\footnotesize\ttfamily \label{a00440_a32b7a0222b5e6162b46c24c07a04b968} 
+Object\+Property$<$ \doxymbox{\hyperlink{a00436}{Tipo\+Attivita}} $>$ it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Form\+Prenotazione\+View.\+get\+Cb\+Tipo\+Attivita\+Value\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter della property relativa al tipo di attività selezionato nella Combo\+Box cb\+Tipo\+Attivita. 
+
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato della vista non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+Proprietà associata a cb\+Tipo\+Attivita. 
+\end{DoxyReturn}
+\Hypertarget{a00440_a101ad79694a1288f763b9133f5ab4b39}\index{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}!getDpDataInizioValueProperty@{getDpDataInizioValueProperty}}
+\index{getDpDataInizioValueProperty@{getDpDataInizioValueProperty}!it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{getDpDataInizioValueProperty()}{getDpDataInizioValueProperty()}}
+{\footnotesize\ttfamily \label{a00440_a101ad79694a1288f763b9133f5ab4b39} 
+Object\+Property$<$ Local\+Date $>$ it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Form\+Prenotazione\+View.\+get\+Dp\+Data\+Inizio\+Value\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter della property relativa alla data di inizio dell\textquotesingle{}attività. 
+
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato della vista non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+Property associata al Date\+Picker dp\+Data\+Inizio. 
+\end{DoxyReturn}
+\Hypertarget{a00440_a2601713335d721e98279fcd9892ecc86}\index{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}!getDpDataTermineValueProperty@{getDpDataTermineValueProperty}}
+\index{getDpDataTermineValueProperty@{getDpDataTermineValueProperty}!it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{getDpDataTermineValueProperty()}{getDpDataTermineValueProperty()}}
+{\footnotesize\ttfamily \label{a00440_a2601713335d721e98279fcd9892ecc86} 
+Object\+Property$<$ Local\+Date $>$ it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Form\+Prenotazione\+View.\+get\+Dp\+Data\+Termine\+Value\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter della property relativa alla data di termine dell\textquotesingle{}attività. 
+
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato della vista non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+Property associata al Date\+Picker dp\+Data\+Termine. 
+\end{DoxyReturn}
+\Hypertarget{a00440_a4c3edde99c21f63b71b69961fc5fc5ce}\index{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}!getRbRicorrenteSelectedProperty@{getRbRicorrenteSelectedProperty}}
+\index{getRbRicorrenteSelectedProperty@{getRbRicorrenteSelectedProperty}!it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{getRbRicorrenteSelectedProperty()}{getRbRicorrenteSelectedProperty()}}
+{\footnotesize\ttfamily \label{a00440_a4c3edde99c21f63b71b69961fc5fc5ce} 
+Boolean\+Property it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Form\+Prenotazione\+View.\+get\+Rb\+Ricorrente\+Selected\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter della property relativa alla selezione del radio button rb\+Ricorrente. 
+
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato della vista non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+Boolean\+Property associata a rb\+Ricorrente. 
+\end{DoxyReturn}
+\Hypertarget{a00440_a0679d79490852cfe95db3dd79b4fa579}\index{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}!getRoot@{getRoot}}
+\index{getRoot@{getRoot}!it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{getRoot()}{getRoot()}}
+{\footnotesize\ttfamily \label{a00440_a0679d79490852cfe95db3dd79b4fa579} 
+Parent it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Form\+Prenotazione\+View.\+get\+Root (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter del nodo radice della scena. 
+
+La restituzione avviene come Parent per nascondere all\textquotesingle{}esterno l\textquotesingle{}implementazione della view. \begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato della vista non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+Nodo radice Parent della vista. 
+\end{DoxyReturn}
+\Hypertarget{a00440_ac653380932a042a0ff968ad2a8a9e4dc}\index{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}!getTfDenominazioneTextProperty@{getTfDenominazioneTextProperty}}
+\index{getTfDenominazioneTextProperty@{getTfDenominazioneTextProperty}!it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{getTfDenominazioneTextProperty()}{getTfDenominazioneTextProperty()}}
+{\footnotesize\ttfamily \label{a00440_ac653380932a042a0ff968ad2a8a9e4dc} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Form\+Prenotazione\+View.\+get\+Tf\+Denominazione\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter della property testuale relativa alla denominazione dell\textquotesingle{}attività. 
+
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato della vista non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+String\+Property associata al campo tf\+Denominazione. 
+\end{DoxyReturn}
+\Hypertarget{a00440_ac2b35f46f066933927e7ffa86688e1b8}\index{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}!getTfOraFineTextProperty@{getTfOraFineTextProperty}}
+\index{getTfOraFineTextProperty@{getTfOraFineTextProperty}!it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{getTfOraFineTextProperty()}{getTfOraFineTextProperty()}}
+{\footnotesize\ttfamily \label{a00440_ac2b35f46f066933927e7ffa86688e1b8} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Form\+Prenotazione\+View.\+get\+Tf\+Ora\+Fine\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter della property testuale relativa all\textquotesingle{}ora di fine dell\textquotesingle{}attività. 
+
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato della vista non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+String\+Property associata al campo tf\+Ora\+Fine. 
+\end{DoxyReturn}
+\Hypertarget{a00440_ab57b8271b83d915178330ae61de62e60}\index{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}!getTfOraInizioTextProperty@{getTfOraInizioTextProperty}}
+\index{getTfOraInizioTextProperty@{getTfOraInizioTextProperty}!it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{getTfOraInizioTextProperty()}{getTfOraInizioTextProperty()}}
+{\footnotesize\ttfamily \label{a00440_ab57b8271b83d915178330ae61de62e60} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Form\+Prenotazione\+View.\+get\+Tf\+Ora\+Inizio\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter della property testuale relativa all\textquotesingle{}ora di inizio dell\textquotesingle{}attività. 
+
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato della vista non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+String\+Property associata al campo tf\+Ora\+Inizio. 
+\end{DoxyReturn}
+\Hypertarget{a00440_ab935d3dcbd8e8354e1e632f15dd22f8a}\index{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}!setAule@{setAule}}
+\index{setAule@{setAule}!it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{setAule()}{setAule()}}
+{\footnotesize\ttfamily \label{a00440_ab935d3dcbd8e8354e1e632f15dd22f8a} 
+void it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Form\+Prenotazione\+View.\+set\+Aule (\begin{DoxyParamCaption}\item[{Collection$<$ \doxymbox{\hyperlink{a00520}{Aula}} $>$}]{aule}{}\end{DoxyParamCaption})}
+
+
+
+Popola la Combo\+Box delle aule con la collezione fornita. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em aule} & Collezione di aule disponibili. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+aule != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+La Combo\+Box cb\+Aula contiene gli elementi forniti in input. 
+\end{DoxyPostcond}
+\Hypertarget{a00440_a958dd704c744ec032870eca2485640d7}\index{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}!setCampiModificabili@{setCampiModificabili}}
+\index{setCampiModificabili@{setCampiModificabili}!it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{setCampiModificabili()}{setCampiModificabili()}}
+{\footnotesize\ttfamily \label{a00440_a958dd704c744ec032870eca2485640d7} 
+void it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Form\+Prenotazione\+View.\+set\+Campi\+Modificabili (\begin{DoxyParamCaption}\item[{boolean}]{natura}{, }\item[{boolean}]{data\+Inizio}{}\end{DoxyParamCaption})}
+
+
+
+Blocca o abilita i campi non modificabili in modalità modifica (UI-\/4). 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em natura} & true se è consentito modificare la natura (singola/\+ricorrente) della prenotazione, false altrimenti. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em data\+Inizio} & true se è consentito modificare la data di inizio, false altrimenti. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+Nessuna. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato di modificabilità dei campi relativi alla natura e alla data di inizio è aggiornato. 
+\end{DoxyPostcond}
+\begin{DoxySeeAlso}{Si veda anche}
+UI-\/4 
+\end{DoxySeeAlso}
+\Hypertarget{a00440_a665e355bb189cfd048be29289bbfd2aa}\index{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}!setDocenti@{setDocenti}}
+\index{setDocenti@{setDocenti}!it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView@{it.unisa.diem.softeng.PrenotazioneView.FormPrenotazioneView}}
+\doxysubsubsection{\texorpdfstring{setDocenti()}{setDocenti()}}
+{\footnotesize\ttfamily \label{a00440_a665e355bb189cfd048be29289bbfd2aa} 
+void it.\+unisa.\+diem.\+softeng.\+Prenotazione\+View.\+Form\+Prenotazione\+View.\+set\+Docenti (\begin{DoxyParamCaption}\item[{Collection$<$ \doxymbox{\hyperlink{a00524}{Docente}} $>$}]{docenti}{}\end{DoxyParamCaption})}
+
+
+
+Popola la Combo\+Box dei docenti con la collezione fornita. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em docenti} & Collezione di docenti disponibili. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+docenti != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+La Combo\+Box cb\+Docente contiene gli elementi forniti in input. 
+\end{DoxyPostcond}
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\+\+Prenotazione\+View/\doxymbox{\hyperlink{a00212}{Form\+Prenotazione\+View.\+java}}\end{DoxyCompactItemize}

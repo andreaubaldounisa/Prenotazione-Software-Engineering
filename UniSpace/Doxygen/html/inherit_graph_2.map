@@ -1,0 +1,9 @@
+<map id="Grafico della gerarchia delle classi" name="Grafico della gerarchia delle classi">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,47,97,73"/>
+<area shape="rect" id="Node000001" href="$a00420.html" title="Classe astratta che rappresenta il prototipo di una prenotazione." alt="" coords="145,39,371,81"/>
+<area shape="poly" id="edge3_Node000000_Node000001" title=" " alt="" coords="112,57,147,59,142,61,113,63"/>
+<area shape="rect" id="Node000002" href="$a00424.html" title="Specializzazione di Prenotazione: rappresenta una serie di prenotazioni con cadenza settimanale." alt="" coords="419,5,645,48"/>
+<area shape="poly" id="edge4_Node000001_Node000002" title=" " alt="" coords="386,42,421,40,416,41,387,47"/>
+<area shape="rect" id="Node000003" href="$a00428.html" title="Specializzazione di Prenotazione: rappresenta una prenotazione valida una tantum (IF&#45;3...." alt="" coords="419,72,645,115"/>
+<area shape="poly" id="edge5_Node000001_Node000003" title=" " alt="" coords="387,73,421,80,416,80,387,78"/>
+</map>

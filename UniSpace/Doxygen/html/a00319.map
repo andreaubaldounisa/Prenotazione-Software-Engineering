@@ -1,0 +1,5 @@
+<map id="it.unisa.diem.softeng.Eccezioni.PrenotazionePassataException" name="it.unisa.diem.softeng.Eccezioni.PrenotazionePassataException">
+<area shape="rect" id="Node000001" title="Eccezione sollevata quando si tenta di modificare o cancellare prenotazioni già passate." alt="" coords="5,123,219,229"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="54,5,171,75"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="114,87,115,124,110,122,111,92"/>
+</map>

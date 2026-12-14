@@ -1,0 +1,96 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Controller.\+Prenotazione\+Controller}
+\hypertarget{a00276}{}\label{a00276}\index{it.unisa.diem.softeng.Controller.PrenotazioneController@{it.unisa.diem.softeng.Controller.PrenotazioneController}}
+
+
+\doxylink{a00249}{Controller} per scena \doxylink{a00256}{Prenotazione\+View}.  
+
+
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Controller.\+Prenotazione\+Controller:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=227pt]{a00274}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Composti}
+\begin{DoxyCompactItemize}
+\item 
+interface \doxymbox{\hyperlink{a00280}{Operazione}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00276_a547ad44e01645ddbc537d06a9c40b05f}{Prenotazione\+Controller}} (\doxymbox{\hyperlink{a00256}{Prenotazione\+View}} view, \doxymbox{\hyperlink{a00412}{Registro\+Prenotazioni}} model, \doxymbox{\hyperlink{a00332}{Archivio\+Aule}} aule, \doxymbox{\hyperlink{a00336}{Archivio\+Docenti}} docenti, \doxymbox{\hyperlink{a00376}{Notificatore}} notificatore)
+\begin{DoxyCompactList}\small\item\em Costruttore con parametri. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+\doxylink{a00249}{Controller} per scena \doxylink{a00256}{Prenotazione\+View}. 
+
+\begin{DoxyInvariant}{Invariante}
+view != null \&\& model != null \&\& aule != null \&\& docenti != null \&\& notificatore != null \&\& righe != null 
+\end{DoxyInvariant}
+\begin{DoxySeeAlso}{Si veda anche}
+IF-\/3.\+4 
+
+IF-\/3.\+5 
+
+IF-\/3.\+6 
+
+IF-\/3.\+7 
+
+IF-\/3.\+8 
+
+IF-\/3.\+9 
+
+NFC-\/25 
+
+NFC-\/26 
+
+UI-\/10 
+\end{DoxySeeAlso}
+\begin{DoxyAuthor}{Autore}
+Andrea Ubaldo Buscetto 
+\end{DoxyAuthor}
+
+
+\label{a00276_doc-constructors}
+\Hypertarget{a00276_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00276_a547ad44e01645ddbc537d06a9c40b05f}\index{it.unisa.diem.softeng.Controller.PrenotazioneController@{it.unisa.diem.softeng.Controller.PrenotazioneController}!PrenotazioneController@{PrenotazioneController}}
+\index{PrenotazioneController@{PrenotazioneController}!it.unisa.diem.softeng.Controller.PrenotazioneController@{it.unisa.diem.softeng.Controller.PrenotazioneController}}
+\doxysubsubsection{\texorpdfstring{PrenotazioneController()}{PrenotazioneController()}}
+{\footnotesize\ttfamily \label{a00276_a547ad44e01645ddbc537d06a9c40b05f} 
+it.\+unisa.\+diem.\+softeng.\+Controller.\+Prenotazione\+Controller.\+Prenotazione\+Controller (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00256}{Prenotazione\+View}}}]{view}{, }\item[{\doxymbox{\hyperlink{a00412}{Registro\+Prenotazioni}}}]{model}{, }\item[{\doxymbox{\hyperlink{a00332}{Archivio\+Aule}}}]{aule}{, }\item[{\doxymbox{\hyperlink{a00336}{Archivio\+Docenti}}}]{docenti}{, }\item[{\doxymbox{\hyperlink{a00376}{Notificatore}}}]{notificatore}{}\end{DoxyParamCaption})}
+
+
+
+Costruttore con parametri. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em view} & Vista principale delle prenotazioni. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em model} & Registro centrale delle prenotazioni. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em aule} & \doxylink{a00400}{Archivio} delle aule. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em docenti} & \doxylink{a00400}{Archivio} dei docenti. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em notificatore} & Per l\textquotesingle{}invio delle ricevute. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+view != null \&\& model != null \&\& aule != null \&\& docenti != null \&\& notificatore != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+L\textquotesingle{}istanza è inizializzata con i riferimenti indicati, i binding sono attivi e la tabella è popolata con quanto contenuto nella lista osservabile. 
+\end{DoxyPostcond}
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\+\+Controller/\doxymbox{\hyperlink{a00038}{Prenotazione\+Controller.\+java}}\end{DoxyCompactItemize}

@@ -1,0 +1,124 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtro\+Data\+Inizio}
+\hypertarget{a00348}{}\label{a00348}\index{it.unisa.diem.softeng.Filtri.FiltroDataInizio@{it.unisa.diem.softeng.Filtri.FiltroDataInizio}}
+
+
+Implementa un criterio di ricerca basato sulla data di inizio della prenotazione (cfr.  
+
+
+
+
+Diagramma delle classi per it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtro\+Data\+Inizio
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=204pt]{a00347}
+\end{center}
+\end{figure}
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtro\+Data\+Inizio:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=204pt]{a00346}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00348_a6d83ed5fc160cb14abf4b62ff85ed24e}{Filtro\+Data\+Inizio}} (Local\+Date data\+Inizio)
+\begin{DoxyCompactList}\small\item\em Costruttore con parametro per inizializzare il filtro sulla data di inizio. \end{DoxyCompactList}\item 
+boolean \doxymbox{\hyperlink{a00348_add1839e8ecf26a45c525463dcae7548a}{check\+Filter}} (\doxymbox{\hyperlink{a00255}{Prenotazione}} p)
+\begin{DoxyCompactList}\small\item\em Verifica se la data di inizio della prenotazione coincide (secondo equals()) con quella del filtro. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Implementa un criterio di ricerca basato sulla data di inizio della prenotazione (cfr. 
+
+IF-\/3.\+8). \begin{DoxyInvariant}{Invariante}
+data\+Inizio != null 
+\end{DoxyInvariant}
+\begin{DoxySeeAlso}{Si veda anche}
+\doxylink{a00528}{Filtrabile} 
+
+IF-\/3.\+8 
+\end{DoxySeeAlso}
+\begin{DoxyAuthor}{Autore}
+Andrea Ubaldo Buscetto 
+\end{DoxyAuthor}
+
+
+\label{a00348_doc-constructors}
+\Hypertarget{a00348_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00348_a6d83ed5fc160cb14abf4b62ff85ed24e}\index{it.unisa.diem.softeng.Filtri.FiltroDataInizio@{it.unisa.diem.softeng.Filtri.FiltroDataInizio}!FiltroDataInizio@{FiltroDataInizio}}
+\index{FiltroDataInizio@{FiltroDataInizio}!it.unisa.diem.softeng.Filtri.FiltroDataInizio@{it.unisa.diem.softeng.Filtri.FiltroDataInizio}}
+\doxysubsubsection{\texorpdfstring{FiltroDataInizio()}{FiltroDataInizio()}}
+{\footnotesize\ttfamily \label{a00348_a6d83ed5fc160cb14abf4b62ff85ed24e} 
+it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtro\+Data\+Inizio.\+Filtro\+Data\+Inizio (\begin{DoxyParamCaption}\item[{Local\+Date}]{data\+Inizio}{}\end{DoxyParamCaption})}
+
+
+
+Costruttore con parametro per inizializzare il filtro sulla data di inizio. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em data\+Inizio} & Data di inizio rispetto alla quale filtrare le prenotazioni. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+data\+Inizio != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Viene creata ed inizializzata un\textquotesingle{}istanza della classe. L\textquotesingle{}attributo viene valorizzato con la data di inizio indicata in input. 
+\end{DoxyPostcond}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em Illegal\+Argument\+Exception} & Se l\textquotesingle{}argomento in input non verifica le precondizioni. \\
+\hline
+\end{DoxyExceptions}
+
+
+\label{a00348_doc-func-members}
+\Hypertarget{a00348_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00348_add1839e8ecf26a45c525463dcae7548a}\index{it.unisa.diem.softeng.Filtri.FiltroDataInizio@{it.unisa.diem.softeng.Filtri.FiltroDataInizio}!checkFilter@{checkFilter}}
+\index{checkFilter@{checkFilter}!it.unisa.diem.softeng.Filtri.FiltroDataInizio@{it.unisa.diem.softeng.Filtri.FiltroDataInizio}}
+\doxysubsubsection{\texorpdfstring{checkFilter()}{checkFilter()}}
+{\footnotesize\ttfamily \label{a00348_add1839e8ecf26a45c525463dcae7548a} 
+boolean it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtro\+Data\+Inizio.\+check\+Filter (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00255}{Prenotazione}}}]{p}{}\end{DoxyParamCaption})}
+
+
+
+Verifica se la data di inizio della prenotazione coincide (secondo equals()) con quella del filtro. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em p} & \doxylink{a00255}{Prenotazione} da valutare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+p != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato dell\textquotesingle{}oggetto ricevuto in input come parametro non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+true se p.\+get\+Data\+Inizio().equals(this.\+data\+Inizio) == true; false altrimenti. 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em Illegal\+Argument\+Exception} & Se la prenotazione non verifica le precondizioni. \\
+\hline
+\end{DoxyExceptions}
+
+
+Implementa \doxymbox{\hyperlink{a00528_a4146962cab8db3e008e5260de6a8a3f6}{it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtrabile}}.
+
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\+\+Filtri/\doxymbox{\hyperlink{a00110}{Filtro\+Data\+Inizio.\+java}}\end{DoxyCompactItemize}

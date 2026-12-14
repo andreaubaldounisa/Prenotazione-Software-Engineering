@@ -1,0 +1,164 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Persistenza.\+Archivio\+Prenotazioni\+File}
+\hypertarget{a00404}{}\label{a00404}\index{it.unisa.diem.softeng.Persistenza.ArchivioPrenotazioniFile@{it.unisa.diem.softeng.Persistenza.ArchivioPrenotazioniFile}}
+
+
+Implementa le operazioni di persistenza delle prenotazioni su file (cfr.  
+
+
+
+
+Diagramma delle classi per it.\+unisa.\+diem.\+softeng.\+Persistenza.\+Archivio\+Prenotazioni\+File
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=237pt]{a00403}
+\end{center}
+\end{figure}
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Persistenza.\+Archivio\+Prenotazioni\+File:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=237pt]{a00402}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00404_ac9392ce565eda55b18dc7c78ff861a83}{Archivio\+Prenotazioni\+File}} (File file\+Archivio, \doxymbox{\hyperlink{a00332}{Archivio\+Aule}} archivio\+Aule, \doxymbox{\hyperlink{a00336}{Archivio\+Docenti}} archivio\+Docenti)  throws Illegal\+Argument\+Exception     
+\begin{DoxyCompactList}\small\item\em Costruttore con parametri per inizializzare l\textquotesingle{}archivio su file. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00404_a84762b424340c9227f8abb31dc51d59b}{salva}} (Set$<$ \doxymbox{\hyperlink{a00420}{Prenotazione}} $>$ dati)  throws \doxymbox{\hyperlink{a00296}{Archivio\+Exception}}, Illegal\+Argument\+Exception     
+\begin{DoxyCompactList}\small\item\em Memorizza su file l\textquotesingle{}insieme delle prenotazioni in codifica UTF-\/8. \end{DoxyCompactList}\item 
+Set$<$ \doxymbox{\hyperlink{a00420}{Prenotazione}} $>$ \doxymbox{\hyperlink{a00404_a67916a4459e636994ede8eea8d14c484}{carica}} ()  throws \doxymbox{\hyperlink{a00296}{Archivio\+Exception}}     
+\begin{DoxyCompactList}\small\item\em Ricostruisce e restituisce l\textquotesingle{}insieme delle prenotazioni salvate su file. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Membri pubblici ereditati da \doxymbox{\hyperlink{a00400}{it.\+unisa.\+diem.\+softeng.\+Persistenza.\+Archivio$<$ Set$<$ Prenotazione $>$ $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{a00400_abaf8c38f478f51492d75b3aa5711a3fb}{salva}} (T dati)  throws \doxymbox{\hyperlink{a00296}{Archivio\+Exception}}
+\begin{DoxyCompactList}\small\item\em Salva persistentemente i dati ricevuti in input. \end{DoxyCompactList}\item 
+T \doxymbox{\hyperlink{a00400_ae21572dbe7ce5aa6cdd70d3e69b3605b}{carica}} ()  throws \doxymbox{\hyperlink{a00296}{Archivio\+Exception}}
+\begin{DoxyCompactList}\small\item\em Carica e restituisce i dati precedentemente salvati. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Implementa le operazioni di persistenza delle prenotazioni su file (cfr. 
+
+DF-\/17). Garantisce salvataggio immediato (NFC-\/16), assenza di effetti parziali in caso di errore (NFC-\/17), copia di sicurezza del file precedente (NFC-\/20) e codifica UTF-\/8 (NFC-\/21). \begin{DoxyInvariant}{Invariante}
+file\+Archivio != null \&\& archivio\+Aule != null \&\& archivio\+Docenti != null 
+\end{DoxyInvariant}
+\begin{DoxySeeAlso}{Si veda anche}
+DF-\/17 
+
+NFC-\/14 
+
+NFC-\/16 
+
+NFC-\/17 
+
+NFC-\/19 
+
+NFC-\/20 
+\end{DoxySeeAlso}
+\begin{DoxyAuthor}{Autore}
+Andrea Ubaldo Buscetto 
+\end{DoxyAuthor}
+
+
+\label{a00404_doc-constructors}
+\Hypertarget{a00404_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00404_ac9392ce565eda55b18dc7c78ff861a83}\index{it.unisa.diem.softeng.Persistenza.ArchivioPrenotazioniFile@{it.unisa.diem.softeng.Persistenza.ArchivioPrenotazioniFile}!ArchivioPrenotazioniFile@{ArchivioPrenotazioniFile}}
+\index{ArchivioPrenotazioniFile@{ArchivioPrenotazioniFile}!it.unisa.diem.softeng.Persistenza.ArchivioPrenotazioniFile@{it.unisa.diem.softeng.Persistenza.ArchivioPrenotazioniFile}}
+\doxysubsubsection{\texorpdfstring{ArchivioPrenotazioniFile()}{ArchivioPrenotazioniFile()}}
+{\footnotesize\ttfamily \label{a00404_ac9392ce565eda55b18dc7c78ff861a83} 
+it.\+unisa.\+diem.\+softeng.\+Persistenza.\+Archivio\+Prenotazioni\+File.\+Archivio\+Prenotazioni\+File (\begin{DoxyParamCaption}\item[{File}]{file\+Archivio}{, }\item[{\doxymbox{\hyperlink{a00332}{Archivio\+Aule}}}]{archivio\+Aule}{, }\item[{\doxymbox{\hyperlink{a00336}{Archivio\+Docenti}}}]{archivio\+Docenti}{}\end{DoxyParamCaption}) throws Illegal\+Argument\+Exception}
+
+
+
+Costruttore con parametri per inizializzare l\textquotesingle{}archivio su file. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em file\+Archivio} & File utilizzato per la memorizzazione delle prenotazioni. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em archivio\+Aule} & \doxylink{a00400}{Archivio} di riferimento per le aule. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em archivio\+Docenti} & \doxylink{a00400}{Archivio} di riferimento per i docenti. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+file\+Archivio != null \&\& archivio\+Aule != null \&\& archivio\+Docenti != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+L\textquotesingle{}istanza è inizializzata con il file e gli archivi di riferimento indicati. 
+\end{DoxyPostcond}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em Illegal\+Argument\+Exception} & Se le precondizioni non sono verificate. \\
+\hline
+\end{DoxyExceptions}
+
+
+\label{a00404_doc-func-members}
+\Hypertarget{a00404_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00404_a67916a4459e636994ede8eea8d14c484}\index{it.unisa.diem.softeng.Persistenza.ArchivioPrenotazioniFile@{it.unisa.diem.softeng.Persistenza.ArchivioPrenotazioniFile}!carica@{carica}}
+\index{carica@{carica}!it.unisa.diem.softeng.Persistenza.ArchivioPrenotazioniFile@{it.unisa.diem.softeng.Persistenza.ArchivioPrenotazioniFile}}
+\doxysubsubsection{\texorpdfstring{carica()}{carica()}}
+{\footnotesize\ttfamily \label{a00404_a67916a4459e636994ede8eea8d14c484} 
+Set$<$ \doxymbox{\hyperlink{a00420}{Prenotazione}} $>$ it.\+unisa.\+diem.\+softeng.\+Persistenza.\+Archivio\+Prenotazioni\+File.\+carica (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{a00296}{Archivio\+Exception}}}
+
+
+
+Ricostruisce e restituisce l\textquotesingle{}insieme delle prenotazioni salvate su file. 
+
+\begin{DoxyPrecond}{Precondizione}
+this.\+file\+Archivio != null \&\& this.\+archivio\+Aule != null \&\& this.\+archivio\+Docenti != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato dell\textquotesingle{}archivio non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+Insieme delle prenotazioni caricate (o una lista vuota se è il primo accesso al sistema). 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{a00296}{Archivio\+Exception}} & Se si verifica un errore di lettura, incoerenza o parsing del file. \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{a00404_a84762b424340c9227f8abb31dc51d59b}\index{it.unisa.diem.softeng.Persistenza.ArchivioPrenotazioniFile@{it.unisa.diem.softeng.Persistenza.ArchivioPrenotazioniFile}!salva@{salva}}
+\index{salva@{salva}!it.unisa.diem.softeng.Persistenza.ArchivioPrenotazioniFile@{it.unisa.diem.softeng.Persistenza.ArchivioPrenotazioniFile}}
+\doxysubsubsection{\texorpdfstring{salva()}{salva()}}
+{\footnotesize\ttfamily \label{a00404_a84762b424340c9227f8abb31dc51d59b} 
+void it.\+unisa.\+diem.\+softeng.\+Persistenza.\+Archivio\+Prenotazioni\+File.\+salva (\begin{DoxyParamCaption}\item[{Set$<$ \doxymbox{\hyperlink{a00420}{Prenotazione}} $>$}]{dati}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{a00296}{Archivio\+Exception}}, Illegal\+Argument\+Exception}
+
+
+
+Memorizza su file l\textquotesingle{}insieme delle prenotazioni in codifica UTF-\/8. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em dati} & Insieme delle prenotazioni da salvare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+dati != null \&\& gli elementi dei dati != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Se l\textquotesingle{}operazione ha successo, il file è aggiornato e non vi sono effetti parziali; se fallisce, il file sul disco resta invariato e viene sollevata \doxylink{a00296}{Archivio\+Exception} (NFC-\/17, NFC-\/21). 
+\end{DoxyPostcond}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{a00296}{Archivio\+Exception}} & Se si verifica un errore di scrittura o I/\+O. \\
+\hline
+{\em Illegal\+Argument\+Exception} & Se le precondizioni non sono soddisfatte.\+ù \\
+\hline
+\end{DoxyExceptions}
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\+\+Persistenza/\doxymbox{\hyperlink{a00185}{Archivio\+Prenotazioni\+File.\+java}}\end{DoxyCompactItemize}

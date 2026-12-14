@@ -1,0 +1,5 @@
+var a00272 =
+[
+    [ "FormPrenotazioneController", "a00272.html#a7eb3e8f33b2f10be8639ed7639e49e67", null ],
+    [ "avviaModifica", "a00272.html#a770ea19d7fd625aa9decdebca7d687d4", null ]
+];

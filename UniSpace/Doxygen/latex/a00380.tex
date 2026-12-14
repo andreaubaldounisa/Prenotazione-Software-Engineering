@@ -1,0 +1,95 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Notifica.\+Notificatore\+Asincrono}
+\hypertarget{a00380}{}\label{a00380}\index{it.unisa.diem.softeng.Notifica.NotificatoreAsincrono@{it.unisa.diem.softeng.Notifica.NotificatoreAsincrono}}
+
+
+Invia le notifiche e-\/mail in maniera asincrona.  
+
+
+
+
+Diagramma delle classi per it.\+unisa.\+diem.\+softeng.\+Notifica.\+Notificatore\+Asincrono
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=219pt]{a00379}
+\end{center}
+\end{figure}
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Notifica.\+Notificatore\+Asincrono:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=219pt]{a00378}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00380_ac1fa67b34ed72514bdc7196c346f270a}{Notificatore\+Asincrono}} (\doxymbox{\hyperlink{a00376}{Notificatore}} notificatore)
+\item 
+void \doxymbox{\hyperlink{a00380_a22278a789220729d90a2c9c3b06bd4e6}{invia\+Ricevuta}} (\doxymbox{\hyperlink{a00420}{Prenotazione}} p, String messaggio)
+\begin{DoxyCompactList}\small\item\em Invia un messaggio accompagnato dai dati della prenotazione al docente. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Invia le notifiche e-\/mail in maniera asincrona. 
+
+\begin{DoxyAuthor}{Autore}
+Andrea Ubaldo Buscetto 
+\end{DoxyAuthor}
+
+
+\label{a00380_doc-constructors}
+\Hypertarget{a00380_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00380_ac1fa67b34ed72514bdc7196c346f270a}\index{it.unisa.diem.softeng.Notifica.NotificatoreAsincrono@{it.unisa.diem.softeng.Notifica.NotificatoreAsincrono}!NotificatoreAsincrono@{NotificatoreAsincrono}}
+\index{NotificatoreAsincrono@{NotificatoreAsincrono}!it.unisa.diem.softeng.Notifica.NotificatoreAsincrono@{it.unisa.diem.softeng.Notifica.NotificatoreAsincrono}}
+\doxysubsubsection{\texorpdfstring{NotificatoreAsincrono()}{NotificatoreAsincrono()}}
+{\footnotesize\ttfamily \label{a00380_ac1fa67b34ed72514bdc7196c346f270a} 
+it.\+unisa.\+diem.\+softeng.\+Notifica.\+Notificatore\+Asincrono.\+Notificatore\+Asincrono (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00376}{Notificatore}}}]{notificatore}{}\end{DoxyParamCaption})}
+
+
+
+\label{a00380_doc-func-members}
+\Hypertarget{a00380_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00380_a22278a789220729d90a2c9c3b06bd4e6}\index{it.unisa.diem.softeng.Notifica.NotificatoreAsincrono@{it.unisa.diem.softeng.Notifica.NotificatoreAsincrono}!inviaRicevuta@{inviaRicevuta}}
+\index{inviaRicevuta@{inviaRicevuta}!it.unisa.diem.softeng.Notifica.NotificatoreAsincrono@{it.unisa.diem.softeng.Notifica.NotificatoreAsincrono}}
+\doxysubsubsection{\texorpdfstring{inviaRicevuta()}{inviaRicevuta()}}
+{\footnotesize\ttfamily \label{a00380_a22278a789220729d90a2c9c3b06bd4e6} 
+void it.\+unisa.\+diem.\+softeng.\+Notifica.\+Notificatore\+Asincrono.\+invia\+Ricevuta (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00420}{Prenotazione}}}]{p}{, }\item[{String}]{msg}{}\end{DoxyParamCaption})}
+
+
+
+Invia un messaggio accompagnato dai dati della prenotazione al docente. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em p} & \doxylink{a00255}{Prenotazione} oggetto della ricevuta. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em msg} & Messaggio da includere nella notifica. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+p != null \&\& msg != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+In caso di successo la ricevuta è affidata al sistema di recapito per il docente; in caso di errore o timeout solleva \doxylink{a00312}{Notifica\+Exception} senza alterare le prenotazioni salvate (IF-\/3.\+9, IS-\/1, NFC-\/25). 
+\end{DoxyPostcond}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{a00312}{Notifica\+Exception}} & In caso di errore durante l\textquotesingle{}invio della ricevuta. \\
+\hline
+\end{DoxyExceptions}
+
+
+Implementa \doxymbox{\hyperlink{a00376_ac34b0635a2e8fe03bcf0e619d0480cc3}{it.\+unisa.\+diem.\+softeng.\+Notifica.\+Notificatore}}.
+
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\+\+Notifica/\doxymbox{\hyperlink{a00164}{Notificatore\+Asincrono.\+java}}\end{DoxyCompactItemize}

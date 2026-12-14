@@ -1,0 +1,186 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Docente\+Controller}
+\hypertarget{a00512}{}\label{a00512}\index{it.unisa.diem.softeng.DocenteController@{it.unisa.diem.softeng.DocenteController}}
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Docente\+Controller:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=219pt]{a00510}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00512_a99812dac316a78dd6027c0b262bb3e73}{Docente\+Controller}} (\doxymbox{\hyperlink{a00516}{Docente\+View}} view, \doxymbox{\hyperlink{a00336}{Archivio\+Docenti}} archivio\+Docenti, \doxymbox{\hyperlink{a00404}{Archivio\+Prenotazioni\+File}} archivio\+Prenotazioni, \doxymbox{\hyperlink{a00412}{Registro\+Prenotazioni}} registro\+Prenotazioni, \doxymbox{\hyperlink{a00508}{Dialoghi}} dialoghi)
+\begin{DoxyCompactList}\small\item\em Costruisce il controller associando vista, archivi e dialoghi. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00512_a847d723769f6f89cd6d58883c0376bf0}{aggiungi\+Docente}} (String nome, String cognome, String email)
+\begin{DoxyCompactList}\small\item\em UC-\/08: Aggiunge un nuovo docente tramite \doxylink{a00336}{Archivio\+Docenti} e aggiorna la vista. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00512_a36bfbd35976799270c950ef3215acf4b}{modifica\+Docente}} (String vecchia\+Email, \doxymbox{\hyperlink{a00524}{Docente}} nuovi\+Dati)
+\begin{DoxyCompactList}\small\item\em UC-\/09: Modifica i dati di un docente e aggiorna automaticamente l\textquotesingle{}archivio prenotazioni se cambia l\textquotesingle{}e-\/mail. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00512_a524c2f44699fef0b4503cb5e7f2c8bd7}{rimuovi\+Docente}} (\doxymbox{\hyperlink{a00524}{Docente}} docente)
+\begin{DoxyCompactList}\small\item\em UC-\/10: Rimuove un docente previa conferma e controllo di integrità sulle prenotazioni. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00512_a2ba8445337221128fec0de34c4e8867e}{visualizza\+Lista\+Docenti}} ()
+\begin{DoxyCompactList}\small\item\em UC-\/11: Recupera la lista docenti e aggiorna la vista (o segnala archivio vuoto). \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00512_a68ba1d9dd1fe61443089ad9f77f9650d}{ordina\+Docenti}} (String criterio)
+\begin{DoxyCompactList}\small\item\em UC-\/11: Ordina i docenti secondo il criterio indicato (COGNOME o NOME). \end{DoxyCompactList}\item 
+List$<$ \doxymbox{\hyperlink{a00524}{Docente}} $>$ \doxymbox{\hyperlink{a00512_a55353bd94b1b762ef43fd984c7627fcf}{ordina\+Per\+Criterio}} (List$<$ \doxymbox{\hyperlink{a00524}{Docente}} $>$ lista\+Docenti, \doxymbox{\hyperlink{a00500}{Criterio\+Ordinamento}} criterio)
+\begin{DoxyCompactList}\small\item\em Ordina una lista di docenti in base al criterio specificato. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00512_a296ffa634f2464d379b1cd490e0162bf}{cerca\+Docenti}} (String criterio)
+\begin{DoxyCompactList}\small\item\em UC-\/12: Cerca docenti per cognome o e-\/mail e mostra i risultati oppure l\textquotesingle{}errore. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+\begin{DoxyAuthor}{Autore}
+Franc 
+\end{DoxyAuthor}
+
+
+\label{a00512_doc-constructors}
+\Hypertarget{a00512_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00512_a99812dac316a78dd6027c0b262bb3e73}\index{it.unisa.diem.softeng.DocenteController@{it.unisa.diem.softeng.DocenteController}!DocenteController@{DocenteController}}
+\index{DocenteController@{DocenteController}!it.unisa.diem.softeng.DocenteController@{it.unisa.diem.softeng.DocenteController}}
+\doxysubsubsection{\texorpdfstring{DocenteController()}{DocenteController()}}
+{\footnotesize\ttfamily \label{a00512_a99812dac316a78dd6027c0b262bb3e73} 
+it.\+unisa.\+diem.\+softeng.\+Docente\+Controller.\+Docente\+Controller (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00516}{Docente\+View}}}]{view}{, }\item[{\doxymbox{\hyperlink{a00336}{Archivio\+Docenti}}}]{archivio\+Docenti}{, }\item[{\doxymbox{\hyperlink{a00404}{Archivio\+Prenotazioni\+File}}}]{archivio\+Prenotazioni}{, }\item[{\doxymbox{\hyperlink{a00412}{Registro\+Prenotazioni}}}]{registro\+Prenotazioni}{, }\item[{\doxymbox{\hyperlink{a00508}{Dialoghi}}}]{dialoghi}{}\end{DoxyParamCaption})}
+
+
+
+Costruisce il controller associando vista, archivi e dialoghi. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em view} & Vista della gestione docenti. \\
+\hline
+{\em archivio\+Docenti} & \doxylink{a00400}{Archivio} dei docenti. \\
+\hline
+{\em archivio\+Prenotazioni} & \doxylink{a00400}{Archivio} delle prenotazioni per controlli di integrità. \\
+\hline
+{\em registro\+Prenotazioni} & Registro delle prenotazioni. \\
+\hline
+{\em dialoghi} & Gestore dei dialoghi utente. \\
+\hline
+\end{DoxyParams}
+
+
+\label{a00512_doc-func-members}
+\Hypertarget{a00512_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00512_a847d723769f6f89cd6d58883c0376bf0}\index{it.unisa.diem.softeng.DocenteController@{it.unisa.diem.softeng.DocenteController}!aggiungiDocente@{aggiungiDocente}}
+\index{aggiungiDocente@{aggiungiDocente}!it.unisa.diem.softeng.DocenteController@{it.unisa.diem.softeng.DocenteController}}
+\doxysubsubsection{\texorpdfstring{aggiungiDocente()}{aggiungiDocente()}}
+{\footnotesize\ttfamily \label{a00512_a847d723769f6f89cd6d58883c0376bf0} 
+void it.\+unisa.\+diem.\+softeng.\+Docente\+Controller.\+aggiungi\+Docente (\begin{DoxyParamCaption}\item[{String}]{nome}{, }\item[{String}]{cognome}{, }\item[{String}]{email}{}\end{DoxyParamCaption})}
+
+
+
+UC-\/08: Aggiunge un nuovo docente tramite \doxylink{a00336}{Archivio\+Docenti} e aggiorna la vista. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em nome} & Nome del docente. \\
+\hline
+{\em cognome} & Cognome del docente. \\
+\hline
+{\em email} & E-\/mail istituzionale del docente. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00512_a296ffa634f2464d379b1cd490e0162bf}\index{it.unisa.diem.softeng.DocenteController@{it.unisa.diem.softeng.DocenteController}!cercaDocenti@{cercaDocenti}}
+\index{cercaDocenti@{cercaDocenti}!it.unisa.diem.softeng.DocenteController@{it.unisa.diem.softeng.DocenteController}}
+\doxysubsubsection{\texorpdfstring{cercaDocenti()}{cercaDocenti()}}
+{\footnotesize\ttfamily \label{a00512_a296ffa634f2464d379b1cd490e0162bf} 
+void it.\+unisa.\+diem.\+softeng.\+Docente\+Controller.\+cerca\+Docenti (\begin{DoxyParamCaption}\item[{String}]{criterio}{}\end{DoxyParamCaption})}
+
+
+
+UC-\/12: Cerca docenti per cognome o e-\/mail e mostra i risultati oppure l\textquotesingle{}errore. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em criterio} & Criterio di ricerca (cognome o e-\/mail). \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00512_a36bfbd35976799270c950ef3215acf4b}\index{it.unisa.diem.softeng.DocenteController@{it.unisa.diem.softeng.DocenteController}!modificaDocente@{modificaDocente}}
+\index{modificaDocente@{modificaDocente}!it.unisa.diem.softeng.DocenteController@{it.unisa.diem.softeng.DocenteController}}
+\doxysubsubsection{\texorpdfstring{modificaDocente()}{modificaDocente()}}
+{\footnotesize\ttfamily \label{a00512_a36bfbd35976799270c950ef3215acf4b} 
+void it.\+unisa.\+diem.\+softeng.\+Docente\+Controller.\+modifica\+Docente (\begin{DoxyParamCaption}\item[{String}]{vecchia\+Email}{, }\item[{\doxymbox{\hyperlink{a00524}{Docente}}}]{nuovi\+Dati}{}\end{DoxyParamCaption})}
+
+
+
+UC-\/09: Modifica i dati di un docente e aggiorna automaticamente l\textquotesingle{}archivio prenotazioni se cambia l\textquotesingle{}e-\/mail. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em vecchia\+Email} & E-\/mail istituzionale attuale del docente. \\
+\hline
+{\em nuovi\+Dati} & Oggetto contenente i dati aggiornati del docente. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00512_a68ba1d9dd1fe61443089ad9f77f9650d}\index{it.unisa.diem.softeng.DocenteController@{it.unisa.diem.softeng.DocenteController}!ordinaDocenti@{ordinaDocenti}}
+\index{ordinaDocenti@{ordinaDocenti}!it.unisa.diem.softeng.DocenteController@{it.unisa.diem.softeng.DocenteController}}
+\doxysubsubsection{\texorpdfstring{ordinaDocenti()}{ordinaDocenti()}}
+{\footnotesize\ttfamily \label{a00512_a68ba1d9dd1fe61443089ad9f77f9650d} 
+void it.\+unisa.\+diem.\+softeng.\+Docente\+Controller.\+ordina\+Docenti (\begin{DoxyParamCaption}\item[{String}]{criterio}{}\end{DoxyParamCaption})}
+
+
+
+UC-\/11: Ordina i docenti secondo il criterio indicato (COGNOME o NOME). 
+
+
+\begin{DoxyParams}{Parametri}
+{\em criterio} & Criterio di ordinamento. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00512_a55353bd94b1b762ef43fd984c7627fcf}\index{it.unisa.diem.softeng.DocenteController@{it.unisa.diem.softeng.DocenteController}!ordinaPerCriterio@{ordinaPerCriterio}}
+\index{ordinaPerCriterio@{ordinaPerCriterio}!it.unisa.diem.softeng.DocenteController@{it.unisa.diem.softeng.DocenteController}}
+\doxysubsubsection{\texorpdfstring{ordinaPerCriterio()}{ordinaPerCriterio()}}
+{\footnotesize\ttfamily \label{a00512_a55353bd94b1b762ef43fd984c7627fcf} 
+List$<$ \doxymbox{\hyperlink{a00524}{Docente}} $>$ it.\+unisa.\+diem.\+softeng.\+Docente\+Controller.\+ordina\+Per\+Criterio (\begin{DoxyParamCaption}\item[{List$<$ \doxymbox{\hyperlink{a00524}{Docente}} $>$}]{lista\+Docenti}{, }\item[{\doxymbox{\hyperlink{a00500}{Criterio\+Ordinamento}}}]{criterio}{}\end{DoxyParamCaption})}
+
+
+
+Ordina una lista di docenti in base al criterio specificato. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em lista\+Docenti} & Lista da ordinare. \\
+\hline
+{\em criterio} & Criterio di ordinamento. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Restituisce}
+Lista ordinata. 
+\end{DoxyReturn}
+\Hypertarget{a00512_a524c2f44699fef0b4503cb5e7f2c8bd7}\index{it.unisa.diem.softeng.DocenteController@{it.unisa.diem.softeng.DocenteController}!rimuoviDocente@{rimuoviDocente}}
+\index{rimuoviDocente@{rimuoviDocente}!it.unisa.diem.softeng.DocenteController@{it.unisa.diem.softeng.DocenteController}}
+\doxysubsubsection{\texorpdfstring{rimuoviDocente()}{rimuoviDocente()}}
+{\footnotesize\ttfamily \label{a00512_a524c2f44699fef0b4503cb5e7f2c8bd7} 
+void it.\+unisa.\+diem.\+softeng.\+Docente\+Controller.\+rimuovi\+Docente (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00524}{Docente}}}]{docente}{}\end{DoxyParamCaption})}
+
+
+
+UC-\/10: Rimuove un docente previa conferma e controllo di integrità sulle prenotazioni. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em docente} & \doxylink{a00524}{Docente} da rimuovere. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00512_a2ba8445337221128fec0de34c4e8867e}\index{it.unisa.diem.softeng.DocenteController@{it.unisa.diem.softeng.DocenteController}!visualizzaListaDocenti@{visualizzaListaDocenti}}
+\index{visualizzaListaDocenti@{visualizzaListaDocenti}!it.unisa.diem.softeng.DocenteController@{it.unisa.diem.softeng.DocenteController}}
+\doxysubsubsection{\texorpdfstring{visualizzaListaDocenti()}{visualizzaListaDocenti()}}
+{\footnotesize\ttfamily \label{a00512_a2ba8445337221128fec0de34c4e8867e} 
+void it.\+unisa.\+diem.\+softeng.\+Docente\+Controller.\+visualizza\+Lista\+Docenti (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+UC-\/11: Recupera la lista docenti e aggiorna la vista (o segnala archivio vuoto). 
+
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\doxymbox{\hyperlink{a00053}{Docente\+Controller.\+java}}\end{DoxyCompactItemize}

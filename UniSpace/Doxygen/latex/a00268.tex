@@ -1,0 +1,53 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Configurazione\+Controller}
+\hypertarget{a00268}{}\label{a00268}\index{it.unisa.diem.softeng.ConfigurazioneController@{it.unisa.diem.softeng.ConfigurazioneController}}
+
+
+Collega \doxylink{a00496}{Configurazione\+View} a \doxylink{a00364}{Gestore\+Configurazione}.  
+
+
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Configurazione\+Controller:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=247pt]{a00266}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00268_afd3eb93dad2534fab932ac8475ae69a3}{Configurazione\+Controller}} (\doxymbox{\hyperlink{a00496}{Configurazione\+View}} view, \doxymbox{\hyperlink{a00364}{Gestore\+Configurazione}} model, File file\+Configurazione\+Mail)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Collega \doxylink{a00496}{Configurazione\+View} a \doxylink{a00364}{Gestore\+Configurazione}. 
+
+Nessun binding bidirezionale sul Model: i campi si leggono e si passano al gestore, che valida e salva (NFC-\/16, NFC-\/17). Gli errori del Model arrivano come \doxylink{a00328}{Validazione\+Exception} (\doxylink{a00304}{Configurazione\+Non\+Valida\+Exception}) o \doxylink{a00296}{Archivio\+Exception}: il loro messaggio si mostra con \doxylink{a00508_a17271950e1a66be4468d1a56c16ae538}{Dialoghi.\+mostra\+Errore()} (UI-\/2, NFC-\/6). 
+
+\label{a00268_doc-constructors}
+\Hypertarget{a00268_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00268_afd3eb93dad2534fab932ac8475ae69a3}\index{it.unisa.diem.softeng.ConfigurazioneController@{it.unisa.diem.softeng.ConfigurazioneController}!ConfigurazioneController@{ConfigurazioneController}}
+\index{ConfigurazioneController@{ConfigurazioneController}!it.unisa.diem.softeng.ConfigurazioneController@{it.unisa.diem.softeng.ConfigurazioneController}}
+\doxysubsubsection{\texorpdfstring{ConfigurazioneController()}{ConfigurazioneController()}}
+{\footnotesize\ttfamily \label{a00268_afd3eb93dad2534fab932ac8475ae69a3} 
+it.\+unisa.\+diem.\+softeng.\+Configurazione\+Controller.\+Configurazione\+Controller (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00496}{Configurazione\+View}}}]{view}{, }\item[{\doxymbox{\hyperlink{a00364}{Gestore\+Configurazione}}}]{model}{, }\item[{File}]{file\+Configurazione\+Mail}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parametri}
+{\em view} & scena da collegare \\
+\hline
+{\em model} & gestore della configurazione \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+nessun parametro null 
+\end{DoxyPrecond}
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\doxymbox{\hyperlink{a00029}{Configurazione\+Controller.\+java}}\end{DoxyCompactItemize}

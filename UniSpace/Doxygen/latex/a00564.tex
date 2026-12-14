@@ -1,0 +1,53 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Login\+Controller}
+\hypertarget{a00564}{}\label{a00564}\index{it.unisa.diem.softeng.LoginController@{it.unisa.diem.softeng.LoginController}}
+
+
+Collega \doxylink{a00568}{Login\+View} a \doxylink{a00544}{Gestore\+Account} (UC-\/01).  
+
+
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Login\+Controller:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=205pt]{a00562}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00564_a70ef234f388b5051840c7a86ee851668}{Login\+Controller}} (\doxymbox{\hyperlink{a00568}{Login\+View}} view, \doxymbox{\hyperlink{a00544}{Gestore\+Account}} model)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Collega \doxylink{a00568}{Login\+View} a \doxylink{a00544}{Gestore\+Account} (UC-\/01). 
+
+Non cambia scena: se l\textquotesingle{}accesso riesce, \doxylink{a00544}{Gestore\+Account} aggiorna account\+Corrente\+Property() e \doxylink{a00572}{Main}, che la osserva, mostra la Home. Così il \doxylink{a00249}{Controller} non dipende da \doxylink{a00572}{Main} (come \doxylink{a00468}{Account\+Controller} per il logout, UC-\/28). Le credenziali errate arrivano come \doxylink{a00288}{Accesso\+Negato\+Exception} con un messaggio generico che non dice quale dato è sbagliato (UC-\/01 3a); per ogni altra eccezione si mostra un messaggio generico e l\textquotesingle{}applicazione resta in esecuzione (NFC-\/6). 
+
+\label{a00564_doc-constructors}
+\Hypertarget{a00564_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00564_a70ef234f388b5051840c7a86ee851668}\index{it.unisa.diem.softeng.LoginController@{it.unisa.diem.softeng.LoginController}!LoginController@{LoginController}}
+\index{LoginController@{LoginController}!it.unisa.diem.softeng.LoginController@{it.unisa.diem.softeng.LoginController}}
+\doxysubsubsection{\texorpdfstring{LoginController()}{LoginController()}}
+{\footnotesize\ttfamily \label{a00564_a70ef234f388b5051840c7a86ee851668} 
+it.\+unisa.\+diem.\+softeng.\+Login\+Controller.\+Login\+Controller (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00568}{Login\+View}}}]{view}{, }\item[{\doxymbox{\hyperlink{a00544}{Gestore\+Account}}}]{model}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parametri}
+{\em view} & scena da collegare \\
+\hline
+{\em model} & gestore degli account \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+nessun parametro null 
+\end{DoxyPrecond}
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\doxymbox{\hyperlink{a00146}{Login\+Controller.\+java}}\end{DoxyCompactItemize}

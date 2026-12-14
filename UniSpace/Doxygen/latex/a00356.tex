@@ -1,0 +1,122 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtro\+Fascia\+Oraria}
+\hypertarget{a00356}{}\label{a00356}\index{it.unisa.diem.softeng.Filtri.FiltroFasciaOraria@{it.unisa.diem.softeng.Filtri.FiltroFasciaOraria}}
+
+
+Implementa un criterio di ricerca basato sulla fascia oraria associata alla prenotazione (cfr.  
+
+
+
+
+Diagramma delle classi per it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtro\+Fascia\+Oraria
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=204pt]{a00355}
+\end{center}
+\end{figure}
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtro\+Fascia\+Oraria:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=204pt]{a00354}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00356_a8d6c551f2429b8b30fc048eef1fdf438}{Filtro\+Fascia\+Oraria}} (\doxymbox{\hyperlink{a00416}{Fascia\+Oraria}} fascia\+Oraria)
+\begin{DoxyCompactList}\small\item\em Costruttore con parametro per inizializzare il filtro sulla fascia oraria. \end{DoxyCompactList}\item 
+boolean \doxymbox{\hyperlink{a00356_a584d41abdd75277befbc03dfc19d9e25}{check\+Filter}} (\doxymbox{\hyperlink{a00255}{Prenotazione}} p)
+\begin{DoxyCompactList}\small\item\em Verifica se la fascia oraria della prenotazione corrisponde (secondo equals()) a quella del filtro. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Implementa un criterio di ricerca basato sulla fascia oraria associata alla prenotazione (cfr. 
+
+IF-\/3.\+8). \begin{DoxyInvariant}{Invariante}
+fascia\+Oraria != null 
+\end{DoxyInvariant}
+\begin{DoxySeeAlso}{Si veda anche}
+IF-\/3.\+8 
+\end{DoxySeeAlso}
+\begin{DoxyAuthor}{Autore}
+Andrea Ubaldo Buscetto 
+\end{DoxyAuthor}
+
+
+\label{a00356_doc-constructors}
+\Hypertarget{a00356_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00356_a8d6c551f2429b8b30fc048eef1fdf438}\index{it.unisa.diem.softeng.Filtri.FiltroFasciaOraria@{it.unisa.diem.softeng.Filtri.FiltroFasciaOraria}!FiltroFasciaOraria@{FiltroFasciaOraria}}
+\index{FiltroFasciaOraria@{FiltroFasciaOraria}!it.unisa.diem.softeng.Filtri.FiltroFasciaOraria@{it.unisa.diem.softeng.Filtri.FiltroFasciaOraria}}
+\doxysubsubsection{\texorpdfstring{FiltroFasciaOraria()}{FiltroFasciaOraria()}}
+{\footnotesize\ttfamily \label{a00356_a8d6c551f2429b8b30fc048eef1fdf438} 
+it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtro\+Fascia\+Oraria.\+Filtro\+Fascia\+Oraria (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00416}{Fascia\+Oraria}}}]{fascia\+Oraria}{}\end{DoxyParamCaption})}
+
+
+
+Costruttore con parametro per inizializzare il filtro sulla fascia oraria. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em fascia\+Oraria} & Fascia oraria rispetto alla quale filtrare le prenotazioni. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+fascia\+Oraria != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Viene creata ed inizializzata un\textquotesingle{}istanza della classe. L\textquotesingle{}attributo viene valorizzato con la fascia oraria indicata in input. 
+\end{DoxyPostcond}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em Illegal\+Argument\+Exception} & Se l\textquotesingle{}argomento in input non verifica le precondizioni. \\
+\hline
+\end{DoxyExceptions}
+
+
+\label{a00356_doc-func-members}
+\Hypertarget{a00356_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00356_a584d41abdd75277befbc03dfc19d9e25}\index{it.unisa.diem.softeng.Filtri.FiltroFasciaOraria@{it.unisa.diem.softeng.Filtri.FiltroFasciaOraria}!checkFilter@{checkFilter}}
+\index{checkFilter@{checkFilter}!it.unisa.diem.softeng.Filtri.FiltroFasciaOraria@{it.unisa.diem.softeng.Filtri.FiltroFasciaOraria}}
+\doxysubsubsection{\texorpdfstring{checkFilter()}{checkFilter()}}
+{\footnotesize\ttfamily \label{a00356_a584d41abdd75277befbc03dfc19d9e25} 
+boolean it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtro\+Fascia\+Oraria.\+check\+Filter (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00255}{Prenotazione}}}]{p}{}\end{DoxyParamCaption})}
+
+
+
+Verifica se la fascia oraria della prenotazione corrisponde (secondo equals()) a quella del filtro. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em p} & \doxylink{a00255}{Prenotazione} da valutare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+p != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato dell\textquotesingle{}oggetto passato in input come parametro non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+true se p.\+get\+Fascia\+Oraria().equals(this.\+fascia\+Oraria) == true; false altrimenti. 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em Illegal\+Argument\+Exception} & Se la prenotazione non verifica le precondizioni. \\
+\hline
+\end{DoxyExceptions}
+
+
+Implementa \doxymbox{\hyperlink{a00528_a4146962cab8db3e008e5260de6a8a3f6}{it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtrabile}}.
+
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\+\+Filtri/\doxymbox{\hyperlink{a00116}{Filtro\+Fascia\+Oraria.\+java}}\end{DoxyCompactItemize}

@@ -1,0 +1,222 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Esterno.\+Archivio\+Docenti}
+\hypertarget{a00336}{}\label{a00336}\index{it.unisa.diem.softeng.Esterno.ArchivioDocenti@{it.unisa.diem.softeng.Esterno.ArchivioDocenti}}
+
+
+\doxylink{a00400}{Archivio} per la memorizzazione e gestione dei docenti (BF-\/2).  
+
+
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Esterno.\+Archivio\+Docenti:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=219pt]{a00334}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00336_a792f0b17ac27d9a7d791bd7b7656c4b1}{Archivio\+Docenti}} ()
+\begin{DoxyCompactList}\small\item\em Crea un archivio solo in memoria. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{a00336_a12816ece5b2a06c3d23e63c900343d61}{Archivio\+Docenti}} (File file, \doxymbox{\hyperlink{a00340}{Configurazione}} configurazione)
+\begin{DoxyCompactList}\small\item\em Crea un archivio su file; i dati si leggono con \doxylink{a00336_a446b2a98406a1f462395e2d62e807f59}{carica\+Da\+File()}. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00336_a446b2a98406a1f462395e2d62e807f59}{carica\+Da\+File}} ()  throws \doxymbox{\hyperlink{a00296}{Archivio\+Exception}} 
+\begin{DoxyCompactList}\small\item\em Carica i docenti dal file (formato: numero N, poi nome, cognome, e-\/mail per ognuno). \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00336_a567aff744529d19a0807d3754726b9b3}{aggiungi\+Docente}} (\doxymbox{\hyperlink{a00524}{Docente}} d)  throws \doxymbox{\hyperlink{a00308}{Docente\+Non\+Valido\+Exception}}, \doxymbox{\hyperlink{a00296}{Archivio\+Exception}} 
+\begin{DoxyCompactList}\small\item\em Aggiunge un nuovo docente all\textquotesingle{}archivio (IF-\/2.\+1). \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00336_af1967d3dfc81151693b120b53655de19}{modifica\+Docente}} (String vecchia\+Email, \doxymbox{\hyperlink{a00524}{Docente}} nuovi\+Dati)  throws \doxymbox{\hyperlink{a00308}{Docente\+Non\+Valido\+Exception}}, \doxymbox{\hyperlink{a00296}{Archivio\+Exception}} 
+\begin{DoxyCompactList}\small\item\em Modifica i dati di un docente esistente, aggiornando anche la chiave in caso di cambio e-\/mail (IF-\/2.\+2, A-\/4). \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00336_aa516ed562ddba743bc02392698821c5d}{rimuovi\+Docente}} (String email)  throws \doxymbox{\hyperlink{a00308}{Docente\+Non\+Valido\+Exception}}, \doxymbox{\hyperlink{a00296}{Archivio\+Exception}} 
+\begin{DoxyCompactList}\small\item\em Rimuove un docente dall\textquotesingle{}archivio tramite la sua e-\/mail istituzionale (IF-\/2.\+3, A-\/5). \end{DoxyCompactList}\item 
+List$<$ \doxymbox{\hyperlink{a00524}{Docente}} $>$ \doxymbox{\hyperlink{a00336_ad4c2e9655d907884e5bf1db863f9fec7}{get\+Lista\+Docenti}} (\doxymbox{\hyperlink{a00500}{Criterio\+Ordinamento}} criterio)
+\begin{DoxyCompactList}\small\item\em Restituisce l\textquotesingle{}elenco completo dei docenti ordinato secondo il criterio specificato (IF-\/2.\+4). \end{DoxyCompactList}\item 
+List$<$ \doxymbox{\hyperlink{a00524}{Docente}} $>$ \doxymbox{\hyperlink{a00336_a7c3ffc0fce45a95a8493e137631bbc59}{cerca\+Per\+Cognome}} (String cognome)
+\begin{DoxyCompactList}\small\item\em Cerca tutti i docenti il cui cognome corrisponde al valore indicato (IF-\/2.\+5, A-\/2). \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{a00524}{Docente}} \doxymbox{\hyperlink{a00336_ae176c27127234b7bb39d9fb03c69febd}{cerca\+Per\+Email}} (String email)
+\begin{DoxyCompactList}\small\item\em Cerca un docente tramite la sua e-\/mail istituzionale (IF-\/2.\+5, A-\/2). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+\doxylink{a00400}{Archivio} per la memorizzazione e gestione dei docenti (BF-\/2). 
+
+\begin{DoxyAuthor}{Autore}
+Andrea Ubaldo Buscetto 
+\end{DoxyAuthor}
+
+
+\label{a00336_doc-constructors}
+\Hypertarget{a00336_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00336_a792f0b17ac27d9a7d791bd7b7656c4b1}\index{it.unisa.diem.softeng.Esterno.ArchivioDocenti@{it.unisa.diem.softeng.Esterno.ArchivioDocenti}!ArchivioDocenti@{ArchivioDocenti}}
+\index{ArchivioDocenti@{ArchivioDocenti}!it.unisa.diem.softeng.Esterno.ArchivioDocenti@{it.unisa.diem.softeng.Esterno.ArchivioDocenti}}
+\doxysubsubsection{\texorpdfstring{ArchivioDocenti()}{ArchivioDocenti()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{a00336_a792f0b17ac27d9a7d791bd7b7656c4b1} 
+it.\+unisa.\+diem.\+softeng.\+Esterno.\+Archivio\+Docenti.\+Archivio\+Docenti (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Crea un archivio solo in memoria. 
+
+\Hypertarget{a00336_a12816ece5b2a06c3d23e63c900343d61}\index{it.unisa.diem.softeng.Esterno.ArchivioDocenti@{it.unisa.diem.softeng.Esterno.ArchivioDocenti}!ArchivioDocenti@{ArchivioDocenti}}
+\index{ArchivioDocenti@{ArchivioDocenti}!it.unisa.diem.softeng.Esterno.ArchivioDocenti@{it.unisa.diem.softeng.Esterno.ArchivioDocenti}}
+\doxysubsubsection{\texorpdfstring{ArchivioDocenti()}{ArchivioDocenti()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{a00336_a12816ece5b2a06c3d23e63c900343d61} 
+it.\+unisa.\+diem.\+softeng.\+Esterno.\+Archivio\+Docenti.\+Archivio\+Docenti (\begin{DoxyParamCaption}\item[{File}]{file}{, }\item[{\doxymbox{\hyperlink{a00340}{Configurazione}}}]{configurazione}{}\end{DoxyParamCaption})}
+
+
+
+Crea un archivio su file; i dati si leggono con \doxylink{a00336_a446b2a98406a1f462395e2d62e807f59}{carica\+Da\+File()}. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em file} & File dei docenti. \\
+\hline
+{\em configurazione} & \doxylink{a00340}{Configurazione} con il dominio istituzionale. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+file != null \&\& configurazione != null. 
+\end{DoxyPrecond}
+
+
+\label{a00336_doc-func-members}
+\Hypertarget{a00336_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00336_a567aff744529d19a0807d3754726b9b3}\index{it.unisa.diem.softeng.Esterno.ArchivioDocenti@{it.unisa.diem.softeng.Esterno.ArchivioDocenti}!aggiungiDocente@{aggiungiDocente}}
+\index{aggiungiDocente@{aggiungiDocente}!it.unisa.diem.softeng.Esterno.ArchivioDocenti@{it.unisa.diem.softeng.Esterno.ArchivioDocenti}}
+\doxysubsubsection{\texorpdfstring{aggiungiDocente()}{aggiungiDocente()}}
+{\footnotesize\ttfamily \label{a00336_a567aff744529d19a0807d3754726b9b3} 
+void it.\+unisa.\+diem.\+softeng.\+Esterno.\+Archivio\+Docenti.\+aggiungi\+Docente (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00524}{Docente}}}]{d}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{a00308}{Docente\+Non\+Valido\+Exception}}, \doxymbox{\hyperlink{a00296}{Archivio\+Exception}}}
+
+
+
+Aggiunge un nuovo docente all\textquotesingle{}archivio (IF-\/2.\+1). 
+
+
+\begin{DoxyParams}{Parametri}
+{\em d} & Oggetto \doxylink{a00524}{Docente} da inserire nella mappa. \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{a00308}{Docente\+Non\+Valido\+Exception}} & Se i dati non sono validi o l\textquotesingle{}e-\/mail è già presente. \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{a00336_a446b2a98406a1f462395e2d62e807f59}\index{it.unisa.diem.softeng.Esterno.ArchivioDocenti@{it.unisa.diem.softeng.Esterno.ArchivioDocenti}!caricaDaFile@{caricaDaFile}}
+\index{caricaDaFile@{caricaDaFile}!it.unisa.diem.softeng.Esterno.ArchivioDocenti@{it.unisa.diem.softeng.Esterno.ArchivioDocenti}}
+\doxysubsubsection{\texorpdfstring{caricaDaFile()}{caricaDaFile()}}
+{\footnotesize\ttfamily \label{a00336_a446b2a98406a1f462395e2d62e807f59} 
+void it.\+unisa.\+diem.\+softeng.\+Esterno.\+Archivio\+Docenti.\+carica\+Da\+File (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{a00296}{Archivio\+Exception}}}
+
+
+
+Carica i docenti dal file (formato: numero N, poi nome, cognome, e-\/mail per ognuno). 
+
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{a00296}{Archivio\+Exception}} & Se il file è illeggibile o non conforme (NFC-\/19). \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{a00336_a7c3ffc0fce45a95a8493e137631bbc59}\index{it.unisa.diem.softeng.Esterno.ArchivioDocenti@{it.unisa.diem.softeng.Esterno.ArchivioDocenti}!cercaPerCognome@{cercaPerCognome}}
+\index{cercaPerCognome@{cercaPerCognome}!it.unisa.diem.softeng.Esterno.ArchivioDocenti@{it.unisa.diem.softeng.Esterno.ArchivioDocenti}}
+\doxysubsubsection{\texorpdfstring{cercaPerCognome()}{cercaPerCognome()}}
+{\footnotesize\ttfamily \label{a00336_a7c3ffc0fce45a95a8493e137631bbc59} 
+List$<$ \doxymbox{\hyperlink{a00524}{Docente}} $>$ it.\+unisa.\+diem.\+softeng.\+Esterno.\+Archivio\+Docenti.\+cerca\+Per\+Cognome (\begin{DoxyParamCaption}\item[{String}]{cognome}{}\end{DoxyParamCaption})}
+
+
+
+Cerca tutti i docenti il cui cognome corrisponde al valore indicato (IF-\/2.\+5, A-\/2). 
+
+
+\begin{DoxyParams}{Parametri}
+{\em cognome} & Cognome da ricercare (confronto case-\/insensitive senza spazi esterni). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Restituisce}
+Lista dei docenti che corrispondono al cognome cercato. 
+\end{DoxyReturn}
+\Hypertarget{a00336_ae176c27127234b7bb39d9fb03c69febd}\index{it.unisa.diem.softeng.Esterno.ArchivioDocenti@{it.unisa.diem.softeng.Esterno.ArchivioDocenti}!cercaPerEmail@{cercaPerEmail}}
+\index{cercaPerEmail@{cercaPerEmail}!it.unisa.diem.softeng.Esterno.ArchivioDocenti@{it.unisa.diem.softeng.Esterno.ArchivioDocenti}}
+\doxysubsubsection{\texorpdfstring{cercaPerEmail()}{cercaPerEmail()}}
+{\footnotesize\ttfamily \label{a00336_ae176c27127234b7bb39d9fb03c69febd} 
+\doxymbox{\hyperlink{a00524}{Docente}} it.\+unisa.\+diem.\+softeng.\+Esterno.\+Archivio\+Docenti.\+cerca\+Per\+Email (\begin{DoxyParamCaption}\item[{String}]{email}{}\end{DoxyParamCaption})}
+
+
+
+Cerca un docente tramite la sua e-\/mail istituzionale (IF-\/2.\+5, A-\/2). 
+
+
+\begin{DoxyParams}{Parametri}
+{\em email} & E-\/mail istituzionale da ricercare (chiave della mappa). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Restituisce}
+Il docente corrispondente, oppure null se non presente in archivio. 
+\end{DoxyReturn}
+\Hypertarget{a00336_ad4c2e9655d907884e5bf1db863f9fec7}\index{it.unisa.diem.softeng.Esterno.ArchivioDocenti@{it.unisa.diem.softeng.Esterno.ArchivioDocenti}!getListaDocenti@{getListaDocenti}}
+\index{getListaDocenti@{getListaDocenti}!it.unisa.diem.softeng.Esterno.ArchivioDocenti@{it.unisa.diem.softeng.Esterno.ArchivioDocenti}}
+\doxysubsubsection{\texorpdfstring{getListaDocenti()}{getListaDocenti()}}
+{\footnotesize\ttfamily \label{a00336_ad4c2e9655d907884e5bf1db863f9fec7} 
+List$<$ \doxymbox{\hyperlink{a00524}{Docente}} $>$ it.\+unisa.\+diem.\+softeng.\+Esterno.\+Archivio\+Docenti.\+get\+Lista\+Docenti (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00500}{Criterio\+Ordinamento}}}]{criterio}{}\end{DoxyParamCaption})}
+
+
+
+Restituisce l\textquotesingle{}elenco completo dei docenti ordinato secondo il criterio specificato (IF-\/2.\+4). 
+
+
+\begin{DoxyParams}{Parametri}
+{\em criterio} & Criterio di ordinamento (COGNOME o NOME); se null, ordina per cognome. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Restituisce}
+Lista ordinata dei docenti presenti in archivio. 
+\end{DoxyReturn}
+\Hypertarget{a00336_af1967d3dfc81151693b120b53655de19}\index{it.unisa.diem.softeng.Esterno.ArchivioDocenti@{it.unisa.diem.softeng.Esterno.ArchivioDocenti}!modificaDocente@{modificaDocente}}
+\index{modificaDocente@{modificaDocente}!it.unisa.diem.softeng.Esterno.ArchivioDocenti@{it.unisa.diem.softeng.Esterno.ArchivioDocenti}}
+\doxysubsubsection{\texorpdfstring{modificaDocente()}{modificaDocente()}}
+{\footnotesize\ttfamily \label{a00336_af1967d3dfc81151693b120b53655de19} 
+void it.\+unisa.\+diem.\+softeng.\+Esterno.\+Archivio\+Docenti.\+modifica\+Docente (\begin{DoxyParamCaption}\item[{String}]{vecchia\+Email}{, }\item[{\doxymbox{\hyperlink{a00524}{Docente}}}]{nuovi\+Dati}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{a00308}{Docente\+Non\+Valido\+Exception}}, \doxymbox{\hyperlink{a00296}{Archivio\+Exception}}}
+
+
+
+Modifica i dati di un docente esistente, aggiornando anche la chiave in caso di cambio e-\/mail (IF-\/2.\+2, A-\/4). 
+
+
+\begin{DoxyParams}{Parametri}
+{\em vecchia\+Email} & E-\/mail istituzionale attuale del docente (chiave corrente nella mappa). \\
+\hline
+{\em nuovi\+Dati} & Oggetto \doxylink{a00524}{Docente} contenente i dati aggiornati. \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{a00308}{Docente\+Non\+Valido\+Exception}} & Se il docente non esiste, i dati non sono validi o la nuova e-\/mail è già in uso. \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{a00336_aa516ed562ddba743bc02392698821c5d}\index{it.unisa.diem.softeng.Esterno.ArchivioDocenti@{it.unisa.diem.softeng.Esterno.ArchivioDocenti}!rimuoviDocente@{rimuoviDocente}}
+\index{rimuoviDocente@{rimuoviDocente}!it.unisa.diem.softeng.Esterno.ArchivioDocenti@{it.unisa.diem.softeng.Esterno.ArchivioDocenti}}
+\doxysubsubsection{\texorpdfstring{rimuoviDocente()}{rimuoviDocente()}}
+{\footnotesize\ttfamily \label{a00336_aa516ed562ddba743bc02392698821c5d} 
+void it.\+unisa.\+diem.\+softeng.\+Esterno.\+Archivio\+Docenti.\+rimuovi\+Docente (\begin{DoxyParamCaption}\item[{String}]{email}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{a00308}{Docente\+Non\+Valido\+Exception}}, \doxymbox{\hyperlink{a00296}{Archivio\+Exception}}}
+
+
+
+Rimuove un docente dall\textquotesingle{}archivio tramite la sua e-\/mail istituzionale (IF-\/2.\+3, A-\/5). 
+
+
+\begin{DoxyParams}{Parametri}
+{\em email} & E-\/mail istituzionale del docente da rimuovere. \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{a00308}{Docente\+Non\+Valido\+Exception}} & Se l\textquotesingle{}e-\/mail non è presente in archivio. \\
+\hline
+\end{DoxyExceptions}
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\+\+Esterno/\doxymbox{\hyperlink{a00095}{Archivio\+Docenti.\+java}}\end{DoxyCompactItemize}

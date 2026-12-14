@@ -1,0 +1,21 @@
+<map id="src/main/java/it/unisa/diem/softeng/Prenotazione/PrenotazioneRicorrente.java" name="src/main/java/it/unisa/diem/softeng/Prenotazione/PrenotazioneRicorrente.java">
+<area shape="rect" id="Node000001" title=" " alt="" coords="756,5,945,64"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,120,227,147"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="753,47,521,77,239,115,206,120,205,114,238,109,520,72,758,46"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="250,112,446,155"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="758,54,462,113,461,108,753,54"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="470,120,607,147"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="761,64,595,118,594,112,755,65"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="631,120,766,147"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="808,64,732,114,730,109,803,65"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="790,120,911,147"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="853,62,853,106,849,103,849,66"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="935,120,1025,147"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="890,62,953,111,948,110,888,67"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="1049,120,1178,147"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="929,62,1067,114,1062,114,928,67"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="1202,120,1318,147"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="946,53,1190,109,1205,116,1199,115,1189,115,946,59"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="1342,120,1447,147"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="946,44,1126,70,1229,88,1331,109,1345,115,1340,115,1330,115,1228,93,1125,75,946,50"/>
+</map>

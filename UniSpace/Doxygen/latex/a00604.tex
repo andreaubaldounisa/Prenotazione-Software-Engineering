@@ -1,0 +1,101 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Supporto\+File}
+\hypertarget{a00604}{}\label{a00604}\index{it.unisa.diem.softeng.SupportoFile@{it.unisa.diem.softeng.SupportoFile}}
+
+
+Lettura e scrittura dei file di testo dell\textquotesingle{}archivio, comuni a \doxylink{a00476}{Archivio\+Account\+File} e \doxylink{a00264}{Archivio\+Configurazione\+File} (NFC-\/14, NFC-\/17, NFC-\/20, NFC-\/21).  
+
+
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Supporto\+File:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=237pt]{a00602}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici statici}
+\begin{DoxyCompactItemize}
+\item 
+static List$<$ String $>$ \doxymbox{\hyperlink{a00604_a5ae475768b661b2e56883c2267142b55}{leggi}} (File file)  throws \doxymbox{\hyperlink{a00296}{Archivio\+Exception}} 
+\item 
+static void \doxymbox{\hyperlink{a00604_a0286ccad8679f8f1eab966724a5ec52e}{scrivi\+In\+Sicurezza}} (File file, List$<$ String $>$ righe)  throws \doxymbox{\hyperlink{a00296}{Archivio\+Exception}} 
+\begin{DoxyCompactList}\small\item\em Sovrascrive il file con le righe date, in modo sicuro. \end{DoxyCompactList}\item 
+static \doxymbox{\hyperlink{a00296}{Archivio\+Exception}} \doxymbox{\hyperlink{a00604_a852fb84c7f7ea6dc3a0c13fd7ba7b3d8}{non\+Conforme}} (File file, String motivo)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Lettura e scrittura dei file di testo dell\textquotesingle{}archivio, comuni a \doxylink{a00476}{Archivio\+Account\+File} e \doxylink{a00264}{Archivio\+Configurazione\+File} (NFC-\/14, NFC-\/17, NFC-\/20, NFC-\/21). 
+
+Scrittura sicura: le righe vanno in un file .tmp; se la scrittura riesce, la versione precedente si copia nel file .bak e il .tmp sostituisce l\textquotesingle{}originale. Un errore in qualunque passo lascia l\textquotesingle{}originale intatto. 
+
+\label{a00604_doc-func-members}
+\Hypertarget{a00604_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00604_a5ae475768b661b2e56883c2267142b55}\index{it.unisa.diem.softeng.SupportoFile@{it.unisa.diem.softeng.SupportoFile}!leggi@{leggi}}
+\index{leggi@{leggi}!it.unisa.diem.softeng.SupportoFile@{it.unisa.diem.softeng.SupportoFile}}
+\doxysubsubsection{\texorpdfstring{leggi()}{leggi()}}
+{\footnotesize\ttfamily \label{a00604_a5ae475768b661b2e56883c2267142b55} 
+List$<$ String $>$ it.\+unisa.\+diem.\+softeng.\+Supporto\+File.\+leggi (\begin{DoxyParamCaption}\item[{File}]{file}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{a00296}{Archivio\+Exception}}\hspace{0.3cm}{\ttfamily [static]}}
+
+
+\begin{DoxyParams}{Parametri}
+{\em file} & file da leggere \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Restituisce}
+le righe del file, lette in UTF-\/8 (NFC-\/21) 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{a00296}{Archivio\+Exception}} & se il file non è leggibile; il messaggio indica il file (NFC-\/19) \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{a00604_a852fb84c7f7ea6dc3a0c13fd7ba7b3d8}\index{it.unisa.diem.softeng.SupportoFile@{it.unisa.diem.softeng.SupportoFile}!nonConforme@{nonConforme}}
+\index{nonConforme@{nonConforme}!it.unisa.diem.softeng.SupportoFile@{it.unisa.diem.softeng.SupportoFile}}
+\doxysubsubsection{\texorpdfstring{nonConforme()}{nonConforme()}}
+{\footnotesize\ttfamily \label{a00604_a852fb84c7f7ea6dc3a0c13fd7ba7b3d8} 
+\doxymbox{\hyperlink{a00296}{Archivio\+Exception}} it.\+unisa.\+diem.\+softeng.\+Supporto\+File.\+non\+Conforme (\begin{DoxyParamCaption}\item[{File}]{file}{, }\item[{String}]{motivo}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+\begin{DoxyParams}{Parametri}
+{\em file} & file che non rispetta il formato \\
+\hline
+{\em motivo} & descrizione del problema \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Restituisce}
+l\textquotesingle{}eccezione da lanciare, con un messaggio che indica il file (NFC-\/19) 
+\end{DoxyReturn}
+\Hypertarget{a00604_a0286ccad8679f8f1eab966724a5ec52e}\index{it.unisa.diem.softeng.SupportoFile@{it.unisa.diem.softeng.SupportoFile}!scriviInSicurezza@{scriviInSicurezza}}
+\index{scriviInSicurezza@{scriviInSicurezza}!it.unisa.diem.softeng.SupportoFile@{it.unisa.diem.softeng.SupportoFile}}
+\doxysubsubsection{\texorpdfstring{scriviInSicurezza()}{scriviInSicurezza()}}
+{\footnotesize\ttfamily \label{a00604_a0286ccad8679f8f1eab966724a5ec52e} 
+void it.\+unisa.\+diem.\+softeng.\+Supporto\+File.\+scrivi\+In\+Sicurezza (\begin{DoxyParamCaption}\item[{File}]{file}{, }\item[{List$<$ String $>$}]{righe}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{a00296}{Archivio\+Exception}}\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Sovrascrive il file con le righe date, in modo sicuro. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em file} & file da scrivere; la cartella è creata se manca (NFC-\/14) \\
+\hline
+{\em righe} & righe da scrivere, in UTF-\/8 (NFC-\/21) \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{a00296}{Archivio\+Exception}} & se un passo fallisce; il file resta nella versione precedente (NFC-\/17) \\
+\hline
+\end{DoxyExceptions}
+\begin{DoxyPostcond}{Postcondizione}
+se il file esisteva, la sua versione precedente è in file.\+bak (NFC-\/20) 
+\end{DoxyPostcond}
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\doxymbox{\hyperlink{a00236}{Supporto\+File.\+java}}\end{DoxyCompactItemize}

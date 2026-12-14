@@ -1,0 +1,126 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtro\+Aula}
+\hypertarget{a00532}{}\label{a00532}\index{it.unisa.diem.softeng.Filtri.FiltroAula@{it.unisa.diem.softeng.Filtri.FiltroAula}}
+
+
+Implementa un criterio di ricerca basato sull\textquotesingle{}aula associata alla prenotazione (cfr.  
+
+
+
+
+Diagramma delle classi per it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtro\+Aula
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=204pt]{a00531}
+\end{center}
+\end{figure}
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtro\+Aula:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=204pt]{a00530}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00532_a70043d1762ee664864218aa7400cef6a}{Filtro\+Aula}} (\doxymbox{\hyperlink{a00520}{Aula}} aula)
+\begin{DoxyCompactList}\small\item\em Costruttore con parametro per inizializzare il filtro sull\textquotesingle{}aula. \end{DoxyCompactList}\item 
+boolean \doxymbox{\hyperlink{a00532_ad0c3b520b3f7003e3be403623feab099}{check\+Filter}} (\doxymbox{\hyperlink{a00255}{Prenotazione}} p)
+\begin{DoxyCompactList}\small\item\em Verifica se l\textquotesingle{}aula della prenotazione coincide (secondo equals()) con quella del filtro. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Implementa un criterio di ricerca basato sull\textquotesingle{}aula associata alla prenotazione (cfr. 
+
+IF-\/3.\+7 e IF-\/3.\+8). \begin{DoxyInvariant}{Invariante}
+aula != null 
+\end{DoxyInvariant}
+\begin{DoxySeeAlso}{Si veda anche}
+\doxylink{a00528}{Filtrabile} 
+
+IF-\/3.\+7 
+
+IF-\/3.\+8 
+\end{DoxySeeAlso}
+\begin{DoxyAuthor}{Autore}
+Andrea Ubaldo Buscetto 
+\end{DoxyAuthor}
+
+
+\label{a00532_doc-constructors}
+\Hypertarget{a00532_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00532_a70043d1762ee664864218aa7400cef6a}\index{it.unisa.diem.softeng.Filtri.FiltroAula@{it.unisa.diem.softeng.Filtri.FiltroAula}!FiltroAula@{FiltroAula}}
+\index{FiltroAula@{FiltroAula}!it.unisa.diem.softeng.Filtri.FiltroAula@{it.unisa.diem.softeng.Filtri.FiltroAula}}
+\doxysubsubsection{\texorpdfstring{FiltroAula()}{FiltroAula()}}
+{\footnotesize\ttfamily \label{a00532_a70043d1762ee664864218aa7400cef6a} 
+it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtro\+Aula.\+Filtro\+Aula (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00520}{Aula}}}]{aula}{}\end{DoxyParamCaption})}
+
+
+
+Costruttore con parametro per inizializzare il filtro sull\textquotesingle{}aula. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em aula} & \doxylink{a00520}{Aula} rispetto alla quale filtrare le prenotazioni. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+aula != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+viene creata un\textquotesingle{}istanza della classe e viene inizializzata con l\textquotesingle{}aula indicata. 
+\end{DoxyPostcond}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em Illegal\+Argument\+Exception} & Se l\textquotesingle{}argomento in input non verifica le precondizioni. \\
+\hline
+\end{DoxyExceptions}
+
+
+\label{a00532_doc-func-members}
+\Hypertarget{a00532_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00532_ad0c3b520b3f7003e3be403623feab099}\index{it.unisa.diem.softeng.Filtri.FiltroAula@{it.unisa.diem.softeng.Filtri.FiltroAula}!checkFilter@{checkFilter}}
+\index{checkFilter@{checkFilter}!it.unisa.diem.softeng.Filtri.FiltroAula@{it.unisa.diem.softeng.Filtri.FiltroAula}}
+\doxysubsubsection{\texorpdfstring{checkFilter()}{checkFilter()}}
+{\footnotesize\ttfamily \label{a00532_ad0c3b520b3f7003e3be403623feab099} 
+boolean it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtro\+Aula.\+check\+Filter (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00255}{Prenotazione}}}]{p}{}\end{DoxyParamCaption})}
+
+
+
+Verifica se l\textquotesingle{}aula della prenotazione coincide (secondo equals()) con quella del filtro. 
+
+
+\begin{DoxyParams}[1]{Parametri}
+\doxymbox{\texttt{in}}  & {\em p} & \doxylink{a00255}{Prenotazione} da valutare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+p != null. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Lo stato dell\textquotesingle{}oggetto passato in input non viene modificato. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+true se p.\+get\+Aula.\+equals(this.\+aula) == true; false altrimenti. 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em Illegal\+Argument\+Exception} & Se la prenotazione non verifica le precondizioni. \\
+\hline
+\end{DoxyExceptions}
+
+
+Implementa \doxymbox{\hyperlink{a00528_a4146962cab8db3e008e5260de6a8a3f6}{it.\+unisa.\+diem.\+softeng.\+Filtri.\+Filtrabile}}.
+
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\+\+Filtri/\doxymbox{\hyperlink{a00107}{Filtro\+Aula.\+java}}\end{DoxyCompactItemize}

@@ -1,0 +1,285 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Home\+View}
+\hypertarget{a00556}{}\label{a00556}\index{it.unisa.diem.softeng.HomeView@{it.unisa.diem.softeng.HomeView}}
+
+
+Cornice dell\textquotesingle{}applicazione dopo l\textquotesingle{}accesso: barra laterale con il menu e area centrale (mock-\/up 01\+\_\+home).  
+
+
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Home\+View:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=239pt]{a00554}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00556_af06447142923e1c23d1a562f145cc24a}{Home\+View}} ()
+\begin{DoxyCompactList}\small\item\em Istanzia i controlli, li dispone nella scena e applica lo stile. \end{DoxyCompactList}\item 
+Parent \doxymbox{\hyperlink{a00556_a193a933a0a4176bfca2677b166acfe66}{get\+Root}} ()
+\item 
+String\+Property \doxymbox{\hyperlink{a00556_a73099484a8417b67db697f2e26c82c86}{get\+Lb\+Nome\+Utente\+Text\+Property}} ()
+\item 
+String\+Property \doxymbox{\hyperlink{a00556_a94e0dfa0f291fbd21e0612b4e0c32432}{get\+Lb\+Ruolo\+Text\+Property}} ()
+\item 
+String\+Property \doxymbox{\hyperlink{a00556_a26ef2bedcfb407b49d489ee3838877f3}{get\+Lb\+Data\+Text\+Property}} ()
+\item 
+String\+Property \doxymbox{\hyperlink{a00556_a0996ccb271323790ed36eb997e1291a3}{get\+Lb\+Ora\+Text\+Property}} ()
+\item 
+void \doxymbox{\hyperlink{a00556_a7bedc6a113759238594379dbced5d7a4}{mostra\+Riepilogo}} (\doxymbox{\hyperlink{a00584}{Riepilogo\+Giornata}} riepilogo)
+\begin{DoxyCompactList}\small\item\em Mostra i numeri della giornata, l\textquotesingle{}orario di oggi e l\textquotesingle{}utilizzo delle aule. \end{DoxyCompactList}\item 
+final void \doxymbox{\hyperlink{a00556_ad1e26e62582eadcb7069feabd495a3e3}{mostra\+Dashboard}} ()
+\begin{DoxyCompactList}\small\item\em Mostra la dashboard ed evidenzia la sua voce di menu. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00556_a6ae873112d1f1c00cc9d74dc579bcdff}{mostra\+Contenuto}} (Parent contenuto, \doxymbox{\hyperlink{a00592}{Sezione}} sezione)
+\begin{DoxyCompactList}\small\item\em Mostra la pagina di una sezione ed evidenzia la sua voce di menu. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00556_af8b561404af54881c9f97fce7105f495}{mostra\+Sezione\+Non\+Disponibile}} (\doxymbox{\hyperlink{a00592}{Sezione}} sezione)
+\begin{DoxyCompactList}\small\item\em Mostra l\textquotesingle{}avviso per una sezione non ancora collegata. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00556_aea3b588630bc72edd533c04bd59ffa9f}{bt\+Dashboard\+Set\+On\+Action}} (Event\+Handler$<$ Action\+Event $>$ e)
+\item 
+void \doxymbox{\hyperlink{a00556_a32e4aaa2686fe26bc9ed25f6d64309e0}{voce\+Menu\+Set\+On\+Action}} (\doxymbox{\hyperlink{a00592}{Sezione}} sezione, Event\+Handler$<$ Action\+Event $>$ e)
+\item 
+void \doxymbox{\hyperlink{a00556_abbe29ccd26fed4075394dd9c5a4169f9}{scheda\+Utente\+Set\+On\+Mouse\+Clicked}} (Event\+Handler$<$ Mouse\+Event $>$ e)
+\item 
+void \doxymbox{\hyperlink{a00556_a8849ac06b36334fbe55805b9a21a8536}{bt\+Aggiorna\+Set\+On\+Action}} (Event\+Handler$<$ Action\+Event $>$ e)
+\item 
+void \doxymbox{\hyperlink{a00556_ac346226cf7407e333856057704725332}{bt\+Nuova\+Prenotazione\+Set\+On\+Action}} (Event\+Handler$<$ Action\+Event $>$ e)
+\item 
+void \doxymbox{\hyperlink{a00556_a8c8418a57266d8a84cd1b1bc6d148343}{bt\+Cerca\+Disponibilita\+Set\+On\+Action}} (Event\+Handler$<$ Action\+Event $>$ e)
+\item 
+void \doxymbox{\hyperlink{a00556_a0dee8b41d2015c9ff0d0f4ba9e657d2e}{bt\+Gestisci\+Aule\+Set\+On\+Action}} (Event\+Handler$<$ Action\+Event $>$ e)
+\item 
+void \doxymbox{\hyperlink{a00556_af8fde3f282c5983cffbe4ce62a5a09e9}{bt\+Gestisci\+Docenti\+Set\+On\+Action}} (Event\+Handler$<$ Action\+Event $>$ e)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Cornice dell\textquotesingle{}applicazione dopo l\textquotesingle{}accesso: barra laterale con il menu e area centrale (mock-\/up 01\+\_\+home). 
+
+L\textquotesingle{}area centrale mostra la dashboard oppure la pagina di una sezione (Prenotazioni, Aule, Docenti, \doxylink{a00492}{Configurazione}, Il mio account). La View non conosce le altre View: riceve dal \doxylink{a00249}{Controller} il nodo radice da mostrare (mostra\+Contenuto), così ogni sezione resta indipendente dalla cornice.
+
+La dashboard riproduce il mock-\/up: quattro schede con i numeri della giornata, l\textquotesingle{}orario delle prenotazioni di oggi, le azioni rapide, l\textquotesingle{}utilizzo delle aule e la legenda delle tipologie. I numeri arrivano già calcolati in un \doxylink{a00584}{Riepilogo\+Giornata} (mostra\+Riepilogo): la View li formatta soltanto.
+
+Contiene solo controlli grafici; li collega \doxylink{a00552}{Home\+Controller}. 
+
+\label{a00556_doc-constructors}
+\Hypertarget{a00556_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00556_af06447142923e1c23d1a562f145cc24a}\index{it.unisa.diem.softeng.HomeView@{it.unisa.diem.softeng.HomeView}!HomeView@{HomeView}}
+\index{HomeView@{HomeView}!it.unisa.diem.softeng.HomeView@{it.unisa.diem.softeng.HomeView}}
+\doxysubsubsection{\texorpdfstring{HomeView()}{HomeView()}}
+{\footnotesize\ttfamily \label{a00556_af06447142923e1c23d1a562f145cc24a} 
+it.\+unisa.\+diem.\+softeng.\+Home\+View.\+Home\+View (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Istanzia i controlli, li dispone nella scena e applica lo stile. 
+
+
+
+\label{a00556_doc-func-members}
+\Hypertarget{a00556_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00556_a8849ac06b36334fbe55805b9a21a8536}\index{it.unisa.diem.softeng.HomeView@{it.unisa.diem.softeng.HomeView}!btAggiornaSetOnAction@{btAggiornaSetOnAction}}
+\index{btAggiornaSetOnAction@{btAggiornaSetOnAction}!it.unisa.diem.softeng.HomeView@{it.unisa.diem.softeng.HomeView}}
+\doxysubsubsection{\texorpdfstring{btAggiornaSetOnAction()}{btAggiornaSetOnAction()}}
+{\footnotesize\ttfamily \label{a00556_a8849ac06b36334fbe55805b9a21a8536} 
+void it.\+unisa.\+diem.\+softeng.\+Home\+View.\+bt\+Aggiorna\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parametri}
+{\em e} & azione del pulsante «\+Aggiorna» dell\textquotesingle{}orario di oggi \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00556_a8c8418a57266d8a84cd1b1bc6d148343}\index{it.unisa.diem.softeng.HomeView@{it.unisa.diem.softeng.HomeView}!btCercaDisponibilitaSetOnAction@{btCercaDisponibilitaSetOnAction}}
+\index{btCercaDisponibilitaSetOnAction@{btCercaDisponibilitaSetOnAction}!it.unisa.diem.softeng.HomeView@{it.unisa.diem.softeng.HomeView}}
+\doxysubsubsection{\texorpdfstring{btCercaDisponibilitaSetOnAction()}{btCercaDisponibilitaSetOnAction()}}
+{\footnotesize\ttfamily \label{a00556_a8c8418a57266d8a84cd1b1bc6d148343} 
+void it.\+unisa.\+diem.\+softeng.\+Home\+View.\+bt\+Cerca\+Disponibilita\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parametri}
+{\em e} & azione di «\+Cerca Disponibilità» \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00556_aea3b588630bc72edd533c04bd59ffa9f}\index{it.unisa.diem.softeng.HomeView@{it.unisa.diem.softeng.HomeView}!btDashboardSetOnAction@{btDashboardSetOnAction}}
+\index{btDashboardSetOnAction@{btDashboardSetOnAction}!it.unisa.diem.softeng.HomeView@{it.unisa.diem.softeng.HomeView}}
+\doxysubsubsection{\texorpdfstring{btDashboardSetOnAction()}{btDashboardSetOnAction()}}
+{\footnotesize\ttfamily \label{a00556_aea3b588630bc72edd533c04bd59ffa9f} 
+void it.\+unisa.\+diem.\+softeng.\+Home\+View.\+bt\+Dashboard\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parametri}
+{\em e} & azione della voce «\+Dashboard Home» \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00556_a0dee8b41d2015c9ff0d0f4ba9e657d2e}\index{it.unisa.diem.softeng.HomeView@{it.unisa.diem.softeng.HomeView}!btGestisciAuleSetOnAction@{btGestisciAuleSetOnAction}}
+\index{btGestisciAuleSetOnAction@{btGestisciAuleSetOnAction}!it.unisa.diem.softeng.HomeView@{it.unisa.diem.softeng.HomeView}}
+\doxysubsubsection{\texorpdfstring{btGestisciAuleSetOnAction()}{btGestisciAuleSetOnAction()}}
+{\footnotesize\ttfamily \label{a00556_a0dee8b41d2015c9ff0d0f4ba9e657d2e} 
+void it.\+unisa.\+diem.\+softeng.\+Home\+View.\+bt\+Gestisci\+Aule\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parametri}
+{\em e} & azione di «\+Inserisci / Gestisci Aule» \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00556_af8fde3f282c5983cffbe4ce62a5a09e9}\index{it.unisa.diem.softeng.HomeView@{it.unisa.diem.softeng.HomeView}!btGestisciDocentiSetOnAction@{btGestisciDocentiSetOnAction}}
+\index{btGestisciDocentiSetOnAction@{btGestisciDocentiSetOnAction}!it.unisa.diem.softeng.HomeView@{it.unisa.diem.softeng.HomeView}}
+\doxysubsubsection{\texorpdfstring{btGestisciDocentiSetOnAction()}{btGestisciDocentiSetOnAction()}}
+{\footnotesize\ttfamily \label{a00556_af8fde3f282c5983cffbe4ce62a5a09e9} 
+void it.\+unisa.\+diem.\+softeng.\+Home\+View.\+bt\+Gestisci\+Docenti\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parametri}
+{\em e} & azione di «\+Inserisci / Gestisci Docenti» \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00556_ac346226cf7407e333856057704725332}\index{it.unisa.diem.softeng.HomeView@{it.unisa.diem.softeng.HomeView}!btNuovaPrenotazioneSetOnAction@{btNuovaPrenotazioneSetOnAction}}
+\index{btNuovaPrenotazioneSetOnAction@{btNuovaPrenotazioneSetOnAction}!it.unisa.diem.softeng.HomeView@{it.unisa.diem.softeng.HomeView}}
+\doxysubsubsection{\texorpdfstring{btNuovaPrenotazioneSetOnAction()}{btNuovaPrenotazioneSetOnAction()}}
+{\footnotesize\ttfamily \label{a00556_ac346226cf7407e333856057704725332} 
+void it.\+unisa.\+diem.\+softeng.\+Home\+View.\+bt\+Nuova\+Prenotazione\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parametri}
+{\em e} & azione di «+ Nuova Prenotazione» \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00556_a26ef2bedcfb407b49d489ee3838877f3}\index{it.unisa.diem.softeng.HomeView@{it.unisa.diem.softeng.HomeView}!getLbDataTextProperty@{getLbDataTextProperty}}
+\index{getLbDataTextProperty@{getLbDataTextProperty}!it.unisa.diem.softeng.HomeView@{it.unisa.diem.softeng.HomeView}}
+\doxysubsubsection{\texorpdfstring{getLbDataTextProperty()}{getLbDataTextProperty()}}
+{\footnotesize\ttfamily \label{a00556_a26ef2bedcfb407b49d489ee3838877f3} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Home\+View.\+get\+Lb\+Data\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+testo con la data odierna nella testata della dashboard 
+\end{DoxyReturn}
+\Hypertarget{a00556_a73099484a8417b67db697f2e26c82c86}\index{it.unisa.diem.softeng.HomeView@{it.unisa.diem.softeng.HomeView}!getLbNomeUtenteTextProperty@{getLbNomeUtenteTextProperty}}
+\index{getLbNomeUtenteTextProperty@{getLbNomeUtenteTextProperty}!it.unisa.diem.softeng.HomeView@{it.unisa.diem.softeng.HomeView}}
+\doxysubsubsection{\texorpdfstring{getLbNomeUtenteTextProperty()}{getLbNomeUtenteTextProperty()}}
+{\footnotesize\ttfamily \label{a00556_a73099484a8417b67db697f2e26c82c86} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Home\+View.\+get\+Lb\+Nome\+Utente\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+testo con il nome dell\textquotesingle{}utente connesso (scheda in fondo alla barra laterale) 
+\end{DoxyReturn}
+\Hypertarget{a00556_a0996ccb271323790ed36eb997e1291a3}\index{it.unisa.diem.softeng.HomeView@{it.unisa.diem.softeng.HomeView}!getLbOraTextProperty@{getLbOraTextProperty}}
+\index{getLbOraTextProperty@{getLbOraTextProperty}!it.unisa.diem.softeng.HomeView@{it.unisa.diem.softeng.HomeView}}
+\doxysubsubsection{\texorpdfstring{getLbOraTextProperty()}{getLbOraTextProperty()}}
+{\footnotesize\ttfamily \label{a00556_a0996ccb271323790ed36eb997e1291a3} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Home\+View.\+get\+Lb\+Ora\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+testo con l\textquotesingle{}ora corrente nella testata della dashboard 
+\end{DoxyReturn}
+\Hypertarget{a00556_a94e0dfa0f291fbd21e0612b4e0c32432}\index{it.unisa.diem.softeng.HomeView@{it.unisa.diem.softeng.HomeView}!getLbRuoloTextProperty@{getLbRuoloTextProperty}}
+\index{getLbRuoloTextProperty@{getLbRuoloTextProperty}!it.unisa.diem.softeng.HomeView@{it.unisa.diem.softeng.HomeView}}
+\doxysubsubsection{\texorpdfstring{getLbRuoloTextProperty()}{getLbRuoloTextProperty()}}
+{\footnotesize\ttfamily \label{a00556_a94e0dfa0f291fbd21e0612b4e0c32432} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Home\+View.\+get\+Lb\+Ruolo\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+testo con il ruolo dell\textquotesingle{}utente connesso 
+\end{DoxyReturn}
+\Hypertarget{a00556_a193a933a0a4176bfca2677b166acfe66}\index{it.unisa.diem.softeng.HomeView@{it.unisa.diem.softeng.HomeView}!getRoot@{getRoot}}
+\index{getRoot@{getRoot}!it.unisa.diem.softeng.HomeView@{it.unisa.diem.softeng.HomeView}}
+\doxysubsubsection{\texorpdfstring{getRoot()}{getRoot()}}
+{\footnotesize\ttfamily \label{a00556_a193a933a0a4176bfca2677b166acfe66} 
+Parent it.\+unisa.\+diem.\+softeng.\+Home\+View.\+get\+Root (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+il nodo radice, da inserire nella finestra (\doxylink{a00572}{Main}) 
+\end{DoxyReturn}
+\Hypertarget{a00556_a6ae873112d1f1c00cc9d74dc579bcdff}\index{it.unisa.diem.softeng.HomeView@{it.unisa.diem.softeng.HomeView}!mostraContenuto@{mostraContenuto}}
+\index{mostraContenuto@{mostraContenuto}!it.unisa.diem.softeng.HomeView@{it.unisa.diem.softeng.HomeView}}
+\doxysubsubsection{\texorpdfstring{mostraContenuto()}{mostraContenuto()}}
+{\footnotesize\ttfamily \label{a00556_a6ae873112d1f1c00cc9d74dc579bcdff} 
+void it.\+unisa.\+diem.\+softeng.\+Home\+View.\+mostra\+Contenuto (\begin{DoxyParamCaption}\item[{Parent}]{contenuto}{, }\item[{\doxymbox{\hyperlink{a00592}{Sezione}}}]{sezione}{}\end{DoxyParamCaption})}
+
+
+
+Mostra la pagina di una sezione ed evidenzia la sua voce di menu. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em contenuto} & nodo radice della scena della sezione (es. \doxylink{a00472_aa1d600cbc49d9c35ac8ae5fc5a4f098a}{Account\+View.\+get\+Root()}) \\
+\hline
+{\em sezione} & sezione da evidenziare nel menu \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00556_ad1e26e62582eadcb7069feabd495a3e3}\index{it.unisa.diem.softeng.HomeView@{it.unisa.diem.softeng.HomeView}!mostraDashboard@{mostraDashboard}}
+\index{mostraDashboard@{mostraDashboard}!it.unisa.diem.softeng.HomeView@{it.unisa.diem.softeng.HomeView}}
+\doxysubsubsection{\texorpdfstring{mostraDashboard()}{mostraDashboard()}}
+{\footnotesize\ttfamily \label{a00556_ad1e26e62582eadcb7069feabd495a3e3} 
+final void it.\+unisa.\+diem.\+softeng.\+Home\+View.\+mostra\+Dashboard (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Mostra la dashboard ed evidenzia la sua voce di menu. 
+
+\Hypertarget{a00556_a7bedc6a113759238594379dbced5d7a4}\index{it.unisa.diem.softeng.HomeView@{it.unisa.diem.softeng.HomeView}!mostraRiepilogo@{mostraRiepilogo}}
+\index{mostraRiepilogo@{mostraRiepilogo}!it.unisa.diem.softeng.HomeView@{it.unisa.diem.softeng.HomeView}}
+\doxysubsubsection{\texorpdfstring{mostraRiepilogo()}{mostraRiepilogo()}}
+{\footnotesize\ttfamily \label{a00556_a7bedc6a113759238594379dbced5d7a4} 
+void it.\+unisa.\+diem.\+softeng.\+Home\+View.\+mostra\+Riepilogo (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00584}{Riepilogo\+Giornata}}}]{riepilogo}{}\end{DoxyParamCaption})}
+
+
+
+Mostra i numeri della giornata, l\textquotesingle{}orario di oggi e l\textquotesingle{}utilizzo delle aule. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em riepilogo} & numeri già calcolati dal \doxylink{a00249}{Controller} \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+riepilogo != null 
+\end{DoxyPrecond}
+\Hypertarget{a00556_af8b561404af54881c9f97fce7105f495}\index{it.unisa.diem.softeng.HomeView@{it.unisa.diem.softeng.HomeView}!mostraSezioneNonDisponibile@{mostraSezioneNonDisponibile}}
+\index{mostraSezioneNonDisponibile@{mostraSezioneNonDisponibile}!it.unisa.diem.softeng.HomeView@{it.unisa.diem.softeng.HomeView}}
+\doxysubsubsection{\texorpdfstring{mostraSezioneNonDisponibile()}{mostraSezioneNonDisponibile()}}
+{\footnotesize\ttfamily \label{a00556_af8b561404af54881c9f97fce7105f495} 
+void it.\+unisa.\+diem.\+softeng.\+Home\+View.\+mostra\+Sezione\+Non\+Disponibile (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00592}{Sezione}}}]{sezione}{}\end{DoxyParamCaption})}
+
+
+
+Mostra l\textquotesingle{}avviso per una sezione non ancora collegata. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em sezione} & sezione richiesta \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00556_abbe29ccd26fed4075394dd9c5a4169f9}\index{it.unisa.diem.softeng.HomeView@{it.unisa.diem.softeng.HomeView}!schedaUtenteSetOnMouseClicked@{schedaUtenteSetOnMouseClicked}}
+\index{schedaUtenteSetOnMouseClicked@{schedaUtenteSetOnMouseClicked}!it.unisa.diem.softeng.HomeView@{it.unisa.diem.softeng.HomeView}}
+\doxysubsubsection{\texorpdfstring{schedaUtenteSetOnMouseClicked()}{schedaUtenteSetOnMouseClicked()}}
+{\footnotesize\ttfamily \label{a00556_abbe29ccd26fed4075394dd9c5a4169f9} 
+void it.\+unisa.\+diem.\+softeng.\+Home\+View.\+scheda\+Utente\+Set\+On\+Mouse\+Clicked (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Mouse\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parametri}
+{\em e} & azione del clic sulla scheda dell\textquotesingle{}utente connesso \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00556_a32e4aaa2686fe26bc9ed25f6d64309e0}\index{it.unisa.diem.softeng.HomeView@{it.unisa.diem.softeng.HomeView}!voceMenuSetOnAction@{voceMenuSetOnAction}}
+\index{voceMenuSetOnAction@{voceMenuSetOnAction}!it.unisa.diem.softeng.HomeView@{it.unisa.diem.softeng.HomeView}}
+\doxysubsubsection{\texorpdfstring{voceMenuSetOnAction()}{voceMenuSetOnAction()}}
+{\footnotesize\ttfamily \label{a00556_a32e4aaa2686fe26bc9ed25f6d64309e0} 
+void it.\+unisa.\+diem.\+softeng.\+Home\+View.\+voce\+Menu\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{a00592}{Sezione}}}]{sezione}{, }\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parametri}
+{\em sezione} & sezione della voce di menu \\
+\hline
+{\em e} & azione della voce \\
+\hline
+\end{DoxyParams}
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\doxymbox{\hyperlink{a00140}{Home\+View.\+java}}\end{DoxyCompactItemize}

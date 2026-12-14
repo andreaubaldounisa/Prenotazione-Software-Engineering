@@ -1,0 +1,375 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Configurazione\+View}
+\hypertarget{a00496}{}\label{a00496}\index{it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}}
+
+
+Scena «\+Configurazione»: periodo accademico, festività e dominio e-\/mail (UI-\/6).  
+
+
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Configurazione\+View:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=269pt]{a00494}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{a00496_aaf3dddab333a22a70ef73e9ee043a952}{Configurazione\+View}} ()
+\begin{DoxyCompactList}\small\item\em Istanzia i controlli, imposta il formato delle date e li dispone nella scena. \end{DoxyCompactList}\item 
+Parent \doxymbox{\hyperlink{a00496_a120e57c59df6de6b349c61be0018c543}{get\+Root}} ()
+\item 
+String\+Property \doxymbox{\hyperlink{a00496_a4c65439cac7b94701a591db0347ef552}{get\+Lb\+Periodo\+Attuale\+Text\+Property}} ()
+\item 
+String\+Property \doxymbox{\hyperlink{a00496_a158428ceb738bc88ef70b88949c7619a}{get\+Lb\+Dominio\+Attuale\+Text\+Property}} ()
+\item 
+Object\+Property$<$ Local\+Date $>$ \doxymbox{\hyperlink{a00496_a48a760880c2e23c77e7a0d06bea02c39}{get\+Dp\+Inizio\+Value\+Property}} ()
+\item 
+Object\+Property$<$ Local\+Date $>$ \doxymbox{\hyperlink{a00496_a21d3ee4b4c93dc30b0b265d9c1cda210}{get\+Dp\+Fine\+Value\+Property}} ()
+\item 
+Object\+Property$<$ Local\+Date $>$ \doxymbox{\hyperlink{a00496_a3ff2340dffd9c27f4daa724670204c53}{get\+Dp\+Festivita\+Value\+Property}} ()
+\item 
+String\+Property \doxymbox{\hyperlink{a00496_afa9e716ea673e48431e55fbc759bc9c9}{get\+Tf\+Dominio\+Text\+Property}} ()
+\item 
+void \doxymbox{\hyperlink{a00496_aa0f12595261f7d0223b06090fee49032}{set\+Festivita}} (Collection$<$ Local\+Date $>$ festivita)
+\begin{DoxyCompactList}\small\item\em Mostra l\textquotesingle{}elenco delle festività. \end{DoxyCompactList}\item 
+List$<$ Local\+Date $>$ \doxymbox{\hyperlink{a00496_a6c9b5abce5e225e305f59c94548e7122}{get\+Festivita}} ()
+\item 
+Local\+Date \doxymbox{\hyperlink{a00496_a6f1c088365b91915560c6644224880bf}{get\+Festivita\+Selezionata}} ()
+\item 
+Read\+Only\+Object\+Property$<$ Local\+Date $>$ \doxymbox{\hyperlink{a00496_a64391ec5bb1b663e6bd302cd2ead3dd1}{get\+Lv\+Festivita\+Selected\+Item\+Property}} ()
+\item 
+String\+Property \doxymbox{\hyperlink{a00496_aab0abac8419b2a4cafb02a90085fe0c6}{get\+Tf\+Host\+Mail\+Text\+Property}} ()
+\item 
+String\+Property \doxymbox{\hyperlink{a00496_a41b777baf0e7f2378377ccc859fe5ef2}{get\+Tf\+Porta\+Mail\+Text\+Property}} ()
+\item 
+String\+Property \doxymbox{\hyperlink{a00496_ad6c83808d62d57a720bf5056a2460448}{get\+Tf\+Mittente\+Mail\+Text\+Property}} ()
+\item 
+String\+Property \doxymbox{\hyperlink{a00496_a67585d9e145b130f4d52d2f8f721cbab}{get\+Tf\+Utente\+Mail\+Text\+Property}} ()
+\item 
+String\+Property \doxymbox{\hyperlink{a00496_aac0476e5644ef37238d49287c57f871a}{get\+Pf\+Password\+Mail\+Text\+Property}} ()
+\item 
+void \doxymbox{\hyperlink{a00496_a250f149499956ae73102f1ecd43d6a60}{set\+Periodo}} (Local\+Date inizio, Local\+Date fine)
+\begin{DoxyCompactList}\small\item\em Mostra le date del periodo nei due selettori. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00496_ae2f0c5a074f113156700bdda27f7083a}{set\+Dominio}} (String dominio)
+\begin{DoxyCompactList}\small\item\em Mostra il dominio e-\/mail nel campo di testo. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{a00496_af6dd1aa188384800220276265a694a43}{set\+Configurazione\+Mail}} (String host, int porta, String mittente, String utente)
+\item 
+void \doxymbox{\hyperlink{a00496_a30ced94937bd9d7a4005b494b0cf029f}{bt\+Aggiungi\+Festivita\+Set\+On\+Action}} (Event\+Handler$<$ Action\+Event $>$ e)
+\item 
+void \doxymbox{\hyperlink{a00496_ad68ad51e74e8e763a5e27012eb703359}{bt\+Rimuovi\+Festivita\+Set\+On\+Action}} (Event\+Handler$<$ Action\+Event $>$ e)
+\item 
+void \doxymbox{\hyperlink{a00496_a7d049a82373950b930cff7f396077bf1}{bt\+Salva\+Periodo\+Set\+On\+Action}} (Event\+Handler$<$ Action\+Event $>$ e)
+\item 
+void \doxymbox{\hyperlink{a00496_ad99bdecab2d54ae1d0b92833847795ec}{bt\+Salva\+Dominio\+Set\+On\+Action}} (Event\+Handler$<$ Action\+Event $>$ e)
+\item 
+void \doxymbox{\hyperlink{a00496_a6e4639eeb265630e310afc2587e0a974}{bt\+Aggiungi\+Festivita\+Set\+Disable\+Property}} (Observable\+Value$<$ Boolean $>$ boolean\+Observable)
+\item 
+void \doxymbox{\hyperlink{a00496_a8f57dffaf9d422b11b0292659d8d50b4}{bt\+Rimuovi\+Festivita\+Set\+Disable\+Property}} (Observable\+Value$<$ Boolean $>$ boolean\+Observable)
+\item 
+void \doxymbox{\hyperlink{a00496_a4a789476e01da64cb70e59bc252c8226}{bt\+Salva\+Periodo\+Set\+Disable\+Property}} (Observable\+Value$<$ Boolean $>$ boolean\+Observable)
+\item 
+void \doxymbox{\hyperlink{a00496_a8a0cf174cd83909395b368c805317adb}{bt\+Salva\+Dominio\+Set\+Disable\+Property}} (Observable\+Value$<$ Boolean $>$ boolean\+Observable)
+\item 
+void \doxymbox{\hyperlink{a00496_ae37b7d9efe7b0f2489de43154d481388}{bt\+Salva\+Mail\+Set\+On\+Action}} (Event\+Handler$<$ Action\+Event $>$ e)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Scena «\+Configurazione»: periodo accademico, festività e dominio e-\/mail (UI-\/6). 
+
+Contiene solo controlli grafici; li collega \doxylink{a00268}{Configurazione\+Controller}. Le etichette «attuale» mostrano i valori salvati, i campi sotto quelli in modifica. Tutte le date sono mostrate e digitate nel formato gg-\/mm-\/aaaa (DF-\/19). Non espone i controlli: offre i getter delle loro Property e i setter dei comportamenti dei pulsanti. 
+
+\label{a00496_doc-constructors}
+\Hypertarget{a00496_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{a00496_aaf3dddab333a22a70ef73e9ee043a952}\index{it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}!ConfigurazioneView@{ConfigurazioneView}}
+\index{ConfigurazioneView@{ConfigurazioneView}!it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}}
+\doxysubsubsection{\texorpdfstring{ConfigurazioneView()}{ConfigurazioneView()}}
+{\footnotesize\ttfamily \label{a00496_aaf3dddab333a22a70ef73e9ee043a952} 
+it.\+unisa.\+diem.\+softeng.\+Configurazione\+View.\+Configurazione\+View (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Istanzia i controlli, imposta il formato delle date e li dispone nella scena. 
+
+
+
+\label{a00496_doc-func-members}
+\Hypertarget{a00496_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00496_a6e4639eeb265630e310afc2587e0a974}\index{it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}!btAggiungiFestivitaSetDisableProperty@{btAggiungiFestivitaSetDisableProperty}}
+\index{btAggiungiFestivitaSetDisableProperty@{btAggiungiFestivitaSetDisableProperty}!it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}}
+\doxysubsubsection{\texorpdfstring{btAggiungiFestivitaSetDisableProperty()}{btAggiungiFestivitaSetDisableProperty()}}
+{\footnotesize\ttfamily \label{a00496_a6e4639eeb265630e310afc2587e0a974} 
+void it.\+unisa.\+diem.\+softeng.\+Configurazione\+View.\+bt\+Aggiungi\+Festivita\+Set\+Disable\+Property (\begin{DoxyParamCaption}\item[{Observable\+Value$<$ Boolean $>$}]{boolean\+Observable}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parametri}
+{\em boolean\+Observable} & condizione che disabilita «\+Aggiungi festività» \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00496_a30ced94937bd9d7a4005b494b0cf029f}\index{it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}!btAggiungiFestivitaSetOnAction@{btAggiungiFestivitaSetOnAction}}
+\index{btAggiungiFestivitaSetOnAction@{btAggiungiFestivitaSetOnAction}!it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}}
+\doxysubsubsection{\texorpdfstring{btAggiungiFestivitaSetOnAction()}{btAggiungiFestivitaSetOnAction()}}
+{\footnotesize\ttfamily \label{a00496_a30ced94937bd9d7a4005b494b0cf029f} 
+void it.\+unisa.\+diem.\+softeng.\+Configurazione\+View.\+bt\+Aggiungi\+Festivita\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parametri}
+{\em e} & azione del pulsante «\+Aggiungi festività» \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00496_a8f57dffaf9d422b11b0292659d8d50b4}\index{it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}!btRimuoviFestivitaSetDisableProperty@{btRimuoviFestivitaSetDisableProperty}}
+\index{btRimuoviFestivitaSetDisableProperty@{btRimuoviFestivitaSetDisableProperty}!it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}}
+\doxysubsubsection{\texorpdfstring{btRimuoviFestivitaSetDisableProperty()}{btRimuoviFestivitaSetDisableProperty()}}
+{\footnotesize\ttfamily \label{a00496_a8f57dffaf9d422b11b0292659d8d50b4} 
+void it.\+unisa.\+diem.\+softeng.\+Configurazione\+View.\+bt\+Rimuovi\+Festivita\+Set\+Disable\+Property (\begin{DoxyParamCaption}\item[{Observable\+Value$<$ Boolean $>$}]{boolean\+Observable}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parametri}
+{\em boolean\+Observable} & condizione che disabilita «\+Rimuovi festività» \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00496_ad68ad51e74e8e763a5e27012eb703359}\index{it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}!btRimuoviFestivitaSetOnAction@{btRimuoviFestivitaSetOnAction}}
+\index{btRimuoviFestivitaSetOnAction@{btRimuoviFestivitaSetOnAction}!it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}}
+\doxysubsubsection{\texorpdfstring{btRimuoviFestivitaSetOnAction()}{btRimuoviFestivitaSetOnAction()}}
+{\footnotesize\ttfamily \label{a00496_ad68ad51e74e8e763a5e27012eb703359} 
+void it.\+unisa.\+diem.\+softeng.\+Configurazione\+View.\+bt\+Rimuovi\+Festivita\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parametri}
+{\em e} & azione del pulsante «\+Rimuovi festività» \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00496_a8a0cf174cd83909395b368c805317adb}\index{it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}!btSalvaDominioSetDisableProperty@{btSalvaDominioSetDisableProperty}}
+\index{btSalvaDominioSetDisableProperty@{btSalvaDominioSetDisableProperty}!it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}}
+\doxysubsubsection{\texorpdfstring{btSalvaDominioSetDisableProperty()}{btSalvaDominioSetDisableProperty()}}
+{\footnotesize\ttfamily \label{a00496_a8a0cf174cd83909395b368c805317adb} 
+void it.\+unisa.\+diem.\+softeng.\+Configurazione\+View.\+bt\+Salva\+Dominio\+Set\+Disable\+Property (\begin{DoxyParamCaption}\item[{Observable\+Value$<$ Boolean $>$}]{boolean\+Observable}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parametri}
+{\em boolean\+Observable} & condizione che disabilita «\+Salva dominio» \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00496_ad99bdecab2d54ae1d0b92833847795ec}\index{it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}!btSalvaDominioSetOnAction@{btSalvaDominioSetOnAction}}
+\index{btSalvaDominioSetOnAction@{btSalvaDominioSetOnAction}!it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}}
+\doxysubsubsection{\texorpdfstring{btSalvaDominioSetOnAction()}{btSalvaDominioSetOnAction()}}
+{\footnotesize\ttfamily \label{a00496_ad99bdecab2d54ae1d0b92833847795ec} 
+void it.\+unisa.\+diem.\+softeng.\+Configurazione\+View.\+bt\+Salva\+Dominio\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parametri}
+{\em e} & azione del pulsante «\+Salva dominio» (UC-\/30) \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00496_ae37b7d9efe7b0f2489de43154d481388}\index{it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}!btSalvaMailSetOnAction@{btSalvaMailSetOnAction}}
+\index{btSalvaMailSetOnAction@{btSalvaMailSetOnAction}!it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}}
+\doxysubsubsection{\texorpdfstring{btSalvaMailSetOnAction()}{btSalvaMailSetOnAction()}}
+{\footnotesize\ttfamily \label{a00496_ae37b7d9efe7b0f2489de43154d481388} 
+void it.\+unisa.\+diem.\+softeng.\+Configurazione\+View.\+bt\+Salva\+Mail\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+\Hypertarget{a00496_a4a789476e01da64cb70e59bc252c8226}\index{it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}!btSalvaPeriodoSetDisableProperty@{btSalvaPeriodoSetDisableProperty}}
+\index{btSalvaPeriodoSetDisableProperty@{btSalvaPeriodoSetDisableProperty}!it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}}
+\doxysubsubsection{\texorpdfstring{btSalvaPeriodoSetDisableProperty()}{btSalvaPeriodoSetDisableProperty()}}
+{\footnotesize\ttfamily \label{a00496_a4a789476e01da64cb70e59bc252c8226} 
+void it.\+unisa.\+diem.\+softeng.\+Configurazione\+View.\+bt\+Salva\+Periodo\+Set\+Disable\+Property (\begin{DoxyParamCaption}\item[{Observable\+Value$<$ Boolean $>$}]{boolean\+Observable}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parametri}
+{\em boolean\+Observable} & condizione che disabilita «\+Salva periodo» \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00496_a7d049a82373950b930cff7f396077bf1}\index{it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}!btSalvaPeriodoSetOnAction@{btSalvaPeriodoSetOnAction}}
+\index{btSalvaPeriodoSetOnAction@{btSalvaPeriodoSetOnAction}!it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}}
+\doxysubsubsection{\texorpdfstring{btSalvaPeriodoSetOnAction()}{btSalvaPeriodoSetOnAction()}}
+{\footnotesize\ttfamily \label{a00496_a7d049a82373950b930cff7f396077bf1} 
+void it.\+unisa.\+diem.\+softeng.\+Configurazione\+View.\+bt\+Salva\+Periodo\+Set\+On\+Action (\begin{DoxyParamCaption}\item[{Event\+Handler$<$ Action\+Event $>$}]{e}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parametri}
+{\em e} & azione del pulsante «\+Salva periodo» (UC-\/24) \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00496_a3ff2340dffd9c27f4daa724670204c53}\index{it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}!getDpFestivitaValueProperty@{getDpFestivitaValueProperty}}
+\index{getDpFestivitaValueProperty@{getDpFestivitaValueProperty}!it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}}
+\doxysubsubsection{\texorpdfstring{getDpFestivitaValueProperty()}{getDpFestivitaValueProperty()}}
+{\footnotesize\ttfamily \label{a00496_a3ff2340dffd9c27f4daa724670204c53} 
+Object\+Property$<$ Local\+Date $>$ it.\+unisa.\+diem.\+softeng.\+Configurazione\+View.\+get\+Dp\+Festivita\+Value\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+la festività da aggiungere (null se assente o non valida) 
+\end{DoxyReturn}
+\Hypertarget{a00496_a21d3ee4b4c93dc30b0b265d9c1cda210}\index{it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}!getDpFineValueProperty@{getDpFineValueProperty}}
+\index{getDpFineValueProperty@{getDpFineValueProperty}!it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}}
+\doxysubsubsection{\texorpdfstring{getDpFineValueProperty()}{getDpFineValueProperty()}}
+{\footnotesize\ttfamily \label{a00496_a21d3ee4b4c93dc30b0b265d9c1cda210} 
+Object\+Property$<$ Local\+Date $>$ it.\+unisa.\+diem.\+softeng.\+Configurazione\+View.\+get\+Dp\+Fine\+Value\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+la data di fine scelta (null se assente o non valida) 
+\end{DoxyReturn}
+\Hypertarget{a00496_a48a760880c2e23c77e7a0d06bea02c39}\index{it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}!getDpInizioValueProperty@{getDpInizioValueProperty}}
+\index{getDpInizioValueProperty@{getDpInizioValueProperty}!it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}}
+\doxysubsubsection{\texorpdfstring{getDpInizioValueProperty()}{getDpInizioValueProperty()}}
+{\footnotesize\ttfamily \label{a00496_a48a760880c2e23c77e7a0d06bea02c39} 
+Object\+Property$<$ Local\+Date $>$ it.\+unisa.\+diem.\+softeng.\+Configurazione\+View.\+get\+Dp\+Inizio\+Value\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+la data di inizio scelta (null se assente o non valida) 
+\end{DoxyReturn}
+\Hypertarget{a00496_a6c9b5abce5e225e305f59c94548e7122}\index{it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}!getFestivita@{getFestivita}}
+\index{getFestivita@{getFestivita}!it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}}
+\doxysubsubsection{\texorpdfstring{getFestivita()}{getFestivita()}}
+{\footnotesize\ttfamily \label{a00496_a6c9b5abce5e225e305f59c94548e7122} 
+List$<$ Local\+Date $>$ it.\+unisa.\+diem.\+softeng.\+Configurazione\+View.\+get\+Festivita (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+una copia delle festività mostrate (quelle in modifica) 
+\end{DoxyReturn}
+\Hypertarget{a00496_a6f1c088365b91915560c6644224880bf}\index{it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}!getFestivitaSelezionata@{getFestivitaSelezionata}}
+\index{getFestivitaSelezionata@{getFestivitaSelezionata}!it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}}
+\doxysubsubsection{\texorpdfstring{getFestivitaSelezionata()}{getFestivitaSelezionata()}}
+{\footnotesize\ttfamily \label{a00496_a6f1c088365b91915560c6644224880bf} 
+Local\+Date it.\+unisa.\+diem.\+softeng.\+Configurazione\+View.\+get\+Festivita\+Selezionata (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+la festività selezionata nell\textquotesingle{}elenco, oppure null 
+\end{DoxyReturn}
+\Hypertarget{a00496_a158428ceb738bc88ef70b88949c7619a}\index{it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}!getLbDominioAttualeTextProperty@{getLbDominioAttualeTextProperty}}
+\index{getLbDominioAttualeTextProperty@{getLbDominioAttualeTextProperty}!it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}}
+\doxysubsubsection{\texorpdfstring{getLbDominioAttualeTextProperty()}{getLbDominioAttualeTextProperty()}}
+{\footnotesize\ttfamily \label{a00496_a158428ceb738bc88ef70b88949c7619a} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Configurazione\+View.\+get\+Lb\+Dominio\+Attuale\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+il testo dell\textquotesingle{}etichetta con il dominio salvato 
+\end{DoxyReturn}
+\Hypertarget{a00496_a4c65439cac7b94701a591db0347ef552}\index{it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}!getLbPeriodoAttualeTextProperty@{getLbPeriodoAttualeTextProperty}}
+\index{getLbPeriodoAttualeTextProperty@{getLbPeriodoAttualeTextProperty}!it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}}
+\doxysubsubsection{\texorpdfstring{getLbPeriodoAttualeTextProperty()}{getLbPeriodoAttualeTextProperty()}}
+{\footnotesize\ttfamily \label{a00496_a4c65439cac7b94701a591db0347ef552} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Configurazione\+View.\+get\+Lb\+Periodo\+Attuale\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+il testo dell\textquotesingle{}etichetta con il periodo salvato 
+\end{DoxyReturn}
+\Hypertarget{a00496_a64391ec5bb1b663e6bd302cd2ead3dd1}\index{it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}!getLvFestivitaSelectedItemProperty@{getLvFestivitaSelectedItemProperty}}
+\index{getLvFestivitaSelectedItemProperty@{getLvFestivitaSelectedItemProperty}!it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}}
+\doxysubsubsection{\texorpdfstring{getLvFestivitaSelectedItemProperty()}{getLvFestivitaSelectedItemProperty()}}
+{\footnotesize\ttfamily \label{a00496_a64391ec5bb1b663e6bd302cd2ead3dd1} 
+Read\+Only\+Object\+Property$<$ Local\+Date $>$ it.\+unisa.\+diem.\+softeng.\+Configurazione\+View.\+get\+Lv\+Festivita\+Selected\+Item\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+la proprietà della festività selezionata, per abilitare «\+Rimuovi festività» 
+\end{DoxyReturn}
+\Hypertarget{a00496_aac0476e5644ef37238d49287c57f871a}\index{it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}!getPfPasswordMailTextProperty@{getPfPasswordMailTextProperty}}
+\index{getPfPasswordMailTextProperty@{getPfPasswordMailTextProperty}!it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}}
+\doxysubsubsection{\texorpdfstring{getPfPasswordMailTextProperty()}{getPfPasswordMailTextProperty()}}
+{\footnotesize\ttfamily \label{a00496_aac0476e5644ef37238d49287c57f871a} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Configurazione\+View.\+get\+Pf\+Password\+Mail\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{a00496_a120e57c59df6de6b349c61be0018c543}\index{it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}!getRoot@{getRoot}}
+\index{getRoot@{getRoot}!it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}}
+\doxysubsubsection{\texorpdfstring{getRoot()}{getRoot()}}
+{\footnotesize\ttfamily \label{a00496_a120e57c59df6de6b349c61be0018c543} 
+Parent it.\+unisa.\+diem.\+softeng.\+Configurazione\+View.\+get\+Root (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+il nodo radice, da inserire nella finestra (\doxylink{a00572}{Main}) 
+\end{DoxyReturn}
+\Hypertarget{a00496_afa9e716ea673e48431e55fbc759bc9c9}\index{it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}!getTfDominioTextProperty@{getTfDominioTextProperty}}
+\index{getTfDominioTextProperty@{getTfDominioTextProperty}!it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}}
+\doxysubsubsection{\texorpdfstring{getTfDominioTextProperty()}{getTfDominioTextProperty()}}
+{\footnotesize\ttfamily \label{a00496_afa9e716ea673e48431e55fbc759bc9c9} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Configurazione\+View.\+get\+Tf\+Dominio\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Restituisce}
+il testo del nuovo dominio 
+\end{DoxyReturn}
+\Hypertarget{a00496_aab0abac8419b2a4cafb02a90085fe0c6}\index{it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}!getTfHostMailTextProperty@{getTfHostMailTextProperty}}
+\index{getTfHostMailTextProperty@{getTfHostMailTextProperty}!it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}}
+\doxysubsubsection{\texorpdfstring{getTfHostMailTextProperty()}{getTfHostMailTextProperty()}}
+{\footnotesize\ttfamily \label{a00496_aab0abac8419b2a4cafb02a90085fe0c6} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Configurazione\+View.\+get\+Tf\+Host\+Mail\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{a00496_ad6c83808d62d57a720bf5056a2460448}\index{it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}!getTfMittenteMailTextProperty@{getTfMittenteMailTextProperty}}
+\index{getTfMittenteMailTextProperty@{getTfMittenteMailTextProperty}!it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}}
+\doxysubsubsection{\texorpdfstring{getTfMittenteMailTextProperty()}{getTfMittenteMailTextProperty()}}
+{\footnotesize\ttfamily \label{a00496_ad6c83808d62d57a720bf5056a2460448} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Configurazione\+View.\+get\+Tf\+Mittente\+Mail\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{a00496_a41b777baf0e7f2378377ccc859fe5ef2}\index{it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}!getTfPortaMailTextProperty@{getTfPortaMailTextProperty}}
+\index{getTfPortaMailTextProperty@{getTfPortaMailTextProperty}!it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}}
+\doxysubsubsection{\texorpdfstring{getTfPortaMailTextProperty()}{getTfPortaMailTextProperty()}}
+{\footnotesize\ttfamily \label{a00496_a41b777baf0e7f2378377ccc859fe5ef2} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Configurazione\+View.\+get\+Tf\+Porta\+Mail\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{a00496_a67585d9e145b130f4d52d2f8f721cbab}\index{it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}!getTfUtenteMailTextProperty@{getTfUtenteMailTextProperty}}
+\index{getTfUtenteMailTextProperty@{getTfUtenteMailTextProperty}!it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}}
+\doxysubsubsection{\texorpdfstring{getTfUtenteMailTextProperty()}{getTfUtenteMailTextProperty()}}
+{\footnotesize\ttfamily \label{a00496_a67585d9e145b130f4d52d2f8f721cbab} 
+String\+Property it.\+unisa.\+diem.\+softeng.\+Configurazione\+View.\+get\+Tf\+Utente\+Mail\+Text\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{a00496_af6dd1aa188384800220276265a694a43}\index{it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}!setConfigurazioneMail@{setConfigurazioneMail}}
+\index{setConfigurazioneMail@{setConfigurazioneMail}!it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}}
+\doxysubsubsection{\texorpdfstring{setConfigurazioneMail()}{setConfigurazioneMail()}}
+{\footnotesize\ttfamily \label{a00496_af6dd1aa188384800220276265a694a43} 
+void it.\+unisa.\+diem.\+softeng.\+Configurazione\+View.\+set\+Configurazione\+Mail (\begin{DoxyParamCaption}\item[{String}]{host}{, }\item[{int}]{porta}{, }\item[{String}]{mittente}{, }\item[{String}]{utente}{}\end{DoxyParamCaption})}
+
+\Hypertarget{a00496_ae2f0c5a074f113156700bdda27f7083a}\index{it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}!setDominio@{setDominio}}
+\index{setDominio@{setDominio}!it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}}
+\doxysubsubsection{\texorpdfstring{setDominio()}{setDominio()}}
+{\footnotesize\ttfamily \label{a00496_ae2f0c5a074f113156700bdda27f7083a} 
+void it.\+unisa.\+diem.\+softeng.\+Configurazione\+View.\+set\+Dominio (\begin{DoxyParamCaption}\item[{String}]{dominio}{}\end{DoxyParamCaption})}
+
+
+
+Mostra il dominio e-\/mail nel campo di testo. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em dominio} & dominio da mostrare, anche null \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00496_aa0f12595261f7d0223b06090fee49032}\index{it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}!setFestivita@{setFestivita}}
+\index{setFestivita@{setFestivita}!it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}}
+\doxysubsubsection{\texorpdfstring{setFestivita()}{setFestivita()}}
+{\footnotesize\ttfamily \label{a00496_aa0f12595261f7d0223b06090fee49032} 
+void it.\+unisa.\+diem.\+softeng.\+Configurazione\+View.\+set\+Festivita (\begin{DoxyParamCaption}\item[{Collection$<$ Local\+Date $>$}]{festivita}{}\end{DoxyParamCaption})}
+
+
+
+Mostra l\textquotesingle{}elenco delle festività. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em festivita} & date da mostrare \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00496_a250f149499956ae73102f1ecd43d6a60}\index{it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}!setPeriodo@{setPeriodo}}
+\index{setPeriodo@{setPeriodo}!it.unisa.diem.softeng.ConfigurazioneView@{it.unisa.diem.softeng.ConfigurazioneView}}
+\doxysubsubsection{\texorpdfstring{setPeriodo()}{setPeriodo()}}
+{\footnotesize\ttfamily \label{a00496_a250f149499956ae73102f1ecd43d6a60} 
+void it.\+unisa.\+diem.\+softeng.\+Configurazione\+View.\+set\+Periodo (\begin{DoxyParamCaption}\item[{Local\+Date}]{inizio}{, }\item[{Local\+Date}]{fine}{}\end{DoxyParamCaption})}
+
+
+
+Mostra le date del periodo nei due selettori. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em inizio} & data di inizio, anche null \\
+\hline
+{\em fine} & data di fine, anche null \\
+\hline
+\end{DoxyParams}
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\doxymbox{\hyperlink{a00032}{Configurazione\+View.\+java}}\end{DoxyCompactItemize}

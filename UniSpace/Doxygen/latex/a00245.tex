@@ -1,0 +1,98 @@
+\doxysection{Package it.\+unisa.\+diem.\+softeng}
+\hypertarget{a00245}{}\label{a00245}\index{it.unisa.diem.softeng@{it.unisa.diem.softeng}}
+\doxysubsubsection*{Package}
+\begin{DoxyCompactItemize}
+\item 
+package \doxymbox{\hyperlink{a00249}{Controller}}
+\item 
+package \doxymbox{\hyperlink{a00250}{Eccezioni}}
+\item 
+package \doxymbox{\hyperlink{a00251}{Esterno}}
+\item 
+package \doxymbox{\hyperlink{a00252}{Filtri}}
+\item 
+package \doxymbox{\hyperlink{a00253}{Notifica}}
+\item 
+package \doxymbox{\hyperlink{a00254}{Persistenza}}
+\item 
+package \doxymbox{\hyperlink{a00255}{Prenotazione}}
+\item 
+package \doxymbox{\hyperlink{a00256}{Prenotazione\+View}}
+\item 
+package \doxymbox{\hyperlink{a00257}{Validazione}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Composti}
+\begin{DoxyCompactItemize}
+\item 
+class \doxymbox{\hyperlink{a00464}{Account}}
+\begin{DoxyCompactList}\small\item\em \doxylink{a00464}{Account} di un segretario: nome utente, ruolo e credenziali (DF-\/18). \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{a00468}{Account\+Controller}}
+\begin{DoxyCompactList}\small\item\em Collega \doxylink{a00472}{Account\+View} a \doxylink{a00544}{Gestore\+Account}. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{a00472}{Account\+View}}
+\begin{DoxyCompactList}\small\item\em Scena «\+Il mio account»: dati dell\textquotesingle{}utente e, solo per l\textquotesingle{}amministratore, gestione degli account (UI-\/9). \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{a00476}{Archivio\+Account\+File}}
+\begin{DoxyCompactList}\small\item\em Salva e carica gli account su un file locale (DF-\/17, DF-\/18). \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{a00264}{Archivio\+Configurazione\+File}}
+\begin{DoxyCompactList}\small\item\em Salva e carica la configurazione su un file locale (DF-\/16, DF-\/17). \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{a00480}{Aula\+Controller}}
+\begin{DoxyCompactList}\small\item\em Collega \doxylink{a00484}{Aula\+View} ad \doxylink{a00332}{Archivio\+Aule} (IF-\/1.\+1 -\/ IF-\/1.\+6). \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{a00484}{Aula\+View}}
+\begin{DoxyCompactList}\small\item\em View per a gestione delle aule. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{a00488}{Cartella\+Archivio}}
+\begin{DoxyCompactList}\small\item\em Cartella che contiene i file dell\textquotesingle{}archivio e controlli eseguiti all\textquotesingle{}avvio (NFC-\/14, NFC-\/18, NFC-\/19). \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{a00492}{Configurazione}}
+\begin{DoxyCompactList}\small\item\em \doxylink{a00492}{Configurazione} del dipartimento: periodo accademico, festività e dominio e-\/mail (DF-\/5, DF-\/16). \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{a00268}{Configurazione\+Controller}}
+\begin{DoxyCompactList}\small\item\em Collega \doxylink{a00496}{Configurazione\+View} a \doxylink{a00364}{Gestore\+Configurazione}. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{a00496}{Configurazione\+View}}
+\begin{DoxyCompactList}\small\item\em Scena «\+Configurazione»: periodo accademico, festività e dominio e-\/mail (UI-\/6). \end{DoxyCompactList}\item 
+interface \doxymbox{\hyperlink{a00284}{Controllo\+Compatibilita\+Periodo}}
+\begin{DoxyCompactList}\small\item\em Con cui la configurazione chiede alle prenotazioni se un nuovo periodo è accettabile (IF-\/4.\+1 b). \end{DoxyCompactList}\item 
+enum \doxymbox{\hyperlink{a00500}{Criterio\+Ordinamento}}
+\item 
+enum \doxymbox{\hyperlink{a00504}{Criterio\+Ricerca\+Aule}}
+\item 
+class \doxymbox{\hyperlink{a00508}{Dialoghi}}
+\begin{DoxyCompactList}\small\item\em Finestre di messaggio e di conferma comuni a tutte le scene (UI-\/2, UI-\/10). \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{a00512}{Docente\+Controller}}
+\item 
+class \doxymbox{\hyperlink{a00516}{Docente\+View}}
+\item 
+interface \doxymbox{\hyperlink{a00536}{Fonte\+Dashboard}}
+\begin{DoxyCompactList}\small\item\em Dati che la dashboard della Home legge dall\textquotesingle{}archivio (mock-\/up 01\+\_\+home). \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{a00540}{Formati}}
+\begin{DoxyCompactList}\small\item\em Formato delle date mostrate e digitate nell\textquotesingle{}interfaccia (DF-\/19: gg-\/mm-\/aaaa). \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{a00544}{Gestore\+Account}}
+\begin{DoxyCompactList}\small\item\em Gestisce gli account, l\textquotesingle{}accesso e i privilegi (IF-\/0.\+1 . \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{a00364}{Gestore\+Configurazione}}
+\begin{DoxyCompactList}\small\item\em Modifica e salva la configurazione (UC-\/24, UC-\/30). \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{a00548}{Hash\+Password}}
+\begin{DoxyCompactList}\small\item\em Calcolo e verifica dell\textquotesingle{}hash delle password (NFC-\/22). \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{a00552}{Home\+Controller}}
+\begin{DoxyCompactList}\small\item\em Gestisce la Home, coordinando \doxylink{a00556}{Home\+View}, \doxylink{a00544}{Gestore\+Account}, \doxylink{a00536}{Fonte\+Dashboard} e la navigazione tra le sezioni dell\textquotesingle{}applicazione. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{a00556}{Home\+View}}
+\begin{DoxyCompactList}\small\item\em Cornice dell\textquotesingle{}applicazione dopo l\textquotesingle{}accesso: barra laterale con il menu e area centrale (mock-\/up 01\+\_\+home). \end{DoxyCompactList}\item 
+enum \doxymbox{\hyperlink{a00560}{Icona}}
+\begin{DoxyCompactList}\small\item\em Icone a tratto usate dalla Home (mock-\/up 01\+\_\+home). \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{a00564}{Login\+Controller}}
+\begin{DoxyCompactList}\small\item\em Collega \doxylink{a00568}{Login\+View} a \doxylink{a00544}{Gestore\+Account} (UC-\/01). \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{a00568}{Login\+View}}
+\begin{DoxyCompactList}\small\item\em Scena di accesso (UI-\/7; UC-\/01): nome utente, password e pulsante per il recupero della password. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{a00572}{Main}}
+\begin{DoxyCompactList}\small\item\em Punto di avvio di Uni\+Space: carica l\textquotesingle{}archivio, crea i gestori e passa da una scena all\textquotesingle{}altra. \end{DoxyCompactList}\item 
+class {\bfseries Pannello\+Accesso}
+\begin{DoxyCompactList}\small\item\em Pannello scuro a sinistra delle scene di accesso e di registrazione (mock-\/up 00 e 08). \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{a00452}{Registrazione\+Controller}}
+\begin{DoxyCompactList}\small\item\em Collega \doxylink{a00580}{Registrazione\+View} a \doxylink{a00544}{Gestore\+Account} (UC-\/02). \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{a00580}{Registrazione\+View}}
+\begin{DoxyCompactList}\small\item\em Scena di registrazione di un account (UI-\/8; UC-\/02). \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{a00584}{Riepilogo\+Giornata}}
+\begin{DoxyCompactList}\small\item\em Numeri della dashboard calcolati per un istante (mock-\/up 01\+\_\+home). \end{DoxyCompactList}\item 
+enum \doxymbox{\hyperlink{a00588}{Ruolo}}
+\begin{DoxyCompactList}\small\item\em \doxylink{a00588}{Ruolo} di un account: Segretario o Segretario Amministratore (DF-\/18, DF-\/18.\+1). \end{DoxyCompactList}\item 
+enum \doxymbox{\hyperlink{a00592}{Sezione}}
+\begin{DoxyCompactList}\small\item\em Sezioni dell\textquotesingle{}applicazione raggiungibili dalla barra laterale della Home (01\+\_\+home). \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{a00600}{Stile}}
+\begin{DoxyCompactList}\small\item\em Applica il foglio di stile di Uni\+Space (unispace.\+css) a una scena o a un suo nodo e fornisce il logo dell\textquotesingle{}applicazione. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{a00604}{Supporto\+File}}
+\begin{DoxyCompactList}\small\item\em Lettura e scrittura dei file di testo dell\textquotesingle{}archivio, comuni a \doxylink{a00476}{Archivio\+Account\+File} e \doxylink{a00264}{Archivio\+Configurazione\+File} (NFC-\/14, NFC-\/17, NFC-\/20, NFC-\/21). \end{DoxyCompactList}\end{DoxyCompactItemize}

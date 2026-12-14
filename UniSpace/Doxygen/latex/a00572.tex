@@ -1,0 +1,89 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Main}
+\hypertarget{a00572}{}\label{a00572}\index{it.unisa.diem.softeng.Main@{it.unisa.diem.softeng.Main}}
+
+
+Punto di avvio di Uni\+Space: carica l\textquotesingle{}archivio, crea i gestori e passa da una scena all\textquotesingle{}altra.  
+
+
+
+
+Diagramma delle classi per it.\+unisa.\+diem.\+softeng.\+Main
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=203pt]{a00571}
+\end{center}
+\end{figure}
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Main:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=203pt]{a00570}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{a00572_a4ae775f9cddf1482261361d3e4edb497}{start}} (Stage stage)  throws IOException 
+\begin{DoxyCompactList}\small\item\em Carica l\textquotesingle{}archivio e mostra la prima scena (accesso o registrazione del primo account). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Membri pubblici statici}
+\begin{DoxyCompactItemize}
+\item 
+static void \doxymbox{\hyperlink{a00572_afda37a498952f361b9665bfb34e4fc17}{main}} (String\+[$\,$]\+ args)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Punto di avvio di Uni\+Space: carica l\textquotesingle{}archivio, crea i gestori e passa da una scena all\textquotesingle{}altra. 
+
+È l\textquotesingle{}unica classe che conosce tutte le parti dell\textquotesingle{}applicazione (composition root): crea gli archivi e i gestori, poi crea le View con i loro \doxylink{a00249}{Controller} quando servono. I \doxylink{a00249}{Controller} non conoscono \doxylink{a00572}{Main}:
+\begin{DoxyItemize}
+\item l\textquotesingle{}accesso e la disconnessione si gestiscono osservando account\+Corrente\+Property() di \doxylink{a00544}{Gestore\+Account} (UC-\/01, UC-\/28): se diventa null si mostra l\textquotesingle{}accesso, altrimenti la Home;
+\item le altre transizioni passano per azioni (Runnable, Supplier) che \doxylink{a00572}{Main} fornisce ai costruttori.
+\end{DoxyItemize}
+
+All\textquotesingle{}avvio (NFC-\/14, NFC-\/18, NFC-\/19):
+\begin{DoxyItemize}
+\item archivio completo: si mostra l\textquotesingle{}accesso (UI-\/7);
+\item nessun file: si crea l\textquotesingle{}archivio vuoto e si mostra la registrazione del primo account (UI-\/8);
+\item archivio incompleto o file non conforme: si mostra il file coinvolto e si termina senza modificare nulla e senza aprire la schermata di accesso. 
+\end{DoxyItemize}
+
+\label{a00572_doc-func-members}
+\Hypertarget{a00572_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00572_afda37a498952f361b9665bfb34e4fc17}\index{it.unisa.diem.softeng.Main@{it.unisa.diem.softeng.Main}!main@{main}}
+\index{main@{main}!it.unisa.diem.softeng.Main@{it.unisa.diem.softeng.Main}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily \label{a00572_afda37a498952f361b9665bfb34e4fc17} 
+void it.\+unisa.\+diem.\+softeng.\+Main.\+main (\begin{DoxyParamCaption}\item[{String\+[$\,$]}]{args}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+\begin{DoxyParams}{Parametri}
+{\em args} & argomenti della riga di comando (non usati) \\
+\hline
+\end{DoxyParams}
+\Hypertarget{a00572_a4ae775f9cddf1482261361d3e4edb497}\index{it.unisa.diem.softeng.Main@{it.unisa.diem.softeng.Main}!start@{start}}
+\index{start@{start}!it.unisa.diem.softeng.Main@{it.unisa.diem.softeng.Main}}
+\doxysubsubsection{\texorpdfstring{start()}{start()}}
+{\footnotesize\ttfamily \label{a00572_a4ae775f9cddf1482261361d3e4edb497} 
+void it.\+unisa.\+diem.\+softeng.\+Main.\+start (\begin{DoxyParamCaption}\item[{Stage}]{stage}{}\end{DoxyParamCaption}) throws IOException}
+
+
+
+Carica l\textquotesingle{}archivio e mostra la prima scena (accesso o registrazione del primo account). 
+
+
+\begin{DoxyParams}{Parametri}
+{\em stage} & finestra principale fornita da Java\+FX \\
+\hline
+\end{DoxyParams}
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\doxymbox{\hyperlink{a00152}{Main.\+java}}\end{DoxyCompactItemize}

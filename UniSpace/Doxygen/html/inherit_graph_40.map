@@ -1,0 +1,9 @@
+<map id="Grafico della gerarchia delle classi" name="Grafico della gerarchia delle classi">
+<area shape="rect" id="Node000000" href="$a00376.html" title="Interfaccia funzionale per l&#39;invio al docente di una ricevuta relativa a una prenotazione (cfr." alt="" coords="5,72,201,115"/>
+<area shape="rect" id="Node000001" href="$a00372.html" title="Implementa l&#39;invio di una ricevuta al docente tramite e&#45;mail (cfr." alt="" coords="249,5,444,48"/>
+<area shape="poly" id="edge14_Node000000_Node000001" title=" " alt="" coords="197,65,268,47,263,50,199,70"/>
+<area shape="rect" id="Node000002" href="$a00380.html" title="Invia le notifiche e&#45;mail in maniera asincrona." alt="" coords="249,72,444,115"/>
+<area shape="poly" id="edge15_Node000000_Node000002" title=" " alt="" coords="216,91,251,93,246,94,217,96"/>
+<area shape="rect" id="Node000003" href="$a00384.html" title="Classe da usare quando la configurazione del mail server non è completa." alt="" coords="249,139,444,181"/>
+<area shape="poly" id="edge16_Node000000_Node000003" title=" " alt="" coords="198,117,268,138,263,138,198,122"/>
+</map>

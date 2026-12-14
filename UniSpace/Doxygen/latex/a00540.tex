@@ -1,0 +1,92 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+diem.\+softeng.\+Formati}
+\hypertarget{a00540}{}\label{a00540}\index{it.unisa.diem.softeng.Formati@{it.unisa.diem.softeng.Formati}}
+
+
+Formato delle date mostrate e digitate nell\textquotesingle{}interfaccia (DF-\/19: gg-\/mm-\/aaaa).  
+
+
+
+
+Diagramma di collaborazione per it.\+unisa.\+diem.\+softeng.\+Formati:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=215pt]{a00538}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici statici}
+\begin{DoxyCompactItemize}
+\item 
+static String \doxymbox{\hyperlink{a00540_a96856378a3de1cb704dd3d2a670ccc19}{formatta}} (Local\+Date data)
+\item 
+static String\+Converter$<$ Local\+Date $>$ \doxymbox{\hyperlink{a00540_ac4d3a4056d9d4cf31b805a1c2069b505}{convertitore\+Data}} ()
+\begin{DoxyCompactList}\small\item\em Convertitore per i Date\+Picker. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Attributi pubblici statici}
+\begin{DoxyCompactItemize}
+\item 
+static final Date\+Time\+Formatter \doxymbox{\hyperlink{a00540_afa3d6d18b887b9147ca6c468d301d239}{DATA}}
+\begin{DoxyCompactList}\small\item\em Formato gg-\/mm-\/aaaa; STRICT rifiuta date inesistenti come 31-\/02-\/2027 (DF-\/19). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Formato delle date mostrate e digitate nell\textquotesingle{}interfaccia (DF-\/19: gg-\/mm-\/aaaa). 
+
+Classe comune a tutte le scene che usano date (configurazione, prenotazioni, Riga\+Prenotazione.\+get\+Data()). 
+
+\label{a00540_doc-func-members}
+\Hypertarget{a00540_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{a00540_ac4d3a4056d9d4cf31b805a1c2069b505}\index{it.unisa.diem.softeng.Formati@{it.unisa.diem.softeng.Formati}!convertitoreData@{convertitoreData}}
+\index{convertitoreData@{convertitoreData}!it.unisa.diem.softeng.Formati@{it.unisa.diem.softeng.Formati}}
+\doxysubsubsection{\texorpdfstring{convertitoreData()}{convertitoreData()}}
+{\footnotesize\ttfamily \label{a00540_ac4d3a4056d9d4cf31b805a1c2069b505} 
+String\+Converter$<$ Local\+Date $>$ it.\+unisa.\+diem.\+softeng.\+Formati.\+convertitore\+Data (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Convertitore per i Date\+Picker. 
+
+Un testo vuoto o non valido diventa null: il picker resta senza valore e il \doxylink{a00249}{Controller} disabilita il salvataggio. \begin{DoxyReturn}{Restituisce}
+un convertitore tra Local\+Date e testo gg-\/mm-\/aaaa 
+\end{DoxyReturn}
+\Hypertarget{a00540_a96856378a3de1cb704dd3d2a670ccc19}\index{it.unisa.diem.softeng.Formati@{it.unisa.diem.softeng.Formati}!formatta@{formatta}}
+\index{formatta@{formatta}!it.unisa.diem.softeng.Formati@{it.unisa.diem.softeng.Formati}}
+\doxysubsubsection{\texorpdfstring{formatta()}{formatta()}}
+{\footnotesize\ttfamily \label{a00540_a96856378a3de1cb704dd3d2a670ccc19} 
+String it.\+unisa.\+diem.\+softeng.\+Formati.\+formatta (\begin{DoxyParamCaption}\item[{Local\+Date}]{data}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+\begin{DoxyParams}{Parametri}
+{\em data} & data da mostrare, anche null \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Restituisce}
+la data nel formato gg-\/mm-\/aaaa, oppure una stringa vuota se data è null 
+\end{DoxyReturn}
+
+
+\label{a00540_doc-variable-members}
+\Hypertarget{a00540_doc-variable-members}
+\doxysubsection{Documentazione dei membri dato}
+\Hypertarget{a00540_afa3d6d18b887b9147ca6c468d301d239}\index{it.unisa.diem.softeng.Formati@{it.unisa.diem.softeng.Formati}!DATA@{DATA}}
+\index{DATA@{DATA}!it.unisa.diem.softeng.Formati@{it.unisa.diem.softeng.Formati}}
+\doxysubsubsection{\texorpdfstring{DATA}{DATA}}
+{\footnotesize\ttfamily \label{a00540_afa3d6d18b887b9147ca6c468d301d239} 
+final Date\+Time\+Formatter it.\+unisa.\+diem.\+softeng.\+Formati.\+DATA\hspace{0.3cm}{\ttfamily [static]}}
+
+{\bfseries Valore iniziale:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ =}
+\DoxyCodeLine{DateTimeFormatter.ofPattern(\textcolor{stringliteral}{"{}dd-\/MM-\/uuuu"{}}).withResolverStyle(ResolverStyle.STRICT)}
+
+\end{DoxyCode}
+
+
+Formato gg-\/mm-\/aaaa; STRICT rifiuta date inesistenti come 31-\/02-\/2027 (DF-\/19). 
+
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+diem/\+softeng/\doxymbox{\hyperlink{a00125}{Formati.\+java}}\end{DoxyCompactItemize}
