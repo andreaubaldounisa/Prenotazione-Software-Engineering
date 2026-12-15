@@ -1,0 +1,116 @@
+@startuml
+skinparam classAttributeIconSize 0
+left to right direction
+
+package "it.unisa.diem.softeng.Esterno" {
+    class Docente {
+        - nome : String
+        - cognome : String
+        - email : String
+        + Docente(nome : String, cognome : String, email : String)
+        + getNome() : String
+        + getCognome() : String
+        + getEmail() : String
+        + setNome(nome : String) : void
+        + setCognome(cognome : String) : void
+        + setEmail(email : String) : void
+        + equals(o : Object) : boolean
+        + hashCode() : int
+        + toString() : String
+    }
+
+    class ArchivioDocenti {
+        - docente : Map<String, Docente>
+        - file : File
+        - configurazione : Configurazione
+        + ArchivioDocenti()
+        + ArchivioDocenti(file : File, configurazione : Configurazione)
+        + caricaDaFile() : void
+        - salvaSuFile() : void
+        - {static} normalizzaEmail(email : String) : String
+        - {static} normalizzaTesto(testo : String) : String
+        - validaDocente(d : Docente) : void
+        + aggiungiDocente(d : Docente) : void
+        + modificaDocente(vecchiaEmail : String, nuoviDati : Docente) : void
+        - applicaDati(target : Docente, sorgente : Docente) : void
+        - aggiorna(esistente : Docente, dati : Docente) : void
+        + rimuoviDocente(email : String) : void
+        + getListaDocenti(criterio : CriterioOrdinamento) : List<Docente>
+        + cercaPerCognome(cognome : String) : List<Docente>
+        + cercaPerEmail(email : String) : Docente
+    }
+}
+
+package "it.unisa.diem.softeng" {
+    enum CriterioOrdinamento {
+        COGNOME
+        NOME
+    }
+
+    class DocenteController {
+        - {static} MESSAGGIO_GENERICO : String
+        - view : DocenteView
+        - archivioDocenti : ArchivioDocenti
+        - archivioPrenotazioni : ArchivioPrenotazioniFile
+        - registroPrenotazioni : RegistroPrenotazioni
+        - dialoghi : Dialoghi
+        - listaCorrente : List<Docente>
+        - criterioCorrente : CriterioOrdinamento
+        + DocenteController(view : DocenteView, archivioDocenti : ArchivioDocenti, archivioPrenotazioni : ArchivioPrenotazioniFile, registroPrenotazioni : RegistroPrenotazioni, dialoghi : Dialoghi)
+        + aggiungiDocente(nome : String, cognome : String, email : String) : void
+        + modificaDocente(vecchiaEmail : String, nuoviDati : Docente) : void
+        + rimuoviDocente(docente : Docente) : void
+        + visualizzaListaDocenti() : void
+        + ordinaDocenti(criterio : String) : void
+        + ordinaPerCriterio(listaDocenti : List<Docente>, criterio : CriterioOrdinamento) : List<Docente>
+        + cercaDocenti(criterio : String) : void
+        - {static} parseCriterio(criterio : String) : CriterioOrdinamento
+        - {static} normalizza(s : String) : String
+    }
+
+    class DocenteView {
+        - {static} UNISPACE_LOGO_URL : String
+        - controller : DocenteController
+        - btnNuovoDocente : Button
+        - txtRicerca : TextField
+        - btnCerca : Button
+        - btnMostraTutti : Button
+        - tableDocenti : TableView<Docente>
+        - colCognome : TableColumn<Docente, String>
+        - colNome : TableColumn<Docente, String>
+        - colEmail : TableColumn<Docente, String>
+        - txtCognome : TextField
+        - txtNome : TextField
+        - txtEmail : TextField
+        - btnSalva : Button
+        - btnElimina : Button
+        - lblStatusPill : Label
+        - vecchiaEmailSelezionata : String
+        - criterioAttuale : String
+        + DocenteView()
+        + getRoot() : Parent
+        + setController(controller : DocenteController) : void
+        + aggiornaView() : void
+        + mostraListaDocenti(listaDocenti : List<Docente>) : void
+        + aggiornaLista(listaOrdinata : List<Docente>) : void
+        + mostraDocentiFiltrati(risultatiRicerca : List<Docente>) : void
+        + mostraListaVuota() : void
+        + mostraStato(messaggio : String) : void
+        - buildMainContent() : VBox
+        - configureTable() : void
+        - buildFormCard() : VBox
+        - createFieldGroup(labelText : String, field : TextField) : VBox
+        - bindViewActions() : void
+        - pulisciFormNuovoDocente() : void
+    }
+}
+
+DocenteController --> "1" DocenteView : view
+DocenteController --> "1" ArchivioDocenti : archivioDocenti
+ArchivioDocenti "1" o-- "0..*" Docente : docente
+DocenteView ..> Docente
+DocenteController ..> Docente
+DocenteController ..> CriterioOrdinamento
+ArchivioDocenti ..> CriterioOrdinamento
+
+@enduml
