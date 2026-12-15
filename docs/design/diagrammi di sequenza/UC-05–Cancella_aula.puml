@@ -1,0 +1,57 @@
+@startuml
+title UC-05 – Cancella aula
+
+skin rose
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam responseMessageBelowArrow true
+hide footbox
+
+actor "Segretario" as S
+participant ":AulaView" as V
+participant ":AulaController" as C
+participant "Dialoghi" as D
+participant ":ArchivioAule" as A
+participant ":RegistroPrenotazioni" as R
+
+S -> V : seleziona aula e clicca "Elimina aula"
+V -> C ++ : onElimina()
+C -> V ++ : getAulaSelezionata()
+return selezionata
+
+C -> D ++ : chiediConferma("Eliminare l'aula ...")
+return confermato
+
+alt #E2F4DF utente conferma eliminazione
+    C -> A ++ : rimuoviAula(selezionata.getCodice())
+    A -> A ++ : richiedi(codice)
+    deactivate A
+    A -> R ++ : ha prenotazioni attive 
+    return 
+
+    alt #E2F4DF nessuna prenotazione attiva e salvataggio riuscito
+        A -> A ++ : salvaSuFile()
+        deactivate A
+        A -> R ++ : rimuovi prenotazioni passate 
+        return
+        A --> C -- : ok
+        C -> V ++ : deseleziona() e pulisciCampi()
+        return
+        C -> A ++ : getTutteLeAule()
+        return elencoAule
+        C -> V ++ : setAule(elencoAule)
+        return
+        C -> D ++ : mostraInfo("Aula eliminata")
+        return
+    else #DCEBFA ValidazioneException / ArchivioException
+        activate A
+        A -[#E65100]-> C -- : eccezione
+        C -> D ++ : mostraErrore(e.getMessage())
+        return
+    end
+else #DCEBFA utente annulla conferma
+    note right of C : Operazione annullata, nessuna modifica
+end
+
+deactivate C
+@enduml

@@ -1,0 +1,53 @@
+@startuml seq_inserisci_aula
+title UC-03 – Inserisci aula
+
+skin rose
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam responseMessageBelowArrow true
+hide footbox
+
+actor "Segretario" as S
+participant ":AulaView" as V
+participant ":AulaController" as C
+participant ":ArchivioAule" as A
+participant "Dialoghi" as D
+
+S -> V : inserisce dati aula e clicca "Salva aula"
+V -> C ++ : onSalva()
+C -> V ++ : getAulaSelezionata()
+return null
+
+alt #E2F4DF piano e capienza interi validi
+    C -> A ++ : aggiungiAula(aula)
+    A -> A ++ : validaDatiAula(aula)
+    deactivate A
+    A -> A ++ : esisteCodice(codice)
+    deactivate A
+
+    alt #E2F4DF dati validi, codice univoco e salvataggio riuscito
+        A -> A ++ : salvaSuFile()
+        deactivate A
+        A --> C -- : ok
+        C -> V ++ : deseleziona() e pulisciCampi()
+        return
+        C -> A ++ : getTutteLeAule()
+        return elencoAule
+        C -> V ++ : setAule(elencoAule)
+        return
+        C -> D ++ : mostraInfo("Aula salvata")
+        return
+    else #DCEBFA ValidazioneException / ArchivioException
+        activate A
+        A -[#E65100]-> C -- : eccezione
+        C -> D ++ : mostraErrore(e.getMessage())
+        return
+    end
+else #DCEBFA NumberFormatException
+    C -> D ++ : mostraErrore("Piano e capienza devono essere numeri interi.")
+    return
+end
+
+deactivate C
+@enduml
+
