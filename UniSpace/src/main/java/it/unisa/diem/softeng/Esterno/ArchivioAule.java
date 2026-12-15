@@ -2,31 +2,18 @@ package it.unisa.diem.softeng.Esterno;
 
 import it.unisa.diem.softeng.SupportoFile;
 import it.unisa.diem.softeng.Eccezioni.ArchivioException;
-import it.unisa.diem.softeng.Eccezioni.AulaNonValidaException;
 import it.unisa.diem.softeng.Eccezioni.ValidazioneException;
 import it.unisa.diem.softeng.Persistenza.RegistroPrenotazioni;
-import it.unisa.diem.softeng.Prenotazione.FasciaOraria;
-import it.unisa.diem.softeng.Prenotazione.Prenotazione;
 import java.io.File;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import it.unisa.diem.softeng.Eccezioni.AulaNonValidaException;
 import it.unisa.diem.softeng.Prenotazione.FasciaOraria;
 import it.unisa.diem.softeng.Prenotazione.Prenotazione;
-import java.io.BufferedWriter;
-import java.nio.file.StandardCopyOption;
 import java.util.Collections;
-import java.util.HashSet;
-import java.util.Set;
-
 
 
 /**
@@ -300,3 +287,4 @@ public class ArchivioAule {
             throw new AulaNonValidaException("La capienza deve essere almeno 1.");
         }
     }
+}
