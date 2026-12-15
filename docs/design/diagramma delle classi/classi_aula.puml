@@ -1,0 +1,128 @@
+@startuml
+skinparam classAttributeIconSize 0
+left to right direction
+
+package "it.unisa.diem.softeng.Esterno" {
+    enum CriterioRicercaAule {
+        NOME
+        CODICE
+        CAPIENZA_MINIMA
+    }
+
+    class Aula {
+        - codice : String
+        - nome : String
+        - edificio : String
+        - piano : int
+        - capienza : int
+        + Aula(codice : String, nome : String, edificio : String, piano : int, capienza : int)
+        + getCodice() : String
+        + setCodice(codice : String) : void
+        + getNome() : String
+        + setNome(nome : String) : void
+        + getEdificio() : String
+        + setEdificio(edificio : String) : void
+        + getPiano() : int
+        + setPiano(piano : int) : void
+        + getCapienza() : int
+        + setCapienza(capienza : int) : void
+        + equals(obj : Object) : boolean
+        + hashCode() : int
+        + toString() : String
+    }
+
+    class ArchivioAule {
+        - {static} CAMPI : int = 5
+        - aule : List<Aula>
+        - fileArchivio : File
+        - registroPrenotazioni : RegistroPrenotazioni
+        + ArchivioAule(fileArchivio : File)
+        + collega(registro : RegistroPrenotazioni) : void
+        + caricaDaFile() : void
+        + salvaSuFile() : void
+        + aggiungiAula(aula : Aula) : void
+        + modificaAula(codiceOriginale : String, aulaAggiornata : Aula) : void
+        + rimuoviAula(codice : String) : void
+        + getTutteLeAule() : List<Aula>
+        + cercaPerCodice(codice : String) : Aula
+        + cercaAule(criterio : CriterioRicercaAule, valore : String) : List<Aula>
+        + cercaAuleDisponibili(data : LocalDate, oraInizio : LocalTime, oraFine : LocalTime) : List<Aula>
+        + esisteCodice(codice : String) : boolean
+        - richiedi(codice : String) : Aula
+        - {static} copia(da : Aula, a : Aula) : void
+        - nonConforme(causa : Throwable) : ArchivioException
+        - validaDatiAula(aula : Aula) : void
+    }
+}
+
+package "it.unisa.diem.softeng" {
+    class AulaController {
+        - {static} MESSAGGIO_GENERICO : String
+        - view : AulaView
+        - model : ArchivioAule
+        + AulaController(view : AulaView, model : ArchivioAule)
+        - bindings() : void
+        - setBehaviours() : void
+        - onNuova() : void
+        - onSalva() : void
+        - onElimina() : void
+        - onCerca() : void
+        - onDisponibili() : void
+        - mostra(aule : List<Aula>) : void
+        - compila(codice : String, nome : String, edificio : String, piano : String, capienza : String) : void
+    }
+
+    class AulaView {
+        - root : BorderPane
+        - cbCriterio : ComboBox<CriterioRicercaAule>
+        - tfValore : TextField
+        - btCerca : Button
+        - btMostraTutte : Button
+        - dpData : DatePicker
+        - tfOraInizio : TextField
+        - tfOraFine : TextField
+        - btDisponibili : Button
+        - tabella : TableView<Aula>
+        - tfCodice : TextField
+        - tfNome : TextField
+        - tfEdificio : TextField
+        - tfPiano : TextField
+        - tfCapienza : TextField
+        - btNuova : Button
+        - btSalva : Button
+        - btElimina : Button
+        + AulaView()
+        + getRoot() : Parent
+        + getCbCriterioValueProperty() : ObjectProperty<CriterioRicercaAule>
+        + getTfValoreTextProperty() : StringProperty
+        + getDpDataValueProperty() : ObjectProperty<LocalDate>
+        + getTfOraInizioTextProperty() : StringProperty
+        + getTfOraFineTextProperty() : StringProperty
+        + getTfCodiceTextProperty() : StringProperty
+        + getTfNomeTextProperty() : StringProperty
+        + getTfEdificioTextProperty() : StringProperty
+        + getTfPianoTextProperty() : StringProperty
+        + getTfCapienzaTextProperty() : StringProperty
+        + setAule(aule : ObservableList<Aula>) : void
+        + getAulaSelezionata() : Aula
+        + getTabellaSelectedItemProperty() : ReadOnlyObjectProperty<Aula>
+        + deseleziona() : void
+        + btCercaSetOnAction(e : EventHandler<ActionEvent>) : void
+        + btMostraTutteSetOnAction(e : EventHandler<ActionEvent>) : void
+        + btDisponibiliSetOnAction(e : EventHandler<ActionEvent>) : void
+        + btNuovaSetOnAction(e : EventHandler<ActionEvent>) : void
+        + btSalvaSetOnAction(e : EventHandler<ActionEvent>) : void
+        + btEliminaSetOnAction(e : EventHandler<ActionEvent>) : void
+        + btEliminaSetDisableProperty(condizione : ObservableValue<Boolean>) : void
+    }
+}
+
+AulaController --> "1" AulaView : view
+AulaController --> "1" ArchivioAule : model
+ArchivioAule "1" o-- "0..*" Aula : aule
+AulaView ..> CriterioRicercaAule
+AulaView ..> Aula
+ArchivioAule ..> CriterioRicercaAule
+AulaController ..> CriterioRicercaAule
+
+@enduml

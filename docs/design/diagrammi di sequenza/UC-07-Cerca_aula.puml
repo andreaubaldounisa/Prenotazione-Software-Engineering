@@ -1,0 +1,37 @@
+@startuml
+title UC-07 – Cerca aule
+
+
+skin rose
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam responseMessageBelowArrow true
+hide footbox
+
+actor "Segretario" as S
+participant ":AulaView" as V
+participant ":AulaController" as C
+participant ":ArchivioAule" as A
+participant "Dialoghi" as D
+
+S -> V : seleziona criterio, inserisce valore e clicca "Cerca"
+V -> C ++ : onCerca()
+C -> V ++ : legge criterio e valore
+return criterio, valore
+
+C -> A ++ : cercaAule(criterio, valore)
+
+alt #E2F4DF criterio e valore validi
+    A --> C -- : elencoFiltrato
+    C -> V ++ : setAule(elencoFiltrato)
+    return
+    V --> S : aggiorna tabella con le aule trovate
+else #DCEBFA ValidazioneException
+    activate A
+    A -[#E65100]-> C -- : eccezione
+    C -> D ++ : mostraErrore(e.getMessage())
+    return
+end
+
+deactivate C
+@enduml

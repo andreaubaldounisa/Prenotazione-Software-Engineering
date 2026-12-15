@@ -1,0 +1,33 @@
+@startuml
+title UC-06 – Visualizza lista aule
+
+skin rose
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam responseMessageBelowArrow true
+hide footbox
+
+actor "Segretario" as S
+participant ":AulaView" as V
+participant ":AulaController" as C
+participant ":ArchivioAule" as A
+
+alt #E2F4DF apertura vista (inizializzazione controller)
+    C -> C ++ : bindings()
+    C -> A ++ : getTutteLeAule()
+    return elencoAule
+    C -> V ++ : setAule(elencoAule)
+    return
+    deactivate C
+    V --> S : visualizza elenco completo delle aule
+else #DCEBFA click su "Mostra tutte"
+    S -> V : clicca "Mostra tutte"
+    V -> C ++ : mostra model
+    C -> A ++ : getTutteLeAule()
+    return elencoAule
+    C -> V ++ : setAule(elencoAule)
+    return
+    deactivate C
+    V --> S : aggiorna tabella con tutte le aule
+end
+@enduml
